@@ -24,6 +24,8 @@ int vsprintf(char *s, const char *fmt, va_list ap);
 int snprintf(char *s, size_t n, const char *fmt, ...);
 int vsnprintf(char *s, size_t n, const char *fmt, va_list ap);
 
+#include <mcscanf.h>
+
 #ifdef __cplusplus
 }
 #endif
