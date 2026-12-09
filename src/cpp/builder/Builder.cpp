@@ -105,11 +105,29 @@ void Builder::build() {
 
     // make load.json
     const auto &data = context.getStaticData();
-    FuncName onLoadFunc = FuncName(config.getNameSpace(), IR::generateName());
-    StringBuilder onLoadFuncContent = StringBuilder("schedule function std:init_vm 1t");
+    const auto &dataDir = config.getDataDir();
+    const bool hasDataDir = !dataDir.empty() && std::filesystem::is_directory(dataDir);
+    const auto allocateGeneratedFunc = [&](const std::string &reserved = {}) -> FuncName {
+        while (true) {
+            FuncName candidate = FuncName(config.getNameSpace(), IR::generateName());
+            if (!reserved.empty() && candidate.toString() == reserved) {
+                continue;
+            }
+            if (exists(candidate.buildPath(config.getBuildDir()))) {
+                continue;
+            }
+            if (hasDataDir && exists(candidate.buildPath(dataDir))) {
+                continue;
+            }
+            return candidate;
+        }
+    };
+
+    std::string dataFuncName;
     if (!data.empty()) {
         assert(context.getStaticBaseReg() != nullptr);
-        FuncName dataFunc = FuncName(config.getNameSpace(), IR::generateName());
+        FuncName dataFunc = allocateGeneratedFunc();
+        dataFuncName = dataFunc.toString();
         auto path = dataFunc.buildPath(config.getBuildDir());
         ensureParentDir(path);
         StringBuilder dataBuilder = StringBuilder();
@@ -117,7 +135,12 @@ void Builder::build() {
                                            context.getStaticBaseReg()->getName()));
         buildStaticData(dataBuilder, data);
         writeFile(path, dataBuilder.toString());
-        onLoadFuncContent.append(fmt::format("\nschedule function {} 1t", dataFunc.toString()));
+    }
+
+    FuncName onLoadFunc = allocateGeneratedFunc(dataFuncName);
+    StringBuilder onLoadFuncContent = StringBuilder("schedule function std:init_vm 1t");
+    if (!dataFuncName.empty()) {
+        onLoadFuncContent.append(fmt::format("\nschedule function {} 1t", dataFuncName));
     }
     if (!context.getStartFunc().empty()) {
         onLoadFuncContent.append(fmt::format("\nschedule function {} 2t", context.getStartFunc()));

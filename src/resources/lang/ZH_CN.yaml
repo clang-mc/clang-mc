@@ -71,6 +71,7 @@ oom.oom: "\033[31m致命错误:\033[97m 内存已耗尽"
 general.no_input_files: 没有输入文件
 general.invalid_input: 无效的输入文件，预期为 '.mcasm' 文件
 general.failed_init_build: 无法初始化构建文件夹
+general.build_dir_unsafe: "拒绝清空构建目录 '{}': 目录非空且缺少 .clang-mc-build 标记文件"
 general.unable_to_build: 无法构建输入文件
 general.environment_error: "无法验证运行时环境: 缺少必要的资源。请确保所有必需文件存在，或重新安装程序。"
 preprocess.load_error: "无法读取源文件: '{}'"

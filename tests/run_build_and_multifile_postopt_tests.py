@@ -1,0 +1,291 @@
+#!/usr/bin/env python3
+"""Regression tests for -B build-directory safety and multi-file -O2 postopt."""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BIN = ROOT / "build" / "bin" / ("clang-mc.exe" if sys.platform == "win32" else "clang-mc")
+MARKER = ".clang-mc-build"
+
+_FILE_RE = re.compile(r"data/([^/]+)/function/(.+)\.mcfunction$")
+_FN_RE = re.compile(r"function\s+([a-z0-9_\-.]+:[a-z0-9_\-./]+)")
+
+
+def _funcs(root: Path) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for p in root.rglob("*.mcfunction"):
+        m = _FILE_RE.search(p.relative_to(root).as_posix())
+        if m:
+            out[f"{m.group(1)}:{m.group(2)}"] = p.read_text(encoding="utf-8", errors="replace")
+    return out
+
+
+def _dangling_calls(funcs: dict[str, str]) -> list[str]:
+    existing = set(funcs)
+    called: set[str] = set()
+    for body in funcs.values():
+        called.update(_FN_RE.findall(body))
+    return sorted(called - existing)
+
+
+def _run_asm(args: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [str(BIN), *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+
+
+def test_b_refuses_nonempty_dir_without_marker() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text("_start:\n    ret\n", encoding="utf-8")
+
+        docs = temp / "docs"
+        docs.mkdir()
+        sentinel = docs / "important.txt"
+        sentinel.write_text("do not delete", encoding="utf-8")
+
+        res = _run_asm([str(src), "-c", "-N", "repro", "-B", str(docs)], temp)
+        if res.returncode == 0:
+            raise AssertionError("expected non-zero exit code for non-empty -B without marker")
+        if not sentinel.exists() or sentinel.read_text(encoding="utf-8") != "do not delete":
+            raise AssertionError("user file inside non-empty -B directory was modified or deleted")
+        if (docs / "data").exists():
+            raise AssertionError("compiler wrote output into refused -B directory")
+
+
+def test_b_refuses_regular_file() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text("_start:\n    ret\n", encoding="utf-8")
+
+        target = temp / "not_a_dir"
+        target.write_text("keep me", encoding="utf-8")
+
+        res = _run_asm([str(src), "-c", "-N", "repro", "-B", str(target)], temp)
+        if res.returncode == 0:
+            raise AssertionError("expected non-zero exit code when -B points to a regular file")
+        if not target.is_file() or target.read_text(encoding="utf-8") != "keep me":
+            raise AssertionError("regular file passed to -B was modified")
+
+
+def test_b_accepts_fresh_empty_and_marked_rebuild() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text("_start:\n    ret\n", encoding="utf-8")
+
+        fresh = temp / "fresh_build"
+        pack1 = temp / "pack1"
+        res1 = _run_asm([str(src), "-N", "repro", "-B", str(fresh), "-o", str(pack1)], temp)
+        if res1.returncode != 0:
+            raise AssertionError(f"fresh build failed: {res1.stderr}\n{res1.stdout}")
+        if not (fresh / MARKER).is_file():
+            raise AssertionError(f"marker {MARKER} was not created in fresh build dir")
+        zip1 = Path(f"{pack1}.zip")
+        if not zip1.is_file():
+            raise AssertionError("pack1.zip was not created")
+        with zipfile.ZipFile(zip1) as zf:
+            if any(name.endswith(MARKER) for name in zf.namelist()):
+                raise AssertionError(f"marker {MARKER} leaked into output zip")
+
+        empty_dir = temp / "empty_build"
+        empty_dir.mkdir()
+        res2 = _run_asm([str(src), "-c", "-N", "repro", "-B", str(empty_dir)], temp)
+        if res2.returncode != 0:
+            raise AssertionError(f"empty dir build failed: {res2.stderr}\n{res2.stdout}")
+        if not (empty_dir / MARKER).is_file():
+            raise AssertionError(f"marker {MARKER} was not created in empty build dir")
+
+        stale = fresh / "stale.txt"
+        stale.write_text("stale artifact", encoding="utf-8")
+        pack2 = temp / "pack2"
+        res3 = _run_asm([str(src), "-N", "repro", "-B", str(fresh), "-o", str(pack2)], temp)
+        if res3.returncode != 0:
+            raise AssertionError(f"rebuild into marked dir failed: {res3.stderr}\n{res3.stdout}")
+        if stale.exists():
+            raise AssertionError("stale file in marked build dir was not cleaned on rebuild")
+        if not (fresh / MARKER).is_file():
+            raise AssertionError(f"marker {MARKER} missing after rebuild")
+        with zipfile.ZipFile(Path(f"{pack2}.zip")) as zf:
+            if any(name.endswith(MARKER) for name in zf.namelist()):
+                raise AssertionError(f"marker {MARKER} leaked into pack2.zip")
+
+
+def _compile_multifile(temp: Path, name: str, extra_flags: list[str]) -> dict[str, str]:
+    a_src = temp / "a.mcasm"
+    b_src = temp / "b.mcasm"
+    a_src.write_text(
+        "extern repro:single_b:\n"
+        "extern repro:multi_b:\n\n"
+        "_start:\n"
+        "    call repro:single_b\n"
+        "    call repro:multi_b\n"
+        "    call repro:multi_b\n"
+        "    ret\n",
+        encoding="utf-8",
+    )
+    b_src.write_text(
+        "export repro:single_b:\n"
+        "    call helper_in_b\n"
+        "    call helper_in_b\n"
+        "    ret\n\n"
+        "helper_in_b:\n"
+        "    inline say helper_ran\n"
+        "    ret\n\n"
+        "export repro:multi_b:\n"
+        "    inline say multi_ran\n"
+        "    ret\n\n"
+        "export repro:dead_b:\n"
+        "    inline say dead_ran\n"
+        "    ret\n\n"
+        "export repro:datadir_b:\n"
+        "    inline say datadir_ran\n"
+        "    ret\n",
+        encoding="utf-8",
+    )
+    data_dir = temp / "extra_data"
+    hook = data_dir / "data" / "extra" / "function" / "hook.mcfunction"
+    hook.parent.mkdir(parents=True, exist_ok=True)
+    hook.write_text("function repro:datadir_b\n", encoding="utf-8")
+
+    build_dir = temp / f"build_{name}"
+    out_zip = temp / f"pack_{name}"
+    res = _run_asm(
+        [
+            str(a_src), str(b_src),
+            "-N", "repro",
+            "-D", str(data_dir),
+            "-B", str(build_dir),
+            "-o", str(out_zip),
+            *extra_flags,
+        ],
+        temp,
+    )
+    if res.returncode != 0:
+        raise AssertionError(f"{name} compile failed:\n{res.stderr}\n{res.stdout}")
+    return _funcs(build_dir)
+
+
+def test_multifile_postopt_o2_and_datadir() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        o0 = _compile_multifile(temp, "o0", ["-O0"])
+        o2_g = _compile_multifile(temp, "o2_g", ["-O2", "-g"])
+        o2 = _compile_multifile(temp, "o2", ["-O2"])
+
+        for label, funcs in (("-O0", o0), ("-O2 -g", o2_g), ("-O2", o2)):
+            dangling = _dangling_calls(funcs)
+            if dangling:
+                raise AssertionError(f"{label} produced dangling function calls: {dangling}")
+
+        for req in ("repro:single_b", "repro:multi_b", "repro:dead_b", "repro:datadir_b"):
+            if req not in o0:
+                raise AssertionError(f"-O0 baseline missing {req}")
+
+        for label, funcs in (("-O2 -g", o2_g), ("-O2", o2)):
+            if "repro:multi_b" not in funcs:
+                raise AssertionError(f"{label} pruned cross-TU live function repro:multi_b")
+            if "repro:datadir_b" not in funcs:
+                raise AssertionError(f"{label} pruned data-dir referenced function repro:datadir_b")
+            if "repro:dead_b" in funcs:
+                raise AssertionError(f"{label} failed to prune unreferenced export repro:dead_b")
+            if "repro:single_b" in funcs:
+                raise AssertionError(f"{label} failed to inline single-use export repro:single_b")
+
+        if "repro:b/helper_in_b" not in o2_g:
+            raise AssertionError("-O2 -g should retain repro:b/helper_in_b (called twice by inlined single_b)")
+        if "repro:b/helper_in_b" in o2:
+            raise AssertionError("-O2 without -g should have renamed internal function repro:b/helper_in_b")
+        if not any("helper_ran" in body for body in o2.values()):
+            raise AssertionError("-O2 lost helper_in_b body")
+
+
+def test_o2_rename_avoids_datadir_collision() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text(
+            "static counter [7]\n"
+            "_start:\n"
+            "    call helper_one\n"
+            "    call helper_one\n"
+            "    call helper_two\n"
+            "    call helper_two\n"
+            "    ret\n\n"
+            "helper_one:\n"
+            "    inline say compiled_one\n"
+            "    ret\n\n"
+            "helper_two:\n"
+            "    inline say compiled_two\n"
+            "    ret\n",
+            encoding="utf-8",
+        )
+        data_dir = temp / "overlay"
+        for short_name in ("a", "b", "c", "d"):
+            fn = data_dir / "data" / "repro" / "function" / f"{short_name}.mcfunction"
+            fn.parent.mkdir(parents=True, exist_ok=True)
+            fn.write_text(f"say datadir_{short_name}\n", encoding="utf-8")
+
+        build_dir = temp / "build_collision"
+        out_zip = temp / "pack_collision"
+        res = _run_asm(
+            [str(src), "-N", "repro", "-O2", "-D", str(data_dir), "-B", str(build_dir), "-o", str(out_zip)],
+            temp,
+        )
+        if res.returncode != 0:
+            raise AssertionError(f"compile failed:\n{res.stderr}\n{res.stdout}")
+
+        funcs = _funcs(build_dir)
+        dangling = _dangling_calls(funcs)
+        if dangling:
+            raise AssertionError(f"dangling calls after rename: {dangling}")
+        for short_name in ("a", "b", "c", "d"):
+            ref = f"repro:{short_name}"
+            if funcs.get(ref, "").strip() != f"say datadir_{short_name}":
+                raise AssertionError(f"{ref} was overwritten by compiler output: {funcs.get(ref)!r}")
+        for marker in ("compiled_one", "compiled_two"):
+            if not any(marker in body for body in funcs.values()):
+                raise AssertionError(f"missing compiled helper containing {marker}")
+
+
+def main() -> int:
+    if not BIN.exists():
+        print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
+        return 2
+
+    checks = (
+        ("b_refuses_nonempty_dir_without_marker", test_b_refuses_nonempty_dir_without_marker),
+        ("b_refuses_regular_file", test_b_refuses_regular_file),
+        ("b_accepts_fresh_empty_and_marked_rebuild", test_b_accepts_fresh_empty_and_marked_rebuild),
+        ("multifile_postopt_o2_and_datadir", test_multifile_postopt_o2_and_datadir),
+        ("o2_rename_avoids_datadir_collision", test_o2_rename_avoids_datadir_collision),
+    )
+    failures = 0
+    for name, check in checks:
+        try:
+            check()
+        except Exception as exc:  # noqa: BLE001
+            print(f"FAIL {name}: {exc}")
+            failures += 1
+        else:
+            print(f"PASS {name}")
+
+    print(f"\n{len(checks) - failures}/{len(checks)} checks passed")
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

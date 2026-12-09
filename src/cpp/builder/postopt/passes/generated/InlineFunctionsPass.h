@@ -25,7 +25,8 @@ namespace postopt {
 // 宏函数不可内联：调用点带 `with`/`{`，或函数体含宏行（行首 `$` 且含 `$(`）即判定为宏并跳过。
 // 被 calld 间接调用（名字作为 NBT 字符串 "ns:B" 出现）的函数提及次数 >1（含该字符串），
 // 因而不满足“单次引用”，自动被排除。
-void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildContext);
+void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildContext,
+                     const Path &dataDir = {});
 
 }  // namespace postopt
 

@@ -24,6 +24,7 @@ COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("static data", [PYTHON, "tests/run_static_data_tests.py"]),
     ("whole-program optimization", [PYTHON, "tests/run_wpo_tests.py"]),
     ("fast soft-float", [PYTHON, "tests/run_fast_sf_tests.py"]),
+    ("build & multifile postopt", [PYTHON, "tests/run_build_and_multifile_postopt_tests.py"]),
     ("obfuscation", [PYTHON, "tests/run_obf_tests.py"]),
 )
 

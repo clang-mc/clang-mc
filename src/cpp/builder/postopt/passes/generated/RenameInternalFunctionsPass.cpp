@@ -4,6 +4,7 @@
 //
 
 #include "RenameInternalFunctionsPass.h"
+#include "DeadFunctionEliminationPass.h"
 #include "objects/NameGenerator.h"
 #include "utils/string/StringUtils.h"
 #include "i18n/I18n.h"
@@ -19,31 +20,44 @@ static Path toPath(const std::string &mcName) {
     return *result;
 }
 
-// mc 名字（资源路径）允许的字符；用于判断某个匹配是否为完整 token，避免
-// myns:main/loop 破坏 myns:main/loop2 这类前缀误伤。
-static FORCEINLINE bool isNameChar(const char c) {
-    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
-        || c == '_' || c == '-' || c == '.' || c == '/' || c == ':';
-}
-
-// 在 text 中把完整 token oldName 替换为 newName（前后须为非名字字符或文本边界）。
+// 在 text 中单遍把完整 token oldName 替换为 newName（前后须为非名字字符或文本边界）。
 // 同时覆盖 function <name>（Call/JmpTable）与 Movd 写入 NBT 的 "<name>"（间接调用 calld
-// 依赖该字符串反查函数路径，必须与函数文件路径一并改名）。
-static void replaceTokens(std::string &text, const std::string &oldName, const std::string &newName) {
-    if (UNLIKELY(oldName.empty())) {
-        return;
-    }
-    size_t pos = 0;
-    while ((pos = text.find(oldName, pos)) != std::string::npos) {
-        const bool leftOk = pos == 0 || !isNameChar(text[pos - 1]);
-        const size_t after = pos + oldName.size();
-        const bool rightOk = after >= text.size() || !isNameChar(text[after]);
-        if (leftOk && rightOk) {
-            text.replace(pos, oldName.size(), newName);
-            pos += newName.size();
-        } else {
-            pos += oldName.size();
+// 依赖该字符串反查函数路径，必须与函数文件路径一并改名），并避免多轮替换的级联误伤。
+static void rewriteTokens(std::string &text, const HashMap<std::string, std::string> &renameMap) {
+    std::string out;
+    const size_t n = text.size();
+    size_t lastCopy = 0;
+    size_t i = 0;
+    while (i < n) {
+        if (!isMcFunctionNameChar(text[i])) {
+            ++i;
+            continue;
         }
+        size_t j = i;
+        bool hasColon = false;
+        while (j < n && isMcFunctionNameChar(text[j])) {
+            if (text[j] == ':') {
+                hasColon = true;
+            }
+            ++j;
+        }
+        if (hasColon) {
+            const auto token = text.substr(i, j - i);
+            const auto it = renameMap.find(token);
+            if (it != renameMap.end()) {
+                if (out.empty()) {
+                    out.reserve(n);
+                }
+                out.append(text, lastCopy, i - lastCopy);
+                out.append(it->second);
+                lastCopy = j;
+            }
+        }
+        i = j;
+    }
+    if (lastCopy != 0) {
+        out.append(text, lastCopy, n - lastCopy);
+        text = std::move(out);
     }
 }
 
@@ -64,6 +78,18 @@ void renameInternalFunctions(std::vector<McFunctions> &mcFunctions, BuildContext
     for (const auto &name: internal) {
         occupied.erase(toPath(name));
     }
+    const auto &dataDir = config.getDataDir();
+    if (!dataDir.empty() && std::filesystem::is_directory(dataDir)) {
+        for (const auto &entry: std::filesystem::recursive_directory_iterator(dataDir)) {
+            if (!std::filesystem::is_regular_file(entry.path())) {
+                continue;
+            }
+            const auto mcName = refFromMcPath(std::filesystem::relative(entry.path(), dataDir));
+            if (!mcName.empty()) {
+                occupied.emplace(toPath(mcName));
+            }
+        }
+    }
 
     // 为每个内部名生成不冲突的不透明短名，构建全局 old -> new 映射。
     // 必须复用全局单例 NameGenerator：编译期、PostOptimizer 的 _postopt 辅助函数、
@@ -83,34 +109,40 @@ void renameInternalFunctions(std::vector<McFunctions> &mcFunctions, BuildContext
         renameMap.emplace(oldName, newName);
     }
 
-    // 内部函数仅在其定义所在的 IR（同一 McFunctions map）内被引用，故按 map 局部处理。
+    // 跨全部编译单元重写函数体引用并迁移 key：跨文件内联可能将 B 单元内部函数调用
+    // 搬入 A 单元，故所有 map 都需参与单遍 token 重写。
     for (auto &map: mcFunctions) {
-        auto local = std::vector<std::pair<std::string, std::string>>();
-        for (const auto &[oldName, newName]: renameMap) {
-            if (map.contains(toPath(oldName))) {
-                local.emplace_back(oldName, newName);
-            }
-        }
-        if (local.empty()) {
-            continue;
-        }
-
         // 1) 重写本 map 所有函数体中的引用
         for (auto &entry: map) {
-            for (const auto &[oldName, newName]: local) {
-                replaceTokens(entry.second, oldName, newName);
-            }
+            rewriteTokens(entry.second, renameMap);
         }
 
         // 2) 迁移 key：把内部函数条目移动到新路径
-        for (const auto &[oldName, newName]: local) {
-            const auto found = map.find(toPath(oldName));
+        auto moves = std::vector<std::pair<Path, Path>>();
+        for (const auto &entry: map) {
+            const auto oldName = refFromMcPath(entry.first);
+            if (oldName.empty()) {
+                continue;
+            }
+            const auto it = renameMap.find(oldName);
+            if (it != renameMap.end()) {
+                moves.emplace_back(entry.first, toPath(it->second));
+            }
+        }
+        // 先整体取出并从 map 删除所有旧键，再统一插入新键，避免 newPath 恰好等于
+        // 另一个尚未迁走函数的 oldPath 时发生插入碰撞丢失。
+        auto staged = std::vector<std::pair<Path, std::string>>();
+        staged.reserve(moves.size());
+        for (const auto &[oldPath, newPath]: moves) {
+            const auto found = map.find(oldPath);
             if (found == map.end()) {
                 continue;
             }
-            auto code = std::move(found->second);
+            staged.emplace_back(newPath, std::move(found->second));
             map.erase(found);
-            map.emplace(toPath(newName), std::move(code));
+        }
+        for (auto &[newPath, code]: staged) {
+            map.emplace(std::move(newPath), std::move(code));
         }
     }
 

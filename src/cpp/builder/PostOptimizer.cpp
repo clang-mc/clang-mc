@@ -18,8 +18,8 @@ void PostOptimizer::optimize() {
     // 内联会把单次引用函数并入调用点并删除它；DCE 清除内联/IR 优化后遗留的不可达函数。
     if (config.getOptLevel() >= 2) {
         runFunctionPasses();
-        postopt::inlineFunctions(mcFunctions, context);
-        postopt::eliminateDeadFunctions(mcFunctions, context);
+        postopt::inlineFunctions(mcFunctions, context, config.getDataDir());
+        postopt::eliminateDeadFunctions(mcFunctions, context, config.getDataDir());
     }
 
     // 名称混淆 pass（原独立 Obfuscator，现并入后优化流水线）：

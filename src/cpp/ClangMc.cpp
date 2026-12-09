@@ -193,13 +193,49 @@ void ClangMc::ensureValidConfig() {
 
 void ClangMc::ensureBuildDir() {
     const Path &dir = config.getBuildDir();
+    if (dir.empty()) {
+        logger->error(i18n("general.failed_init_build"));
+        exit();
+    }
+
     try {
-        if (exists(dir)) {
-            remove_all(dir);
+        if (!std::filesystem::exists(dir)) {
+            std::filesystem::create_directories(dir);
+            writeFile(dir / BUILD_DIR_MARKER, "clang-mc build directory\n");
+            return;
         }
-        create_directory(dir);
+
+        if (!std::filesystem::is_directory(dir)) {
+            logger->error(i18n("general.failed_init_build"));
+            exit();
+        }
+
+        const auto markerPath = dir / BUILD_DIR_MARKER;
+        const bool empty = std::filesystem::is_empty(dir);
+        const bool hasMarker = std::filesystem::is_regular_file(std::filesystem::symlink_status(markerPath));
+        if (!empty && !hasMarker) {
+            logger->error(i18nFormat("general.build_dir_unsafe", dir.string()));
+            exit();
+        }
+
+        if (!empty) {
+            for (const auto &entry : std::filesystem::directory_iterator(dir)) {
+                if (entry.path().filename() == BUILD_DIR_MARKER) {
+                    continue;
+                }
+                std::filesystem::remove_all(entry.path());
+            }
+        }
+        if (!hasMarker) {
+            writeFile(markerPath, "clang-mc build directory\n");
+        }
     } catch (const std::filesystem::filesystem_error &e) {
         logger->error(i18n("general.failed_init_build"));
         logger->error(e.what());
+        exit();
+    } catch (const IOException &e) {
+        logger->error(i18n("general.failed_init_build"));
+        logger->error(e.what());
+        exit();
     }
 }
