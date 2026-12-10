@@ -17,6 +17,7 @@ public:
     };
 
     void addIncludeDir(Path path);
+    void addPredefine(std::string key, std::string value = "1");
     void addTarget(Path path);
     void addTargetString(std::string code);
     void load();    // throws IOException
@@ -30,6 +31,7 @@ private:
 
     std::vector<Path> includeDirs;
     std::vector<Target> targets;
+    HashMap<std::string, std::string> predefines;
     HashSet<Path> processing;
     HashMap<Path, HashMap<std::string, std::string>> defines;
     HashMap<Path, HashMap<std::string, FuncMacroEntry>> funcMacros;

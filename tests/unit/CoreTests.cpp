@@ -65,3 +65,20 @@ TEST_CASE("IR number parser accepts supported radix forms") {
     CHECK(parseToNumber("1011b") == 11);
     CHECK(parseToNumber("17o") == 15);
 }
+
+TEST_CASE("PreProcessor addPredefine activates ifdef branches") {
+    PreProcessor processor;
+    processor.addPredefine("__CLANG_MC_FAST_SF", "1");
+    processor.addTargetString("#ifdef __CLANG_MC_FAST_SF\n"
+                              "mov rax, 1\n"
+                              "#endif\n"
+                              "#ifndef __CLANG_MC_FAST_SF\n"
+                              "mov rax, 2\n"
+                              "#endif\n");
+    processor.process();
+
+    const auto &targets = processor.getTargets();
+    REQUIRE(targets.size() == 1);
+    CHECK(targets.front().code.find("mov rax, 1") != std::string::npos);
+    CHECK(targets.front().code.find("mov rax, 2") == std::string::npos);
+}

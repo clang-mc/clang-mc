@@ -106,6 +106,10 @@ void ArgParser::next(const std::string &arg) {
             // 启用 mcasm(IR)级混淆（常量隐藏 + 冷代码间接调用），与 -O 等级独立
             config.setEnableObf(true);
             return;
+        CASE_STR("--enable-fast-sf"):
+            // 启用算术拆包 + 无栈帧的快速单精度软浮点运行时
+            config.setEnableFastSf(true);
+            return;
         CASE_STR("-O0"):
             // 优化等级 0（默认）：可读名，不混淆、不后优化
             config.setOptLevel(0);
