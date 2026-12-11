@@ -27,6 +27,59 @@ static inline constexpr auto LOAD_JSON = \
 "    ]\n"
 "}";
 
+static inline constexpr const char *SCHED_TICK_FUNCTIONS[] = {
+    "std:sched/tick_begin",
+    "std:sched/slot_0",
+    "std:sched/slot_1",
+    "std:sched/slot_2",
+    "std:sched/slot_3",
+    "std:sched/slot_4",
+    "std:sched/slot_5",
+    "std:sched/slot_6",
+    "std:sched/slot_7",
+};
+
+static std::string mergeTickJsonWithSched(const std::string &existing) {
+    // Preserve any existing user entries inside data/minecraft/tags/function/tick.json
+    // while appending missing std:sched/* multi-slot entries (each gets its own 65,536 ExecutionContext).
+    auto entries = std::vector<std::string>();
+    auto seen = HashSet<std::string>();
+    if (!existing.empty()) {
+        const auto posValues = existing.find("\"values\"");
+        const auto posOpen = (posValues != std::string::npos) ? existing.find('[', posValues) : std::string::npos;
+        const auto posClose = (posOpen != std::string::npos) ? existing.find(']', posOpen) : std::string::npos;
+        if (posOpen != std::string::npos && posClose != std::string::npos) {
+            size_t i = posOpen + 1;
+            while (i < posClose) {
+                const auto q0 = existing.find('"', i);
+                if (q0 == std::string::npos || q0 >= posClose) break;
+                const auto q1 = existing.find('"', q0 + 1);
+                if (q1 == std::string::npos || q1 >= posClose) break;
+                auto val = existing.substr(q0 + 1, q1 - q0 - 1);
+                if (!val.empty() && seen.emplace(val).second) {
+                    entries.push_back(std::move(val));
+                }
+                i = q1 + 1;
+            }
+        }
+    }
+    for (const char *fn : SCHED_TICK_FUNCTIONS) {
+        std::string s(fn);
+        if (seen.emplace(s).second) {
+            entries.push_back(std::move(s));
+        }
+    }
+    StringBuilder out;
+    out.appendLine("{");
+    out.appendLine("    \"values\": [");
+    for (size_t i = 0; i < entries.size(); ++i) {
+        out.appendLine(fmt::format("        \"{}\"{}", entries[i], (i + 1 < entries.size()) ? "," : ""));
+    }
+    out.appendLine("    ]");
+    out.append("}");
+    return out.toString();
+}
+
 struct FuncName {
     const std::string nsWithSep;  // namespace with trailing separator (e.g. "test:" or "std:_internal/")
     const std::string name;
@@ -105,11 +158,29 @@ void Builder::build() {
 
     // make load.json
     const auto &data = context.getStaticData();
-    FuncName onLoadFunc = FuncName(config.getNameSpace(), IR::generateName());
-    StringBuilder onLoadFuncContent = StringBuilder("schedule function std:init_vm 1t");
+    const auto &dataDir = config.getDataDir();
+    const bool hasDataDir = !dataDir.empty() && std::filesystem::is_directory(dataDir);
+    const auto allocateGeneratedFunc = [&](const std::string &reserved = {}) -> FuncName {
+        while (true) {
+            FuncName candidate = FuncName(config.getNameSpace(), IR::generateName());
+            if (!reserved.empty() && candidate.toString() == reserved) {
+                continue;
+            }
+            if (exists(candidate.buildPath(config.getBuildDir()))) {
+                continue;
+            }
+            if (hasDataDir && exists(candidate.buildPath(dataDir))) {
+                continue;
+            }
+            return candidate;
+        }
+    };
+
+    std::string dataFuncName;
     if (!data.empty()) {
         assert(context.getStaticBaseReg() != nullptr);
-        FuncName dataFunc = FuncName(config.getNameSpace(), IR::generateName());
+        FuncName dataFunc = allocateGeneratedFunc();
+        dataFuncName = dataFunc.toString();
         auto path = dataFunc.buildPath(config.getBuildDir());
         ensureParentDir(path);
         StringBuilder dataBuilder = StringBuilder();
@@ -117,7 +188,12 @@ void Builder::build() {
                                            context.getStaticBaseReg()->getName()));
         buildStaticData(dataBuilder, data);
         writeFile(path, dataBuilder.toString());
-        onLoadFuncContent.append(fmt::format("\nschedule function {} 1t", dataFunc.toString()));
+    }
+
+    FuncName onLoadFunc = allocateGeneratedFunc(dataFuncName);
+    StringBuilder onLoadFuncContent = StringBuilder("schedule function std:init_vm 1t");
+    if (!dataFuncName.empty()) {
+        onLoadFuncContent.append(fmt::format("\nschedule function {} 1t", dataFuncName));
     }
     if (!context.getStartFunc().empty()) {
         onLoadFuncContent.append(fmt::format("\nschedule function {} 2t", context.getStartFunc()));
@@ -191,6 +267,7 @@ void Builder::link() const {
         }
     }
 
+    bool schedEnabled = false;
     if (wholeProgramDce && !stdlibFns.empty()) {
         // stdlib 名字集合与索引。
         auto stdlibNames = HashSet<std::string>();
@@ -240,6 +317,27 @@ void Builder::link() const {
             seed(stdlibFns[it->second].content);
         }
 
+        // 若程序使用了 <mcsched.h>（可达 std:sched/start 或 std:sched/init），自动保留
+        // 多槽 #minecraft:tick 入口并沿其函数体继续传播可达性（如 _adapt / calld）。
+        if (reachable.contains("std:sched/start") || reachable.contains("std:sched/init")) {
+            schedEnabled = true;
+            for (const char *fn : SCHED_TICK_FUNCTIONS) {
+                std::string s(fn);
+                if (stdlibNames.contains(s) && reachable.emplace(s).second) {
+                    worklist.push_back(std::move(s));
+                }
+            }
+            while (!worklist.empty()) {
+                const auto current = worklist.back();
+                worklist.pop_back();
+                const auto it = nameToIdx.find(current);
+                if (it == nameToIdx.end()) {
+                    continue;
+                }
+                seed(stdlibFns[it->second].content);
+            }
+        }
+
         // 写盘：仅保留可达 stdlib；不可达者被剪枝。
         for (const auto &fn : stdlibFns) {
             if (!reachable.contains(fn.mcName)) {
@@ -249,7 +347,26 @@ void Builder::link() const {
             writeFileIfNotExist(fn.target, fn.content);
         }
     } else {
-        // -O0（或无候选）：全量链接 stdlib。
+        // -O0（或无候选）：全量链接 stdlib；仅在用户代码实际引用 std:sched/ 时才挂 tick.json。
+        for (const auto &entry : std::filesystem::recursive_directory_iterator(config.getBuildDir())) {
+            const Path &path = entry.path();
+            if (is_regular_file(path) && path.extension() == ".mcfunction") {
+                const auto body = readFile(path);
+                if (body.find("std:sched/") != std::string::npos) {
+                    schedEnabled = true;
+                    break;
+                }
+            }
+        }
+        if (!schedEnabled) {
+            for (const auto &file : dataDirFiles) {
+                if (file.first.extension() == ".mcfunction" &&
+                    file.second.find("std:sched/") != std::string::npos) {
+                    schedEnabled = true;
+                    break;
+                }
+            }
+        }
         for (const auto &fn : stdlibFns) {
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
@@ -266,6 +383,14 @@ void Builder::link() const {
     for (const auto &file : dataDirFiles) {
         ensureParentDir(file.first);
         writeFile(file.first, file.second);
+    }
+
+    // 仅当程序引用了 std:sched/* 时自动写入/合并 #minecraft:tick 多槽标签。
+    if (schedEnabled) {
+        auto tickJsonPath = config.getBuildDir() / "data" / "minecraft" / "tags" / "function" / "tick.json";
+        ensureParentDir(tickJsonPath);
+        std::string existing = exists(tickJsonPath) ? readFile(tickJsonPath) : std::string{};
+        writeFile(tickJsonPath, mergeTickJsonWithSched(existing));
     }
 
     auto output = config.getOutput();
