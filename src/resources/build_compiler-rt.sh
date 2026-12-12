@@ -6,7 +6,6 @@ CLANG='..\..\build\bin\clang.exe'
 
 SRC_DIR=compiler-rt
 OUT_DIR=include/compiler_rt
-CLANG_RESOURCE_INCLUDE='D:\llvm-project\build\lib\clang\23\include'
 
 # Keep this list in sync with the compiler-rt .mch includes in include/_ll_std.mch.
 # math.mch is a handwritten helper and is maintained separately.
@@ -56,7 +55,7 @@ for helper in $HELPERS; do
 
   echo "building $helper"
   "$CLANG" "$src" \
-    -target mcasm \
+    -target mcasm -mllvm -verify-machineinstrs \
     -S \
     -O3 \
     -nostdinc \
