@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:storage",
+  "storage": "std:vm",
+  "path": "fpu_r",
+  "fallback": 0.0
+}

@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:pow",
+      "base": 2,
+      "exponent": {
+        "type": "minecraft:sub",
+        "left": 31,
+        "right": {
+          "type": "minecraft:score",
+          "target": {
+            "type": "minecraft:fixed",
+            "name": "r1"
+          },
+          "score": "vm_regs",
+          "fallback": 0
+        }
+      }
+    },
+    {
+      "type": "minecraft:floor_div",
+      "left": {
+        "type": "minecraft:sub",
+        "left": {
+          "type": "minecraft:score",
+          "target": {
+            "type": "minecraft:fixed",
+            "name": "r0"
+          },
+          "score": "vm_regs",
+          "fallback": 0
+        },
+        "right": -2147483648
+      },
+      "right": {
+        "type": "minecraft:pow",
+        "base": 2,
+        "exponent": {
+          "type": "minecraft:score",
+          "target": {
+            "type": "minecraft:fixed",
+            "name": "r1"
+          },
+          "score": "vm_regs",
+          "fallback": 0
+        }
+      }
+    }
+  ]
+}

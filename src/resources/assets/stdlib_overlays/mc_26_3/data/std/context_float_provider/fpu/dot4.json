@@ -1,0 +1,73 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_a0",
+          "fallback": 0.0
+        },
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_b0",
+          "fallback": 0.0
+        }
+      ]
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_a1",
+          "fallback": 0.0
+        },
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_b1",
+          "fallback": 0.0
+        }
+      ]
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_a2",
+          "fallback": 0.0
+        },
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_b2",
+          "fallback": 0.0
+        }
+      ]
+    },
+    {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_a3",
+          "fallback": 0.0
+        },
+        {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_b3",
+          "fallback": 0.0
+        }
+      ]
+    }
+  ]
+}

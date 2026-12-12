@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:add",
+  "inputs": [
+    {
+      "type": "minecraft:storage",
+      "storage": "std:vm",
+      "path": "fpu_a",
+      "fallback": 0.0
+    },
+    {
+      "type": "minecraft:storage",
+      "storage": "std:vm",
+      "path": "fpu_b",
+      "fallback": 0.0
+    }
+  ]
+}

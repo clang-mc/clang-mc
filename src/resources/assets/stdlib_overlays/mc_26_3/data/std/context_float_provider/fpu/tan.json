@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:div",
+  "left": {
+    "type": "minecraft:sin",
+    "input": {
+      "type": "minecraft:storage",
+      "storage": "std:vm",
+      "path": "fpu_a",
+      "fallback": 0.0
+    }
+  },
+  "right": {
+    "type": "minecraft:cos",
+    "input": {
+      "type": "minecraft:storage",
+      "storage": "std:vm",
+      "path": "fpu_a",
+      "fallback": 0.0
+    }
+  }
+}

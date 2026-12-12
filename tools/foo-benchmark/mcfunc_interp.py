@@ -36,6 +36,247 @@ for f in glob.glob(os.path.join(ROOT, 'data', '**', '*.mcfunction'), recursive=T
             lines.append(s)
     FUNCS[key] = lines
 
+# ---------------- MC 26.3 context_(int|float)_provider ----------------
+import json as _json_mod, math as _math_mod, struct as _struct_mod
+
+INT_PROVIDERS = {}
+FLOAT_PROVIDERS = {}
+for _reg_dir, _dst in (('context_int_provider', INT_PROVIDERS), ('context_float_provider', FLOAT_PROVIDERS)):
+    for _f in glob.glob(os.path.join(ROOT, 'data', '*', _reg_dir, '**', '*.json'), recursive=True):
+        _rel = os.path.relpath(_f, os.path.join(ROOT, 'data')).replace('\\', '/')
+        _parts = _rel.split('/')
+        _ns = _parts[0]
+        _name = '/'.join(_parts[2:])[:-len('.json')]
+        _dst[_ns + ':' + _name] = _json_mod.load(open(_f, encoding='utf-8'))
+
+class ComputeCanceled(Exception):
+    pass
+
+def _f32(v):
+    try:
+        r = _struct_mod.unpack('<f', _struct_mod.pack('<f', float(v)))[0]
+    except OverflowError:
+        raise ComputeCanceled('float overflow')
+    if _math_mod.isnan(r) or _math_mod.isinf(r):
+        raise ComputeCanceled('float NaN/Inf')
+    return r
+
+def _check_i32(v):
+    if v < -2147483648 or v > 2147483647:
+        raise ComputeCanceled('i32 overflow')
+    return int(v)
+
+def _resolve_inputs(raw, eval_fn):
+    if isinstance(raw, list):
+        if not raw:
+            raise ComputeCanceled('empty inputs')
+        return [eval_fn(x) for x in raw]
+    return [eval_fn(raw)]
+
+def eval_int_provider(spec):
+    if isinstance(spec, str):
+        if spec not in INT_PROVIDERS:
+            raise RuntimeError('unknown context_int_provider: ' + spec)
+        return eval_int_provider(INT_PROVIDERS[spec])
+    if isinstance(spec, (int, float)) and not isinstance(spec, bool):
+        return _check_i32(int(spec))
+    t = spec['type']
+    if not t.startswith('minecraft:'):
+        t = 'minecraft:' + t
+    if t == 'minecraft:constant':
+        return _check_i32(int(spec['value']))
+    if t == 'minecraft:score':
+        tgt = spec['target']
+        name = tgt['name'] if isinstance(tgt, dict) else str(tgt)
+        if name in SCORE:
+            return sget(name)
+        return eval_int_provider(spec.get('fallback', 0))
+    if t == 'minecraft:storage':
+        ns = spec['storage']
+        pth = spec['path']
+        try:
+            v = get_src(ns, pth)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return _check_i32(int(v))
+        except Exception:
+            pass
+        return eval_int_provider(spec.get('fallback', 0))
+    if t == 'minecraft:from_float':
+        fv = eval_float_provider(spec['input'])
+        iv = int(_math_mod.trunc(fv))
+        return _check_i32(iv)
+    if t == 'minecraft:add':
+        return _check_i32(sum(_resolve_inputs(spec['inputs'], eval_int_provider)))
+    if t == 'minecraft:sub':
+        return _check_i32(eval_int_provider(spec['left']) - eval_int_provider(spec['right']))
+    if t == 'minecraft:mul':
+        acc = 1
+        for x in _resolve_inputs(spec['inputs'], eval_int_provider):
+            acc = _check_i32(acc * x)
+        return acc
+    if t == 'minecraft:div':
+        l = eval_int_provider(spec['left'])
+        r = eval_int_provider(spec['right'])
+        if r == 0:
+            raise ComputeCanceled('div by zero')
+        q = int(_math_mod.trunc(l / r))
+        return _check_i32(q)
+    if t == 'minecraft:floor_div':
+        l = eval_int_provider(spec['left'])
+        r = eval_int_provider(spec['right'])
+        if r == 0:
+            raise ComputeCanceled('floor_div by zero')
+        return _check_i32(l // r)
+    if t == 'minecraft:mod':
+        l = eval_int_provider(spec['left'])
+        r = eval_int_provider(spec['right'])
+        if r == 0:
+            raise ComputeCanceled('mod by zero')
+        q = int(_math_mod.trunc(l / r))
+        return _check_i32(l - q * r)
+    if t == 'minecraft:floor_mod':
+        l = eval_int_provider(spec['left'])
+        r = eval_int_provider(spec['right'])
+        if r == 0:
+            raise ComputeCanceled('floor_mod by zero')
+        return _check_i32(l - (l // r) * r)
+    if t == 'minecraft:pow':
+        b = eval_int_provider(spec['base'])
+        e = eval_int_provider(spec['exponent'])
+        if e < 0 or (b == 0 and e == 0):
+            raise ComputeCanceled('invalid int pow')
+        if b == 0:
+            return 0
+        if b == 1:
+            return 1
+        if b == -1:
+            return -1 if (e & 1) else 1
+        if e > 31:
+            raise ComputeCanceled('int pow overflow')
+        return _check_i32(b ** e)
+    if t == 'minecraft:abs':
+        return _check_i32(abs(eval_int_provider(spec['input'])))
+    if t == 'minecraft:negate':
+        return _check_i32(-eval_int_provider(spec['input']))
+    if t == 'minecraft:min':
+        return min(_resolve_inputs(spec['inputs'], eval_int_provider))
+    if t == 'minecraft:max':
+        return max(_resolve_inputs(spec['inputs'], eval_int_provider))
+    raise RuntimeError('unsupported int provider: ' + t)
+
+def eval_float_provider(spec):
+    if isinstance(spec, str):
+        if spec not in FLOAT_PROVIDERS:
+            raise RuntimeError('unknown context_float_provider: ' + spec)
+        return eval_float_provider(FLOAT_PROVIDERS[spec])
+    if isinstance(spec, (int, float)) and not isinstance(spec, bool):
+        return _f32(spec)
+    t = spec['type']
+    if not t.startswith('minecraft:'):
+        t = 'minecraft:' + t
+    if t == 'minecraft:constant':
+        return _f32(spec['value'])
+    if t == 'minecraft:storage':
+        ns = spec['storage']
+        pth = spec['path']
+        try:
+            v = get_src(ns, pth)
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                return _f32(v)
+        except Exception:
+            pass
+        return eval_float_provider(spec.get('fallback', 0.0))
+    if t == 'minecraft:from_int':
+        return _f32(eval_int_provider(spec['input']))
+    if t == 'minecraft:add':
+        vals = _resolve_inputs(spec['inputs'], eval_float_provider)
+        acc = _f32(0.0)
+        for x in vals:
+            acc = _f32(acc + x)
+        return acc
+    if t == 'minecraft:sub':
+        return _f32(eval_float_provider(spec['left']) - eval_float_provider(spec['right']))
+    if t == 'minecraft:mul':
+        vals = _resolve_inputs(spec['inputs'], eval_float_provider)
+        acc = _f32(1.0)
+        for x in vals:
+            acc = _f32(acc * x)
+        return acc
+    if t == 'minecraft:div':
+        l = eval_float_provider(spec['left'])
+        r = eval_float_provider(spec['right'])
+        if r == 0.0:
+            raise ComputeCanceled('float div by zero')
+        return _f32(l / r)
+    if t == 'minecraft:mod':
+        l = eval_float_provider(spec['left'])
+        r = eval_float_provider(spec['right'])
+        if r == 0.0:
+            raise ComputeCanceled('float mod by zero')
+        return _f32(_math_mod.fmod(l, r))
+    if t == 'minecraft:pow':
+        b = eval_float_provider(spec['base'])
+        e = eval_float_provider(spec['exponent'])
+        try:
+            v = _math_mod.pow(b, e)
+        except (ValueError, OverflowError):
+            raise ComputeCanceled('float pow error')
+        return _f32(v)
+    if t == 'minecraft:sqrt':
+        x = eval_float_provider(spec['input'])
+        if x < 0.0:
+            raise ComputeCanceled('sqrt negative')
+        return _f32(_math_mod.sqrt(x))
+    if t == 'minecraft:sin':
+        return _f32(_math_mod.sin(eval_float_provider(spec['input'])))
+    if t == 'minecraft:cos':
+        return _f32(_math_mod.cos(eval_float_provider(spec['input'])))
+    if t == 'minecraft:abs':
+        return _f32(abs(eval_float_provider(spec['input'])))
+    if t == 'minecraft:negate':
+        return _f32(-eval_float_provider(spec['input']))
+    if t == 'minecraft:floor':
+        return _f32(_math_mod.floor(eval_float_provider(spec['input'])))
+    if t == 'minecraft:ceil':
+        return _f32(_math_mod.ceil(eval_float_provider(spec['input'])))
+    if t == 'minecraft:round':
+        # MC 26.3 spec: ties round towards +infinity (Java Math.floor(x + 0.5))
+        return _f32(_math_mod.floor(eval_float_provider(spec['input']) + 0.5))
+    if t == 'minecraft:truncate':
+        return _f32(_math_mod.trunc(eval_float_provider(spec['input'])))
+    if t == 'minecraft:min':
+        return min(_resolve_inputs(spec['inputs'], eval_float_provider))
+    if t == 'minecraft:max':
+        return max(_resolve_inputs(spec['inputs'], eval_float_provider))
+    if t == 'minecraft:length':
+        vals = _resolve_inputs(spec['inputs'], eval_float_provider)
+        return _f32(_math_mod.hypot(*vals))
+    raise RuntimeError('unsupported float provider: ' + t)
+
+_LAST_CMD_OK = True
+
+def run_compute_cmd(toks):
+    global _LAST_CMD_OK
+    # compute default integer <id> | compute default float <id> [<scale>]
+    assert toks[1] == 'default', 'compute target: ' + ' '.join(toks)
+    kind = toks[2]
+    prov = toks[3]
+    try:
+        if kind == 'integer':
+            v = eval_int_provider(prov)
+            _LAST_CMD_OK = True
+            return v
+        elif kind == 'float':
+            scale = float(toks[4]) if len(toks) >= 5 else 1.0
+            fv = eval_float_provider(prov)
+            iv = _check_i32(_math_mod.floor(fv * scale))
+            _LAST_CMD_OK = True
+            return iv
+        raise RuntimeError('compute kind: ' + kind)
+    except ComputeCanceled:
+        _LAST_CMD_OK = False
+        return 0
+
 # ---------------- 32-bit ----------------
 def w32(v):
     v &= 0xFFFFFFFF
@@ -253,8 +494,12 @@ counting = False
 EXTERNAL = []  # log of external leaf commands executed on counted path
 
 def exec_value(cmd, macro):
+    global _LAST_CMD_OK
+    _LAST_CMD_OK = True
     # returns integer result of running cmd (side effects performed)
     toks = cmd.split()
+    if toks[0] == 'compute':
+        return run_compute_cmd(toks)
     if toks[0] == 'scoreboard':
         return sb(toks)
     if toks[0] == 'data' and len(toks) > 3 and toks[2] == 'storage' and toks[3] == 'std:vm':
@@ -328,6 +573,25 @@ def data_cmd(cmd, toks):
             m = re.search(r'\bset value ', cmd)
             valstr = cmd[m.end():]
             set_path(path, snbt(valstr))
+            return 1
+        elif toks[6] == 'compute':
+            # set compute default (integer|float) <provider>
+            global _LAST_CMD_OK
+            assert toks[7] == 'default', 'data set compute target: ' + cmd
+            kind = toks[8]
+            prov = toks[9]
+            try:
+                if kind == 'integer':
+                    val = eval_int_provider(prov)
+                elif kind == 'float':
+                    val = eval_float_provider(prov)
+                else:
+                    raise RuntimeError('data set compute kind: ' + kind)
+            except ComputeCanceled:
+                _LAST_CMD_OK = False
+                return 0
+            set_path(path, val)
+            _LAST_CMD_OK = True
             return 1
         elif toks[6] == 'from':
             # set from storage NS SRCPATH
@@ -437,18 +701,19 @@ def handle_execute(cmd, macro):
     while i < len(toks):
         t = toks[i]
         if t == 'store':
-            assert toks[i+1] == 'result'
+            mode = toks[i+1]
+            assert mode in ('result', 'success')
             if toks[i+2] == 'storage':
                 # storage std:vm PATH int MULT
                 path = toks[i+4]
                 assert toks[i+5] == 'int'
                 mult = float(toks[i+6])
-                stores.append(('storage', path, mult))
+                stores.append(('storage', mode, path, mult))
                 i += 7
             elif toks[i+2] == 'score':
                 player = toks[i+3]
                 # toks[i+4] == 'vm_regs'
-                stores.append(('score', player))
+                stores.append(('score', mode, player))
                 i += 5
             else:
                 raise RuntimeError('store ' + cmd)
@@ -497,12 +762,15 @@ def run_action(action, stores, macro):
         return do_return(action, atoks, macro)
     # value-producing / side-effect command
     val = exec_value(action, macro)
+    ok = 1 if _LAST_CMD_OK else 0
     for st in stores:
         if st[0] == 'score':
-            sset(st[1], val)
+            _, mode, player = st
+            sset(player, ok if mode == 'success' else val)
         else:
-            _, path, mult = st
-            set_path(path, w32(int(val * mult)))
+            _, mode, path, mult = st
+            v = ok if mode == 'success' else val
+            set_path(path, w32(int(v * mult)))
     return None
 
 def do_return(action, atoks, macro):
@@ -533,7 +801,7 @@ def exec_line(line, macro):
     if line[0] == '$':
         line = subst(line[1:], macro)
     t0 = line.split(' ', 1)[0]
-    if t0 == 'scoreboard' or t0 == 'data':
+    if t0 == 'scoreboard' or t0 == 'data' or t0 == 'compute':
         exec_value(line, macro)
         return None
     if t0 == 'function':

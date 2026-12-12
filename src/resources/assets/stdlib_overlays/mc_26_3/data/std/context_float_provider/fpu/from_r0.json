@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:from_int",
+  "input": {
+    "type": "minecraft:score",
+    "target": {
+      "type": "minecraft:fixed",
+      "name": "r0"
+    },
+    "score": "vm_regs",
+    "fallback": 0
+  }
+}
