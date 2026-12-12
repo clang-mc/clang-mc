@@ -27,7 +27,7 @@ class CInitializer final : public Label {
 public:
     explicit CInitializer(std::string name):
             Label(INT_MIN, std::move(name), false, false, true, false) {}
-    [[nodiscard]] std::string toString() const override { return "cinit"; }
+    [[nodiscard]] std::string toString() const noexcept override { return "cinit"; }
 };
 }
 
