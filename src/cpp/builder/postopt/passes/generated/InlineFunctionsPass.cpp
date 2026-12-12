@@ -5,6 +5,7 @@
 #include "InlineFunctionsPass.h"
 #include "DeadFunctionEliminationPass.h"
 #include "utils/FileUtils.h"
+#include "builder/postopt/parser/ResourceReferences.h"
 #include <set>
 #include <utility>
 
@@ -201,7 +202,7 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
                 }
             }
             if (ext == ".mcfunction" || ext == ".json") {
-                externalTexts.push_back(readFile(path));
+                externalTexts.push_back(postopt::resourceReferenceText(path, readFile(path)));
             }
         }
     }

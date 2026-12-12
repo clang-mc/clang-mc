@@ -5,9 +5,10 @@
 
 #include "RenameInternalFunctionsPass.h"
 #include "DeadFunctionEliminationPass.h"
-#include "builder/postopt/parser/CommandTokenizer.h"
+#include "builder/postopt/parser/ExecuteParser.h"
 #include "objects/NameGenerator.h"
 #include "utils/FileUtils.h"
+#include "builder/postopt/parser/ResourceReferences.h"
 #include "utils/string/StringUtils.h"
 #include "i18n/I18n.h"
 
@@ -38,7 +39,10 @@ struct SpanEdit {
 
 static void maybeAddDirectRefEdit(const TokenInfo &tok, const HashMap<std::string, std::string> &renameMap,
                                   std::vector<SpanEdit> &edits) {
-    const auto it = renameMap.find(tok.text);
+    auto it = renameMap.find(tok.text);
+    if (it == renameMap.end() && (tok.text.starts_with(':') || tok.text.find(':') == std::string::npos)) {
+        it = renameMap.find((tok.text.starts_with(':') ? "minecraft" : "minecraft:") + tok.text);
+    }
     if (it != renameMap.end()) {
         edits.push_back(SpanEdit{tok.start, tok.end, it->second});
     }
@@ -101,15 +105,6 @@ static std::string rewriteFunctionRefsInLine(std::string_view line,
             bool foundRun = false;
             while (k < tokens.size()) {
                 const std::string_view t = tokens[k].text;
-                if ((t == "if" || t == "unless") && k + 5 < tokens.size()
-                    && tokens[k + 1].text == "score") {
-                    k += tokens[k + 4].text == "matches" ? 6 : 7;
-                    continue;
-                }
-                if (t == "store" && k + 4 < tokens.size() && tokens[k + 2].text == "score") {
-                    k += 5;
-                    continue;
-                }
                 if (t == "run") {
                     head = k + 1;
                     foundRun = true;
@@ -117,24 +112,12 @@ static std::string rewriteFunctionRefsInLine(std::string_view line,
                 }
                 if ((t == "if" || t == "unless") && k + 2 < tokens.size() && tokens[k + 1].text == "function") {
                     maybeAddDirectRefEdit(tokens[k + 2], renameMap, edits);
-                    k += 3;
-                    continue;
                 }
-                if ((t == "if" || t == "unless") && k + 4 < tokens.size()
-                    && tokens[k + 1].text == "data" && tokens[k + 2].text == "storage"
-                    && tokens[k + 3].text == "std:vm") {
+                if (k + 4 < tokens.size() && tokens[k + 2].text == "storage" && tokens[k + 3].text == "std:vm"
+                    && (((t == "if" || t == "unless") && tokens[k + 1].text == "data") || t == "store")) {
                     maybeAddQuotedPoolKeyEdit(tokens[k + 4], "str2int_pool.", renameMap, edits);
-                    k += 5;
-                    continue;
                 }
-                if (t == "store" && k + 5 < tokens.size()
-                    && (tokens[k + 1].text == "result" || tokens[k + 1].text == "success")
-                    && tokens[k + 2].text == "storage" && tokens[k + 3].text == "std:vm") {
-                    maybeAddQuotedPoolKeyEdit(tokens[k + 4], "str2int_pool.", renameMap, edits);
-                    k += 5;
-                    continue;
-                }
-                ++k;
+                k = nextExecuteClause(tokens, k);
             }
             if (!foundRun) {
                 break;
@@ -250,7 +233,7 @@ void renameInternalFunctions(std::vector<McFunctions> &mcFunctions, BuildContext
                 }
             }
             if (ext == ".mcfunction" || ext == ".json") {
-                collectFunctionMentions(readFile(path), internal, externallyReferenced);
+                collectFunctionMentions(postopt::resourceReferenceText(path, readFile(path)), internal, externallyReferenced);
             }
         }
     }

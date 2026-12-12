@@ -12,6 +12,9 @@
 
 namespace postopt {
 
+// Consume a single execute clause. Arguments may themselves be keywords such as "run".
+[[nodiscard]] size_t nextExecuteClause(std::span<const TokenInfo> words, size_t start);
+
 struct ExecuteToken {
     std::string subcommand;
     std::string args;

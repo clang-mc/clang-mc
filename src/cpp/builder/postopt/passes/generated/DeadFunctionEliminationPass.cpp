@@ -4,6 +4,7 @@
 
 #include "DeadFunctionEliminationPass.h"
 #include "utils/FileUtils.h"
+#include "builder/postopt/parser/ResourceReferences.h"
 
 namespace postopt {
 
@@ -55,14 +56,15 @@ static void scanFunctionMentions(const std::string &body, const HashSet<std::str
             }
             ++j;
         }
-        if (hasColon) {
+        if (hasColon && body[i] != ':') {
             auto token = body.substr(i, j - i);
             if (names.contains(token)) {
                 onMatch(std::move(token));
             }
         } else if (checkDefaultNs) {
             std::string qualified = "minecraft:";
-            qualified.append(body, i, j - i);
+            const auto pathStart = i + (body[i] == ':' ? 1 : 0);
+            qualified.append(body, pathStart, j - pathStart);
             if (names.contains(qualified)) {
                 onMatch(std::move(qualified));
             }
@@ -148,7 +150,7 @@ void eliminateDeadFunctions(std::vector<McFunctions> &mcFunctions, BuildContext 
                 continue;
             }
             auto mentions = HashSet<std::string>();
-            collectFunctionMentions(readFile(path), names, mentions);
+            collectFunctionMentions(postopt::resourceReferenceText(path, readFile(path)), names, mentions);
             for (const auto &m : mentions) {
                 addRoot(m);
             }

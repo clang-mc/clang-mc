@@ -5,6 +5,7 @@
 #include "Builder.h"
 #include "extern/ResourceManager.h"
 #include "PostOptimizer.h"
+#include "builder/postopt/parser/ResourceReferences.h"
 #include "builder/postopt/passes/generated/DeadFunctionEliminationPass.h"
 #include "ir/IR.h"
 #include "i18n/I18n.h"
@@ -247,8 +248,8 @@ void Builder::link() const {
             }
         }
         for (const auto &file : dataDirFiles) {
-            if (file.first.extension() == ".mcfunction") {
-                seed(file.second);
+            if (file.first.extension() == ".mcfunction" || file.first.extension() == ".json") {
+                seed(postopt::resourceReferenceText(file.first, file.second));
             }
         }
 

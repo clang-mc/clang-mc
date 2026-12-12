@@ -271,6 +271,15 @@ def test_datadir_omitted_minecraft_namespace() -> None:
             "export minecraft:lookup_fn:\n"
             "    inline say lookup_fn_ran\n"
             "    ret\n\n"
+            "export repro:path/name:\n"
+            "    inline say slash_ran\n"
+            "    ret\n\n"
+            "export minecraft:colon_fn:\n"
+            "    inline say colon_fn_ran\n"
+            "    ret\n\n"
+            "export minecraft:colon_tag:\n"
+            "    inline say colon_tag_ran\n"
+            "    ret\n\n"
             "export minecraft:lookup_tag:\n"
             "    inline say lookup_tag_ran\n"
             "    ret\n",
@@ -279,10 +288,10 @@ def test_datadir_omitted_minecraft_namespace() -> None:
         data_dir = temp / "overlay"
         caller = data_dir / "data" / "extra" / "function" / "caller.mcfunction"
         caller.parent.mkdir(parents=True, exist_ok=True)
-        caller.write_text("function lookup_fn\n", encoding="utf-8")
+        caller.write_text("function lookup_fn\nfunction :colon_fn\n", encoding="utf-8")
         tag = data_dir / "data" / "minecraft" / "tags" / "function" / "tick.json"
         tag.parent.mkdir(parents=True, exist_ok=True)
-        tag.write_text('{"values": ["lookup_tag"]}\n', encoding="utf-8")
+        tag.write_text('{"values": ["lookup_tag", ":colon_tag", "repro:path\\/name", "std:heap\\u002fexpand"]}\n', encoding="utf-8")
 
         build_dir = temp / "build_mc_ns"
         out_zip = temp / "pack_mc_ns"
@@ -293,6 +302,9 @@ def test_datadir_omitted_minecraft_namespace() -> None:
         if res.returncode != 0:
             raise AssertionError(f"compile failed:\n{res.stderr}\n{res.stdout}")
         funcs = _funcs(build_dir)
+        for name in ("minecraft:colon_fn", "minecraft:colon_tag", "repro:path/name", "std:heap/expand"):
+            if name not in funcs:
+                raise AssertionError(f"-O2 eliminated {name} referenced by -D")
         if "minecraft:lookup_fn" not in funcs:
             raise AssertionError("-O2 eliminated/inlined minecraft:lookup_fn referenced as 'function lookup_fn' in -D")
         if "minecraft:lookup_tag" not in funcs:
@@ -410,6 +422,12 @@ def test_o2_rename_execute_score_named_run() -> None:
         src.write_text(
             "_start:\n"
             "    inline execute if score run vm_regs matches 1 run function repro:main/helper\n"
+            "    inline execute as run run function repro:main/helper\n"
+            "    inline execute if data storage repro:state {q:']'} run function repro:main/helper\n"
+            "    inline execute if data storage repro:state foo.']' run function repro:main/helper\n"
+            "    inline execute at run if entity run run function repro:main/helper\n"
+            "    inline execute store result score run vm_regs run function repro:main/helper\n"
+            "    inline execute if data storage demo:state run run function repro:main/helper\n"
             "    call helper\n"
             "    call helper\n"
             "    ret\n\n"
