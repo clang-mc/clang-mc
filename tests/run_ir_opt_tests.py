@@ -115,21 +115,31 @@ CHECKS: list[Check] = [
         ),
     ),
 
-    # --- ConstantFold 扩充：sub/mul 恒等化简、div 不折叠、加法环绕 ---
+    # --- ValuePropagation：sub/mul 恒等、div/rem floor 语义、零除保留与加法环绕 ---
     Check(
         "cfold_extra_identities_div_wrap",
         "cfold_probe.mcasm",
         ("-O1",),
         contains=(
-            "div r2, 2",              # MC 向下取整除法 -> 不折叠，保留
+            "mov r2, 4",              # 8 floorDiv 2
+            "mov r4, -3", "mov r5, 2",  # -7 floorDiv/floorMod 3
+            "mov r6, -3", "mov r7, -2", # 7 floorDiv/floorMod -3
+            "div x0, 0", "rem x1, 0",  # 不抹除原版零除失败行为
             "mov r3, -2147483648",    # INT_MAX + 1 环绕
-            "mov r2, 8",              # div 的被除数存活
         ),
         absent=(
             "sub r0, 0",   # 代数恒等 -> nop
             "mul r1, 1",   # 代数恒等 -> nop
             "add r3, 1",   # 已折叠为环绕后的 mov
+            "div r2, 2", "rem r5, 3",
         ),
+    ),
+    Check(
+        "cfg_constant_branches_and_unreachable_blocks",
+        "cfg_probe.mcasm",
+        ("-O1",),
+        contains=("jmp je_taken", "jmp jl_taken", "jmp jge_taken", "jmp jle_taken", "mov r1, 2", "mov r1, 4"),
+        absent=("je r0", "jne r0", "jl r0", "jg r0", "jge r0", "jle r0", "mov r1, 1", "mov r1, 3", "mov r1, 5", "mov r1, 6", "unused:", "mov r7, 99"),
     ),
 ]
 
@@ -142,7 +152,7 @@ def run_ir(fixture: str, flags: tuple[str, ...]) -> str:
         build = Path(tmp) / "b"
         subprocess.run(
             [str(BIN), str(work), "-N", "a", "-E", "-B", str(build), *flags],
-            cwd=tmp, capture_output=True, text=True, timeout=60,
+            cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
         )
         mci = work.with_suffix(".mci")
         if not mci.exists():

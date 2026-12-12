@@ -9,8 +9,7 @@ OUT_DIR=include/compiler_rt
 CLANG_RESOURCE_INCLUDE='D:\llvm-project\build\lib\clang\23\include'
 
 # Keep this list in sync with the compiler-rt .mch includes in include/_ll_std.mch.
-# bits.mch and math.mch are handwritten mcasm runtime helpers, not compiler-rt C
-# sources, so this script intentionally leaves them untouched.
+# math.mch is a handwritten helper and is maintained separately.
 HELPERS="
 adddf3
 adddi3

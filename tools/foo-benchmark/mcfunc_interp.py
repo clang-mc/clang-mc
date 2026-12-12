@@ -437,6 +437,19 @@ def handle_execute(cmd, macro):
     while i < len(toks):
         t = toks[i]
         if t == 'store':
+            # LLVM emits a terminal score comparison. Read both inputs before
+            # writing the result, since the destination can alias either input.
+            if toks[i+1:i+3] == ['success', 'score']:
+                assert i == 1 and toks[6] in ('if', 'unless') and toks[7] == 'score'
+                lhs = sget(toks[8])
+                if toks[10] == 'matches':
+                    assert len(toks) == 12
+                    passed = match_range(lhs, toks[11])
+                else:
+                    assert len(toks) == 13
+                    passed = cmp_scores(lhs, toks[10], sget(toks[11]))
+                sset(toks[4], int(passed != (toks[6] == 'unless')))
+                return None
             assert toks[i+1] == 'result'
             if toks[i+2] == 'storage':
                 # storage std:vm PATH int MULT
