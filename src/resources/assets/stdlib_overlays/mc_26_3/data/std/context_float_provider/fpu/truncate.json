@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:truncate",
+  "input": {
+    "type": "minecraft:storage",
+    "storage": "std:vm",
+    "path": "fpu_a",
+    "fallback": 0.0
+  }
+}

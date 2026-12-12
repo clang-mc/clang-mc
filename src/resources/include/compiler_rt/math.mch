@@ -13,9 +13,20 @@ __declen:
 
 
 // unsigned int __pow2u(unsigned int b)
+#ifdef __CLANG_MC_MC263
+__pow2u:
+    inline execute if score r0 vm_regs matches 0..30 store result score rax vm_regs run compute default integer std:bits/pow2_r0
+    inline execute if score r0 vm_regs matches 0..30 run return 1
+    inline execute if score r0 vm_regs matches 31 run scoreboard players set rax vm_regs -2147483648
+    inline execute if score r0 vm_regs matches 31 run return 1
+    inline scoreboard players set rax vm_regs -1
+    ret
+#endif
+#ifndef __CLANG_MC_MC263
 __pow2u:
     inline execute store result score rax vm_regs run function std:_internal/pow2u_helper
     ret
+#endif
 
 
 export std:_internal/declen_helper:
@@ -30,6 +41,14 @@ export std:_internal/declen_helper:
     inline return 9
     ret
 
+#ifdef __CLANG_MC_MC263
+export std:_internal/pow2u_helper:
+    inline execute if score r0 vm_regs matches 0..30 run return run compute default integer std:bits/pow2_r0
+    inline execute if score r0 vm_regs matches 31 run return -2147483648
+    inline return -1
+    ret
+#endif
+#ifndef __CLANG_MC_MC263
 export std:_internal/pow2u_helper:
     inline execute if score r0 vm_regs matches 0 run return 1
     inline execute if score r0 vm_regs matches 1 run return 2
@@ -65,3 +84,4 @@ export std:_internal/pow2u_helper:
     inline execute if score r0 vm_regs matches 31 run return -2147483648
     inline return -1
     ret
+#endif

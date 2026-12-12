@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:floor_div",
+  "left": {
+    "type": "minecraft:score",
+    "target": {
+      "type": "minecraft:fixed",
+      "name": "r0"
+    },
+    "score": "vm_regs",
+    "fallback": 0
+  },
+  "right": {
+    "type": "minecraft:pow",
+    "base": 2,
+    "exponent": {
+      "type": "minecraft:score",
+      "target": {
+        "type": "minecraft:fixed",
+        "name": "r1"
+      },
+      "score": "vm_regs",
+      "fallback": 0
+    }
+  }
+}

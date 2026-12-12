@@ -677,6 +677,43 @@ __bit_xor:
 	ret
 
 
+#ifdef __CLANG_MC_MC263
+// MC 26.3 `/compute` dynamic shifts: zero stack frame, zero macros, 100% bit-exact.
+__bit_shl:
+	inline execute if score r1 vm_regs matches 0..30 store result score t0 vm_regs run compute default integer std:bits/pow2_r1
+	inline execute if score r1 vm_regs matches 0..30 run scoreboard players operation rax vm_regs = r0 vm_regs
+	inline execute if score r1 vm_regs matches 0..30 run scoreboard players operation rax vm_regs *= t0 vm_regs
+	inline execute if score r1 vm_regs matches 0..30 run return 1
+	inline execute if score r1 vm_regs matches 31 run scoreboard players set t0 vm_regs -2147483648
+	inline execute if score r1 vm_regs matches 31 run scoreboard players operation rax vm_regs = r0 vm_regs
+	inline execute if score r1 vm_regs matches 31 run scoreboard players operation rax vm_regs *= t0 vm_regs
+	inline execute if score r1 vm_regs matches 31 run return 1
+	inline scoreboard players set rax vm_regs 0
+	ret
+
+__bit_shr:
+	inline execute if score r1 vm_regs matches 0 run scoreboard players operation rax vm_regs = r0 vm_regs
+	inline execute if score r1 vm_regs matches 0 run return 1
+	inline execute if score r1 vm_regs matches 1..30 if score r0 vm_regs matches 0.. store result score rax vm_regs run compute default integer std:bits/sar_r0_r1
+	inline execute if score r1 vm_regs matches 1..30 if score r0 vm_regs matches ..-1 store result score rax vm_regs run compute default integer std:bits/shr_neg_r0_r1
+	inline execute if score r1 vm_regs matches 1..30 run return 1
+	inline execute if score r1 vm_regs matches 31 if score r0 vm_regs matches ..-1 run scoreboard players set rax vm_regs 1
+	inline execute if score r1 vm_regs matches 31 if score r0 vm_regs matches 0.. run scoreboard players set rax vm_regs 0
+	inline execute if score r1 vm_regs matches 31 run return 1
+	inline scoreboard players set rax vm_regs 0
+	ret
+
+__bit_sar:
+	inline execute if score r1 vm_regs matches 0..30 store result score rax vm_regs run compute default integer std:bits/sar_r0_r1
+	inline execute if score r1 vm_regs matches 0..30 run return 1
+	inline execute if score r1 vm_regs matches 31 if score r0 vm_regs matches ..-1 run scoreboard players set rax vm_regs -1
+	inline execute if score r1 vm_regs matches 31 if score r0 vm_regs matches 0.. run scoreboard players set rax vm_regs 0
+	inline execute if score r1 vm_regs matches 31 run return 1
+	inline scoreboard players set rax vm_regs 0
+	ret
+#endif
+
+#ifndef __CLANG_MC_MC263
 __bit_shl:
 	sub rsp, 4
 	mov [rsp+1], x0
@@ -848,3 +885,4 @@ __bit_sar:
 	mov x0, [rsp+1]
 	add rsp, 8
 	ret
+#endif
