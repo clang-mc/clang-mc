@@ -20,7 +20,7 @@ COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("post optimizer", [PYTHON, "tests/run_postopt_tests.py"]),
     ("postopt macros", [PYTHON, "tests/run_postopt_macro_tests.py"]),
     ("rename", [PYTHON, "tests/run_rename_tests.py"]),
-    ("special functions", [PYTHON, "tests/run_special_function_tests.py"]),
+    ("bitwise lowering", [PYTHON, "tests/run_special_function_tests.py"]),
     ("static data", [PYTHON, "tests/run_static_data_tests.py"]),
     ("whole-program optimization", [PYTHON, "tests/run_wpo_tests.py"]),
     ("fast soft-float", [PYTHON, "tests/run_fast_sf_tests.py"]),

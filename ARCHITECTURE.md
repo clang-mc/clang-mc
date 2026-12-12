@@ -106,7 +106,6 @@
 
 **仅 -O2（`optLevel>=2`），按序：**
 1. `runFunctionPasses()` — 逐函数经 `postopt::optimizeFunction`（`postopt/core/Pipeline.cpp`）：
-   - **SpecialFunctionPass**（`replaceGeneratedSpecialFunction`）：把生成的特殊函数（如 `__bit_shr`）替换为固定实现。**仅在 -g 保留 `# label` 注释时命中**（见"已知坑"）。
    - **LineCleanupPass**（`cleanupFunctionText`）：函数文本清理（空行/注释等）。
    - **SafeLineTransforms**（`optimizeLines`）：安全的逐行等价替换（如 `return run return`→`return`）。
    - **ExecuteGroupPass**（`applyExecuteGroupPass`，跨函数）：把共享公共前缀的多条 `execute` 命令归组。
@@ -125,7 +124,7 @@
 1. **三个独立开关，各自门控不同阶段**
    - **`-O` 等级**（`-O0` 默认 / `-O1`≡`-O`  / `-O2`）：`optLevel>=1` 启用 IR 级优化、名称混淆、链接期 WPO；`optLevel>=2` 额外启用 postopt 的函数/行级 pass、函数内联、死函数消除。
    - **`--enable-obf`**：opt-in，**独立于 -O**，只门控 IR 级 Obfuscator（冷调用间接化 + 常量隐藏）。注意名称混淆**不**受它控制。
-   - **`-g`**（debug info）：**抑制名称混淆**（保留可读名便于调试）；并使 SpecialFunctionPass 生效（依赖 -g 保留的 `# label` 注释）；还改变 `freeSource()` 时机。不影响 IR 优化 / WPO。
+   - **`-g`**（debug info）：**抑制名称混淆**（保留可读名便于调试）；还改变 `freeSource()` 时机。不影响 IR 优化 / WPO。
 
 2. **两层优化、两处混淆**
    - 优化：IR 级（指令，`opt::`）+ 后端 mcfunction 文本级（`postopt::`）。
@@ -148,6 +147,10 @@
 ---
 
 ## 资源与运行时
+
+C 的移位和按位逻辑由 LLVM Mcasm 后端生成。常量掩码可以直接用计分板算术处理。需要查表时，后端按 4 位分组，通过 `std:_internal/bit_and_nibble` 读取 `std:vm bit_and_tbl`。普通编译和按体积优化都能共用全宽查表函数，`-O2` 和 `-O3` 还会跳过确定无关的分组。
+
+升级时需要同步更新 Mcasm 版 Clang 和 LLVM 工具。旧 `.mcasm` 或 `.mch` 如果调用 `__bit_*`，需要从源码重编。直接调用这些内部符号的手写汇编需要迁移，`_ll_std` 已移除 `bits.mch`。
 
 - `src/resources/assets/stdlib/`：链接进产物的运行时数据包资源。
 - `src/resources/include/`、`src/resources/libc/`：C 管线用到的 libc 子集与头文件。

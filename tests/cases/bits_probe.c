@@ -1,5 +1,5 @@
-// Bits runtime regression probe.
-// Each check isolates one __bit_* primitive. Returns a distinct non-zero
+// C bitwise lowering regression probe.
+// Each check isolates one bitwise operation. Returns a distinct non-zero
 // code for the first failing check, or 0 if everything is correct.
 int main(void) {
     volatile int a, b, s;
@@ -50,7 +50,7 @@ int main(void) {
     a = 5; s = 0;
     if ((a << s) != 5) return 18;
     a = 1; s = 31;
-    if ((a << s) != -2147483648) return 19;   // 0x80000000
+    if (((unsigned)a << s) != 0x80000000u) return 19;   // 0x80000000
     a = 0x00345678; s = 8;
     if ((a << s) != 0x34567800) return 20;
 

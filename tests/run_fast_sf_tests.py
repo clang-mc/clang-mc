@@ -323,29 +323,36 @@ def _call_interp(interp, fn: str, r0: int, r1: int = 0) -> tuple[int, int]:
 
 
 def test_cli_selection() -> None:
+    # Compare the selected body against each source after preprocessing.
+    # Register allocation and stack size can change with any LLVM rebuild.
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
-        src = temp / "probe.mcasm"
-        src.write_text('#include "_ll_std"\n_start:\n    call __addsf3\n    ret\n', encoding="utf-8")
 
-        res_default = subprocess.run(
-            [str(BIN), str(src), "-N", "repro", "-E", "-B", str(temp / "b0")],
-            cwd=temp, capture_output=True, text=True, timeout=60, check=True,
-        )
-        mci = (temp / "probe.mci").read_text(encoding="utf-8")
-        if "sub rsp, 44" not in mci:
-            raise AssertionError("default -E should use compiler-rt __addsf3 (with stack frame)")
+        def addsf3(tag: str, includes: str, *flags: str) -> list[str]:
+            src = temp / f"{tag}.mcasm"
+            src.write_text(includes + "\n_start:\n    call __addsf3\n    ret\n", encoding="utf-8")
+            subprocess.run(
+                [str(BIN), str(src), *flags, "-N", "repro", "-E", "-B", str(temp / tag)],
+                cwd=temp, capture_output=True, text=True, timeout=60, check=True,
+            )
+            lines = src.with_suffix(".mci").read_text(encoding="utf-8").splitlines()
+            body = []
+            for line in lines[lines.index("__addsf3:") + 1:]:
+                if line.endswith(":") and not line.startswith("__addsf3."):
+                    break
+                if line and line != "nop":
+                    body.append(line)
+            return body
 
-        res_fast = subprocess.run(
-            [str(BIN), str(src), "--enable-fast-sf", "-N", "repro", "-E", "-B", str(temp / "b1")],
-            cwd=temp, capture_output=True, text=True, timeout=60, check=True,
-        )
-        mci_fast = (temp / "probe.mci").read_text(encoding="utf-8")
-        if "sub rsp, 44" in mci_fast:
-            raise AssertionError("--enable-fast-sf -E still contains compiler-rt __addsf3 stack frame")
-        if "div r2, 8388608" not in mci_fast:
-            raise AssertionError("--enable-fast-sf -E did not include fast_sf/__addsf3")
-        _ = (res_default, res_fast)
+        default = addsf3("default", '#include "_ll_std"')
+        fast = addsf3("fast", '#include "_ll_std"', "--enable-fast-sf")
+        if not default or default == fast:
+            raise AssertionError("expected distinct __addsf3 implementations")
+        rt_includes = '#include "compiler_rt/fp_mode.mch"\n#include "compiler_rt/addsf3.mch"'
+        if default != addsf3("rt", rt_includes):
+            raise AssertionError("default -E did not select compiler-rt __addsf3")
+        if fast != addsf3("sf", '#include "fast_sf/addsf3.mch"'):
+            raise AssertionError("--enable-fast-sf did not select fast_sf __addsf3")
 
 
 def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:

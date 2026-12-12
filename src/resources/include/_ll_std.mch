@@ -2,14 +2,12 @@
 
 // Builtins
 #include "compiler_rt/math"
-#include "compiler_rt/bits"
 
 // Compiler RT
 #include "compiler_rt/adddf3.mch"
 #include "compiler_rt/adddi3.mch"
 #include "compiler_rt/ashldi3.mch"
 #include "compiler_rt/ashrdi3.mch"
-#include "compiler_rt/bits.mch"
 #include "compiler_rt/comparedf2.mch"
 #include "compiler_rt/divdf3.mch"
 #include "compiler_rt/divdi3.mch"

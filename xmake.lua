@@ -70,7 +70,6 @@ target("clang-mc-core")
         "src/cpp/builder/postopt/parser/ExecuteParser.cpp",
         "src/cpp/builder/postopt/parser/SelectorParser.cpp",
         "src/cpp/builder/postopt/passes/function/ExecuteGroupPass.cpp",
-        "src/cpp/builder/postopt/passes/generated/SpecialFunctionPass.cpp",
         "src/cpp/builder/postopt/passes/generated/RenameInternalFunctionsPass.cpp",
         "src/cpp/builder/postopt/passes/generated/InlineFunctionsPass.cpp",
         "src/cpp/builder/postopt/passes/generated/DeadFunctionEliminationPass.cpp",

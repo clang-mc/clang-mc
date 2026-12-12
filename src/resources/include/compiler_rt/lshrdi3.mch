@@ -3,69 +3,110 @@
 // -- Begin function __lshrdi3
 __lshrdi3:                              // @__lshrdi3
 // %bb.0:
-sub	rsp, 16
-	mov	[rsp+12], x0
-	mov	[rsp+8], x1
-	mov	[rsp+4], x2
-	mov	[rsp], x3
-	mov	x1, r2
-	mov	x0, r1
+	mov	r3, r2
+	div	r3, 32
+	rem	r3, 2
+	mul	r3, 32
 	mov	rax, r0
-	mov	r1, 0
-	mov	r0, 1
-	jl	x1, r1, .LBB0_2
-// %bb.1:
-	mov	r0, 0
-.LBB0_2:
-	mov	r1, r0
-	mul	r1, 67108864
-	mul	r0, -2147483648
-	mov	r2, x1
-	sub	r2, r0
-	div	r2, 32
-	add	r2, r1
-	mov	r0, r2
+	jz	r3, .LBB0_2
+	jmp	.LBB0_1
+.LBB0_1:
+add	r2, -32
+	mov	r0, r1
+	div	r0, 1073741824
 	div	r0, 2
+	mov	r3, 0
+	sub	r3, r0
+	mov	r0, r2
+	div	r0, 4
+	rem	r0, 2
+	mul	r0, 15
+add	r0, 1
+	mov	r4, r2
+	div	r4, 2
+	rem	r4, 2
+	mul	r4, 3
+add	r4, 1
+	mul	r4, r0
+	mov	r0, r2
+	div	r0, 8
+	rem	r0, 2
+	mul	r0, 255
+add	r0, 1
+	mul	r0, r4
+	mov	r4, r2
+	div	r4, 16
+	rem	r4, 2
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r0
+	mov	r0, -2147483648
+	div	r0, r4
+	rem	r2, 2
+add	r2, 1
+	div	r0, r2
+	mul	r0, r3
+	div	r1, r4
+	div	r1, r2
 	mul	r0, 2
-	sub	r2, r0
-	mul	r2, 32
-	jz	r2, .LBB0_4
+	mov	rax, r1
+	sub	rax, r0
+	mov	r1, 0
+	jmp	.LBB0_4
+.LBB0_2:
+	jz	r2, .LBB0_5
 	jmp	.LBB0_3
 .LBB0_3:
-add	x1, -32
-	mov	r0, x0
-	mov	r1, x1
-	call	__bit_shr
-	mov	x0, 0
-	jmp	.LBB0_6
+	mov	r0, r1
+	div	r0, 1073741824
+	div	r0, 2
+	mov	r3, 0
+	sub	r3, r0
+	mov	r0, r2
+	div	r0, 4
+	rem	r0, 2
+	mul	r0, 15
+add	r0, 1
+	mov	r4, r2
+	div	r4, 2
+	rem	r4, 2
+	mul	r4, 3
+add	r4, 1
+	mul	r4, r0
+	mov	r0, r2
+	div	r0, 8
+	rem	r0, 2
+	mul	r0, 255
+add	r0, 1
+	mul	r0, r4
+	mov	r4, r2
+	div	r4, 16
+	rem	r4, 2
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r0
+	mov	r0, -2147483648
+	div	r0, r4
+	rem	r2, 2
+add	r2, 1
+	div	r0, r2
+	mul	r0, -2
+	mul	r3, r0
+	mov	r5, r1
+	div	r5, r4
+	div	r5, r2
+	add	r5, r3
+	mov	r3, rax
+	div	r3, 1073741824
+	div	r3, 2
+	sub	r1, r3
+	mul	r1, r0
+	div	rax, r4
+	div	rax, r2
+	add	rax, r1
+	mov	r1, r5
 .LBB0_4:
-	jz	x1, .LBB0_7
-	jmp	.LBB0_5
 .LBB0_5:
-	mov	r0, x0
-	mov	r1, x1
-	mov	x2, rax
-	call	__bit_shr
-	mov	r1, 32
-	sub	r1, x1
-	mov	x3, rax
-	mov	r0, x0
-	call	__bit_shl
-	mov	x0, rax
-	mov	r0, x2
-	mov	r1, x1
-	call	__bit_shr
-	mov	r0, x0
-	mov	r1, rax
-	call	__bit_or
-	mov	x0, x3
-.LBB0_6:
-.LBB0_7:
-	mov	t0, x0
-	mov	x3, [rsp]
-	mov	x2, [rsp+4]
-	mov	x1, [rsp+8]
-	mov	x0, [rsp+12]
-add	rsp, 16
+	mov	t0, r1
 	ret
 // -- End function
