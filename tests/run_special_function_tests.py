@@ -19,7 +19,8 @@
   3. 被替换体不再引用任何“裸单字母短名”式的脆弱目标（消除对混淆命名的依赖）。
   4. -O2（no-g，发货配置）零悬空。
 
-fixture 复用 tests/cases/bits_probe.c（`>>` 触发 __bit_shr，编译期即入 map，-c 可复现）。
+fixture 直接调用运行时的 __bit_shr。新版 LLVM 可以把 C 的右移直接降为计分板操作，
+因此用 C 右移不再能保证覆盖这个后优化 pass。
 
 用法：
     python tests/run_special_function_tests.py
@@ -33,15 +34,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE_DIR = ROOT / "tests" / "cases"
 BIN_DIR = ROOT / "build" / "bin"
-CLANG = BIN_DIR / ("clang.exe" if sys.platform == "win32" else "clang")
 ASM = BIN_DIR / ("clang-mc.exe" if sys.platform == "win32" else "clang-mc")
-LIBMC_INCLUDE = ROOT / "build" / "libmc" / "include"
-PUBLIC_INCLUDE = ROOT / "build" / "include"
-LIBC_INCLUDE = ROOT / "src" / "resources" / "libc" / "include"
 
-SOURCE = "bits_probe.c"
 NAMESPACE = "a"
 BIT_SHR = f"{NAMESPACE}:bits/__bit_shr"
 POW2U = f"{NAMESPACE}:bits/__pow2u"
@@ -82,20 +77,22 @@ def _dangling(funcs: dict[str, str]) -> tuple[list[str], list[str]]:
 
 
 def main() -> int:
-    for tool in (CLANG, ASM):
-        if not tool.exists():
-            print(f"missing tool {tool}; build first.", file=sys.stderr)
-            return 2
+    if not ASM.exists():
+        print(f"missing tool {ASM}; build first.", file=sys.stderr)
+        return 2
 
     problems: list[str] = []
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         mcasm = tmp_path / "bits.mcasm"
-        subprocess.run(
-            [str(CLANG), str(CASE_DIR / SOURCE), "-target", "mcasm", "-O0",
-             "-I", str(LIBMC_INCLUDE), "-I", str(PUBLIC_INCLUDE), "-I", str(LIBC_INCLUDE),
-             "-S", "-o", str(mcasm)],
-            cwd=ROOT, capture_output=True, text=True, timeout=120, check=True,
+        mcasm.write_text(
+            '#include "compiler_rt/bits"\n'
+            "_start:\n"
+            "    mov r0, 256\n"
+            "    mov r1, 2\n"
+            "    call __bit_shr\n"
+            "    ret\n",
+            encoding="utf-8",
         )
         g_dir = tmp_path / "o2g"
         n_dir = tmp_path / "o2"
