@@ -19,8 +19,8 @@ __fixsfsi:                              // @__fixsfsi
 	jmp	.LBB0_3
 .LBB0_3:
 	mov	r3, r2
-add	r3, 2147483489
-	mov	r4, 2147483615
+add	r3, 2147483490
+	mov	r4, 2147483616
 	jg	r3, r4, .LBB0_6
 	jmp	.LBB0_4
 .LBB0_4:

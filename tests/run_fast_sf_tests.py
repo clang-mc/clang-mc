@@ -265,6 +265,10 @@ api fast_sf_test:i2f:
 api fast_sf_test:f2i:
     call __fixsfsi
     ret
+
+api fast_sf_test:d2i:
+    call __fixdfsi
+    ret
 """
 
 
@@ -427,6 +431,7 @@ def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:
         f32_u32(float(0x7FFFFF80)), f32_u32(-float(0x7FFFFF80)),
         0xCF000000,  # -2^31 exact
         0x4F000000,  # +2^31 (saturates)
+        0x4F000001, 0xCF000001, 0x4FFFFFFF, 0xCFFFFFFF,
         0x50000000, 0xD0000000,
         POS_INF_U32, NEG_INF_U32, QNAN_U32,
     ]
@@ -557,7 +562,16 @@ def test_fast_sf_exact_and_benchmark() -> None:
         fast_avg = _benchmark_commands(_load_interp(b_fast_o2))
 
         interp_rt = _load_interp(b_rt_o2)
-        rt_avg = _benchmark_commands(interp_rt)
+        _run_bit_exact_suite(interp_rt, "compiler-rt -O2")
+        # Both precisions share the signed conversion implementation.
+        for value in (2**31 - 1.5, 2**31, 2**31 + 1, 2**32 - 1):
+            for x in (value, -value):
+                lo, hi = struct.unpack("<ii", struct.pack("<d", x))
+                got, _ = _call_interp(interp_rt, "fast_sf_test:d2i", lo, hi)
+                expected = max(-(2**31), min(2**31 - 1, int(x)))
+                if got != expected:
+                    raise AssertionError(f"__fixdfsi({x}) returned {got}, expected {expected}")
+        rt_avg = _benchmark_commands(_load_interp(b_rt_o2))
 
         print("Benchmark (avg MC commands/call, -O2):")
         for op in ("cmp", "i2f", "f2i", "add", "sub", "mul", "div"):
