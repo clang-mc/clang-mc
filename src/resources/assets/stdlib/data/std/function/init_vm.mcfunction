@@ -97,7 +97,3 @@ data modify storage std:vm heap append from storage std:vm heap[]
 data modify storage std:vm heap append from storage std:vm heap[]
 data modify storage std:vm heap append from storage std:vm heap[]
 scoreboard players set rsp vm_regs 16384
-
-# 单调墙上时钟秒表 (MC 1.21.11+ / 26.3, 毫秒精度, 供 <time.h> 使用)
-stopwatch remove std:mono
-stopwatch create std:mono

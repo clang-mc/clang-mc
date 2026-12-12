@@ -33,6 +33,14 @@ void ArgParser::setNameSpace(const std::string &arg) {
     }
 }
 
+void ArgParser::setMcVersion(const std::string &arg) {
+    const auto parsed = parseMcVersion(arg);
+    if (!parsed) {
+        throw ParseException(i18nFormat("cli.arg.invalid_mc_version", arg));
+    }
+    config.setMcVersion(*parsed);
+}
+
 void ArgParser::next(const std::string &arg) {
     if (required) {
         SWITCH_STR (lastString) {
@@ -59,6 +67,10 @@ void ArgParser::next(const std::string &arg) {
             CASE_STR("-D"):
                 // 设置数据包目录
                 config.setDataDir(Path(arg));
+                break;
+            CASE_STR("--mc-version"):
+                // 设置目标 Minecraft 版本
+                setMcVersion(arg);
                 break;
             default:
                 break;
