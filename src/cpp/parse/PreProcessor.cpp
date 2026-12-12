@@ -119,9 +119,16 @@ void PreProcessor::addIncludeDir(Path path) {
     includeDirs.push_back(std::move(path));
 }
 
+void PreProcessor::addPredefine(std::string key, std::string value) {
+    for (auto &[tgt, map] : defines) {
+        map[key] = value;
+    }
+    predefines[std::move(key)] = std::move(value);
+}
+
 void PreProcessor::addTarget(Path path) {
     targets.push_back({path, {}});
-    defines[path] = {};
+    defines[path] = predefines;
     funcMacros[path] = {};
     bypassInclude[path] = {};
 }
@@ -129,7 +136,7 @@ void PreProcessor::addTarget(Path path) {
 void PreProcessor::addTargetString(std::string code) {
     const Path empty;
     targets.push_back({empty, std::move(code)});
-    defines[empty] = {};
+    defines[empty] = predefines;
     funcMacros[empty] = {};
     bypassInclude[empty] = {};
 }

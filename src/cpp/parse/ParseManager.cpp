@@ -8,6 +8,9 @@
 
 void ParseManager::loadSource() {
     PreProcessor pp;
+    if (config.getEnableFastSf()) {
+        pp.addPredefine("__CLANG_MC_FAST_SF", "1");
+    }
     pp.addIncludeDir(absolute(INCLUDE_PATH));
     pp.addIncludeDir(Path(getExecutableDir(getArgv0())));
     for (const auto &path : config.getIncludes()) {

@@ -23,6 +23,7 @@ COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("special functions", [PYTHON, "tests/run_special_function_tests.py"]),
     ("static data", [PYTHON, "tests/run_static_data_tests.py"]),
     ("whole-program optimization", [PYTHON, "tests/run_wpo_tests.py"]),
+    ("fast soft-float", [PYTHON, "tests/run_fast_sf_tests.py"]),
     ("obfuscation", [PYTHON, "tests/run_obf_tests.py"]),
 )
 

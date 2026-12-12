@@ -24,6 +24,7 @@ private:
     bool werror = false;
     bool noWarn = false;
     bool enableObf = false;
+    bool enableFastSf = false;
     u8 optLevel = 0;
 public:
     explicit Config() = default;
@@ -53,6 +54,8 @@ public:
     DATA_POD(NoWarn, noWarn);
 
     DATA_POD(EnableObf, enableObf);
+
+    DATA_POD(EnableFastSf, enableFastSf);
 
     DATA_POD(OptLevel, optLevel);
 };
