@@ -89,7 +89,7 @@ target("clang-mc-core")
         "GENERATED_SETUP"
     )
 
-    if is_config("toolchain", "clang") or is_config("toolchain", "clang-cl") then
+    if is_config("toolchain", "clang", "clang-cl", "xcode") then
         add_cxflags("-Wall", "-v", "-Wunknown-pragmas",
 
             "-Wno-unused-command-line-argument", "-Wno-declaration-after-statement",
@@ -131,7 +131,7 @@ target("clang-mc-core")
     end
     -- 非 Windows 链接标志
     if is_plat("linux") then
-        if not is_config("toolchain", "zig") then
+        if not is_config("toolchain", "zig", "zigcc") then
             -- GCC/Clang 工具链：显式静态链接运行时
             add_ldflags("-static-libgcc", "-static-libstdc++", { force = true })
         end
