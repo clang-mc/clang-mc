@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Bit-exact IEEE-754 verification and instruction-count benchmark for --enable-fast-sf."""
+"""Check IEEE-754 results and benchmark --enable-fast-sf.
+
+Non-NaN arithmetic results are checked bit for bit. NaN results are
+checked by classification because the fast path can canonicalize the payload.
+"""
 from __future__ import annotations
 
 import importlib.util
@@ -440,7 +444,7 @@ def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:
         f32_u32(3.5), f32_u32(-2.25),
         f32_u32(1e-20), f32_u32(1e20),
         0x7F7FFFFF, 0xFF7FFFFF,  # +/- FLT_MAX
-        POS_INF_U32, NEG_INF_U32, QNAN_U32,
+        POS_INF_U32, NEG_INF_U32, QNAN_U32, 0x7F812345,
     ]
     for a in arith_vals:
         for b in arith_vals:
@@ -503,7 +507,7 @@ def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:
     return {k: sum(v) / len(v) for k, v in stats.items()}
 
 
-def _benchmark_compiler_rt(interp) -> dict[str, float]:
+def _benchmark_commands(interp) -> dict[str, float]:
     pairs = [
         (f32_u32(1.5), f32_u32(2.25)),
         (f32_u32(-3.75), f32_u32(1.25)),
@@ -542,10 +546,11 @@ def test_fast_sf_exact_and_benchmark() -> None:
         _run_bit_exact_suite(interp_o0, "fast_sf -O0")
 
         interp_o2 = _load_interp(b_fast_o2)
-        fast_avg = _run_bit_exact_suite(interp_o2, "fast_sf -O2")
+        _run_bit_exact_suite(interp_o2, "fast_sf -O2")
+        fast_avg = _benchmark_commands(_load_interp(b_fast_o2))
 
         interp_rt = _load_interp(b_rt_o2)
-        rt_avg = _benchmark_compiler_rt(interp_rt)
+        rt_avg = _benchmark_commands(interp_rt)
 
         print("Benchmark (avg MC commands/call, -O2):")
         for op in ("cmp", "i2f", "f2i", "add", "sub", "mul", "div"):
