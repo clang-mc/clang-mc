@@ -61,9 +61,11 @@ private:
                 "execute if data storage std:vm str2int_pool.\"{}\" run "
                 "execute store result score {} vm_regs run data get storage std:vm str2int_pool.\"{}\" 1\n",
                 escapedLabel, destName, escapedLabel);
+        // Without a scale, data get returns the list length. A scale would
+        // require a numeric tag and yield a failed command for the pool.
         result << fmt::format(
                 "execute unless data storage std:vm str2int_pool.\"{}\" run "
-                "execute store result score {} vm_regs run data get storage std:vm int2str_pool 1\n",
+                "execute store result score {} vm_regs run data get storage std:vm int2str_pool\n",
                 escapedLabel, destName);
         result << fmt::format(
                 "execute unless data storage std:vm str2int_pool.\"{}\" run "

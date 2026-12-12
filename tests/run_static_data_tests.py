@@ -81,6 +81,35 @@ def test_trailing_no_static_input() -> None:
     find_static_loader(functions, ("data modify storage std:vm heap[0] set value 333",))
 
 
+def test_abi_v2_layout(opt: str) -> None:
+    functions = compile_pack("abi_v2_first.mcasm", "abi_v2_second.mcasm", opt=opt)
+    loader = find_static_loader(functions, (
+        "scoreboard players set shp vm_regs 16384",
+        'data modify storage std:vm int2str_pool set value [""]',
+        "data modify storage std:vm heap[16384] set value 111",
+        "data modify storage std:vm heap[16385] set value 0",
+        "data modify storage std:vm heap[16386] set value 222",
+        "scoreboard players add shp vm_regs 3",
+    ))
+    after_load = loader.split("scoreboard players add shp vm_regs 3", 1)[1]
+    calls = re.findall(r"^function (static_data_test:cinit/\S+)$", after_load, re.M)
+    if len(set(calls)) != 2:
+        raise AssertionError(f"expected two distinct post-load fixups, got {calls}")
+    if not any(re.search(r"data get storage std:vm int2str_pool$", fn, re.M) for fn in functions):
+        raise AssertionError("movd must query the list length without numeric scaling")
+
+
+def test_invalid_abi() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        for source in ("cabi 1", "cabi 3", "cinit\nret", "cabi 2\nstatic x align 6 [1]",
+                       "cabi 2\nstatic x align 524288 [1]"):
+            (temp / "bad.mcasm").write_text(source + "\n", encoding="utf-8")
+            result = subprocess.run([str(BIN), "-E", "bad.mcasm"], cwd=temp, capture_output=True, timeout=10)
+            if result.returncode != 1:
+                raise AssertionError(f"expected diagnostic for {source!r}, got {result.returncode}")
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
@@ -89,6 +118,9 @@ def main() -> int:
     checks = (
         ("multifile_static_layout_o0", lambda: test_multifile_layout("-O0")),
         ("multifile_static_layout_o1", lambda: test_multifile_layout("-O1")),
+        ("abi_v2_layout_o0", lambda: test_abi_v2_layout("-O0")),
+        ("abi_v2_layout_o2", lambda: test_abi_v2_layout("-O2")),
+        ("invalid_abi", test_invalid_abi),
         ("trailing_no_static_preserves_loader", test_trailing_no_static_input),
     )
     failures = 0

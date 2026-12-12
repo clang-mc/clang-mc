@@ -20,6 +20,17 @@
 #include "random"
 #include "uuidWrapper.h"
 
+namespace {
+// The builder calls these after postopt has finished. Treat them as externally
+// reachable, and keep the directive instead of the private name in -E output.
+class CInitializer final : public Label {
+public:
+    explicit CInitializer(std::string name):
+            Label(INT_MIN, std::move(name), false, false, true, false) {}
+    [[nodiscard]] std::string toString() const override { return "cinit"; }
+};
+}
+
 void IR::parse(std::string &&code) {
     this->sourceCode = std::move(code);
     auto lines = string::split(sourceCode, '\n');
@@ -31,6 +42,7 @@ void IR::parse(std::string &&code) {
     auto labelRenamer = NameGenerator();
 
     size_t errors = 0;
+    bool hasCAbi = false;
     for (size_t i = 0; i < lines.size(); ++i, ++lineState.lineNumber) {
         const auto str = string::trim(string::removeComment(lines[i]));
         if (UNLIKELY(str.empty())) {
@@ -112,7 +124,27 @@ void IR::parse(std::string &&code) {
                         throw ParseException(i18nFormat("ir.invalid_pre_op", str));
                 }
             } else {
-                auto op = createOp(lineState, str);
+                if (str == "cabi" || str.starts_with("cabi ")) {
+                    if (string::trim(str.substr(4)) != "2") {
+                        throw ParseException(i18nFormat("ir.unsupported_cabi", str));
+                    }
+                    hasCAbi = true;
+                    context.setCAbi(true);
+                    continue;
+                }
+                OpPtr op;
+                if (str == "cinit") {
+                    if (!hasCAbi) {
+                        throw ParseException(i18nFormat("ir.invalid_op", str));
+                    }
+                    auto &initializers = context.getCInitializers();
+                    auto name = fmt::format("{}cinit/{}/{}", config.getNameSpace(),
+                                            context.getStaticBaseReg()->getName(), initializers.size());
+                    initializers.push_back(name);
+                    op = std::make_unique<CInitializer>(std::move(name));
+                } else {
+                    op = createOp(lineState, str);
+                }
 
                 if (Label *ptr = INSTANCEOF(op, Label)) {
                     if (!labelStack.isEmpty() && !ptr->getExtern() && !ptr->getExport() && !ptr->getApi()) {
@@ -309,6 +341,15 @@ void IR::preCompile() {
             }
 
             const auto &data = staticOp->getData();
+            // Align the absolute slot index, including padding between input files.
+            const size_t mask = staticOp->getAlignSlots() - 1;
+            const size_t base = context.staticBase();
+            const size_t start = (base + staticData.size() + mask) & ~mask;
+            if (context.getCAbi() && (start >= BuildContext::CHeapBase ||
+                                      data.size() > BuildContext::CHeapBase - start)) {
+                throw ParseException(i18nFormat("ir.static_too_large", staticOp->getName()));
+            }
+            staticData.resize(start - base, 0);
             staticDataMap.emplace(staticOp->getNameHash(), staticData.size());
             staticData.insert(staticData.end(), data.begin(), data.end());
         }

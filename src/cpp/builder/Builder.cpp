@@ -253,9 +253,9 @@ static bool isSafeGeneratedFunctionPath(const Path &path) {
             fmt::format("{}:{}", namespaceName, functionPath)).has_value();
 }
 
-void buildStaticData(StringBuilder &builder, const std::vector<i32> &data) {
+void buildStaticData(StringBuilder &builder, const std::vector<i32> &data, size_t base) {
     for (size_t i = 0; i < data.size(); ++i) {
-        builder.appendLine(fmt::format("data modify storage std:vm heap[{}] set value {}", i, data[i]));
+        builder.appendLine(fmt::format("data modify storage std:vm heap[{}] set value {}", base + i, data[i]));
     }
     if (!data.empty()) {
         builder.appendLine(fmt::format("scoreboard players add shp vm_regs {}", data.size()));
@@ -303,16 +303,24 @@ void Builder::build() {
     };
 
     std::string dataFuncName;
-    if (!data.empty()) {
+    if (!data.empty() || context.getCAbi()) {
         assert(context.getStaticBaseReg() != nullptr);
         FuncName dataFunc = allocateGeneratedFunc();
         dataFuncName = dataFunc.toString();
         auto path = dataFunc.buildPath(config.getBuildDir());
         ensureParentDir(path);
         StringBuilder dataBuilder = StringBuilder();
+        if (context.getCAbi()) {
+            dataBuilder.appendLine(fmt::format("scoreboard players set shp vm_regs {}", context.staticBase()));
+            // movd assigns the previous length as ID. Keep null out of circulation.
+            dataBuilder.appendLine("data modify storage std:vm int2str_pool set value [\"\"]");
+        }
         dataBuilder.appendLine(fmt::format("scoreboard players operation {} vm_regs = shp vm_regs",
                                            context.getStaticBaseReg()->getName()));
-        buildStaticData(dataBuilder, data);
+        buildStaticData(dataBuilder, data, context.staticBase());
+        for (const auto &initializer : context.getCInitializers()) {
+            dataBuilder.appendLine(fmt::format("function {}", initializer));
+        }
         writeFile(path, dataBuilder.toString());
     }
 
