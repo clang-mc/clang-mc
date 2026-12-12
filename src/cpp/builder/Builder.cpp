@@ -367,7 +367,7 @@ void Builder::link() const {
                 }
             }
             for (const auto &file : dataDirFiles) {
-                if (file.first.extension() == ".mcfunction") {
+                if (file.first.extension() == ".mcfunction" || file.first.extension() == ".json") {
                     postopt::collectFunctionMentions(file.second, rawNames, rawReachable);
                 }
             }
