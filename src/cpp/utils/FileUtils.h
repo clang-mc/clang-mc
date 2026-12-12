@@ -6,9 +6,12 @@
 #define CLANG_MC_FILEUTILS_H
 
 #include <fstream>
+#include <string_view>
 #include "Common.h"
 #include <zip.h>
 #include "i18n/I18n.h"
+
+inline constexpr std::string_view BUILD_DIR_MARKER = ".clang-mc-build";
 
 [[nodiscard]] static inline std::string readFile(const Path &filePath) {
     if (!exists(filePath)) {
@@ -74,6 +77,9 @@ static inline void compressFolder(const Path &folder, const Path &zip) {
         if (std::filesystem::is_regular_file(entry.path())) {
             const auto &filePath = entry.path();
             std::string relativePath = std::filesystem::relative(filePath, folder).generic_string();
+            if (relativePath == BUILD_DIR_MARKER) {
+                continue;
+            }
 
             zip_source_t *source = zip_source_file(archive, filePath.string().c_str(), 0, 0);
             if (!source) {

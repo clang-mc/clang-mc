@@ -69,6 +69,7 @@ oom.oom: "\033[31mfatal error:\033[97m out of memory"
 general.no_input_files: no input files
 general.invalid_input: invalid input file, expected '.mcasm' files
 general.failed_init_build: failed to init build directory
+general.build_dir_unsafe: "refusing to clear build directory '{}': directory is not empty and lacks .clang-mc-build marker"
 general.unable_to_build: unable to build input file
 general.internal_error: "internal compiler error: {}"
 general.unknown_error: internal compiler error
