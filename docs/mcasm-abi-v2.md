@@ -46,7 +46,10 @@ with a ten-second timeout per invocation. It covers lengths 0–33 and 63–65,
 alignments 1/2/4/8, constant and variable fills and copies at O0 through O3.
 Pass `--interp <McfInterp checkout> --host-cc <native clang> --lto` to also
 run the ABI and differential programs. The native and target checksums must
-match. The report is in `run/memory-abi/summary.json`.
+match. The NBT and string probes also exercise object lifetimes with the
+precompiled runtime and with LTO. Inline commands calling a helper that
+overwrites `rax` must declare that clobber, even if the template copies its
+result to an `"=r"` output. The report is in `run/memory-abi/summary.json`.
 
 Use `python tests/run_datapack_tests.py --case memory_abi_v2` on a dedicated
 1.21.4 Fabric test server. The two fixtures expect `rax = 0` and `rsp = 16384`.

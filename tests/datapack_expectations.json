@@ -203,7 +203,13 @@
     },
     "libmc_exec_passthrough_o0": {
       "rax": 0,
-      "rsp": 16384
+      "rsp": 16384,
+      "scoreboard": [
+        {"player": "exec_passthrough_probe", "objective": "vm_regs", "equals": 42}
+      ],
+      "chat": [
+        {"contains": "clang-mc exec passthrough test"}
+      ]
     },
     "libmc_clear_gamemode_o0": {
       "rax": 0,

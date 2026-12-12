@@ -102,8 +102,17 @@ def main():
                 run("host", [args.host_cc, DIFF, "-O2", "-DHOST", "-o", native], work, 30)
                 expected = int(run("reference", [native], work).read_text().strip())
                 report["reference"] = expected
-                for source, oracle in ((ABI, 0), (DIFF, expected)):
-                    for opt in (0, 1, 2, 3, *(["lto"] if args.lto else [])):
+                modes = (0, 1, 2, 3, "lto") if args.lto else (0, 1, 2, 3)
+                # The slot allocators overwrite rax. Check that a live malloc
+                # result survives both a precompiled call and LTO inlining.
+                slot_modes = (2, "lto") if args.lto else (2,)
+                for source, oracle, options in (
+                    (ABI, 0, modes),
+                    (DIFF, expected, modes),
+                    (ABI.parent / "libmc_nbt_heap_probe.c", 0, slot_modes),
+                    (ABI.parent / "libmc_mcf_release_probe.c", 0, slot_modes),
+                ):
+                    for opt in options:
                         name = f"{source.stem}-{opt}"
                         dest = work / name
                         dest.mkdir()

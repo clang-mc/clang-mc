@@ -67,6 +67,8 @@ _Nbt_AllocSlot(Nbt ref)
         "inline function std:_internal/nbt_alloc with storage std:vm s6\n"
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(slot_id)
+        :
+        : "rax"
     );
     ref->slot_id = slot_id;
     return 0;
@@ -282,6 +284,7 @@ Nbt_Get(Nbt ref)
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(ret)
         : "r"(slot_id)
+        : "rax"
     );
     return ret;
 }
