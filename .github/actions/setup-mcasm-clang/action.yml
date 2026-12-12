@@ -1,0 +1,39 @@
+name: Set up Mcasm Clang
+description: Build or restore the compiler paired with the checked-in C runtime
+inputs:
+  revision:
+    description: Commit of clang-mc/llvm-project used to produce the runtime
+    required: false
+    default: "af8982fe526e6da114b8c001bef6b4c227322bc9"
+runs:
+  using: composite
+  steps:
+    - name: Cache Mcasm Clang
+      id: mcasm-clang
+      uses: actions/cache@v4
+      with:
+        path: build/bin/clang.exe
+        key: mcasm-clang-${{ runner.os }}-${{ inputs.revision }}
+
+    - name: Check out the Mcasm Clang source
+      if: steps.mcasm-clang.outputs.cache-hit != 'true'
+      uses: actions/checkout@v4
+      with:
+        repository: clang-mc/llvm-project
+        ref: ${{ inputs.revision }}
+        path: .ci-llvm
+        persist-credentials: false
+
+    - name: Build Mcasm Clang
+      if: steps.mcasm-clang.outputs.cache-hit != 'true'
+      shell: pwsh
+      run: |
+        $llvmBuild = Join-Path $env:RUNNER_TEMP 'mcasm-llvm'
+        cmake -S .ci-llvm/llvm -B $llvmBuild -G 'Visual Studio 17 2022' -A x64 `
+          -DLLVM_ENABLE_PROJECTS=clang -DLLVM_TARGETS_TO_BUILD=Mcasm `
+          -DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_TESTS=OFF `
+          -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        cmake --build $llvmBuild --config Release --target clang --parallel 2
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        Copy-Item -LiteralPath (Join-Path $llvmBuild 'Release/bin/clang.exe') -Destination 'build/bin/clang.exe'

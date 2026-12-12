@@ -56,8 +56,6 @@ jobs:
 
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
-    env:
-      MCASM_LLVM_REVISION: a182f10f2a85b43b12efeb7fa59f44e3bdba38df
 
     steps:
       - uses: actions/checkout@v4
@@ -91,36 +89,9 @@ jobs:
       - name: Build
         run: xmake
 
-      - name: Cache Mcasm Clang for fast tests
+      - name: Set up Mcasm Clang
         if: matrix.filename == 'windows-amd64.exe'
-        id: mcasm-clang
-        uses: actions/cache@v4
-        with:
-          path: build/bin/clang.exe
-          key: mcasm-clang-${{ matrix.os }}-${{ env.MCASM_LLVM_REVISION }}
-
-      - name: Check out the Mcasm Clang source
-        if: matrix.filename == 'windows-amd64.exe' && steps.mcasm-clang.outputs.cache-hit != 'true'
-        uses: actions/checkout@v4
-        with:
-          repository: clang-mc/llvm-project
-          ref: ${{ env.MCASM_LLVM_REVISION }}
-          path: .ci-llvm
-          persist-credentials: false
-
-      - name: Build Mcasm Clang
-        if: matrix.filename == 'windows-amd64.exe' && steps.mcasm-clang.outputs.cache-hit != 'true'
-        shell: pwsh
-        run: |
-          $llvmBuild = Join-Path $env:RUNNER_TEMP 'mcasm-llvm'
-          cmake -S .ci-llvm/llvm -B $llvmBuild -G 'Visual Studio 17 2022' -A x64 `
-            -DLLVM_ENABLE_PROJECTS=clang -DLLVM_TARGETS_TO_BUILD=Mcasm `
-            -DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_TESTS=OFF `
-            -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          cmake --build $llvmBuild --config Release --target clang --parallel 2
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item -LiteralPath (Join-Path $llvmBuild 'Release/bin/clang.exe') -Destination 'build/bin/clang.exe'
+        uses: ./.github/actions/setup-mcasm-clang
 
       - name: Run fast tests
         if: matrix.filename == 'windows-amd64.exe'
