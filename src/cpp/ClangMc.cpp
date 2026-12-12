@@ -199,13 +199,26 @@ void ClangMc::ensureBuildDir() {
     }
 
     try {
-        if (!std::filesystem::exists(dir)) {
+        auto checkedDir = dir;
+        while (checkedDir.filename().empty() || checkedDir.filename() == ".") {
+            const auto parent = checkedDir.parent_path();
+            if (parent.empty() || parent == checkedDir) {
+                break;
+            }
+            checkedDir = parent;
+        }
+        const auto status = std::filesystem::symlink_status(checkedDir);
+        if (std::filesystem::is_symlink(status)) {
+            logger->error(i18nFormat("general.build_dir_unsafe", dir.string()));
+            exit();
+        }
+        if (!std::filesystem::exists(status)) {
             std::filesystem::create_directories(dir);
             writeFile(dir / BUILD_DIR_MARKER, "clang-mc build directory\n");
             return;
         }
 
-        if (!std::filesystem::is_directory(dir)) {
+        if (!std::filesystem::is_directory(status)) {
             logger->error(i18n("general.failed_init_build"));
             exit();
         }

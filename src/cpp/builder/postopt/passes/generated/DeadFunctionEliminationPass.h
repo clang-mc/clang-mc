@@ -29,6 +29,10 @@ std::string refFromMcPath(const Path &path);
 void collectFunctionMentions(const std::string &body, const HashSet<std::string> &names,
                              HashSet<std::string> &out);
 
+// 统计 body 中出现的、且属于 names 的函数名 token 次数（含省略默认 `minecraft:` 命名空间的引用）。
+void countFunctionMentions(const std::string &body, const HashSet<std::string> &names,
+                           HashMap<std::string, int> &counts);
+
 // 死函数消除（mcfunction 文本层整程序 pass）：跨全部编译单元（以及可选的 dataDir 附加
 // 数据包）做可达性分析，删除不可达的内部 / export 函数。
 // 根 = startFunc ∪ {非内部且非 export 函数 (api/extern)} ∪ dataDir 提及的函数。

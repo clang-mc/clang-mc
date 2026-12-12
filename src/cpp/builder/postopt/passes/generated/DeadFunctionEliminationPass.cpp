@@ -28,8 +28,18 @@ std::string refFromMcPath(const Path &path) {
     return ns + ":" + tail;
 }
 
-// 把 body 中出现的、且属于 names 的函数名 token 收集到 out（去重）。
-void collectFunctionMentions(const std::string &body, const HashSet<std::string> &names, HashSet<std::string> &out) {
+static bool hasDefaultNamespaceCandidate(const HashSet<std::string> &names) {
+    for (const auto &name : names) {
+        if (name.starts_with("minecraft:")) {
+            return true;
+        }
+    }
+    return false;
+}
+
+template <typename Callback>
+static void scanFunctionMentions(const std::string &body, const HashSet<std::string> &names, Callback &&onMatch) {
+    const bool checkDefaultNs = hasDefaultNamespaceCandidate(names);
     const size_t n = body.size();
     size_t i = 0;
     while (i < n) {
@@ -48,11 +58,32 @@ void collectFunctionMentions(const std::string &body, const HashSet<std::string>
         if (hasColon) {
             auto token = body.substr(i, j - i);
             if (names.contains(token)) {
-                out.emplace(std::move(token));
+                onMatch(std::move(token));
+            }
+        } else if (checkDefaultNs) {
+            std::string qualified = "minecraft:";
+            qualified.append(body, i, j - i);
+            if (names.contains(qualified)) {
+                onMatch(std::move(qualified));
             }
         }
         i = j;
     }
+}
+
+// 把 body 中出现的、且属于 names 的函数名 token 收集到 out（去重；含省略默认 minecraft: 命名空间）。
+void collectFunctionMentions(const std::string &body, const HashSet<std::string> &names, HashSet<std::string> &out) {
+    scanFunctionMentions(body, names, [&](std::string &&matched) {
+        out.emplace(std::move(matched));
+    });
+}
+
+// 统计 body 中出现的、且属于 names 的函数名 token 次数（含省略默认 minecraft: 命名空间）。
+void countFunctionMentions(const std::string &body, const HashSet<std::string> &names,
+                           HashMap<std::string, int> &counts) {
+    scanFunctionMentions(body, names, [&](std::string &&matched) {
+        ++counts[std::move(matched)];
+    });
 }
 
 void eliminateDeadFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildContext,

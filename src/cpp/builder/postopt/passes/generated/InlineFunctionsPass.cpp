@@ -23,32 +23,10 @@ static std::string_view trimLine(std::string_view line) {
     return line.substr(start, end - start);
 }
 
-// 统计 body 中属于 names 的函数名 token 出现次数，累加进 counts。
+// 统计 body 中属于 names 的函数名 token 出现次数，累加进 counts（含省略默认 minecraft: 命名空间）。
 static void countMentions(const std::string &body, const HashSet<std::string> &names,
                           HashMap<std::string, int> &counts) {
-    const size_t n = body.size();
-    size_t i = 0;
-    while (i < n) {
-        if (!isMcFunctionNameChar(body[i])) {
-            ++i;
-            continue;
-        }
-        size_t j = i;
-        bool hasColon = false;
-        while (j < n && isMcFunctionNameChar(body[j])) {
-            if (body[j] == ':') {
-                hasColon = true;
-            }
-            ++j;
-        }
-        if (hasColon) {
-            auto token = body.substr(i, j - i);
-            if (names.contains(token)) {
-                ++counts[std::move(token)];
-            }
-        }
-        i = j;
-    }
+    countFunctionMentions(body, names, counts);
 }
 
 // 判断一行是否为 return 命令（含 execute ... run return 这类条件提前返回）。
@@ -207,6 +185,7 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
     }
     const auto &startFunc = buildContext.getStartFunc();
 
+    auto externalDefinitions = HashSet<std::string>();
     auto externalTexts = std::vector<std::string>();
     if (!dataDir.empty() && std::filesystem::exists(dataDir)) {
         for (const auto &entry : std::filesystem::recursive_directory_iterator(dataDir)) {
@@ -215,6 +194,12 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
                 continue;
             }
             const auto ext = path.extension();
+            if (ext == ".mcfunction") {
+                auto name = refFromMcPath(std::filesystem::relative(path, dataDir));
+                if (!name.empty()) {
+                    externalDefinitions.emplace(std::move(name));
+                }
+            }
             if (ext == ".mcfunction" || ext == ".json") {
                 externalTexts.push_back(readFile(path));
             }
@@ -229,7 +214,8 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
         // 全局名字 <-> (mapIdx, Path) 索引
         auto names = HashSet<std::string>();
         auto nameToLoc = HashMap<std::string, FuncLoc>();
-        auto duplicateNames = HashSet<std::string>();
+        // -D definitions override the generated functions during linking.
+        auto duplicateNames = externalDefinitions;
         for (size_t mapIdx = 0; mapIdx < mcFunctions.size(); ++mapIdx) {
             for (const auto &entry : mcFunctions[mapIdx]) {
                 auto name = refFromMcPath(entry.first);
