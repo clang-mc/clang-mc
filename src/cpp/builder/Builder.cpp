@@ -48,22 +48,32 @@ static std::string mergeTickJsonWithSched(const std::string &existing) {
             throw IOException("data/minecraft/tags/function/tick.json: values must be an array");
         }
 
-        auto seen = HashSet<std::string>();
+        auto merged = Json::array();
+        auto scheduled = std::map<std::string, Json>();
         for (const auto &entry : values) {
+            std::string id;
             if (entry.is_string()) {
-                seen.emplace(entry.get<std::string>());
-            } else if (entry.is_object()) {
-                const auto id = entry.find("id");
-                if (id != entry.end() && id->is_string()) {
-                    seen.emplace(id->get<std::string>());
+                id = entry.get<std::string>();
+            } else if (entry.is_object() && entry.contains("id") && entry.at("id").is_string()) {
+                id = entry.at("id").get<std::string>();
+            }
+            bool isSchedulerEntry = false;
+            for (const char *fn : SCHED_TICK_FUNCTIONS) {
+                if (id == fn) {
+                    scheduled.try_emplace(id, entry);
+                    isSchedulerEntry = true;
+                    break;
                 }
+            }
+            if (!isSchedulerEntry) {
+                merged.push_back(entry);
             }
         }
         for (const char *fn : SCHED_TICK_FUNCTIONS) {
-            if (seen.emplace(fn).second) {
-                values.push_back(fn);
-            }
+            const auto it = scheduled.find(fn);
+            merged.push_back(it == scheduled.end() ? Json(fn) : it->second);
         }
+        values = std::move(merged);
         return tick.dump(4);
     } catch (const Json::exception &e) {
         throw IOException(fmt::format("data/minecraft/tags/function/tick.json: {}", e.what()));
@@ -478,6 +488,38 @@ void Builder::link() const {
     for (const auto &file : dataDirFiles) {
         ensureParentDir(file.first);
         writeFile(file.first, file.second);
+    }
+
+    if (!supportsStopwatch) {
+        const auto stdFns = config.getBuildDir() / "data" / "std" / "function";
+        for (const auto &entry : std::filesystem::recursive_directory_iterator(config.getBuildDir())) {
+            if (!entry.is_regular_file() || entry.path().extension() != ".mcfunction") {
+                continue;
+            }
+            const auto body = readFile(entry.path());
+            if (body.find("stopwatch ") == std::string::npos &&
+                body.find("std:time/") == std::string::npos && body.find("std:sched/") == std::string::npos) {
+                continue;
+            }
+            for (auto cmd : string::split(body, '\n')) {
+                if (!cmd.empty() && cmd.back() == '\r') {
+                    cmd.remove_suffix(1);
+                }
+                while (cmd.starts_with("execute ") || cmd.starts_with("return run ")) {
+                    const auto pos = cmd.find(" run ");
+                    if (pos == std::string_view::npos) break;
+                    cmd.remove_prefix(pos + 5);
+                }
+                if (cmd.starts_with("stopwatch ") ||
+                    (cmd == "function std:time/init" && !exists(stdFns / "time/init.mcfunction")) ||
+                    (cmd == "function std:sched/init" && !exists(stdFns / "sched/init.mcfunction")) ||
+                    (cmd == "function std:sched/start" && !exists(stdFns / "sched/start.mcfunction")) ||
+                    (cmd == "function std:sched/stop" && !exists(stdFns / "sched/stop.mcfunction"))) {
+                    throw ParseException(fmt::format("{}: {} requires --mc-version 1.21.11 or newer",
+                                                     entry.path().generic_string(), cmd));
+                }
+            }
+        }
     }
 
     // 仅当目标版本支持 `/stopwatch` 且程序使用了 <time.h> 时，在 onLoad 中排程 std:time/init。

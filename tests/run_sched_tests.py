@@ -58,16 +58,32 @@ def test_time_init_packaged_and_scheduled_only_when_used_and_supported() -> None
     )
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
-        # 1.21.4: must NOT package std:time/init or schedule it on load
-        proc, _, z1214 = _compile(temp, "time_1214", time_mcasm, ["--mc-version", "1.21.4", "-O1"])
-        assert proc.returncode == 0, f"time_1214 failed:\n{proc.stdout}\n{proc.stderr}"
-        files_1214 = _zip_files(z1214)
-        assert "data/std/function/time/init.mcfunction" not in files_1214
-        load_json = json.loads(files_1214["data/minecraft/tags/function/load.json"])
-        on_load_ref = load_json["values"][0]
-        ns, fn = on_load_ref.split(":", 1)
-        on_load_body = files_1214[f"data/{ns}/function/{fn}.mcfunction"]
-        assert "std:time/init" not in on_load_body
+        # 1.21.4: must reject stopwatch / std:time/init across all optimization levels
+        for opt in ("-O0", "-O1", "-O2"):
+            proc, _, _ = _compile(temp, "time_1214_" + opt, time_mcasm, ["--mc-version", "1.21.4", opt])
+            assert proc.returncode != 0, f"unsupported stopwatch accepted at {opt}"
+            assert "--mc-version 1.21.11" in proc.stdout + proc.stderr
+
+        # Default target (1.21.4) must also reject unimplemented std:sched/start calls,
+        # while still permitting a user-provided -D override.
+        sched_start_mcasm = "api repro:main:\n    inline function std:sched/start\n    ret\n"
+        for opt in ("-O0", "-O2"):
+            proc, _, _ = _compile(temp, "sched_start_default_" + opt, sched_start_mcasm, [opt])
+            assert proc.returncode != 0, f"unsupported std:sched/start accepted at {opt}"
+            assert "--mc-version 1.21.11" in proc.stdout + proc.stderr
+
+        custom_sched_dir = temp / "custom_sched"
+        custom_start = custom_sched_dir / "data" / "std" / "function" / "sched" / "start.mcfunction"
+        custom_start.parent.mkdir(parents=True, exist_ok=True)
+        custom_start.write_text("say custom_sched_start\n", encoding="utf-8")
+        proc, _, z_custom = _compile(
+            temp,
+            "sched_start_custom_1214",
+            sched_start_mcasm,
+            ["--mc-version", "1.21.4", "-O2", "-D", str(custom_sched_dir)],
+        )
+        assert proc.returncode == 0, f"custom -D std:sched/start rejected on 1.21.4:\n{proc.stdout}\n{proc.stderr}"
+        assert "say custom_sched_start" in _zip_files(z_custom)["data/std/function/sched/start.mcfunction"]
 
         # 1.21.11 and 26.3 (-O0 and -O2): MUST package std:time/init and schedule it on load, without tick.json
         for ver in ("1.21.11", "26.3"):
@@ -134,15 +150,13 @@ def test_sched_tick_json_preserves_replace_and_object_entries() -> None:
         tick_merge = json.loads(files_merge["data/minecraft/tags/function/tick.json"])
         assert tick_merge.get("replace") is True, f"lost replace flag: {tick_merge}"
         vals = tick_merge["values"]
-        assert vals[0] == {"id": "extra:optional", "required": False}, f"corrupted object entry: {vals}"
-        assert vals[1] == {"id": "std:sched/slot_0", "required": False}, f"corrupted sched object entry: {vals}"
-        assert vals[2] == "extra:always", f"lost string entry: {vals}"
-        assert "id" not in vals and "required" not in vals, f"leaked object keys into values: {vals}"
-        # std:sched/slot_0 must not be duplicated
-        slot0_entries = [v for v in vals if v == "std:sched/slot_0" or (isinstance(v, dict) and v.get("id") == "std:sched/slot_0")]
-        assert len(slot0_entries) == 1, f"duplicated std:sched/slot_0: {vals}"
-        for expected in ("std:sched/tick_begin", *[f"std:sched/slot_{i}" for i in range(1, 8)]):
-            assert expected in vals, f"missing {expected} in {vals}"
+        assert vals == [
+            {"id": "extra:optional", "required": False},
+            "extra:always",
+            "std:sched/tick_begin",
+            {"id": "std:sched/slot_0", "required": False},
+            *[f"std:sched/slot_{i}" for i in range(1, 8)],
+        ], f"incorrect scheduler order or altered tag entries: {vals}"
 
         # 3) Malformed (empty) existing tick.json fails build cleanly
         bad_dir = temp / "bad_data"
