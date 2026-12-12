@@ -5,6 +5,7 @@
 #include "Builder.h"
 #include "extern/ResourceManager.h"
 #include "PostOptimizer.h"
+#include "builder/postopt/parser/ResourceReferences.h"
 #include "builder/postopt/passes/generated/DeadFunctionEliminationPass.h"
 #include "ir/IR.h"
 #include "i18n/I18n.h"
@@ -177,6 +178,13 @@ static std::string buildPackMcmeta(const McVersion &ver) {
         packFormat);
 }
 
+// 链接期读入的单个 stdlib 函数（已做行级优化，尚未写盘）。
+struct StdlibFn {
+    Path target;          // 目标写盘路径（config.getBuildDir() / 相对路径）
+    std::string mcName;   // mc 名（ns:path），用于整程序可达性
+    std::string content;  // 行级优化后的函数体
+};
+
 // data/<ns>/<registry>/<path>.json -> "<ns>:<path>" (skip tags/ and non-json).
 static std::string resourceIdFromRawPath(const Path &rel) {
     const auto generic = rel.generic_string();
@@ -208,21 +216,9 @@ static std::string resourceIdFromRawPath(const Path &rel) {
     return std::string(view.substr(nsStart, nsEnd - nsStart)) + ":" + std::string(view.substr(pathStart, pathLen));
 }
 
-// 链接期读入的单个 stdlib 函数（已做行级优化，尚未写盘）。
-struct StdlibFn {
-    Path target;          // 目标写盘路径（config.getBuildDir() / 相对路径）
-    std::string mcName;   // mc 名（ns:path），用于整程序可达性
-    std::string content;  // 行级优化后的函数体
-};
-
-struct StdlibRaw {
-    Path target;
-    std::string resourceId;  // e.g. "std:input/forward" or "std:input_text"; empty if always kept
-    std::string content;
-};
-
 void Builder::link() const {
-    writeFileIfNotExist(config.getBuildDir() / "pack.mcmeta", buildPackMcmeta(config.getMcVersion()));
+    const auto &mcVersion = config.getMcVersion();
+    writeFileIfNotExist(config.getBuildDir() / "pack.mcmeta", buildPackMcmeta(mcVersion));
 
     // 整程序死函数消除（stdlib 剪枝）：仅 optLevel>=1 启用；-O0 保持全量链接（历史行为）。
     // 该 pass 运行在“链接期、全部函数已汇集”的位置：Builder::build() 已把用户产物、
@@ -238,6 +234,7 @@ void Builder::link() const {
     static constexpr OverlaySpec STDLIB_OVERLAYS[] = {
         {{1, 21, 5}, "mc_1_21_5"},
         {{1, 21, 6}, "mc_1_21_6"},
+        {{1, 21, 11}, "mc_1_21_11"},
         {{26, 2, 0}, "mc_26_2"},
         {{26, 3, 0}, "mc_26_3"},
     };
@@ -245,7 +242,7 @@ void Builder::link() const {
     std::vector<Path> stdlibRoots = {STDLIB_PATH};
     const Path overlaysRoot = ASSETS_PATH / "stdlib_overlays";
     for (const auto &spec : STDLIB_OVERLAYS) {
-        if (config.getMcVersion() >= spec.minVersion) {
+        if (mcVersion >= spec.minVersion) {
             const Path overlayDir = overlaysRoot / spec.dirName;
             if (exists(overlayDir) && is_directory(overlayDir)) {
                 stdlibRoots.push_back(overlayDir);
@@ -266,7 +263,7 @@ void Builder::link() const {
     }
 
     auto stdlibFns = std::vector<StdlibFn>();
-    auto stdlibRaw = std::vector<StdlibRaw>();
+    auto stdlibRaw = std::vector<std::pair<Path, std::string>>();
     for (auto &[key, entry] : mergedStdlib) {
         const auto &rel = entry.first;
         auto target = config.getBuildDir() / rel;
@@ -281,9 +278,11 @@ void Builder::link() const {
             }
             stdlibFns.push_back({std::move(target), postopt::refFromMcPath(rel), std::move(content)});
         } else {
-            stdlibRaw.push_back({std::move(target), resourceIdFromRawPath(rel), std::move(content)});
+            stdlibRaw.emplace_back(rel, std::move(content));
         }
     }
+
+    auto rawReachable = HashSet<std::string>();
 
     // ---- 2) 读取 dataDir（用户附加数据包），缓存函数体作为根；稍后统一写盘 ----
     auto dataDirFiles = std::vector<std::pair<Path, std::string>>();  // (target, content)
@@ -335,8 +334,8 @@ void Builder::link() const {
             }
         }
         for (const auto &file : dataDirFiles) {
-            if (file.first.extension() == ".mcfunction") {
-                seed(file.second);
+            if (file.first.extension() == ".mcfunction" || file.first.extension() == ".json") {
+                seed(postopt::resourceReferenceText(file.first, file.second));
             }
         }
 
@@ -354,11 +353,11 @@ void Builder::link() const {
         // 收集被保留函数对非 .mcfunction 资源（predicate/dialog 等）的引用。
         auto rawNames = HashSet<std::string>();
         for (const auto &raw : stdlibRaw) {
-            if (!raw.resourceId.empty()) {
-                rawNames.emplace(raw.resourceId);
+            auto id = resourceIdFromRawPath(raw.first);
+            if (!id.empty()) {
+                rawNames.emplace(std::move(id));
             }
         }
-        auto rawReachable = HashSet<std::string>();
         if (!rawNames.empty()) {
             for (const auto &entry : std::filesystem::recursive_directory_iterator(config.getBuildDir())) {
                 const Path &path = entry.path();
@@ -368,7 +367,8 @@ void Builder::link() const {
             }
             for (const auto &file : dataDirFiles) {
                 if (file.first.extension() == ".mcfunction" || file.first.extension() == ".json") {
-                    postopt::collectFunctionMentions(file.second, rawNames, rawReachable);
+                    postopt::collectFunctionMentions(postopt::resourceReferenceText(file.first, file.second),
+                                                      rawNames, rawReachable);
                 }
             }
             for (const auto &fn : stdlibFns) {
@@ -386,23 +386,24 @@ void Builder::link() const {
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
-        for (const auto &raw : stdlibRaw) {
-            if (!raw.resourceId.empty() && !rawReachable.contains(raw.resourceId)) {
-                continue;
-            }
-            ensureParentDir(raw.target);
-            writeFileIfNotExist(raw.target, raw.content);
-        }
     } else {
-        // -O0（或无候选）：按目标版本全量链接适用的 stdlib 资源。
+        // -O0（或无候选）：全量链接 stdlib。
         for (const auto &fn : stdlibFns) {
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
-        for (const auto &raw : stdlibRaw) {
-            ensureParentDir(raw.target);
-            writeFileIfNotExist(raw.target, raw.content);
+    }
+
+    for (const auto &[rel, content] : stdlibRaw) {
+        if (wholeProgramDce && !stdlibFns.empty()) {
+            const auto id = resourceIdFromRawPath(rel);
+            if (!id.empty() && !rawReachable.contains(id)) {
+                continue;
+            }
         }
+        const auto target = config.getBuildDir() / rel;
+        ensureParentDir(target);
+        writeFileIfNotExist(target, content);
     }
 
     // 写入 dataDir 文件（根，恒保留）。

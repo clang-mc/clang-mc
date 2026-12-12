@@ -87,10 +87,13 @@ TEST_CASE("PreProcessor addPredefine activates ifdef branches") {
 TEST_CASE("parseMcVersion and ArgParser --mc-version validate target versions") {
     REQUIRE(parseMcVersion("1.21.4").has_value());
     CHECK(*parseMcVersion("1.21.4") == McVersion{1, 21, 4});
+    REQUIRE(parseMcVersion("1.21.11").has_value());
+    CHECK(*parseMcVersion("1.21.11") == McVersion{1, 21, 11});
     REQUIRE(parseMcVersion("26.3").has_value());
     CHECK(*parseMcVersion("26.3") == McVersion{26, 3, 0});
     CHECK(*parseMcVersion("1.21.4") < *parseMcVersion("1.21.5"));
-    CHECK(*parseMcVersion("1.21.6") < *parseMcVersion("26.2"));
+    CHECK(*parseMcVersion("1.21.6") < *parseMcVersion("1.21.11"));
+    CHECK(*parseMcVersion("1.21.11") < *parseMcVersion("26.2"));
     CHECK(*parseMcVersion("26.2") < *parseMcVersion("26.3"));
     CHECK_FALSE(parseMcVersion("").has_value());
     CHECK_FALSE(parseMcVersion("1.20.6").has_value());

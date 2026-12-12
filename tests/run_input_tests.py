@@ -88,10 +88,25 @@ def test_version_overlays_and_snbt_safety() -> None:
                 if ver == "1.21.4":
                     assert "std:_internal/input_json_try_decode" in extract_fn, f"1.21.4 missing JSON decode hook ({tag})"
                     assert has_json_helpers, f"1.21.4 missing input_json_* helpers ({tag})"
+                    if opt == "-O0":
+                        render = files["data/std/function/_internal/input_keyboard_render.mcfunction"]
+                        preview = next(line for line in render.splitlines() if "input.chars[]" in line)
+                        assert '"interpret":true' not in preview and '"separator":""' in preview
                     # 1.21.4 SNBT rejects \t, \n, \r escapes inside double-quoted strings
                     for bad_esc in ('"\\t"', '"\\n"', '"\\r"'):
                         assert bad_esc not in char_at, f"1.21.4 char_at has invalid SNBT escape {bad_esc}"
                         assert bad_esc not in esc_loop, f"1.21.4 esc_loop has invalid SNBT escape {bad_esc}"
+                    decode = files["data/std/function/_internal/input_json_str_u.mcfunction"]
+                    escapes = files["data/std/function/_internal/input_json_str_esc.mcfunction"]
+                    for code in range(32, 127):
+                        encoded = json.dumps(json.dumps(chr(code))[1:-1])
+                        for key in (f"{code:04x}", f"{code:04X}"):
+                            row = next(line for line in decode.splitlines() if f'jch:"{key}"' in line)
+                            assert row.endswith(f"append value {encoded}"), row
+                    for short, code in zip("btnfr", (8, 9, 10, 12, 13)):
+                        marker = chr(0x2400 + code)
+                        assert any(f'jch:"{short}"' in line and line.endswith(f'"{marker}"') for line in escapes.splitlines())
+                        assert any(f'sub:"{marker}"' in line and line.endswith(f"vm_regs {code}") for line in char_at.splitlines())
                     assert "data/std/dialog/input_text.json" not in files
                 else:
                     assert "std:_internal/input_json_try_decode" not in extract_fn, f"{ver} should use native SNBT extract ({tag})"
@@ -135,7 +150,7 @@ def test_data_dir_json_predicate_reachability_o2() -> None:
         pred = data_dir / "data" / "custom" / "predicate" / "test.json"
         pred.parent.mkdir(parents=True, exist_ok=True)
         pred.write_text(
-            json.dumps({"condition": "minecraft:reference", "name": "std:input/forward"}),
+            json.dumps({"condition": "minecraft:reference", "name": "std:input/forward"}).replace("/", r"\/"),
             encoding="utf-8",
         )
         for ver in ("1.21.4", "26.2", "26.3"):

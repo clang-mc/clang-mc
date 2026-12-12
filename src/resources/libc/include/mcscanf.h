@@ -354,7 +354,10 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
         return -1;
     }
     dst[0] = '\0';
-    _mc_scanf_ensure_init();
+    /* The caller may have filled input.text before the first scanf. */
+    if (mode.kind != SCANF_MODE_BUFFER) {
+        _mc_scanf_ensure_init();
+    }
 
     switch (mode.kind) {
     case SCANF_MODE_BUFFER:
@@ -581,9 +584,12 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
     va_list args;
     int assigned = 0;
 
+#ifndef __MCASM__
+    /* The VM may place the first static string at heap offset zero. */
     if (str == NULL || fmt == NULL) {
         return EOF;
     }
+#endif
     va_copy(args, ap);
 
     while (*p != '\0') {
@@ -687,7 +693,7 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
                     va_end(args);
                     return assigned;
                 }
-                if (out != NULL) {
+                if (!suppress) {
                     out[i] = *s;
                 }
                 s++;
@@ -731,7 +737,7 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
             out = suppress ? NULL : va_arg(args, char *);
             while (count < limit && *s != '\0' &&
                    _mc_scanf_in_scanset((unsigned char)*s, set_start, set_end, negate)) {
-                if (out != NULL) {
+                if (!suppress) {
                     out[count] = *s;
                 }
                 s++;
@@ -741,7 +747,7 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
                 va_end(args);
                 return assigned;
             }
-            if (out != NULL) {
+            if (!suppress) {
                 out[count] = '\0';
                 assigned++;
             }
@@ -763,7 +769,7 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
             char *out = suppress ? NULL : va_arg(args, char *);
 
             while (count < limit && *s != '\0' && !_mc_scanf_isspace((unsigned char)*s)) {
-                if (out != NULL) {
+                if (!suppress) {
                     out[count] = *s;
                 }
                 s++;
@@ -773,7 +779,7 @@ __mc_vsscanf(const char *str, const char *fmt, va_list ap)
                 va_end(args);
                 return assigned;
             }
-            if (out != NULL) {
+            if (!suppress) {
                 out[count] = '\0';
                 assigned++;
             }
@@ -871,9 +877,12 @@ __mc_vscanf(ScanfMode mode, const char *fmt, va_list ap)
     char buf[_MC_SCANF_BUF_CAP];
     int n;
 
+#ifndef __MCASM__
+    /* The VM may place the first static string at heap offset zero. */
     if (fmt == NULL) {
         return EOF;
     }
+#endif
     n = _mc_scanf_fetch(mode, buf, sizeof(buf));
     if (n < 0) {
         return EOF;
