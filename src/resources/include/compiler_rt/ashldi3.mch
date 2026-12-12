@@ -1,3 +1,4 @@
+cabi 2
 #include "_ll_std"
 
 // -- Begin function __ashldi3

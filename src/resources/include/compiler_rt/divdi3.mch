@@ -1,9 +1,10 @@
+cabi 2
 #include "_ll_std"
 
 // -- Begin function __divdi3
 __divdi3:                               // @__divdi3
 // %bb.0:
-sub	rsp, 4
+sub	rsp, 1
 	mov	[rsp], x0
 	mov	r4, r1
 	div	r4, 1073741824
@@ -67,6 +68,6 @@ add	x0, -2147483648
 	sub	t0, r0
 	add	rax, r1
 	mov	x0, [rsp]
-add	rsp, 4
+add	rsp, 1
 	ret
 // -- End function

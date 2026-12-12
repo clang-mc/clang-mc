@@ -1,12 +1,13 @@
+cabi 2
 #include "_ll_std"
 
 // -- Begin function __udivmoddi4
 __udivmoddi4:                           // @__udivmoddi4
 // %bb.0:
-sub	rsp, 16
-	mov	[rsp+12], x0
-	mov	[rsp+8], x1
-	mov	[rsp+4], x2
+sub	rsp, 4
+	mov	[rsp+3], x0
+	mov	[rsp+2], x1
+	mov	[rsp+1], x2
 	mov	[rsp], x3
 	jnz	r1, .LBB0_7
 	jmp	.LBB0_1
@@ -41,8 +42,11 @@ add	r1, -2147483648
 .LBB0_3:
 	mul	r2, r5
 	sub	r0, r2
-	mov	[r4], r0
+	mov	r1, r4
+	div	r1, 4
+	mov	[r1], r0
 add	r4, 4
+	div	r4, 4
 	mov	[r4], 0
 .LBB0_4:
 	mov	t0, 0
@@ -53,8 +57,11 @@ add	r4, 4
 	jz	r4, .LBB0_43
 	jmp	.LBB0_6
 .LBB0_6:
-	mov	[r4], r0
+	mov	r2, r4
+	div	r2, 4
+	mov	[r2], r0
 add	r4, 4
+	div	r4, 4
 	mov	[r4], r1
 	jmp	.LBB0_43
 .LBB0_7:
@@ -98,7 +105,9 @@ add	r0, -2147483648
 	sub	r1, r3
 	mov	r0, r4
 add	r0, 4
+	div	r0, 4
 	mov	[r0], r1
+	div	r4, 4
 	mov	[r4], 0
 .LBB0_12:
 	mov	t0, 0
@@ -120,8 +129,11 @@ add	r5, -1
 	mov	t5, r1
 	call	__mcasm_and_255
 	mov	r2, rax
-	mov	[r4], r0
+	mov	r5, r4
+	div	r5, 4
+	mov	[r5], r0
 add	r4, 4
+	div	r4, 4
 	mov	[r4], r2
 .LBB0_16:
 	mov	r0, r3
@@ -232,48 +244,48 @@ add	t2, 1
 	add	r5, r6
 	add	r5, t0
 	add	r5, t1
-	inline execute store success score t0 vm_regs if score r1 vm_regs matches 65536..
+	inline execute store success score r6 vm_regs if score r1 vm_regs matches 65536..
 	add	r5, r7
-	mov	r6, t0
-	mul	r6, 65535
-add	r6, 1
-	mov	r7, r1
-	div	r7, r6
-	inline execute store success score r6 vm_regs if score r7 vm_regs matches 256..
+	mov	r7, r6
+	mul	r7, 65535
+add	r7, 1
+	mov	t0, r1
+	div	t0, r7
+	inline execute store success score r7 vm_regs if score t0 vm_regs matches 256..
 	inline execute store success score t1 vm_regs unless score r3 vm_regs matches 0..
-	mov	t2, r6
+	mov	t2, r7
 	mul	t2, 255
 add	t2, 1
-	div	r7, t2
-	inline execute store success score t2 vm_regs if score r7 vm_regs matches 16..
+	div	t0, t2
+	inline execute store success score t2 vm_regs if score t0 vm_regs matches 16..
 	mul	t1, 31
 	mov	t3, t2
 	mul	t3, 15
 add	t3, 1
-	div	r7, t3
-	inline execute store success score t3 vm_regs if score r7 vm_regs matches 4..
+	div	t0, t3
+	inline execute store success score t3 vm_regs if score t0 vm_regs matches 4..
 	add	t1, r5
 	mov	r5, t3
 	mul	r5, 3
 add	r5, 1
-	div	r7, r5
-	inline execute store success score r5 vm_regs if score r7 vm_regs matches 2..
+	div	t0, r5
+	inline execute store success score r5 vm_regs if score t0 vm_regs matches 2..
 	mul	t3, 2
 	mul	t2, 4
-	mul	r6, 8
-	mul	t0, 16
-	add	t0, r6
-	add	t0, t2
-	add	t0, t3
-	add	t0, r5
-	inline execute store success score r6 vm_regs unless score r1 vm_regs matches 0..
-	mul	r6, 31
-	add	r6, t0
-	sub	r6, t1
-	mov	r5, r6
+	mul	r7, 8
+	mul	r6, 16
+	add	r6, r7
+	add	r6, t2
+	add	r6, t3
+	add	r6, r5
+	inline execute store success score r7 vm_regs unless score r1 vm_regs matches 0..
+	mul	r7, 31
+	add	r7, r6
+	sub	r7, t1
+	mov	r5, r7
 add	r5, -2147483648
-	mov	r7, -2147483617
-	jl	r5, r7, .LBB0_20
+	mov	r6, -2147483617
+	jl	r5, r6, .LBB0_20
 	jmp	.LBB0_18
 .LBB0_18:
 	mov	r5, 0
@@ -281,82 +293,85 @@ add	r5, -2147483648
 	jz	r4, .LBB0_43
 	jmp	.LBB0_19
 .LBB0_19:
-	mov	[r4], r0
+	mov	r2, r4
+	div	r2, 4
+	mov	[r2], r0
 add	r4, 4
+	div	r4, 4
 	mov	[r4], r1
 	jmp	.LBB0_43
 .LBB0_20:
 	mov	t0, 31
-	sub	t0, r6
-add	r6, 1
+	sub	t0, r7
+add	r7, 1
 	mov	r5, t0
 	div	r5, 4
 	rem	r5, 2
 	mul	r5, 15
 add	r5, 1
-	mov	r7, t0
-	div	r7, 2
-	rem	r7, 2
-	mul	r7, 3
-add	r7, 1
-	mul	r7, r5
+	mov	r6, t0
+	div	r6, 2
+	rem	r6, 2
+	mul	r6, 3
+add	r6, 1
+	mul	r6, r5
 	mov	r5, t0
 	div	r5, 8
 	rem	r5, 2
 	mul	r5, 255
 add	r5, 1
-	mul	r5, r7
-	mov	r7, t0
-	div	r7, 16
-	rem	r7, 2
-	mul	r7, 65535
-add	r7, 1
-	mul	r7, r5
+	mul	r5, r6
+	mov	r6, t0
+	div	r6, 16
+	rem	r6, 2
+	mul	r6, 65535
+add	r6, 1
+	mul	r6, r5
 	rem	t0, 2
 add	t0, 1
-	mul	t0, r7
+	mul	t0, r6
 	mul	t0, r0
-	mov	r7, r1
-	div	r7, 1073741824
-	div	r7, 2
+	mov	r6, r1
+	div	r6, 1073741824
+	div	r6, 2
 	mov	r5, 0
 	mov	t1, 0
-	sub	t1, r7
-	mov	r7, r6
-	div	r7, 4
-	rem	r7, 2
-	mul	r7, 15
-add	r7, 1
-	mov	t2, r6
+	sub	t1, r6
+	mov	r6, r7
+	div	r6, 4
+	rem	r6, 2
+	mul	r6, 15
+add	r6, 1
+	mov	t2, r7
 	div	t2, 2
 	rem	t2, 2
 	mul	t2, 3
 add	t2, 1
-	mul	t2, r7
-	mov	r7, r6
-	div	r7, 8
-	rem	r7, 2
-	mul	r7, 255
-add	r7, 1
-	mul	r7, t2
-	mov	t2, r6
+	mul	t2, r6
+	mov	r6, r7
+	div	r6, 8
+	rem	r6, 2
+	mul	r6, 255
+add	r6, 1
+	mul	r6, t2
+	mov	t2, r7
 	div	t2, 16
 	rem	t2, 2
 	mul	t2, 65535
 add	t2, 1
-	mul	t2, r7
+	mul	t2, r6
 	mov	t3, -2147483648
 	div	t3, t2
-	mov	t4, r6
+	mov	t4, r7
 	rem	t4, 2
 add	t4, 1
 	div	t3, t4
 	mul	t3, -2
 	mul	t1, t3
-	mov	r7, r1
-	div	r7, t2
-	div	r7, t4
-	add	r7, t1
+	mov	r6, r1
+	div	r6, t2
+	div	r6, t4
+	add	r6, t1
 	mov	t1, r0
 	div	t1, 1073741824
 	div	t1, 2
@@ -387,8 +402,11 @@ add	r5, -1
 	mov	t5, r0
 	call	__mcasm_and_255
 	mov	r3, rax
-	mov	[r4], r3
+	mov	r5, r4
+	div	r5, 4
+	mov	[r5], r3
 add	r4, 4
+	div	r4, 4
 	mov	[r4], 0
 .LBB0_25:
 	mov	r3, 1
@@ -553,10 +571,10 @@ add	r5, 1
 	add	t0, r6
 	sub	t0, t1
 add	t0, 33
-	mov	r7, 0
-	mov	r6, 32
+	mov	r6, 0
+	mov	r7, 32
 	mov	r5, 0
-	je	t0, r6, .LBB0_36
+	je	t0, r7, .LBB0_36
 	jmp	.LBB0_28
 .LBB0_28:
 	mov	r5, 31
@@ -596,52 +614,52 @@ add	t1, 1
 	div	r6, 1073741824
 	div	r6, 2
 	mov	r5, 0
-	mov	t2, 0
-	sub	t2, r6
+	mov	r7, 0
+	sub	r7, r6
 	mov	r6, t0
 	div	r6, 4
 	rem	r6, 2
 	mul	r6, 15
 add	r6, 1
-	mov	r7, t0
-	div	r7, 2
-	rem	r7, 2
-	mul	r7, 3
-add	r7, 1
-	mul	r7, r6
+	mov	t2, t0
+	div	t2, 2
+	rem	t2, 2
+	mul	t2, 3
+add	t2, 1
+	mul	t2, r6
 	mov	r6, t0
 	div	r6, 8
 	rem	r6, 2
 	mul	r6, 255
 add	r6, 1
-	mul	r6, r7
-	mov	t3, t0
-	div	t3, 16
-	rem	t3, 2
-	mul	t3, 65535
-add	t3, 1
-	mul	t3, r6
-	mov	r6, -2147483648
-	div	r6, t3
+	mul	r6, t2
+	mov	t2, t0
+	div	t2, 16
+	rem	t2, 2
+	mul	t2, 65535
+add	t2, 1
+	mul	t2, r6
+	mov	t3, -2147483648
+	div	t3, t2
 	mov	t4, t0
 	rem	t4, 2
 add	t4, 1
+	div	t3, t4
+	mul	t3, -2
+	mul	r7, t3
+	mov	r6, r1
+	div	r6, t2
 	div	r6, t4
-	mul	r6, -2
-	mul	t2, r6
-	mov	r7, r1
-	div	r7, t3
-	div	r7, t4
-	add	r7, t2
-	mov	t2, r0
-	div	t2, 1073741824
-	div	t2, 2
-	sub	r1, t2
-	mul	r1, r6
-	div	r0, t3
+	add	r6, r7
+	mov	r7, r0
+	div	r7, 1073741824
+	div	r7, 2
+	sub	r1, r7
+	mul	r1, t3
+	div	r0, t2
 	div	r0, t4
 	add	r1, r0
-	mov	r6, t0
+	mov	r7, t0
 	mov	r0, t1
 	jmp	.LBB0_36
 .LBB0_30:
@@ -674,57 +692,57 @@ add	r7, 1
 add	r5, 1
 	mul	r5, r7
 	mul	r5, r0
-	mov	r6, t0
-add	r6, -32
-	mov	r7, r0
-	div	r7, 1073741824
-	div	r7, 2
+	mov	r7, t0
+add	r7, -32
+	mov	r6, r0
+	div	r6, 1073741824
+	div	r6, 2
 	mov	t1, r1
-	sub	t1, r7
-	mov	r7, r6
-	div	r7, 4
-	rem	r7, 2
-	mul	r7, 15
-add	r7, 1
-	mov	t2, r6
+	sub	t1, r6
+	mov	r6, r7
+	div	r6, 4
+	rem	r6, 2
+	mul	r6, 15
+add	r6, 1
+	mov	t2, r7
 	div	t2, 2
 	rem	t2, 2
 	mul	t2, 3
 add	t2, 1
-	mul	t2, r7
-	mov	r7, r6
-	div	r7, 8
-	rem	r7, 2
-	mul	r7, 255
-add	r7, 1
-	mul	r7, t2
-	mov	t2, r6
+	mul	t2, r6
+	mov	r6, r7
+	div	r6, 8
+	rem	r6, 2
+	mul	r6, 255
+add	r6, 1
+	mul	r6, t2
+	mov	t2, r7
 	div	t2, 16
 	rem	t2, 2
 	mul	t2, 65535
 add	t2, 1
-	mul	t2, r7
+	mul	t2, r6
 	mov	t3, -2147483648
 	div	t3, t2
-	rem	r6, 2
-add	r6, 1
-	div	t3, r6
+	rem	r7, 2
+add	r7, 1
+	div	t3, r7
 	mul	t3, -2
 	mul	t1, t3
 	div	r0, t2
-	div	r0, r6
+	div	r0, r7
 	add	r0, t1
 	mov	t1, r1
 	div	t1, 1073741824
 	div	t1, 2
-	mov	r7, 0
+	mov	r6, 0
 	mov	t4, 0
 	sub	t4, t1
 	mul	t4, t3
 	div	r1, t2
-	div	r1, r6
+	div	r1, r7
 	add	r1, t4
-	mov	r6, t0
+	mov	r7, t0
 	jmp	.LBB0_36
 .LBB0_31:
 	inline execute store success score r5 vm_regs if score r3 vm_regs matches 65536..
@@ -805,51 +823,54 @@ add	r5, -2147483648
 	jz	r4, .LBB0_43
 	jmp	.LBB0_33
 .LBB0_33:
-	mov	[r4], r0
+	mov	r2, r4
+	div	r2, 4
+	mov	[r2], r0
 add	r4, 4
+	div	r4, 4
 	mov	[r4], r1
 	jmp	.LBB0_43
 .LBB0_34:
 	mov	t0, t1
 add	t0, 1
-	mov	r7, 0
-	mov	r6, 32
+	mov	r6, 0
+	mov	r7, 32
 	mov	r5, 0
-	je	t0, r6, .LBB0_36
+	je	t0, r7, .LBB0_36
 	jmp	.LBB0_35
 .LBB0_35:
-	mov	r6, 31
-	sub	r6, t1
-	mov	r5, r6
+	mov	r7, 31
+	sub	r7, t1
+	mov	r5, r7
 	div	r5, 4
 	rem	r5, 2
 	mul	r5, 15
 add	r5, 1
-	mov	r7, r6
-	div	r7, 2
-	rem	r7, 2
-	mul	r7, 3
-add	r7, 1
-	mul	r7, r5
-	mov	r5, r6
+	mov	r6, r7
+	div	r6, 2
+	rem	r6, 2
+	mul	r6, 3
+add	r6, 1
+	mul	r6, r5
+	mov	r5, r7
 	div	r5, 8
 	rem	r5, 2
 	mul	r5, 255
 add	r5, 1
-	mul	r5, r7
-	mov	r7, r6
-	div	r7, 16
-	rem	r7, 2
-	mul	r7, 65535
-add	r7, 1
-	mul	r7, r5
+	mul	r5, r6
+	mov	r6, r7
+	div	r6, 16
 	rem	r6, 2
+	mul	r6, 65535
 add	r6, 1
-	mul	r6, r7
+	mul	r6, r5
+	rem	r7, 2
+add	r7, 1
+	mul	r7, r6
 	mov	t1, r0
-	mul	t1, r6
-	mov	r7, r1
-	mul	r6, r1
+	mul	t1, r7
+	mov	r6, r1
+	mul	r7, r1
 	div	r1, 1073741824
 	div	r1, 2
 	mov	r5, 0
@@ -886,8 +907,8 @@ add	t4, 1
 	div	r1, t4
 	mul	r1, -2
 	mul	t2, r1
-	div	r7, t3
-	div	r7, t4
+	div	r6, t3
+	div	r6, t4
 	mov	t5, r0
 	div	t5, 1073741824
 	div	t5, 2
@@ -897,14 +918,14 @@ add	t4, 1
 	div	r0, t3
 	div	r0, t4
 	add	r0, t6
-	mov	t4, r6
+	mov	t4, r7
 	mov	t5, r0
 	call	__mcasm_and_255
 	mov	r1, rax
-	add	r0, r6
+	add	r0, r7
 	sub	r0, r1
-	add	r7, t2
-	mov	r6, t0
+	add	r6, t2
+	mov	r7, t0
 	mov	r1, r0
 	mov	r0, t1
 .LBB0_36:
@@ -913,18 +934,18 @@ add	t4, 1
 add	t2, -2147483648
 	mov	t0, 0
 .LBB0_37:                               // =>This Inner Loop Header: Depth=1
-	mul	r7, 2
+	mul	r6, 2
 	mov	t3, r1
 	div	t3, 1073741824
 	div	t3, 2
-	sub	r7, t3
+	sub	r6, t3
 	mul	r1, 2
 	mov	t3, r0
 	div	t3, 1073741824
 	div	t3, 2
 	sub	r1, t3
 	mov	t3, r3
-	sub	t3, r7
+	sub	t3, r6
 	mov	t4, t2
 	sub	t4, r1
 add	t4, -1
@@ -960,11 +981,11 @@ add	t3, -2147483648
 	mov	t4, r1
 add	t4, -2147483648
 	inline execute store success score t3 vm_regs if score t4 vm_regs < t3 vm_regs
-	sub	r7, x2
-	sub	r7, t3
-add	r6, -1
+	sub	r6, x2
+	sub	r6, t3
+add	r7, -1
 	sub	r1, x0
-	jnz	r6, .LBB0_37
+	jnz	r7, .LBB0_37
 	jmp	.LBB0_40
 .LBB0_40:
 	mov	r2, r5
@@ -976,9 +997,12 @@ add	r6, -1
 	jz	r4, .LBB0_42
 	jmp	.LBB0_41
 .LBB0_41:
-	mov	[r4], r1
+	mov	r2, r4
+	div	r2, 4
+	mov	[r2], r1
 add	r4, 4
-	mov	[r4], r7
+	div	r4, 4
+	mov	[r4], r6
 .LBB0_42:
 	div	r5, 2
 	mul	r5, 2
@@ -992,10 +1016,10 @@ add	r4, 4
 .LBB0_43:
 	mov	rax, r5
 	mov	x3, [rsp]
-	mov	x2, [rsp+4]
-	mov	x1, [rsp+8]
-	mov	x0, [rsp+12]
-add	rsp, 16
+	mov	x2, [rsp+1]
+	mov	x1, [rsp+2]
+	mov	x0, [rsp+3]
+add	rsp, 4
 	ret
 // -- End function
 

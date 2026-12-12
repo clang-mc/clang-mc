@@ -1,3 +1,4 @@
+cabi 2
 #include "_ll_std"
 
 #define __cmpsf2 __lesf2

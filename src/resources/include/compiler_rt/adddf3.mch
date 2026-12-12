@@ -1,12 +1,13 @@
+cabi 2
 #include "_ll_std"
 
 // -- Begin function __adddf3
 __adddf3:                               // @__adddf3
 // %bb.0:
-sub	rsp, 16
-	mov	[rsp+12], x0
-	mov	[rsp+8], x1
-	mov	[rsp+4], x2
+sub	rsp, 4
+	mov	[rsp+3], x0
+	mov	[rsp+2], x1
+	mov	[rsp+1], x2
 	mov	[rsp], x3
 	mov	r5, r1
 	div	r5, 1073741824
@@ -1056,10 +1057,10 @@ add	x3, -2147483648
 .LBB0_43:
 .LBB0_44:
 	mov	x3, [rsp]
-	mov	x2, [rsp+4]
-	mov	x1, [rsp+8]
-	mov	x0, [rsp+12]
-add	rsp, 16
+	mov	x2, [rsp+1]
+	mov	x1, [rsp+2]
+	mov	x0, [rsp+3]
+add	rsp, 4
 	ret
 // -- End function
 

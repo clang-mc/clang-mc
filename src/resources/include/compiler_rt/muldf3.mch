@@ -1,11 +1,12 @@
+cabi 2
 #include "_ll_std"
 
 // -- Begin function __muldf3
 __muldf3:                               // @__muldf3
 // %bb.0:
-sub	rsp, 12
-	mov	[rsp+8], x0
-	mov	[rsp+4], x1
+sub	rsp, 3
+	mov	[rsp+2], x0
+	mov	[rsp+1], x1
 	mov	[rsp], x2
 	mov	r6, r1
 	div	r6, 1048576
@@ -832,9 +833,9 @@ add	r0, -2147483648
 	mov	rax, r0
 	mov	t0, r1
 	mov	x2, [rsp]
-	mov	x1, [rsp+4]
-	mov	x0, [rsp+8]
-add	rsp, 12
+	mov	x1, [rsp+1]
+	mov	x0, [rsp+2]
+add	rsp, 3
 	ret
 // -- End function
 
