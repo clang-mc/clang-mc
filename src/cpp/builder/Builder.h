@@ -15,6 +15,7 @@ private:
     const Config &config;
     std::vector<McFunctions> mcFunctions;
     BuildContext context;
+    Path onLoadFuncPath;
 public:
     explicit Builder(const Config &config, std::vector<McFunctions> &&mcFunctions, BuildContext context) :
         config(config), mcFunctions(std::move(mcFunctions)), context(context) {

@@ -9,6 +9,7 @@
 #include "builder/postopt/passes/generated/DeadFunctionEliminationPass.h"
 #include "ir/IR.h"
 #include "i18n/I18n.h"
+#include "builder/postopt/parser/ExecuteParser.h"
 
 #include <map>
 #include <stdexcept>
@@ -28,6 +29,182 @@ static inline constexpr auto LOAD_JSON = \
 "        \"%FUNCTION_ON_LOAD%\"\n"
 "    ]\n"
 "}";
+
+static inline constexpr const char *SCHED_TICK_FUNCTIONS[] = {
+    "std:sched/tick_begin",
+    "std:sched/slot_0",
+    "std:sched/slot_1",
+    "std:sched/slot_2",
+    "std:sched/slot_3",
+    "std:sched/slot_4",
+    "std:sched/slot_5",
+    "std:sched/slot_6",
+    "std:sched/slot_7",
+};
+
+// A conservative reference scan is fine for reachability, but only actual calls
+// should install tick handlers or cause a target-version diagnostic.
+struct StopwatchUsage {
+    bool scheduler = false;
+    bool tick = false;
+    bool clock = false;
+};
+
+static StopwatchUsage scanStopwatchUsage(const Config &config,
+                                         const std::vector<std::pair<Path, std::string>> &dataDirFiles) {
+    const bool supported = config.getMcVersion() >= McVersion{1, 21, 11};
+    const auto overlay = ASSETS_PATH / "stdlib_overlays" / "mc_1_21_11";
+    const auto &build = config.getBuildDir();
+    const auto &extra = config.getDataDir();
+    const auto overridden = [&](const Path &rel) {
+        return !extra.empty() && is_regular_file(extra / rel);
+    };
+    StopwatchUsage usage;
+    const auto scan = [&](const Path &path, const std::string &body) {
+        const auto requireVersion = [&](std::string_view what) {
+            throw ParseException(fmt::format("{}: {} requires --mc-version 1.21.11 or newer",
+                                             path.generic_string(), what));
+        };
+        const auto call = [&](std::string_view id, bool required = true) {
+            if (!id.starts_with("std:time/") && !id.starts_with("std:sched/")) {
+                return;
+            }
+            const auto rel = Path("data/std/function") / (std::string(id.substr(4)) + ".mcfunction");
+            if (id.find("..") != std::string_view::npos || !is_regular_file(overlay / rel)) {
+                return;
+            }
+            if (!supported) {
+                if (required && !overridden(rel) && !is_regular_file(build / rel)) {
+                    requireVersion(id);
+                }
+                return;
+            }
+            usage.scheduler |= id.starts_with("std:sched/");
+            usage.tick |= id == "std:sched/start" || id == "std:sched/init";
+            usage.clock |= id == "std:time/init";
+        };
+        if (path.extension() == ".json") {
+            const auto rel = path.lexically_relative(build).generic_string();
+            const bool isTag = rel.find("/tags/function/") != std::string::npos;
+            const bool isAdvancement = rel.find("/advancement/") != std::string::npos;
+            if (!isTag && !isAdvancement) {
+                return;
+            }
+            const auto tag = Json::parse(body, nullptr, false);
+            if (isAdvancement && tag.contains("rewards")) {
+                const auto &rewards = tag.at("rewards");
+                if (rewards.contains("function") && rewards.at("function").is_string()) {
+                    call(rewards.at("function").get_ref<const std::string &>());
+                }
+            }
+            if (isTag && tag.contains("values") && tag.at("values").is_array()) {
+                for (const auto &value : tag.at("values")) {
+                    if (value.is_string()) {
+                        call(value.get_ref<const std::string &>());
+                    } else if (value.contains("id") && value.at("id").is_string()) {
+                        call(value.at("id").get_ref<const std::string &>(), !value.contains("required") || value.at("required") != false);
+                    }
+                }
+            }
+            return;
+        }
+        if (path.extension() != ".mcfunction") {
+            return;
+        }
+        for (auto line : string::split(body, '\n')) {
+            if (line.find("stopwatch") == std::string_view::npos && line.find("std:time/") == std::string_view::npos
+                && line.find("std:sched/") == std::string_view::npos) {
+                continue;
+            }
+            if (line.ends_with('\r')) {
+                line.remove_suffix(1);
+            }
+            const auto words = postopt::tokenizeCommand(line);
+            size_t i = 0;
+            while (i < words.size()) {
+                std::string_view cmd = words[i].text;
+                if (i == 0 && cmd.starts_with('$')) {
+                    cmd.remove_prefix(1);
+                }
+                if (cmd == "execute") {
+                    ++i;
+                    while (i < words.size() && words[i].text != "run") {
+                        if ((words[i].text == "if" || words[i].text == "unless") && i + 2 < words.size()
+                            && words[i + 1].text == "function") {
+                            call(words[i + 2].text);
+                        }
+                        i = postopt::nextExecuteClause(words, i);
+                    }
+                    ++i;
+                } else if (cmd == "return" && i + 1 < words.size() && words[i + 1].text == "run") {
+                    i += 2;
+                } else {
+                    if (cmd == "schedule" && i + 2 < words.size() && words[i + 1].text == "function") {
+                        call(words[i + 2].text);
+                    } else if (cmd == "function" && i + 1 < words.size()) {
+                        call(words[i + 1].text);
+                    } else if (cmd == "stopwatch") {
+                        if (!supported) {
+                            requireVersion(line);
+                        }
+                        usage.clock |= i + 2 < words.size() && words[i + 2].text == "std:mono";
+                    }
+                    break;
+                }
+            }
+        }
+    };
+    for (const auto &entry : std::filesystem::recursive_directory_iterator(build)) {
+        const auto &path = entry.path();
+        if (entry.is_regular_file() && path.extension() == ".mcfunction" && !overridden(path.lexically_relative(build))) {
+            scan(path, readFile(path));
+        }
+    }
+    for (const auto &[path, body] : dataDirFiles) {
+        scan(path, body);
+    }
+    return usage;
+}
+
+static std::string mergeTickJsonWithSched(const std::string &existing) {
+    try {
+        auto tick = Json::parse(existing);
+        auto &values = tick.at("values");
+        if (!values.is_array()) {
+            throw IOException("data/minecraft/tags/function/tick.json: values must be an array");
+        }
+
+        auto merged = Json::array();
+        auto scheduled = std::map<std::string, Json>();
+        for (const auto &entry : values) {
+            std::string id;
+            if (entry.is_string()) {
+                id = entry.get<std::string>();
+            } else if (entry.is_object() && entry.contains("id") && entry.at("id").is_string()) {
+                id = entry.at("id").get<std::string>();
+            }
+            bool isSchedulerEntry = false;
+            for (const char *fn : SCHED_TICK_FUNCTIONS) {
+                if (id == fn) {
+                    scheduled.try_emplace(id, entry);
+                    isSchedulerEntry = true;
+                    break;
+                }
+            }
+            if (!isSchedulerEntry) {
+                merged.push_back(entry);
+            }
+        }
+        for (const char *fn : SCHED_TICK_FUNCTIONS) {
+            const auto it = scheduled.find(fn);
+            merged.push_back(it == scheduled.end() ? Json(fn) : it->second);
+        }
+        values = std::move(merged);
+        return tick.dump(4);
+    } catch (const Json::exception &e) {
+        throw IOException(fmt::format("data/minecraft/tags/function/tick.json: {}", e.what()));
+    }
+}
 
 struct FuncName {
     const std::string nsWithSep;  // namespace with trailing separator (e.g. "test:" or "std:_internal/")
@@ -151,6 +328,7 @@ void Builder::build() {
     auto onLoadPath = onLoadFunc.buildPath(config.getBuildDir());
     ensureParentDir(onLoadPath);
     writeFile(onLoadPath, onLoadFuncContent.toString());
+    onLoadFuncPath = onLoadPath;
 
     auto loadJsonPath = config.getBuildDir() / "data" / "minecraft" / "tags" / "function" / "load.json";
     ensureParentDir(loadJsonPath);
@@ -243,10 +421,8 @@ void Builder::link() const {
     const auto &mcVersion = config.getMcVersion();
     writeFileIfNotExist(config.getBuildDir() / "pack.mcmeta", buildPackMcmeta(mcVersion));
 
-    // 整程序死函数消除（stdlib 剪枝）：仅 optLevel>=1 启用；-O0 保持全量链接（历史行为）。
-    // 该 pass 运行在“链接期、全部函数已汇集”的位置：Builder::build() 已把用户产物、
-    // 生成的 onLoad/dataFunc 及 load.json 写盘，此处即将并入全部 stdlib，故这里能看到
-    // 全程序视图，DCE 得以真正剪掉某具体程序用不到的手写库函数。
+    // 整程序死函数消除（stdlib 剪枝）：仅 optLevel>=1 启用；-O0 保持全量链接（历史行为），
+    // 但依赖 `/stopwatch` 的计时与调度函数仅在目标版本 >= 1.21.11 且程序实际使用时打包。
     const bool wholeProgramDce = config.getOptLevel() >= 1;
 
     // ---- 1) 按目标 Minecraft 版本合并基础 stdlib 与版本覆盖层 ----
@@ -324,6 +500,7 @@ void Builder::link() const {
         }
     }
 
+    const auto usage = scanStopwatchUsage(config, dataDirFiles);
     if (wholeProgramDce && !stdlibFns.empty()) {
         // stdlib 名字集合与索引。
         auto stdlibNames = HashSet<std::string>();
@@ -363,14 +540,38 @@ void Builder::link() const {
         }
 
         // 可达性传播：沿已可达 stdlib 函数体中提及的其它 stdlib 名扩散。
-        while (!worklist.empty()) {
-            const auto current = worklist.back();
-            worklist.pop_back();
-            const auto it = nameToIdx.find(current);
-            if (it == nameToIdx.end()) {
-                continue;
+        const auto drainWorklist = [&]() {
+            while (!worklist.empty()) {
+                const auto current = worklist.back();
+                worklist.pop_back();
+                const auto it = nameToIdx.find(current);
+                if (it == nameToIdx.end()) {
+                    continue;
+                }
+                seed(stdlibFns[it->second].content);
             }
-            seed(stdlibFns[it->second].content);
+        };
+        drainWorklist();
+
+        // 若目标版本支持 `/stopwatch`（>= 1.21.11）且程序使用了 <time.h>（std:time/init 或 std:mono），
+        // 保留 std:time/init 并在 on_load 中排程初始化。
+        if (usage.clock) {
+            if (stdlibNames.contains("std:time/init") && reachable.emplace("std:time/init").second) {
+                worklist.emplace_back("std:time/init");
+                drainWorklist();
+            }
+        }
+
+        // 若目标版本支持 `/stopwatch`（>= 1.21.11）且程序使用了 <mcsched.h>（可达 std:sched/start 或 std:sched/init），
+        // 自动保留多槽 #minecraft:tick 入口并沿其函数体继续传播可达性（如 _adapt / calld）。
+        if (usage.tick) {
+            for (const char *fn : SCHED_TICK_FUNCTIONS) {
+                std::string s(fn);
+                if (stdlibNames.contains(s) && reachable.emplace(s).second) {
+                    worklist.push_back(std::move(s));
+                }
+            }
+            drainWorklist();
         }
 
         // 收集被保留函数对非 .mcfunction 资源（predicate/dialog 等）的引用。
@@ -403,15 +604,23 @@ void Builder::link() const {
 
         // 写盘：仅保留可达 stdlib；不可达者被剪枝。
         for (const auto &fn : stdlibFns) {
-            if (!reachable.contains(fn.mcName)) {
+            if ((!usage.scheduler && fn.mcName.starts_with("std:sched/"))
+                || (!usage.clock && fn.mcName.starts_with("std:time/")) || !reachable.contains(fn.mcName)) {
                 continue;  // 剪掉本程序用不到的手写库函数
             }
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
     } else {
-        // -O0（或无候选）：全量链接 stdlib。
+        // -O0（或无候选）：全量链接基础 stdlib；依赖 `/stopwatch` 的 std:sched/* 与 std:time/*
+        // 仅在目标版本 >= 1.21.11 且用户代码实际引用时打包与挂载。
         for (const auto &fn : stdlibFns) {
+            if (!usage.scheduler && fn.mcName.starts_with("std:sched/")) {
+                continue;
+            }
+            if (!usage.clock && fn.mcName.starts_with("std:time/")) {
+                continue;
+            }
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
@@ -433,6 +642,32 @@ void Builder::link() const {
     for (const auto &file : dataDirFiles) {
         ensureParentDir(file.first);
         writeFile(file.first, file.second);
+    }
+
+    // 仅当目标版本支持 `/stopwatch` 且程序使用了 <time.h> 时，在 onLoad 中排程 std:time/init。
+    if (usage.clock && !onLoadFuncPath.empty() && exists(onLoadFuncPath)) {
+        auto onLoadBody = readFile(onLoadFuncPath);
+        if (onLoadBody.find("std:time/init") == std::string::npos) {
+            const std::string anchor = "schedule function std:init_vm 1t";
+            const auto pos = onLoadBody.find(anchor);
+            if (pos != std::string::npos) {
+                onLoadBody.insert(pos + anchor.size(), "\nschedule function std:time/init 1t");
+            } else {
+                if (!onLoadBody.empty() && onLoadBody.back() != '\n') {
+                    onLoadBody.push_back('\n');
+                }
+                onLoadBody += "schedule function std:time/init 1t";
+            }
+            writeFile(onLoadFuncPath, onLoadBody);
+        }
+    }
+
+    // 仅当目标版本支持 `/stopwatch` 且程序引用了 std:sched/* 时自动写入/合并 #minecraft:tick 多槽标签。
+    if (usage.tick) {
+        auto tickJsonPath = config.getBuildDir() / "data" / "minecraft" / "tags" / "function" / "tick.json";
+        ensureParentDir(tickJsonPath);
+        const auto existing = exists(tickJsonPath) ? readFile(tickJsonPath) : R"({"values":[]})";
+        writeFile(tickJsonPath, mergeTickJsonWithSched(existing));
     }
 
     auto output = config.getOutput();
