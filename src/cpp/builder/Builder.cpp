@@ -40,44 +40,33 @@ static inline constexpr const char *SCHED_TICK_FUNCTIONS[] = {
 };
 
 static std::string mergeTickJsonWithSched(const std::string &existing) {
-    // Preserve any existing user entries inside data/minecraft/tags/function/tick.json
-    // while appending missing std:sched/* multi-slot entries (each gets its own 65,536 ExecutionContext).
-    auto entries = std::vector<std::string>();
-    auto seen = HashSet<std::string>();
-    if (!existing.empty()) {
-        const auto posValues = existing.find("\"values\"");
-        const auto posOpen = (posValues != std::string::npos) ? existing.find('[', posValues) : std::string::npos;
-        const auto posClose = (posOpen != std::string::npos) ? existing.find(']', posOpen) : std::string::npos;
-        if (posOpen != std::string::npos && posClose != std::string::npos) {
-            size_t i = posOpen + 1;
-            while (i < posClose) {
-                const auto q0 = existing.find('"', i);
-                if (q0 == std::string::npos || q0 >= posClose) break;
-                const auto q1 = existing.find('"', q0 + 1);
-                if (q1 == std::string::npos || q1 >= posClose) break;
-                auto val = existing.substr(q0 + 1, q1 - q0 - 1);
-                if (!val.empty() && seen.emplace(val).second) {
-                    entries.push_back(std::move(val));
+    try {
+        auto tick = Json::parse(existing);
+        auto &values = tick.at("values");
+        if (!values.is_array()) {
+            throw IOException("data/minecraft/tags/function/tick.json: values must be an array");
+        }
+
+        auto seen = HashSet<std::string>();
+        for (const auto &entry : values) {
+            if (entry.is_string()) {
+                seen.emplace(entry.get<std::string>());
+            } else if (entry.is_object()) {
+                const auto id = entry.find("id");
+                if (id != entry.end() && id->is_string()) {
+                    seen.emplace(id->get<std::string>());
                 }
-                i = q1 + 1;
             }
         }
-    }
-    for (const char *fn : SCHED_TICK_FUNCTIONS) {
-        std::string s(fn);
-        if (seen.emplace(s).second) {
-            entries.push_back(std::move(s));
+        for (const char *fn : SCHED_TICK_FUNCTIONS) {
+            if (seen.emplace(fn).second) {
+                values.push_back(fn);
+            }
         }
+        return tick.dump(4);
+    } catch (const Json::exception &e) {
+        throw IOException(fmt::format("data/minecraft/tags/function/tick.json: {}", e.what()));
     }
-    StringBuilder out;
-    out.appendLine("{");
-    out.appendLine("    \"values\": [");
-    for (size_t i = 0; i < entries.size(); ++i) {
-        out.appendLine(fmt::format("        \"{}\"{}", entries[i], (i + 1 < entries.size()) ? "," : ""));
-    }
-    out.appendLine("    ]");
-    out.append("}");
-    return out.toString();
 }
 
 struct FuncName {
