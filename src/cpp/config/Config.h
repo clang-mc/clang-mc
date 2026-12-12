@@ -5,9 +5,65 @@
 #ifndef CLANG_MC_CONFIG_H
 #define CLANG_MC_CONFIG_H
 
-#include <vector>
+#include <compare>
+#include <optional>
 #include <string>
+#include <string_view>
+#include <vector>
 #include <utils/Common.h>
+
+struct McVersion {
+    int major = 1;
+    int minor = 21;
+    int patch = 4;
+
+    constexpr bool operator==(const McVersion &) const = default;
+    constexpr auto operator<=>(const McVersion &) const = default;
+};
+
+inline std::optional<McVersion> parseMcVersion(std::string_view text) {
+    if (text.empty()) {
+        return std::nullopt;
+    }
+    int parts[3] = {0, 0, 0};
+    size_t partIdx = 0;
+    size_t pos = 0;
+    while (pos < text.size()) {
+        if (partIdx >= 3) {
+            return std::nullopt;
+        }
+        const size_t dot = text.find('.', pos);
+        const std::string_view seg = dot == std::string_view::npos
+                                         ? text.substr(pos)
+                                         : text.substr(pos, dot - pos);
+        if (seg.empty() || seg.size() > 6) {
+            return std::nullopt;
+        }
+        int val = 0;
+        for (char ch : seg) {
+            if (ch < '0' || ch > '9') {
+                return std::nullopt;
+            }
+            val = val * 10 + (ch - '0');
+        }
+        parts[partIdx++] = val;
+        if (dot == std::string_view::npos) {
+            break;
+        }
+        pos = dot + 1;
+        if (pos == text.size()) {
+            return std::nullopt;
+        }
+    }
+    if (partIdx < 2) {
+        return std::nullopt;
+    }
+    const McVersion ver{parts[0], parts[1], parts[2]};
+    if (ver < McVersion{1, 21, 0}) {
+        return std::nullopt;
+    }
+    return ver;
+}
 
 class Config {
 private:
@@ -26,6 +82,7 @@ private:
     bool enableObf = false;
     bool enableFastSf = false;
     u8 optLevel = 0;
+    McVersion mcVersion = {1, 21, 4};
 public:
     explicit Config() = default;
 
@@ -58,6 +115,8 @@ public:
     DATA_POD(EnableFastSf, enableFastSf);
 
     DATA_POD(OptLevel, optLevel);
+
+    DATA(McVersion, mcVersion);
 };
 
 

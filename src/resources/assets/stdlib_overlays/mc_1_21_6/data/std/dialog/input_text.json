@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:notice",
+  "title": "Input",
+  "can_close_with_escape": false,
+  "inputs": [
+    {
+      "type": "minecraft:text",
+      "key": "text",
+      "label": "Text",
+      "label_visible": false,
+      "max_length": 256
+    }
+  ],
+  "action": {
+    "label": "OK",
+    "action": {
+      "type": "minecraft:dynamic/run_command",
+      "template": "data modify storage std:vm input.dlg set value {done:1,text:\"$(text)\"}"
+    }
+  }
+}

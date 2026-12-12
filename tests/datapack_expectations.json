@@ -5,6 +5,10 @@
       "rax": 0,
       "rsp": 16384
     },
+    "libc_scanf_buffer_o2": {
+      "rax": 123,
+      "rsp": 16384
+    },
     "loop_mix_o0": {
       "rax": 0,
       "rsp": 16384
