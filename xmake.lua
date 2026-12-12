@@ -29,11 +29,21 @@ if is_plat("windows") then
 end
 
 -- 依赖库
-add_requires("fmt", { configs = { header_only = true } })
+local fmtRequirement = "fmt"
+if is_plat("linux") and is_arch("i386", "x86") then
+    -- fmt 12.2.x cannot format long double on targets without native uint128.
+    fmtRequirement = "fmt 12.1.0"
+    add_requireconfs("spdlog.fmt", { version = "12.1.0", override = true })
+end
+add_requires(fmtRequirement, { configs = { header_only = true } })
 add_requires("spdlog", { configs = { header_only = true, fmt_external_ho = true } })
 add_requires("nlohmann_json")
 add_requires("yaml-cpp", { configs = { shared = false } })
 add_requires("libzip", { configs = { shared = false } })
+if is_plat("macosx") and is_arch("arm64") then
+    -- Give libzip's CMake build an explicit zlib install prefix.
+    add_requireconfs("libzip.zlib", { system = false })
+end
 add_requires("catch2 v3.7.1")
 
 -- 编译目标

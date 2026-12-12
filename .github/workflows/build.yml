@@ -36,13 +36,13 @@ jobs:
             artifact: clang-mc
             filename: "linux-amd64"
 
-          - os: macos-latest
+          - os: ubuntu-24.04
             name: Linux (i386)
             xmake_config: xmake f -p linux -a i386 --toolchain=zigcc -m release -y
             artifact: clang-mc
             filename: "linux-i386"
 
-          - os: macos-latest
+          - os: macos-15
             name: macOS (arm64,Apple)
             xmake_config: xmake f -p macosx -m release --toolchain=xcode -a arm64 -y
             artifact: clang-mc
@@ -78,6 +78,12 @@ jobs:
         uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29 # v2.2.1
         with:
           version: '0.15.2'
+
+      - name: Enable i386 package checks on Linux
+        if: matrix.filename == 'linux-i386'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libc6-i386
 
       - name: Configure
         run: ${{ matrix.xmake_config }}
