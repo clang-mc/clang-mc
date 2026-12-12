@@ -85,11 +85,11 @@
 
 ### ④ IR 级优化（`opt::`，`src/cpp/ir/opt/`）
 
-`opt::runOptimization`（`opt/core/Pipeline.cpp`）在 IR 的 `vector<OpPtr>` 上**迭代到不动点**（上限 8 轮，防 pass 相互激励死循环），每轮按序运行五个 pass（`opt/passes/`），共享 `opt/analysis/OpEffects.h` 的直线区域寄存器跟踪（只对可跟踪的 pushable 寄存器 rax/r0-7/t0-7/x0-15 推理，call/calld/syscall 为 barrier）：
+`opt::runOptimization`（`opt/core/Pipeline.cpp`）在 IR 的 `vector<OpPtr>` 上**迭代到真正的不动点**；所有 pass 都只能做单向收敛改写，因此没有固定轮数上限。每轮按序运行五个 pass（`opt/passes/`），共享 `opt/analysis/OpEffects.h` 与 `opt/analysis/RegisterFacts.h`：后者统一维护 `Unknown`、`Constant(Int)`、`Copy(Register)`、`DirectCallTarget(label)` 四类事实，只对可跟踪的 pushable 寄存器 rax/r0-7/t0-7/x0-15 推理，call/calld/syscall/inline 为 barrier：
 
-1. **ConstantFoldingPass** — 常量折叠：输入全为常量的算术折叠成 `mov` 立即数；代数恒等化简（`x+0`/`x-0`/`x*1` 删除，`x*0`→`mov 0`）。
-2. **SimplifyPass** — 化简：删自赋值 `mov`；常量传播（源操作数替换为已知立即数，利于 MC 直接做 scoreboard 立即数运算）。
-3. **DevirtualizePass** — 去虚拟化：若 `calld reg` 的 reg 在区域内确定来自 `movd reg, label`，改写为直接 `call label`。
+1. **ValuePropagationPass** — 合并原 ConstantFolding/Simplify：传播常量和复制、删除自赋值 `mov`、执行代数化简，并用 `Int` 的 Minecraft 32 位语义折叠 add/sub/mul/div/rem。零除与零取模保持原 IR 指令，避免抹除运行时失败行为。
+2. **ControlFlowPass** — 构造标签基本块与 fall-through、直接跳转、条件跳转及 call/movd 引用边；从 `_start`、export/api/extern 根做可达性分析，以前驱事实交集处理合流，折叠可证明的条件跳转并裁剪不可达块。Static 保守保留。
+3. **DevirtualizePass** — 复用 `RegisterFacts`：若 `calld reg` 的事实为 `DirectCallTarget(label)`（包括经 `mov` 复制的函数 ID），改写为直接 `call label`。
 4. **InlinePass** — mcasm 级内联：把对"叶子、单直线块、以 ret 结尾"的内部函数的 `call` 展开为函数体（去尾 ret，重命名内部 local label 防冲突）。
 5. **DeadCodePass** — 寄存器级 DCE：删除"写某可跟踪寄存器、在覆盖前从未被读、其间无 call/副作用"的纯寄存器写。
 

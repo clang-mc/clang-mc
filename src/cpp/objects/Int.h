@@ -5,7 +5,6 @@
 #ifndef CLANG_MC_INT_H
 #define CLANG_MC_INT_H
 
-
 #include "utils/Common.h"
 
 class Int {
@@ -18,27 +17,26 @@ public:
     }
 
     [[nodiscard]] inline constexpr bool checkAdd(Int rhs) const noexcept {
-        return LIKELY((rhs.value >= 0)
-                      ? value <= (INT32_MAX - rhs.value)
-                      : value >= (INT32_MIN - rhs.value));
+        const i64 result = static_cast<i64>(value) + static_cast<i64>(rhs.value);
+        return LIKELY(result >= INT32_MIN && result <= INT32_MAX);
     }
 
     [[nodiscard]] inline constexpr bool checkSub(Int rhs) const noexcept {
-        return LIKELY((rhs.value >= 0)
-                      ? value >= (INT32_MIN + rhs.value)
-                      : value <= (INT32_MAX + (-rhs.value)));
+        const i64 result = static_cast<i64>(value) - static_cast<i64>(rhs.value);
+        return LIKELY(result >= INT32_MIN && result <= INT32_MAX);
     }
 
     [[nodiscard]] inline constexpr bool checkMul(Int rhs) const noexcept {
-        if (value == 0 || rhs.value == 0) return true;
-        if (value == -1) return rhs.value != INT32_MIN;
-        if (rhs.value == -1) return value != INT32_MIN;
-        i32 result = value * rhs.value;
-        return LIKELY(result / rhs.value == value);
+        const i64 result = static_cast<i64>(value) * static_cast<i64>(rhs.value);
+        return LIKELY(result >= INT32_MIN && result <= INT32_MAX);
     }
 
     [[nodiscard]] inline constexpr bool checkDiv(Int rhs) const noexcept {
-        return LIKELY(!(value == INT32_MIN && rhs.value == -1) && rhs.value != 0);
+        return rhs.value != 0;
+    }
+
+    [[nodiscard]] inline constexpr bool checkRem(Int rhs) const noexcept {
+        return rhs.value != 0;
     }
 
     FORCEINLINE constexpr bool operator==(Int rhs) const noexcept {
@@ -50,45 +48,41 @@ public:
     }
 
     FORCEINLINE constexpr Int operator+(Int rhs) const noexcept {
-        if (checkAdd(rhs)) return value + rhs.value;
-        return {static_cast<i32>(
-                        static_cast<u32>(value) + static_cast<u32>(rhs.value))};
+        return static_cast<i32>(static_cast<u32>(value) + static_cast<u32>(rhs.value));
     }
 
     FORCEINLINE constexpr Int operator-(Int rhs) const noexcept {
-        if (checkSub(rhs)) return value - rhs.value;
-        return static_cast<i32>(
-                static_cast<u32>(value) - static_cast<u32>(rhs.value));
+        return static_cast<i32>(static_cast<u32>(value) - static_cast<u32>(rhs.value));
     }
 
     FORCEINLINE constexpr Int operator*(Int rhs) const noexcept {
-        if (checkMul(rhs)) return value * rhs.value;
-        return static_cast<i32>(
-                static_cast<i64>(value) * static_cast<i64>(rhs.value));
-
+        return static_cast<i32>(static_cast<u32>(value) * static_cast<u32>(rhs.value));
     }
 
+    // Minecraft scoreboard division follows Java Math.floorDiv semantics. The
+    // caller must check the divisor before evaluating an operation.
     FORCEINLINE constexpr Int operator/(Int rhs) const noexcept {
-        if (checkDiv(rhs)) return value / rhs.value;
-        // UB：INT_MIN / -1 或除以 0
-        return INT32_MAX;
+        assert(checkDiv(rhs));
+        const i64 quotient = static_cast<i64>(value) / static_cast<i64>(rhs.value);
+        const i64 remainder = static_cast<i64>(value) % static_cast<i64>(rhs.value);
+        const i64 floorQuotient = remainder != 0 && ((value < 0) != (rhs.value < 0))
+                                      ? quotient - 1
+                                      : quotient;
+        return static_cast<i32>(static_cast<u32>(floorQuotient));
     }
 
-    FORCEINLINE constexpr i32 operator+(i32 rhs) const noexcept {
-        return operator+(Int(rhs));
+    FORCEINLINE constexpr Int operator%(Int rhs) const noexcept {
+        assert(checkRem(rhs));
+        const i64 quotient = static_cast<i64>(operator/(rhs));
+        const i64 remainder = static_cast<i64>(value) - quotient * static_cast<i64>(rhs.value);
+        return static_cast<i32>(static_cast<u32>(remainder));
     }
 
-    FORCEINLINE constexpr i32 operator-(i32 rhs) const noexcept {
-        return operator-(Int(rhs));
-    }
-
-    FORCEINLINE constexpr i32 operator*(i32 rhs) const noexcept {
-        return operator*(Int(rhs));
-    }
-
-    FORCEINLINE constexpr i32 operator/(i32 rhs) const noexcept {
-        return operator/(Int(rhs));
-    }
+    FORCEINLINE constexpr i32 operator+(i32 rhs) const noexcept { return operator+(Int(rhs)); }
+    FORCEINLINE constexpr i32 operator-(i32 rhs) const noexcept { return operator-(Int(rhs)); }
+    FORCEINLINE constexpr i32 operator*(i32 rhs) const noexcept { return operator*(Int(rhs)); }
+    FORCEINLINE constexpr i32 operator/(i32 rhs) const noexcept { return operator/(Int(rhs)); }
+    FORCEINLINE constexpr i32 operator%(i32 rhs) const noexcept { return operator%(Int(rhs)); }
 
     FORCEINLINE constexpr operator i32() const noexcept { return value; } // NOLINT(*-explicit-constructor)
 
@@ -96,6 +90,5 @@ public:
         return std::to_string(value);
     }
 };
-
 
 #endif //CLANG_MC_INT_H
