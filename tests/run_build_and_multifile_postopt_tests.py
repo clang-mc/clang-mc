@@ -363,6 +363,80 @@ def test_o2_rename_datadir_edge_cases_and_plain_text() -> None:
                 raise AssertionError(f"{opt} corrupted say plain text containing repro:b/helper")
 
 
+def test_o2_rename_preserves_datadir_internal_override() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text(
+            "_start:\n"
+            "    call helper\n"
+            "    call helper\n"
+            "    ret\n\n"
+            "helper:\n"
+            "    inline say compiled_target\n"
+            "    ret\n",
+            encoding="utf-8",
+        )
+        data_dir = temp / "overlay"
+        override_fn = data_dir / "data" / "repro" / "function" / "main" / "helper.mcfunction"
+        override_fn.parent.mkdir(parents=True, exist_ok=True)
+        override_fn.write_text("say external_target\n", encoding="utf-8")
+
+        for opt in ("-O1", "-O2"):
+            build_dir = temp / f"build_int_ov_{opt}"
+            out_zip = temp / f"pack_int_ov_{opt}"
+            res = _run_asm(
+                [str(src), "-N", "repro", opt, "-D", str(data_dir), "-B", str(build_dir), "-o", str(out_zip)],
+                temp,
+            )
+            if res.returncode != 0:
+                raise AssertionError(f"{opt} compile failed:\n{res.stderr}\n{res.stdout}")
+            funcs = _funcs(build_dir)
+            dangling = _dangling_calls(funcs)
+            if dangling:
+                raise AssertionError(f"{opt} produced dangling calls: {dangling}")
+            if funcs.get("repro:main/helper", "").strip() != "say external_target":
+                raise AssertionError(f"{opt} lost -D override for repro:main/helper")
+            if not any("function repro:main/helper" in body for body in funcs.values()):
+                raise AssertionError(f"{opt} bypassed -D override by renaming repro:main/helper")
+            if any("compiled_target" in body for body in funcs.values()):
+                raise AssertionError(f"{opt} kept/renamed overridden compiled_target")
+
+
+def test_o2_rename_execute_score_named_run() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "main.mcasm"
+        src.write_text(
+            "_start:\n"
+            "    inline execute if score run vm_regs matches 1 run function repro:main/helper\n"
+            "    call helper\n"
+            "    call helper\n"
+            "    ret\n\n"
+            "helper:\n"
+            "    inline say helper_named_run_ok\n"
+            "    ret\n",
+            encoding="utf-8",
+        )
+        for opt in ("-O1", "-O2"):
+            build_dir = temp / f"build_score_run_{opt}"
+            out_zip = temp / f"pack_score_run_{opt}"
+            res = _run_asm(
+                [str(src), "-N", "repro", opt, "-B", str(build_dir), "-o", str(out_zip)],
+                temp,
+            )
+            if res.returncode != 0:
+                raise AssertionError(f"{opt} compile failed:\n{res.stderr}\n{res.stdout}")
+            funcs = _funcs(build_dir)
+            dangling = _dangling_calls(funcs)
+            if dangling:
+                raise AssertionError(f"{opt} produced dangling calls with score holder 'run': {dangling}")
+            if "repro:main/helper" in funcs:
+                raise AssertionError(f"{opt} failed to rename repro:main/helper")
+            if any("repro:main/helper" in body for body in funcs.values()):
+                raise AssertionError(f"{opt} left stale repro:main/helper reference behind 'score run'")
+
+
 def test_o2_rename_avoids_datadir_collision() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
@@ -425,6 +499,8 @@ def main() -> int:
         ("o2_rename_avoids_datadir_collision", test_o2_rename_avoids_datadir_collision),
         ("datadir_omitted_minecraft_namespace", test_datadir_omitted_minecraft_namespace),
         ("o2_rename_datadir_edge_cases_and_plain_text", test_o2_rename_datadir_edge_cases_and_plain_text),
+        ("o2_rename_preserves_datadir_internal_override", test_o2_rename_preserves_datadir_internal_override),
+        ("o2_rename_execute_score_named_run", test_o2_rename_execute_score_named_run),
     )
     failures = 0
     for name, check in checks:

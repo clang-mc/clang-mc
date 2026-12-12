@@ -101,6 +101,15 @@ static std::string rewriteFunctionRefsInLine(std::string_view line,
             bool foundRun = false;
             while (k < tokens.size()) {
                 const std::string_view t = tokens[k].text;
+                if ((t == "if" || t == "unless") && k + 5 < tokens.size()
+                    && tokens[k + 1].text == "score") {
+                    k += tokens[k + 4].text == "matches" ? 6 : 7;
+                    continue;
+                }
+                if (t == "store" && k + 4 < tokens.size() && tokens[k + 2].text == "score") {
+                    k += 5;
+                    continue;
+                }
                 if (t == "run") {
                     head = k + 1;
                     foundRun = true;
@@ -235,6 +244,10 @@ void renameInternalFunctions(std::vector<McFunctions> &mcFunctions, BuildContext
             const auto ext = rel.extension();
             if (ext == ".mcfunction") {
                 dataDirOccupied.emplace(normalizedPathKey(rel));
+                const auto name = refFromMcPath(rel);
+                if (internal.contains(name)) {
+                    externallyReferenced.emplace(name);
+                }
             }
             if (ext == ".mcfunction" || ext == ".json") {
                 collectFunctionMentions(readFile(path), internal, externallyReferenced);
