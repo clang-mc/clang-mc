@@ -103,6 +103,121 @@ def test_time_init_packaged_and_scheduled_only_when_used_and_supported() -> None
                 assert "schedule function std:time/init 1t" in on_load_body, f"on_load missing std:time/init in {tag}:\n{on_load_body}"
 
 
+def test_stopwatch_command_positions() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        custom = temp / "extra"
+        start = custom / "data/std/function/sched/start.mcfunction"
+        start.parent.mkdir(parents=True)
+        start.write_text("say custom\n", encoding="utf-8")
+        calls = (
+            "schedule function std:sched/start 1t",
+            "execute if function std:sched/start run say done",
+            "execute if score run vm_regs matches 1 run return run function std:sched/start",
+            "execute store result score run vm_regs run schedule function std:sched/start 2t append",
+        )
+        commands = (
+            "execute as run run stopwatch query std:mono 1000",
+            "execute if data storage repro:state {q:']'} run stopwatch query std:mono 1000",
+            "execute if data storage repro:state foo.']' run stopwatch query std:mono 1000",
+            "execute at run if entity run run stopwatch query std:mono 1000",
+            "execute if data storage demo:state run run stopwatch query std:mono 1000",
+            "return run execute if score run vm_regs = run vm_regs run stopwatch query std:mono 1000",
+        )
+        for i, cmd in enumerate(calls + commands):
+            src = f"api repro:wrapped:\n    inline {cmd}\n    ret\n"
+            for opt in ("-O0", "-O2"):
+                proc, _, _ = _compile(temp, f"legacy_{i}_{opt}", src, [opt])
+                assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr, cmd
+            flags = ["-D", str(custom)] if cmd in calls else ["--mc-version", "1.21.11"]
+            proc, _, out = _compile(temp, f"supported_{i}", src, ["-O2", *flags])
+            assert proc.returncode == 0, f"{cmd}\n{proc.stdout}\n{proc.stderr}"
+            if cmd in calls:
+                assert "say custom" in _zip_files(out)["data/std/function/sched/start.mcfunction"]
+        src = "api repro:main:\n    inline execute as run run say run stopwatch query std:mono 1000\n    ret\n"
+        proc, _, _ = _compile(temp, "text_only", src, ["-O2"])
+        assert proc.returncode == 0, "stopwatch in a message must not trigger a version diagnostic"
+
+
+def test_scheduler_tags_and_messages() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        data = temp / "overlay"
+        tag = data / "data/minecraft/tags/function/tick.json"
+        tag.parent.mkdir(parents=True)
+        for opt in ("-O0", "-O2"):
+            src = "api repro:main:\n    inline say function std:sched/start and stopwatch query std:mono 1000\n    ret\n"
+            proc, _, out = _compile(temp, "message" + opt, src, ["--mc-version", "1.21.11", opt])
+            assert proc.returncode == 0, proc.stdout
+            files = _zip_files(out)
+            assert "data/minecraft/tags/function/tick.json" not in files
+            assert "data/std/function/time/init.mcfunction" not in files
+            slot = "api repro:main:\n    inline schedule function std:sched/slot_0 1t\n    ret\n"
+            proc, _, _ = _compile(temp, "slot" + opt, slot, [opt])
+            assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
+            tag.write_text(r'{"values":["std:sched\/start"]}', encoding="utf-8")
+            args = ["-D", str(data), opt]
+            proc, _, _ = _compile(temp, "tag" + opt, src, args)
+            assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
+            proc, _, out = _compile(temp, "new_tag" + opt, src, [*args, "--mc-version", "1.21.11"])
+            assert proc.returncode == 0, proc.stdout
+            files = _zip_files(out)
+            assert "data/std/function/sched/tick_begin.mcfunction" in files
+            assert "data/std/function/sched/start.mcfunction" in files
+            tag.write_text('{"values":[{"id":"std:sched/start","required":false}]}', encoding="utf-8")
+            proc, _, _ = _compile(temp, "optional" + opt, src, args)
+            assert proc.returncode == 0, proc.stdout
+
+
+def test_advancement_reward_function() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        data = temp / "overlay"
+        reward = data / "data/demo/advancement/reward.json"
+        reward.parent.mkdir(parents=True)
+        reward.write_text(json.dumps({
+            "criteria": {"a": {"trigger": "minecraft:impossible"}},
+            "rewards": {"function": "std:time/init"},
+        }), encoding="utf-8")
+        src = "api repro:main:\n    ret\n"
+        args = ["-D", str(data), "-O2"]
+        proc, _, _ = _compile(temp, "legacy_reward", src, args)
+        assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
+        proc, _, out = _compile(temp, "reward", src, [*args, "--mc-version", "1.21.11"])
+        init = "data/std/function/time/init.mcfunction"
+        assert proc.returncode == 0 and init in _zip_files(out)
+        (data / init).parent.mkdir(parents=True)
+        (data / init).write_text("say provided\n", encoding="utf-8")
+        proc, _, out = _compile(temp, "custom_reward", src, args)
+        assert proc.returncode == 0 and "say provided" in _zip_files(out)[init]
+
+
+def test_bounds_before_start() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "bounds.c"
+        src.write_text(
+            '#include <mcsched.h>\n'
+            'static int step(void) { return MC_TASK_DONE; }\n'
+            'int main(void) { mc_sched_set_bounds(100, 100, 8); mc_sched_start(NULL, step); return 0; }\n',
+            encoding="utf-8",
+        )
+        asm = temp / "bounds.mcasm"
+        clang = BIN.with_name("clang" + BIN.suffix)
+        subprocess.run([str(clang), "-target", "mcasm", "-O2", "-fdeclspec", "-nostdinc",
+                        "-I", str(ROOT / "build/libc/include"), "-S", str(src), "-o", str(asm)],
+                       cwd=temp, check=True)
+        code = asm.read_text(encoding="utf-8")
+        guard = "execute unless score sched_c2 vm_regs matches 2 run function std:sched/init"
+        assert code.index(guard) < code.index("scoreboard players set sched_min_ms") < code.index("function std:sched/start")
+        assert "100" not in "\n".join(line for line in code.splitlines() if "sched_min_ms" in line or "sched_max_ms" in line)
+        proc, _, out = _compile(temp, "bounds_pack", code, ["--mc-version", "1.21.11", "-O2"])
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        files = _zip_files(out)
+        assert guard in files["data/std/function/sched/start.mcfunction"]
+        assert "stopwatch create std:sched_work" in files["data/std/function/sched/init.mcfunction"]
+
+
 def test_sched_tick_json_preserves_replace_and_object_entries() -> None:
     sched_mcasm = (
         "api repro:main:\n"
@@ -177,6 +292,10 @@ def main() -> int:
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
         return 2
     checks = (
+        ("advancement_reward_function", test_advancement_reward_function),
+        ("bounds_before_start", test_bounds_before_start),
+        ("scheduler_tags_and_messages", test_scheduler_tags_and_messages),
+        ("stopwatch_command_positions", test_stopwatch_command_positions),
         ("minimal_pack_has_no_stopwatch", test_minimal_pack_has_no_stopwatch),
         ("time_init_packaged_and_scheduled_only_when_used_and_supported", test_time_init_packaged_and_scheduled_only_when_used_and_supported),
         ("sched_tick_json_preserves_replace_and_object_entries", test_sched_tick_json_preserves_replace_and_object_entries),

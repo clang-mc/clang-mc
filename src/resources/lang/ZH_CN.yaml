@@ -20,7 +20,7 @@ cli.help_message_template: |
      -O0/-O1/-O2             \t设置优化等级（默认 -O0；-O1 启用重命名混淆，-O2 额外启用后优化）
      --enable-obf            \t启用 mcasm(IR)级混淆（常量隐藏 + 冷代码间接调用），与 -O 等级独立
      --enable-fast-sf        	[实验性] 启用快速算术拆包单精度软浮点运行时（替代 compiler-rt sf）
-     --mc-version <版本>     \t指定目标 Minecraft 版本（默认 1.21.4；如 1.21.4、1.21.11、26.3）
+     --mc-version <版本>     \t指定目标 Minecraft 版本（默认 1.21.4；如 1.21.4、1.21.5、1.21.6、1.21.11、26.2、26.3）
 cli.version_message_template: |
   {} 版本 {}
   目标: {}

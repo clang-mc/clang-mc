@@ -7,7 +7,7 @@
  *
  * Architecture:
  *   - When any translation unit references `std:sched/start` or `std:sched/init`,
- *     clang-mc's Builder::link() automatically preserves `std:sched/*` through WPO
+ *     clang-mc's Builder::link() automatically preserves the scheduler functions through WPO
  *     and registers `std:sched/tick_begin` + `std:sched/slot_0..7` as independent
  *     entries in `data/minecraft/tags/function/tick.json`.
  *   - Each `#minecraft:tick` entry executes in its own fresh 65,536-command
@@ -73,11 +73,13 @@ static inline void
 mc_sched_set_bounds(int min_ms, int max_ms, int hard_slots)
 {
     if (min_ms < 1) min_ms = 1;
+    if (min_ms > 45) min_ms = 45;
     if (max_ms < min_ms) max_ms = min_ms;
     if (max_ms > 45) max_ms = 45;
     if (hard_slots < 1) hard_slots = 1;
     if (hard_slots > 8) hard_slots = 8;
     __asm__ volatile (
+        "inline execute unless score sched_c2 vm_regs matches 2 run function std:sched/init\n"
         "inline scoreboard players set sched_min_ms vm_regs %0\n"
         "inline scoreboard players set sched_max_ms vm_regs %1\n"
         "inline scoreboard players set sched_hard_slots vm_regs %2\n"

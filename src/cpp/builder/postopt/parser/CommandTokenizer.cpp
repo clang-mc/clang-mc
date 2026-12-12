@@ -12,7 +12,7 @@ std::vector<TokenInfo> tokenizeCommand(std::string_view line) {
     auto current = std::string();
     size_t start = std::string::npos;
     i32 depth = 0;
-    bool inQuote = false;
+    char quote = '\0';
     bool escaped = false;
 
     for (size_t i = 0; i < line.size(); ++i) {
@@ -27,22 +27,23 @@ std::vector<TokenInfo> tokenizeCommand(std::string_view line) {
             continue;
         }
 
-        if (ch == '\\' && inQuote) {
+        if (ch == '\\' && quote != 0) {
             current.push_back(ch);
             escaped = true;
             continue;
         }
 
-        if (ch == '"') {
-            inQuote = !inQuote;
+        const bool singleQuoted = ch == '\'' && (depth > 0 || start == i || (i > 0 && line[i - 1] == '.'));
+        if (ch == quote || (quote == 0 && (ch == '"' || singleQuoted))) {
+            quote = quote == 0 ? ch : '\0';
             current.push_back(ch);
-        } else if (!inQuote && (ch == '[' || ch == '{')) {
+        } else if (quote == 0 && (ch == '[' || ch == '{')) {
             depth++;
             current.push_back(ch);
-        } else if (!inQuote && (ch == ']' || ch == '}')) {
+        } else if (quote == 0 && (ch == ']' || ch == '}')) {
             depth--;
             current.push_back(ch);
-        } else if (!inQuote && depth == 0 && ch == ' ') {
+        } else if (quote == 0 && depth == 0 && ch == ' ') {
             if (!current.empty()) {
                 tokens.push_back({current, start, i});
                 current.clear();

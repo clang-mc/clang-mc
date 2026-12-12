@@ -18,6 +18,48 @@ static bool isExecuteSubcommand(std::string_view token) {
     return std::ranges::find(EXECUTE_SUBCOMMANDS, token) != EXECUTE_SUBCOMMANDS.end();
 }
 
+size_t nextExecuteClause(std::span<const TokenInfo> words, size_t start) {
+    const auto word = [&](size_t offset) -> std::string_view {
+        return start + offset < words.size() ? std::string_view(words[start + offset].text) : std::string_view{};
+    };
+    const auto clause = word(0);
+    size_t width = 1;
+    if (clause == "if" || clause == "unless") {
+        const auto test = word(1);
+        if (test == "score") {
+            width = word(4) == "matches" ? 6 : 7;
+        } else if (test == "data") {
+            width = word(2) == "block" ? 7 : 5;
+        } else if (test == "items") {
+            width = word(2) == "block" ? 8 : 6;
+        } else if (test == "block" || test == "biome") {
+            width = 6;
+        } else if (test == "blocks") {
+            width = 12;
+        } else if (test == "loaded") {
+            width = 5;
+        } else if (test == "function" || test == "entity" || test == "predicate" || test == "dimension") {
+            width = 3;
+        }
+    } else if (clause == "store") {
+        const auto target = word(2);
+        if (target == "score" || target == "bossbar") {
+            width = 5;
+        } else if (target == "entity" || target == "storage" || target == "block") {
+            width = target == "block" ? 9 : 7;
+        }
+    } else if (clause == "positioned") {
+        width = word(1) == "as" || word(1) == "over" ? 3 : 4;
+    } else if (clause == "rotated") {
+        width = 3;
+    } else if (clause == "facing") {
+        width = 4;
+    } else if (isExecuteSubcommand(clause)) {
+        width = 2;
+    }
+    return std::min(start + width, words.size());
+}
+
 std::vector<ExecuteToken> parseExecuteTokens(std::string_view line) {
     auto result = std::vector<ExecuteToken>();
     const auto words = tokenizeCommand(line);
@@ -47,7 +89,8 @@ std::vector<ExecuteToken> parseExecuteTokens(std::string_view line) {
             argsStart = i + 2;
         }
 
-        size_t argsEnd = argsStart;
+        size_t argsEnd = nextExecuteClause(words, i);
+        // Keep unknown or macro-expanded clauses intact.
         while (argsEnd < words.size() && !isExecuteSubcommand(words[argsEnd].text) && words[argsEnd].text != "run") {
             argsEnd++;
         }
@@ -262,7 +305,7 @@ std::string removeRedundantExecuteSubcommands(std::string_view line) {
 
     auto allWords = tokenizeCommand(line);
     auto runPart = std::string();
-    for (size_t i = 0; i < allWords.size(); ++i) {
+    for (size_t i = 1; i < allWords.size(); i = nextExecuteClause(allWords, i)) {
         if (allWords[i].text == "run") {
             runPart = " run " + std::string(line.substr(allWords[i].end));
             break;
