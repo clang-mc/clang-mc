@@ -22,6 +22,7 @@ COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("postopt macros", [PYTHON, "tests/run_postopt_macro_tests.py"]),
     ("rename", [PYTHON, "tests/run_rename_tests.py"]),
     ("bitwise lowering", [PYTHON, "tests/run_special_function_tests.py"]),
+    ("Mcasm memory ABI", [PYTHON, "tests/run_memory_abi_tests.py"]),
     ("static data", [PYTHON, "tests/run_static_data_tests.py"]),
     ("stdlib input & overlays", [PYTHON, "tests/run_input_tests.py"]),
     ("whole-program optimization", [PYTHON, "tests/run_wpo_tests.py"]),
