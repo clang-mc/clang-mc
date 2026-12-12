@@ -10,5 +10,6 @@ scoreboard players set input_len vm_regs 0
 scoreboard players set input_shift vm_regs 0
 scoreboard players set input_open vm_regs 1
 scoreboard players set input_ready vm_regs 0
+scoreboard players set input_source vm_regs 0
 scoreboard players enable @a std_input_kb
 function std:_internal/input_keyboard_render

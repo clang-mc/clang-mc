@@ -9,6 +9,7 @@
 #include "ir/IR.h"
 #include "i18n/I18n.h"
 
+#include <map>
 #include <stdexcept>
 #include <string_view>
 
@@ -132,6 +133,81 @@ void Builder::build() {
     writeFile(loadJsonPath, string::replace(LOAD_JSON, "%FUNCTION_ON_LOAD%", onLoadFunc.toString()));
 }
 
+static std::string buildPackMcmeta(const McVersion &ver) {
+    if (ver <= McVersion{1, 21, 4}) {
+        return PACK_MCMETA;
+    }
+    int packFormat = 61;
+    if (ver == McVersion{1, 21, 5}) {
+        packFormat = 71;
+    } else if (ver == McVersion{1, 21, 6}) {
+        packFormat = 80;
+    } else if (ver <= McVersion{1, 21, 8}) {
+        packFormat = 81;
+    } else if (ver <= McVersion{1, 21, 10}) {
+        packFormat = 88;
+    } else if (ver < McVersion{26, 1, 0}) {
+        packFormat = 94;
+    } else if (ver < McVersion{26, 2, 0}) {
+        packFormat = 101;
+    } else if (ver < McVersion{26, 3, 0}) {
+        packFormat = 107;
+    } else {
+        packFormat = 121;
+    }
+    if (ver >= McVersion{1, 21, 9}) {
+        return fmt::format(
+            "{{\n"
+            "    \"pack\": {{\n"
+            "        \"description\": \"\",\n"
+            "        \"pack_format\": {},\n"
+            "        \"min_format\": {},\n"
+            "        \"max_format\": {}\n"
+            "    }}\n"
+            "}}",
+            packFormat, packFormat, packFormat);
+    }
+    return fmt::format(
+        "{{\n"
+        "    \"pack\": {{\n"
+        "        \"description\": \"\",\n"
+        "        \"pack_format\": {}\n"
+        "    }}\n"
+        "}}",
+        packFormat);
+}
+
+// data/<ns>/<registry>/<path>.json -> "<ns>:<path>" (skip tags/ and non-json).
+static std::string resourceIdFromRawPath(const Path &rel) {
+    const auto generic = rel.generic_string();
+    constexpr std::string_view prefix = "data/";
+    constexpr std::string_view suffix = ".json";
+    const std::string_view view(generic);
+    if (!view.starts_with(prefix) || !view.ends_with(suffix)) {
+        return {};
+    }
+    const auto nsStart = prefix.size();
+    const auto nsEnd = view.find('/', nsStart);
+    if (nsEnd == std::string_view::npos || nsEnd == nsStart) {
+        return {};
+    }
+    const auto regStart = nsEnd + 1;
+    const auto regEnd = view.find('/', regStart);
+    if (regEnd == std::string_view::npos || regEnd == regStart) {
+        return {};
+    }
+    const auto registry = view.substr(regStart, regEnd - regStart);
+    if (registry == "tags") {
+        return {};
+    }
+    const auto pathStart = regEnd + 1;
+    const auto pathLen = view.size() - pathStart - suffix.size();
+    if (pathLen == 0) {
+        return {};
+    }
+    return std::string(view.substr(nsStart, nsEnd - nsStart)) + ":" + std::string(view.substr(pathStart, pathLen));
+}
+
 // 链接期读入的单个 stdlib 函数（已做行级优化，尚未写盘）。
 struct StdlibFn {
     Path target;          // 目标写盘路径（config.getBuildDir() / 相对路径）
@@ -139,8 +215,14 @@ struct StdlibFn {
     std::string content;  // 行级优化后的函数体
 };
 
+struct StdlibRaw {
+    Path target;
+    std::string resourceId;  // e.g. "std:input/forward" or "std:input_text"; empty if always kept
+    std::string content;
+};
+
 void Builder::link() const {
-    writeFileIfNotExist(config.getBuildDir() / "pack.mcmeta", PACK_MCMETA);
+    writeFileIfNotExist(config.getBuildDir() / "pack.mcmeta", buildPackMcmeta(config.getMcVersion()));
 
     // 整程序死函数消除（stdlib 剪枝）：仅 optLevel>=1 启用；-O0 保持全量链接（历史行为）。
     // 该 pass 运行在“链接期、全部函数已汇集”的位置：Builder::build() 已把用户产物、
@@ -148,18 +230,47 @@ void Builder::link() const {
     // 全程序视图，DCE 得以真正剪掉某具体程序用不到的手写库函数。
     const bool wholeProgramDce = config.getOptLevel() >= 1;
 
-    // ---- 1) 把 stdlib 读入内存（行级优化），暂不写盘 ----
-    // .mcfunction 是可剪枝候选；其它文件（当前仅 pack.mcmeta 已被排除，留此分支稳健）直接拷贝。
-    auto stdlibFns = std::vector<StdlibFn>();
-    auto stdlibRaw = std::vector<std::pair<Path, std::string>>();
-    for (const auto &entry : std::filesystem::recursive_directory_iterator(STDLIB_PATH)) {
-        const Path &path = entry.path();
-        if (!is_regular_file(path) || path.extension() == ".mcmeta") {
-            continue;
+    // ---- 1) 按目标 Minecraft 版本合并基础 stdlib 与版本覆盖层 ----
+    struct OverlaySpec {
+        McVersion minVersion;
+        const char *dirName;
+    };
+    static constexpr OverlaySpec STDLIB_OVERLAYS[] = {
+        {{1, 21, 5}, "mc_1_21_5"},
+        {{1, 21, 6}, "mc_1_21_6"},
+        {{26, 2, 0}, "mc_26_2"},
+        {{26, 3, 0}, "mc_26_3"},
+    };
+
+    std::vector<Path> stdlibRoots = {STDLIB_PATH};
+    const Path overlaysRoot = ASSETS_PATH / "stdlib_overlays";
+    for (const auto &spec : STDLIB_OVERLAYS) {
+        if (config.getMcVersion() >= spec.minVersion) {
+            const Path overlayDir = overlaysRoot / spec.dirName;
+            if (exists(overlayDir) && is_directory(overlayDir)) {
+                stdlibRoots.push_back(overlayDir);
+            }
         }
-        const auto rel = relative(path, STDLIB_PATH);
+    }
+
+    std::map<std::string, std::pair<Path, std::string>> mergedStdlib;
+    for (const auto &root : stdlibRoots) {
+        for (const auto &entry : std::filesystem::recursive_directory_iterator(root)) {
+            const Path &path = entry.path();
+            if (!is_regular_file(path) || path.extension() == ".mcmeta") {
+                continue;
+            }
+            const auto rel = relative(path, root);
+            mergedStdlib[rel.generic_string()] = {rel, readFile(path)};
+        }
+    }
+
+    auto stdlibFns = std::vector<StdlibFn>();
+    auto stdlibRaw = std::vector<StdlibRaw>();
+    for (auto &[key, entry] : mergedStdlib) {
+        const auto &rel = entry.first;
         auto target = config.getBuildDir() / rel;
-        auto content = readFile(path);
+        auto &content = entry.second;
 
         if (target.extension() == ".mcfunction") {
             PostOptimizer::doSingleOptimize(content);
@@ -170,7 +281,7 @@ void Builder::link() const {
             }
             stdlibFns.push_back({std::move(target), postopt::refFromMcPath(rel), std::move(content)});
         } else {
-            stdlibRaw.emplace_back(std::move(target), std::move(content));
+            stdlibRaw.push_back({std::move(target), resourceIdFromRawPath(rel), std::move(content)});
         }
     }
 
@@ -240,6 +351,33 @@ void Builder::link() const {
             seed(stdlibFns[it->second].content);
         }
 
+        // 收集被保留函数对非 .mcfunction 资源（predicate/dialog 等）的引用。
+        auto rawNames = HashSet<std::string>();
+        for (const auto &raw : stdlibRaw) {
+            if (!raw.resourceId.empty()) {
+                rawNames.emplace(raw.resourceId);
+            }
+        }
+        auto rawReachable = HashSet<std::string>();
+        if (!rawNames.empty()) {
+            for (const auto &entry : std::filesystem::recursive_directory_iterator(config.getBuildDir())) {
+                const Path &path = entry.path();
+                if (is_regular_file(path) && path.extension() == ".mcfunction") {
+                    postopt::collectFunctionMentions(readFile(path), rawNames, rawReachable);
+                }
+            }
+            for (const auto &file : dataDirFiles) {
+                if (file.first.extension() == ".mcfunction") {
+                    postopt::collectFunctionMentions(file.second, rawNames, rawReachable);
+                }
+            }
+            for (const auto &fn : stdlibFns) {
+                if (reachable.contains(fn.mcName)) {
+                    postopt::collectFunctionMentions(fn.content, rawNames, rawReachable);
+                }
+            }
+        }
+
         // 写盘：仅保留可达 stdlib；不可达者被剪枝。
         for (const auto &fn : stdlibFns) {
             if (!reachable.contains(fn.mcName)) {
@@ -248,18 +386,23 @@ void Builder::link() const {
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
+        for (const auto &raw : stdlibRaw) {
+            if (!raw.resourceId.empty() && !rawReachable.contains(raw.resourceId)) {
+                continue;
+            }
+            ensureParentDir(raw.target);
+            writeFileIfNotExist(raw.target, raw.content);
+        }
     } else {
-        // -O0（或无候选）：全量链接 stdlib。
+        // -O0（或无候选）：按目标版本全量链接适用的 stdlib 资源。
         for (const auto &fn : stdlibFns) {
             ensureParentDir(fn.target);
             writeFileIfNotExist(fn.target, fn.content);
         }
-    }
-
-    // stdlib 中的非 .mcfunction 文件（稳健分支，当前为空）。
-    for (const auto &raw : stdlibRaw) {
-        ensureParentDir(raw.first);
-        writeFileIfNotExist(raw.first, raw.second);
+        for (const auto &raw : stdlibRaw) {
+            ensureParentDir(raw.target);
+            writeFileIfNotExist(raw.target, raw.content);
+        }
     }
 
     // 写入 dataDir 文件（根，恒保留）。

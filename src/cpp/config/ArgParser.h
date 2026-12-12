@@ -17,7 +17,8 @@ static inline const HashSet<Hash> DATA_ARGS = {
         hash("--build-dir"), hash("-B"),
         hash("--namespace"), hash("-N"),
         hash("-I"),
-        hash("--data-dir"), hash("-D")
+        hash("--data-dir"), hash("-D"),
+        hash("--mc-version")
 };
 
 class ArgParser {
@@ -27,6 +28,8 @@ private:
     bool required = false;
 
     void setNameSpace(const std::string &arg);
+
+    void setMcVersion(const std::string &arg);
 
 public:
     explicit ArgParser(Config &config);

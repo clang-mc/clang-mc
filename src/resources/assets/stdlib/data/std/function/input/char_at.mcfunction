@@ -12,9 +12,6 @@ data modify storage std:vm input.arg set value {s: 0, e: 0}
 execute store result storage std:vm input.arg.s int 1 run scoreboard players get r0 vm_regs
 execute store result storage std:vm input.arg.e int 1 run scoreboard players get input_end vm_regs
 function std:_internal/input_slice with storage std:vm input.arg
-execute if data storage std:vm {input:{sub:"\t"}} run return run scoreboard players set rax vm_regs 9
-execute if data storage std:vm {input:{sub:"\n"}} run return run scoreboard players set rax vm_regs 10
-execute if data storage std:vm {input:{sub:"\r"}} run return run scoreboard players set rax vm_regs 13
 execute if data storage std:vm {input:{sub:'"'}} run return run scoreboard players set rax vm_regs 34
 execute if data storage std:vm {input:{sub:"\\"}} run return run scoreboard players set rax vm_regs 92
 data modify storage std:vm input.lk set value {k: ""}

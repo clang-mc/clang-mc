@@ -1,6 +1,7 @@
 {
   "type": "minecraft:notice",
   "title": "Input",
+  "can_close_with_escape": false,
   "inputs": [
     {
       "type": "minecraft:text",

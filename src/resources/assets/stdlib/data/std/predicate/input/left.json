@@ -1,8 +1,9 @@
 {
-  "type": "minecraft:entity_properties",
+  "condition": "minecraft:entity_properties",
   "entity": "this",
   "predicate": {
-    "minecraft:type_specific/player": {
+    "type_specific": {
+      "type": "minecraft:player",
       "input": {
         "left": true
       }

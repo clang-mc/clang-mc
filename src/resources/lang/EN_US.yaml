@@ -16,6 +16,7 @@ cli.help_message_template: |
      -O0/-O1/-O2             \tSet optimization level (default -O0; -O1 enables rename obfuscation, -O2 also enables post-optimization)
      --enable-obf            \tEnable mcasm(IR)-level obfuscation (constant hiding + cold-path indirect calls); independent of -O level
      --enable-fast-sf        	[Experimental] Enable fast arithmetic-unpacking single-precision soft-float runtime
+     --mc-version <ver>      \tSet target Minecraft version (default 1.21.4; e.g. 1.21.4, 1.21.5, 1.21.6, 26.2, 26.3)
 cli.version_message_template: |
   {} version {}
   Target: {}
@@ -25,6 +26,7 @@ cli.debug_mode: DEBUG MODE
 cli.arg.empty_input_file: input file path cannot be empty
 cli.arg.missing_arg: "missing argument for option '{}'"
 cli.arg.invalid_namespace: invalid namespace
+cli.arg.invalid_mc_version: "invalid Minecraft version '{}'"
 ir.op.immediate_left: the left operand cannot be an immediate value
 ir.op.immediate_operand: the operand cannot be an immediate value
 ir.op.memory_operands: "the operation cannot have both operands as memory locations"

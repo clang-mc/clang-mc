@@ -4,4 +4,5 @@
 data modify storage std:vm input.dlg set value {done: 0, text: ""}
 scoreboard players set input_open vm_regs 2
 scoreboard players set input_ready vm_regs 0
+scoreboard players set input_source vm_regs 0
 dialog show @a std:input_text

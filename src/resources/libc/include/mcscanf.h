@@ -2,8 +2,12 @@
 #define _LIBC_MCSCANF_H_
 
 /*
- * mcscanf: standard `scanf` family for clang-mc with a mode selector choosing
- * the Minecraft Vanilla input source:
+ * mcscanf: formatted input for clang-mc. scanf/vscanf use a mode selector
+ * to choose a Minecraft Vanilla input source. The scanf and sscanf families
+ * support %d, %i, %u, %o, %x, %X, %p, %c, %s, %[...], %n and %%;
+ * floating-point and wide-character conversions are unsupported.
+ *
+ * Input modes:
  *   - SCANF_BUFFER                 Existing `std:vm input.text` buffer
  *   - SCANF_BOOK(page)             Held Book & Quill page
  *   - SCANF_LECTERN(x, y, z, page) Lectern book page at block coordinates
@@ -96,7 +100,12 @@ _mc_scanf_mode(ScanfModeKind kind, int x, int y, int z, int index)
 #define SCANF_PLAYER_PITCH100           _mc_scanf_mode(SCANF_MODE_PLAYER_PITCH100, 0, 0, 0, 0)
 #define SCANF_PLAYER                    _mc_scanf_mode(SCANF_MODE_PLAYER, 0, 0, 0, 0)
 
-#define _MC_SCANF_BUF_CAP 256
+#define _MC_SCANF_BUF_CAP (256 + 1)
+
+#define _MC_INPUT_SOURCE_NONE     0
+#define _MC_INPUT_SOURCE_KEYBOARD 1
+#define _MC_INPUT_SOURCE_DIALOG   2
+#define _MC_INPUT_SOURCE_NBT      3
 
 /* --- Character & integer helpers ----------------------------------------- */
 
@@ -177,6 +186,8 @@ _mc_scanf_read_text(char *dst, size_t cap)
         "inline function std:input/length\n"
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(raw_len)
+        :
+        : "rax"
     );
     if (raw_len <= 0) {
         dst[0] = '\0';
@@ -188,11 +199,12 @@ _mc_scanf_read_text(char *dst, size_t cap)
     }
     for (i = 0; i < copy_len; i++) {
         __asm__ volatile (
-            "inline scoreboard players operation r0 vm_regs = %1 vm_regs\n"
+            "inline scoreboard players set r0 vm_regs %1\n"
             "inline function std:input/char_at\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(ch)
             : "r"(i)
+            : "r0", "rax"
         );
         dst[i] = (char)ch;
     }
@@ -208,10 +220,10 @@ _mc_scanf_read_block_nbt(int x, int y, int z, int idx, int is_sign)
     __asm__ volatile (
         "inline data modify storage std:vm input.text set value \"\"\n"
         "inline data modify storage std:vm input.pos set value %{x: 0, y: 0, z: 0, idx: 0%}\n"
-        "inline execute store result storage std:vm input.pos.x int 1 run scoreboard players get %0 vm_regs\n"
-        "inline execute store result storage std:vm input.pos.y int 1 run scoreboard players get %1 vm_regs\n"
-        "inline execute store result storage std:vm input.pos.z int 1 run scoreboard players get %2 vm_regs\n"
-        "inline execute store result storage std:vm input.pos.idx int 1 run scoreboard players get %3 vm_regs"
+        "inline data modify storage std:vm input.pos.x set value %0\n"
+        "inline data modify storage std:vm input.pos.y set value %1\n"
+        "inline data modify storage std:vm input.pos.z set value %2\n"
+        "inline data modify storage std:vm input.pos.idx set value %3"
         :
         : "r"(x), "r"(y), "r"(z), "r"(idx)
     );
@@ -224,6 +236,8 @@ _mc_scanf_read_block_nbt(int x, int y, int z, int idx, int is_sign)
         "inline function std:_internal/input_finish_text\n"
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(len)
+        :
+        : "rax"
     );
     return len;
 }
@@ -237,8 +251,28 @@ _mc_scanf_consume_ready_if_set(void)
         "inline function std:input/consume_ready\n"
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(ready)
+        :
+        : "rax"
     );
     return ready;
+}
+
+static inline int
+_mc_scanf_consume_ready_for_source(int expected_source)
+{
+    int ready = 0;
+    int source = 0;
+
+    __asm__ volatile (
+        "inline scoreboard players operation %0 vm_regs = input_ready vm_regs\n"
+        "inline scoreboard players operation %1 vm_regs = input_source vm_regs"
+        : "=r"(ready), "=r"(source)
+    );
+    if (ready != 1 || source != expected_source) {
+        return 0;
+    }
+    _mc_scanf_consume_ready_if_set();
+    return 1;
 }
 
 static inline int
@@ -264,6 +298,8 @@ _mc_scanf_sample_player(ScanfModeKind kind)
             "inline function std:input/player_keys\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(val)
+            :
+            : "rax"
         );
         return val;
     case SCANF_MODE_PLAYER_KEYS_NEAREST:
@@ -271,6 +307,8 @@ _mc_scanf_sample_player(ScanfModeKind kind)
             "inline function std:input/player_keys_nearest\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(val)
+            :
+            : "rax"
         );
         return val;
     case SCANF_MODE_PLAYER_SLOT:
@@ -278,6 +316,8 @@ _mc_scanf_sample_player(ScanfModeKind kind)
             "inline function std:input/player_slot\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(val)
+            :
+            : "rax"
         );
         return val;
     case SCANF_MODE_PLAYER_YAW100:
@@ -285,6 +325,8 @@ _mc_scanf_sample_player(ScanfModeKind kind)
             "inline function std:input/player_yaw100\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(val)
+            :
+            : "rax"
         );
         return val;
     case SCANF_MODE_PLAYER_PITCH100:
@@ -292,6 +334,8 @@ _mc_scanf_sample_player(ScanfModeKind kind)
             "inline function std:input/player_pitch100\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(val)
+            :
+            : "rax"
         );
         return val;
     default:
@@ -320,15 +364,17 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
 
     case SCANF_MODE_BOOK:
         __asm__ volatile (
-            "inline scoreboard players operation r0 vm_regs = %1 vm_regs\n"
+            "inline scoreboard players set r0 vm_regs %1\n"
             "inline function std:input/read_book\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(len)
             : "r"(mode.index)
+            : "r0", "rax"
         );
         if (len <= 0) {
             return -1;
         }
+        _mc_scanf_consume_ready_if_set();
         return _mc_scanf_read_text(dst, cap);
 
     case SCANF_MODE_LECTERN:
@@ -336,6 +382,7 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
         if (len <= 0) {
             return -1;
         }
+        _mc_scanf_consume_ready_if_set();
         return _mc_scanf_read_text(dst, cap);
 
     case SCANF_MODE_SIGN:
@@ -343,6 +390,7 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
         if (len <= 0) {
             return -1;
         }
+        _mc_scanf_consume_ready_if_set();
         return _mc_scanf_read_text(dst, cap);
 
     case SCANF_MODE_ITEM_NAME:
@@ -350,14 +398,17 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
             "inline function std:input/read_item_name\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(len)
+            :
+            : "rax"
         );
         if (len <= 0) {
             return -1;
         }
+        _mc_scanf_consume_ready_if_set();
         return _mc_scanf_read_text(dst, cap);
 
     case SCANF_MODE_KEYBOARD:
-        if (_mc_scanf_consume_ready_if_set()) {
+        if (_mc_scanf_consume_ready_for_source(_MC_INPUT_SOURCE_KEYBOARD)) {
             return _mc_scanf_read_text(dst, cap);
         }
         if (_mc_scanf_get_open() != 1) {
@@ -368,6 +419,8 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
             "inline function std:input/keyboard_poll\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(polled)
+            :
+            : "rax"
         );
         if (polled == 1) {
             _mc_scanf_consume_ready_if_set();
@@ -377,7 +430,7 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
 
     case SCANF_MODE_DIALOG:
     case SCANF_MODE_DIALOG_ALL:
-        if (_mc_scanf_consume_ready_if_set()) {
+        if (_mc_scanf_consume_ready_for_source(_MC_INPUT_SOURCE_DIALOG)) {
             return _mc_scanf_read_text(dst, cap);
         }
         if (_mc_scanf_get_open() != 2) {
@@ -392,6 +445,8 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
             "inline function std:input/dialog_poll\n"
             "inline scoreboard players operation %0 vm_regs = rax vm_regs"
             : "=r"(polled)
+            :
+            : "rax"
         );
         if (polled == 1) {
             _mc_scanf_consume_ready_if_set();
