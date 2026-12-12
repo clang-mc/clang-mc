@@ -97,6 +97,7 @@ void ClangMc::start() {
                 path.replace_extension(".mci");
 
                 StringBuilder builder = StringBuilder();
+                if (context.getCAbi()) builder.appendLine("cabi 2");
                 for (const auto &op: ir.getValues()) {
                     builder.appendLine(op->toString());
                 }

@@ -166,6 +166,19 @@ static OpPtr createStatic(const LineState &line, const std::string_view &args) {
         name = name.substr(0, name.size() - 1);
     }
     auto dataStr = string::trim(parts[1]);
+    u32 alignSlots = 1;
+    if (dataStr.starts_with("align ")) {
+        const auto fields = string::split(string::trim(dataStr.substr(6)), ' ', 2);
+        if (fields.size() != 2) {
+            throw ParseException(i18nFormat("ir.invalid_op", args));
+        }
+        const auto alignment = static_cast<i32>(parseToNumber(fields[0]));
+        if (alignment < 4 || alignment > 0x80000 || (alignment & (alignment - 1)) != 0) {
+            throw ParseException(i18nFormat("ir.invalid_op", args));
+        }
+        alignSlots = static_cast<u32>(alignment) / 4;
+        dataStr = string::trim(fields[1]);
+    }
 
     std::vector<i32> data;
     if (dataStr.size() >= 2 && dataStr.front() == '[' && dataStr.back() == ']') {
@@ -190,7 +203,7 @@ static OpPtr createStatic(const LineState &line, const std::string_view &args) {
         data = { parseToNumber(dataStr) };
     }
 
-    return std::make_unique<Static>(INT_MIN, fixSymbol(line, name), std::move(data));
+    return std::make_unique<Static>(INT_MIN, fixSymbol(line, name), std::move(data), alignSlots);
 }
 
 static OpPtr createMovd(const LineState &line, const std::string_view &args) {

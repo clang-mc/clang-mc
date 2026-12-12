@@ -5,6 +5,14 @@
       "rax": 0,
       "rsp": 16384
     },
+    "memory_abi_v2_o0": {
+      "rax": 0,
+      "rsp": 16384
+    },
+    "memory_abi_v2_o2": {
+      "rax": 0,
+      "rsp": 16384
+    },
     "libc_scanf_buffer_o2": {
       "rax": 123,
       "rsp": 16384

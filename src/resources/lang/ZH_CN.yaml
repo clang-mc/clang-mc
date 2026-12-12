@@ -41,6 +41,8 @@ ir.op.scale_out_of_range: 缩放值超出范围
 ir.op.invalid_ptr: 无效的内存操作数
 ir.value.register.unknown_register: 未知寄存器 '{}'
 ir.errors_generated: "生成了 {} 个错误"
+ir.unsupported_cabi: "不支持的 C ABI 声明 '{}'，请用 ABI v2 工具链重新编译所有 C 输入和运行库"
+ir.static_too_large: "静态对象 '{}' 超出 C 静态区容量"
 ir.invalid_op: "无效的指令: '{}'"
 ir.invalid_pre_op: "无效的预处理指令: '{}'"
 ir.invalid_pop: "无效的预处理弹出指令: '{}'，因为栈已经耗尽"

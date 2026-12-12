@@ -1,0 +1,10 @@
+cabi 2
+static first [111]
+cinit
+    mov r0, first
+    movd r1, callback
+    mov [r0], r1
+    ret
+callback:
+    mov rax, 42
+    ret

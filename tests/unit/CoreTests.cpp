@@ -2,6 +2,7 @@
 #include "builder/postopt/parser/ExecuteParser.h"
 #include "config/ArgParser.h"
 #include "ir/OpCommon.h"
+#include "objects/Int.h"
 #include "parse/PreProcessor.h"
 #include "utils/string/StringUtils.h"
 
@@ -108,4 +109,19 @@ TEST_CASE("parseMcVersion and ArgParser --mc-version validate target versions") 
     parser.next("demo.mcasm");
     parser.end();
     CHECK(cfg.getMcVersion() == McVersion{26, 3, 0});
+}
+
+TEST_CASE("Int models Minecraft scoreboard floor division and remainder") {
+    CHECK(static_cast<i32>(Int(-7) / Int(3)) == -3);
+    CHECK(static_cast<i32>(Int(-7) % Int(3)) == 2);
+    CHECK(static_cast<i32>(Int(7) / Int(-3)) == -3);
+    CHECK(static_cast<i32>(Int(7) % Int(-3)) == -2);
+    CHECK(static_cast<i32>(Int(-7) / Int(-3)) == 2);
+    CHECK(static_cast<i32>(Int(-7) % Int(-3)) == -1);
+    CHECK(static_cast<i32>(Int(INT32_MIN) / Int(-1)) == INT32_MIN);
+    CHECK(static_cast<i32>(Int(INT32_MIN) % Int(-1)) == 0);
+    CHECK(static_cast<i32>(Int(INT32_MAX) + Int(1)) == INT32_MIN);
+    CHECK(static_cast<i32>(Int(INT32_MIN) * Int(-1)) == INT32_MIN);
+    CHECK_FALSE(Int(1).checkDiv(Int(0)));
+    CHECK_FALSE(Int(1).checkRem(Int(0)));
 }

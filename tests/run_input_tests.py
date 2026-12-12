@@ -110,7 +110,17 @@ def test_version_overlays_and_snbt_safety() -> None:
                     assert "data/std/dialog/input_text.json" not in files
                 else:
                     assert "std:_internal/input_json_try_decode" not in extract_fn, f"{ver} should use native SNBT extract ({tag})"
-                    assert 'input.node.""' in files["data/std/function/_internal/input_extract_compound.mcfunction"]
+                    compound = files["data/std/function/_internal/input_extract_compound.mcfunction"]
+                    assert "input.node.text" in compound and "input.node.extra[]" in compound
+                    if ver == "26.3":
+                        # The command parser rejects empty NBT keys. Mixed lists
+                        # supply native strings to the normal queue handler.
+                        assert 'input.node.""' not in compound
+                        queue = files["data/std/function/_internal/input_extract_queue.mcfunction"]
+                        assert "input.piece set from storage std:vm input.node" in queue
+                        assert "function std:_internal/input_append_piece" in queue
+                    else:
+                        assert 'input.node.""' in compound
                     if opt == "-O2":
                         assert not has_json_helpers, f"{ver} -O2 should prune input_json_* helpers via WPO"
 

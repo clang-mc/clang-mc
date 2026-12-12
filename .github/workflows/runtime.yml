@@ -19,8 +19,8 @@ concurrency:
 jobs:
   runtime:
     name: Windows runtime regression
-    runs-on: windows-latest
-    timeout-minutes: 90
+    runs-on: windows-2022
+    timeout-minutes: 180
 
     steps:
       - name: Check whether nightly runtime tests are needed
@@ -152,6 +152,10 @@ jobs:
       - name: Build
         if: steps.changes.outputs.run == 'true'
         run: xmake
+
+      - name: Set up Mcasm Clang
+        if: steps.changes.outputs.run == 'true'
+        uses: ./.github/actions/setup-mcasm-clang
 
       - name: Run datapack runtime regressions
         if: steps.changes.outputs.run == 'true'
