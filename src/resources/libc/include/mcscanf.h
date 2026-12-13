@@ -72,18 +72,12 @@ typedef struct {
     int           index;
 } ScanfMode;
 
-static inline ScanfMode
-_mc_scanf_mode(ScanfModeKind kind, int x, int y, int z, int index)
-{
-    ScanfMode m;
-
-    m.kind = kind;
-    m.x = x;
-    m.y = y;
-    m.z = z;
-    m.index = index;
-    return m;
-}
+/* Keep constant modes visible at the scanf call site, including at -O0. */
+#ifdef __cplusplus
+#define _mc_scanf_mode(k, x, y, z, i) (ScanfMode{(k), (x), (y), (z), (i)})
+#else
+#define _mc_scanf_mode(k, x, y, z, i) ((ScanfMode){(k), (x), (y), (z), (i)})
+#endif
 
 #define SCANF_BUFFER                    _mc_scanf_mode(SCANF_MODE_BUFFER, 0, 0, 0, 0)
 #define SCANF_BOOK(page)                _mc_scanf_mode(SCANF_MODE_BOOK, 0, 0, 0, (page))
@@ -343,8 +337,39 @@ _mc_scanf_sample_player(ScanfModeKind kind)
     }
 }
 
+typedef int (*_mc_dialog_reader)(ScanfModeKind, char *, size_t);
+
 static inline int
-_mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
+_mc_scanf_dialog(ScanfModeKind kind, char *dst, size_t cap)
+{
+    int polled;
+    if (_mc_scanf_consume_ready_for_source(_MC_INPUT_SOURCE_DIALOG)) {
+        return _mc_scanf_read_text(dst, cap);
+    }
+    if (_mc_scanf_get_open() != 2) {
+        if (kind == SCANF_MODE_DIALOG_ALL) {
+            __asm__ volatile ("inline function std:input/dialog_open_all");
+        } else {
+            __asm__ volatile ("inline function std:input/dialog_open");
+        }
+        return -1;
+    }
+    __asm__ volatile (
+        "inline function std:input/dialog_poll\n"
+        "inline scoreboard players operation %0 vm_regs = rax vm_regs"
+        : "=r"(polled)
+        :
+        : "rax"
+    );
+    if (polled == 1) {
+        _mc_scanf_consume_ready_if_set();
+        return _mc_scanf_read_text(dst, cap);
+    }
+    return -1;
+}
+
+static inline int
+_mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap, _mc_dialog_reader dialog)
 {
     int len = 0;
     int polled = 0;
@@ -433,29 +458,7 @@ _mc_scanf_fetch(ScanfMode mode, char *dst, size_t cap)
 
     case SCANF_MODE_DIALOG:
     case SCANF_MODE_DIALOG_ALL:
-        if (_mc_scanf_consume_ready_for_source(_MC_INPUT_SOURCE_DIALOG)) {
-            return _mc_scanf_read_text(dst, cap);
-        }
-        if (_mc_scanf_get_open() != 2) {
-            if (mode.kind == SCANF_MODE_DIALOG_ALL) {
-                __asm__ volatile ("inline function std:input/dialog_open_all");
-            } else {
-                __asm__ volatile ("inline function std:input/dialog_open");
-            }
-            return -1;
-        }
-        __asm__ volatile (
-            "inline function std:input/dialog_poll\n"
-            "inline scoreboard players operation %0 vm_regs = rax vm_regs"
-            : "=r"(polled)
-            :
-            : "rax"
-        );
-        if (polled == 1) {
-            _mc_scanf_consume_ready_if_set();
-            return _mc_scanf_read_text(dst, cap);
-        }
-        return -1;
+        return dialog ? dialog(mode.kind, dst, cap) : -1;
 
     case SCANF_MODE_PLAYER_KEYS:
     case SCANF_MODE_PLAYER_KEYS_NEAREST:
@@ -869,7 +872,7 @@ __mc_sscanf(const char *str, const char *fmt, ...)
 }
 
 static inline int
-__mc_vscanf(ScanfMode mode, const char *fmt, va_list ap)
+__mc_vscanf(ScanfMode mode, _mc_dialog_reader dialog, const char *fmt, va_list ap)
 {
     char buf[_MC_SCANF_BUF_CAP];
     int n;
@@ -877,7 +880,7 @@ __mc_vscanf(ScanfMode mode, const char *fmt, va_list ap)
     if (fmt == NULL) {
         return EOF;
     }
-    n = _mc_scanf_fetch(mode, buf, sizeof(buf));
+    n = _mc_scanf_fetch(mode, buf, sizeof(buf), dialog);
     if (n < 0) {
         return EOF;
     }
@@ -885,19 +888,25 @@ __mc_vscanf(ScanfMode mode, const char *fmt, va_list ap)
 }
 
 static inline int
-__mc_scanf(ScanfMode mode, const char *fmt, ...)
+__mc_scanf(ScanfMode mode, _mc_dialog_reader dialog, const char *fmt, ...)
 {
     va_list ap;
     int ret;
 
     va_start(ap, fmt);
-    ret = __mc_vscanf(mode, fmt, ap);
+    ret = __mc_vscanf(mode, dialog, fmt, ap);
     va_end(ap);
     return ret;
 }
 
-#define scanf(mode, ...)      __mc_scanf((mode), __VA_ARGS__)
-#define vscanf(mode, fmt, ap) __mc_vscanf((mode), (fmt), (ap))
+/* The varargs function cannot be inlined to specialize its input switch.
+ * Avoid retaining dialog commands for a known ordinary source. A dynamic
+ * selector must still support every kind. Do not evaluate mode twice. */
+#define _MC_SCANF_DIALOG_READER(mode) \
+    (__builtin_constant_p((mode).kind) && (mode).kind != SCANF_MODE_DIALOG && \
+     (mode).kind != SCANF_MODE_DIALOG_ALL ? (_mc_dialog_reader)0 : _mc_scanf_dialog)
+#define scanf(mode, ...)      __mc_scanf((mode), _MC_SCANF_DIALOG_READER(mode), __VA_ARGS__)
+#define vscanf(mode, fmt, ap) __mc_vscanf((mode), _MC_SCANF_DIALOG_READER(mode), (fmt), (ap))
 #define sscanf                __mc_sscanf
 #define vsscanf               __mc_vsscanf
 

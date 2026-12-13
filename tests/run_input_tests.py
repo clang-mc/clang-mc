@@ -173,12 +173,142 @@ def test_data_dir_json_predicate_reachability_o2() -> None:
             assert "data/std/predicate/input/backward.json" not in files, f"WPO kept unreferenced predicate in {tag}"
 
 
+def _view(files: dict[str, str], fmt: int) -> dict[str, str]:
+    meta = json.loads(files["pack.mcmeta"])
+    pack = meta["pack"]
+    assert pack["min_format"] <= fmt <= pack["max_format"]
+    view = {path: body for path, body in files.items() if path.startswith("data/")}
+    entries = meta.get("overlays", {}).get("entries", [])
+    legacy = any(item["min_format"] < 82 for item in entries)
+    for item in entries:
+        lo, hi = item["min_format"], item["max_format"]
+        assert pack["min_format"] <= lo <= hi <= pack["max_format"]
+        if legacy:
+            assert item["formats"] == [lo, hi]
+        else:
+            assert "formats" not in item
+        prefix = item["directory"] + "/"
+        assert re.fullmatch(r"[a-z0-9_-]+/", prefix)
+        layer = {p[len(prefix):]: body for p, body in files.items() if p.startswith(prefix)}
+        assert layer, prefix
+        if lo <= fmt <= hi:
+            assert not view.keys() & layer.keys(), (fmt, prefix)
+            view.update(layer)
+    return view
+
+
+def test_compatible_pack() -> None:
+    versions = {"1.21.4": 61, "1.21.5": 71, "1.21.6": 80, "1.21.7": 81, "1.21.8": 81,
+                "1.21.9": 88, "1.21.10": 88, "1.21.11": 94, "26.1": 101, "26.2": 107, "26.3": 121}
+    source = ("api repro:main:\n    inline function std:input/read_sign\n"
+              "    inline function std:input/player_keys\n    ret\n")
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        for opt in ("-O0", "-O1", "-O2"):
+            proc, path = _compile(temp, "auto" + opt, source, [opt])
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            files = _zip_files(path)
+            pack = json.loads(files["pack.mcmeta"])["pack"]
+            assert (pack["pack_format"], pack["supported_formats"]) == (61, [61, 121])
+            assert (pack["min_format"], pack["max_format"]) == (61, 121)
+            for ver, fmt in versions.items():
+                view = _view(files, fmt)
+                _assert_no_dangling_functions(view, opt + ver)
+                proc, exact = _compile(temp, "single" + opt + ver.replace(".", "_"),
+                                       source, [opt, "--mc-version", ver])
+                assert proc.returncode == 0, proc.stdout + proc.stderr
+                single = _zip_files(exact)
+                meta = json.loads(single["pack.mcmeta"])
+                assert "overlays" not in meta and "supported_formats" not in meta["pack"]
+                assert meta["pack"]["pack_format"] == fmt
+                if fmt >= 82:
+                    assert meta["pack"]["min_format"] == fmt == meta["pack"]["max_format"]
+                else:
+                    assert "min_format" not in meta["pack"] and "max_format" not in meta["pack"]
+                runtime = {k: v for k, v in view.items() if k.startswith("data/std/")}
+                expected = {k: v for k, v in single.items() if k.startswith("data/std/")}
+                assert runtime == expected, (opt, ver, runtime.keys() ^ expected.keys())
+                if opt != "-O0":
+                    assert any("input_json_" in p for p in runtime) == (fmt == 61)
+                assert "data/std/predicate/input/forward.json" in runtime
+
+
+def test_compatible_features_and_custom_data() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        dialog = "api repro:main:\n    inline function std:input/dialog_open\n    ret\n"
+        proc, path = _compile(temp, "dialog", dialog, ["-O2"])
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        files = _zip_files(path)
+        pack = json.loads(files["pack.mcmeta"])["pack"]
+        assert (pack["min_format"], pack["supported_formats"]) == (80, [80, 121])
+        assert "data/std/dialog/input_text.json" in _view(files, 80)
+        proc, _ = _compile(temp, "legacy", dialog, ["--mc-version", "1.21.5"])
+        assert proc.returncode != 0 and "--mc-version 1.21.6" in proc.stdout + proc.stderr
+
+        extra = temp / "extra"
+        name = "data/std/function/input/char_at.mcfunction"
+        (extra / name).parent.mkdir(parents=True)
+        (extra / name).write_text("say custom\n", encoding="utf-8")
+        meta = {"pack": {"description": "keep me", "pack_format": 61}, "extra": {"key": 7}}
+        (extra / "pack.mcmeta").write_text(json.dumps(meta), encoding="utf-8")
+        msg = "api repro:main:\n    inline say dialog show @s std:input_text\n    ret\n"
+        proc, path = _compile(temp, "custom", msg, ["-O0", "-D", str(extra)])
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        files = _zip_files(path)
+        info = json.loads(files["pack.mcmeta"])
+        assert info["pack"]["description"] == "keep me" and info["extra"] == meta["extra"]
+        assert info["pack"]["min_format"] == 61
+        for fmt in (61, 71, 121):
+            assert "say custom" in _view(files, fmt)[name]
+        meta["overlays"] = {"entries": []}
+        (extra / "pack.mcmeta").write_text(json.dumps(meta), encoding="utf-8")
+        proc, _ = _compile(temp, "overlap", msg, ["-D", str(extra)])
+        assert proc.returncode != 0 and "--mc-version" in proc.stdout + proc.stderr
+        proc, path = _compile(temp, "explicit", msg, ["-D", str(extra), "--mc-version", "1.21.4"])
+        assert proc.returncode == 0 and json.loads(_zip_files(path)["pack.mcmeta"]) == meta
+
+
+def test_c_driver_compatible_pack() -> None:
+    clang = BIN.with_name("clang.exe" if sys.platform == "win32" else "clang")
+    probes = (
+        ('puts("Hello, World!")', 61),
+        ('scanf(SCANF_SIGN(0, 300, 0, 0), "%d", &x)', 61),
+        ('scanf(SCANF_DIALOG, "%d", &x)', 80),
+        ('scanf(select_dialog ? SCANF_DIALOG_ALL : SCANF_BUFFER, "%d", &x)', 80),
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        for i, (expr, floor) in enumerate(probes):
+            for opt in ([], ["-O2"]):
+                work = temp / f"probe_{i}_{len(opt)}"
+                work.mkdir()
+                (work / "hello.c").write_text(
+                    "#include <stdio.h>\nvolatile int select_dialog;\n"
+                    f"int main(void) {{ int x; return {expr}; }}\n", encoding="utf-8",
+                )
+                proc = subprocess.run([str(clang), *opt, "hello.c"], cwd=work, capture_output=True,
+                                      text=True, encoding="utf-8", errors="replace", timeout=60)
+                assert proc.returncode == 0, proc.stdout + proc.stderr
+                files = _zip_files(work / "a.zip")
+                meta = json.loads(files["pack.mcmeta"])
+                assert meta["pack"]["min_format"] == floor, (expr, opt, meta)
+                view = _view(files, floor)
+                assert "data/minecraft/tags/function/load.json" in view
+                assert ("data/std/dialog/input_text.json" in view) == (floor == 80)
+                if i == 0 and opt:
+                    assert "overlays" not in meta
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
         return 2
     checks = (
         ("version_overlays_and_snbt_safety", test_version_overlays_and_snbt_safety),
+        ("compatible_pack", test_compatible_pack),
+        ("c_driver_compatible_pack", test_c_driver_compatible_pack),
+        ("compatible_features_and_custom_data", test_compatible_features_and_custom_data),
         ("finish_text_clears_stale_ready_flags", test_finish_text_clears_stale_ready_flags),
         ("data_dir_json_predicate_reachability_o2", test_data_dir_json_predicate_reachability_o2),
     )
