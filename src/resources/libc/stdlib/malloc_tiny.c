@@ -4,7 +4,9 @@
  * Important runtime constraints:
  * - Do not use global/static storage for heap state.
  * - Allocator metadata must live in runtime memory.
- * - Addressable minimum unit is 4 bytes (int32 word).
+ * - Block sizes and links count int32 slots. C pointers count bytes.
+ * - The control region occupies three slots. Even block lengths keep
+ *   headers on odd slots and user payloads aligned to eight bytes.
  *
  */
 
@@ -33,16 +35,16 @@
 #define LIBC_MIN_BLOCK_WORDS       2
 #define LIBC_MIN_SPLIT_FREE_WORDS  2
 
-#define LIBC_WORD(addr)            (*(int *)(intptr_t)(addr))
+#define LIBC_SLOT_BYTES            4u
+#define LIBC_ADDR_FROM_PTR(ptr)    ((int)((uintptr_t)(ptr) / LIBC_SLOT_BYTES))
+#define LIBC_PTR_FROM_ADDR(addr)   ((void *)((uintptr_t)(addr) * LIBC_SLOT_BYTES))
+#define LIBC_WORD(addr)            (*(int *)LIBC_PTR_FROM_ADDR(addr))
 #define LIBC_HEAP_END()            (LIBC_WORD(LIBC_CTRL_END_ADDR))
 #define LIBC_FREE_HEAD()           (LIBC_WORD(LIBC_CTRL_FREE_ADDR))
 #define LIBC_SET_HEAP_END(v)       (LIBC_WORD(LIBC_CTRL_END_ADDR) = (v))
 #define LIBC_SET_FREE_HEAD(v)      (LIBC_WORD(LIBC_CTRL_FREE_ADDR) = (v))
 #define LIBC_BLOCK_SIZE(addr)      (LIBC_WORD((addr)))
 #define LIBC_BLOCK_NEXT(addr)      (LIBC_WORD((addr) + 1))
-
-#define LIBC_ADDR_FROM_PTR(ptr)    ((int)((intptr_t)(ptr)))
-#define LIBC_PTR_FROM_ADDR(addr)   ((void *)(intptr_t)(addr))
 
 static void
 ensure_heap_init(void)
@@ -57,13 +59,11 @@ ensure_heap_init(void)
 static size_t
 real_size_words(size_t user_bytes)
 {
-    /*
-     * mcasm addresses are word-backed, but C pointer arithmetic still advances
-     * by one address unit for one C byte. A request for N C bytes therefore
-     * needs N addressable VM words, not ceil(N / 4).
-     */
-    size_t payload_words = user_bytes;
-    size_t total_words = payload_words + LIBC_BLOCK_HEADER_WORDS;
+    /* Bound the request before rounding to avoid size_t overflow. */
+    if (user_bytes > (LIBC_HEAP_MAX_ADDR - LIBC_HEAP_DATA_START) * LIBC_SLOT_BYTES)
+        return 0;
+    size_t payload_words = (user_bytes + LIBC_SLOT_BYTES - 1) / LIBC_SLOT_BYTES;
+    size_t total_words = (payload_words + LIBC_BLOCK_HEADER_WORDS + 1) & ~(size_t)1;
     if (total_words < LIBC_MIN_BLOCK_WORDS)
         total_words = LIBC_MIN_BLOCK_WORDS;
     return total_words;
@@ -90,6 +90,8 @@ malloc(size_t sz)
     ensure_heap_init();
 
     need_words = real_size_words(sz);
+    if (need_words == 0)
+        return NULL;
 
     prev = 0;
     block = LIBC_FREE_HEAD();
@@ -206,6 +208,8 @@ realloc(void *block_p, size_t sz)
     block = LIBC_ADDR_FROM_PTR(block_p) - 1;
     old_words = (size_t)LIBC_BLOCK_SIZE(block);
     new_words = real_size_words(sz);
+    if (new_words == 0)
+        return NULL;
 
     if (old_words < new_words) {
         int block_end = block + (int)old_words;
@@ -252,7 +256,7 @@ realloc(void *block_p, size_t sz)
 
         {
             void *result = malloc(sz);
-            size_t old_payload_bytes = old_words - LIBC_BLOCK_HEADER_WORDS;
+            size_t old_payload_bytes = (old_words - LIBC_BLOCK_HEADER_WORDS) * LIBC_SLOT_BYTES;
             size_t copy_n = old_payload_bytes < sz ? old_payload_bytes : sz;
             if (result == NULL)
                 return NULL;

@@ -10,6 +10,8 @@ _start:
     mov r4, r4          // 自赋值 -> 删除(nop)
     movd r5, helper
     calld r5            // 去虚拟化 -> call helper
+    mov r6, r5          // Copy of a direct-call ID remains devirtualizable.
+    calld r6
     mov rax, r1
     ret
 

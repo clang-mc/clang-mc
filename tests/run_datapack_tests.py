@@ -85,6 +85,8 @@ IGNORED_LOG_PATTERNS = (
 
 CASES: list[Case] = [
     Case("libc_printf_o0", "libc_printf.c"),
+    Case("memory_abi_v2_o0", "memory_abi_v2.c"),
+    Case("memory_abi_v2_o2", "memory_abi_v2.c", "-O2", mc_opt=("-O2",)),
     Case("libc_scanf_buffer_o2", "libc_scanf_buffer.c", "-O2", mc_opt=("-O2",)),
     Case("loop_mix_o0", "loop_mix.c"),
     Case("recursion_factorial_o0", "recursion_factorial.c"),

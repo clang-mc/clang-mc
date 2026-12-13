@@ -85,11 +85,11 @@
 
 ### ④ IR 级优化（`opt::`，`src/cpp/ir/opt/`）
 
-`opt::runOptimization`（`opt/core/Pipeline.cpp`）在 IR 的 `vector<OpPtr>` 上**迭代到不动点**（上限 8 轮，防 pass 相互激励死循环），每轮按序运行五个 pass（`opt/passes/`），共享 `opt/analysis/OpEffects.h` 的直线区域寄存器跟踪（只对可跟踪的 pushable 寄存器 rax/r0-7/t0-7/x0-15 推理，call/calld/syscall 为 barrier）：
+`opt::runOptimization`（`opt/core/Pipeline.cpp`）在 IR 的 `vector<OpPtr>` 上**迭代到真正的不动点**；所有 pass 都只能做单向收敛改写，因此没有固定轮数上限。每轮按序运行五个 pass（`opt/passes/`），共享 `opt/analysis/OpEffects.h` 与 `opt/analysis/RegisterFacts.h`：后者统一维护 `Unknown`、`Constant(Int)`、`Copy(Register)`、`DirectCallTarget(label)` 四类事实，只对可跟踪的 pushable 寄存器 rax/r0-7/t0-7/x0-15 推理，call/calld/syscall/inline 为 barrier：
 
-1. **ConstantFoldingPass** — 常量折叠：输入全为常量的算术折叠成 `mov` 立即数；代数恒等化简（`x+0`/`x-0`/`x*1` 删除，`x*0`→`mov 0`）。
-2. **SimplifyPass** — 化简：删自赋值 `mov`；常量传播（源操作数替换为已知立即数，利于 MC 直接做 scoreboard 立即数运算）。
-3. **DevirtualizePass** — 去虚拟化：若 `calld reg` 的 reg 在区域内确定来自 `movd reg, label`，改写为直接 `call label`。
+1. **ValuePropagationPass** — 合并原 ConstantFolding/Simplify：传播常量和复制、删除自赋值 `mov`、执行代数化简，并用 `Int` 的 Minecraft 32 位语义折叠 add/sub/mul/div/rem。零除与零取模保持原 IR 指令，避免抹除运行时失败行为。
+2. **ControlFlowPass** — 构造标签基本块与 fall-through、直接跳转、条件跳转及 call/movd 引用边；从 `_start`、export/api/extern 根做可达性分析，以前驱事实交集处理合流，折叠可证明的条件跳转并裁剪不可达块。Static 保守保留。
+3. **DevirtualizePass** — 复用 `RegisterFacts`：若 `calld reg` 的事实为 `DirectCallTarget(label)`（包括经 `mov` 复制的函数 ID），改写为直接 `call label`。
 4. **InlinePass** — mcasm 级内联：把对"叶子、单直线块、以 ret 结尾"的内部函数的 `call` 展开为函数体（去尾 ret，重命名内部 local label 防冲突）。
 5. **DeadCodePass** — 寄存器级 DCE：删除"写某可跟踪寄存器、在覆盖前从未被读、其间无 call/副作用"的纯寄存器写。
 
@@ -106,7 +106,6 @@
 
 **仅 -O2（`optLevel>=2`），按序：**
 1. `runFunctionPasses()` — 逐函数经 `postopt::optimizeFunction`（`postopt/core/Pipeline.cpp`）：
-   - **SpecialFunctionPass**（`replaceGeneratedSpecialFunction`）：把生成的特殊函数（如 `__bit_shr`）替换为固定实现。**仅在 -g 保留 `# label` 注释时命中**（见"已知坑"）。
    - **LineCleanupPass**（`cleanupFunctionText`）：函数文本清理（空行/注释等）。
    - **SafeLineTransforms**（`optimizeLines`）：安全的逐行等价替换（如 `return run return`→`return`）。
    - **ExecuteGroupPass**（`applyExecuteGroupPass`，跨函数）：把共享公共前缀的多条 `execute` 命令归组。
@@ -125,7 +124,7 @@
 1. **三个独立开关，各自门控不同阶段**
    - **`-O` 等级**（`-O0` 默认 / `-O1`≡`-O`  / `-O2`）：`optLevel>=1` 启用 IR 级优化、名称混淆、链接期 WPO；`optLevel>=2` 额外启用 postopt 的函数/行级 pass、函数内联、死函数消除。
    - **`--enable-obf`**：opt-in，**独立于 -O**，只门控 IR 级 Obfuscator（冷调用间接化 + 常量隐藏）。注意名称混淆**不**受它控制。
-   - **`-g`**（debug info）：**抑制名称混淆**（保留可读名便于调试）；并使 SpecialFunctionPass 生效（依赖 -g 保留的 `# label` 注释）；还改变 `freeSource()` 时机。不影响 IR 优化 / WPO。
+   - **`-g`**（debug info）：**抑制名称混淆**（保留可读名便于调试）；还改变 `freeSource()` 时机。不影响 IR 优化 / WPO。
 
 2. **两层优化、两处混淆**
    - 优化：IR 级（指令，`opt::`）+ 后端 mcfunction 文本级（`postopt::`）。
@@ -148,6 +147,10 @@
 ---
 
 ## 资源与运行时
+
+C 的移位和按位逻辑由 LLVM Mcasm 后端生成。常量掩码可以直接用计分板算术处理。需要查表时，后端按 4 位分组，通过 `std:_internal/bit_and_nibble` 读取 `std:vm bit_and_tbl`。普通编译和按体积优化都能共用全宽查表函数，`-O2` 和 `-O3` 还会跳过确定无关的分组。
+
+升级时需要同步更新 Mcasm 版 Clang 和 LLVM 工具。旧 `.mcasm` 或 `.mch` 如果调用 `__bit_*`，需要从源码重编。直接调用这些内部符号的手写汇编需要迁移，`_ll_std` 已移除 `bits.mch`。
 
 - `src/resources/assets/stdlib/`：链接进产物的运行时数据包资源。
 - `src/resources/include/`、`src/resources/libc/`：C 管线用到的 libc 子集与头文件。

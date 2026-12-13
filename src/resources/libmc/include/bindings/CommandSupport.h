@@ -209,12 +209,9 @@ _Command_ExecAndRelease(McfStrRef cmd)
  * (e.g. the integer queried by `data get`, or the node count of
  * `data modify`/`data remove`) instead of Minecraft's command-success flag.
  *
- * McfStrRef_Exec runs the string through std:_internal/exec (`$$(str)`), whose
- * function-return is the success flag, not the value. _Command_ExecResult runs
- * it through std:_internal/exec_result (`$return run $(str)`), whose `return run`
- * propagates the inner command's result as the function return value, captured
- * directly into the output register. Hand-written bindings that assemble a full
- * command string and need its numeric result use this.
+ * Both paths use std:_internal/exec_result to forward the inner command's
+ * return. McfStrRef_Exec stores success (0 or 1), while this helper stores
+ * the numeric result, even when a successful command returns zero.
  */
 static inline int
 _Command_ExecResult(McfStrRef cmd)

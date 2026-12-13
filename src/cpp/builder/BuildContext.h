@@ -13,6 +13,8 @@ class BuildContext {
 private:
     std::string startFunc;
     std::vector<i32> staticData;
+    bool cAbi = false;
+    std::vector<std::string> cInitializers;
     std::shared_ptr<Register> staticBaseReg;
     // 编译期累积的内部（非 export/extern/api）函数 mc 名（ns:path 形式），
     // 供 Obfuscator 识别哪些函数可被重命名混淆（McFunctions 文本层已丢失标签修饰信息）。
@@ -26,6 +28,15 @@ public:
     DATA(StartFunc, startFunc);
 
     DATA(StaticData, staticData);
+    DATA_POD(CAbi, cAbi);
+    GETTER(CInitializers, cInitializers);
+
+    // Physical slots. Raw assembly retains its original zero-based layout.
+    static constexpr size_t CStaticBase = 0x4000;
+    static constexpr size_t CHeapBase = 0x20000;
+    [[nodiscard]] size_t staticBase() const noexcept {
+        return cAbi ? CStaticBase : 0;
+    }
 
     DATA(StaticBaseReg, staticBaseReg);
 

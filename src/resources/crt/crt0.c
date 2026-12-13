@@ -14,5 +14,7 @@ void _start(void) {
         :
         : "r"(ret)
     );
-    __builtin_unreachable();
+    /* The inline macro returns from its helper. End this function too so
+       control cannot fall through into that helper without macro arguments. */
+    return;
 }

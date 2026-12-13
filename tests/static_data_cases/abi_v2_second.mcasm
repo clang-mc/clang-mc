@@ -1,0 +1,6 @@
+cabi 2
+static second align 8 [222]
+cinit
+    mov r0, second
+    mov [r0], 333
+    ret

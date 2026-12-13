@@ -1,4 +1,3 @@
-// This is a minimal wraper to break cycle dependence.
+// Avoid including the entire runtime from each compiler-rt helper.
 
 #include "math"
-#include "bits"

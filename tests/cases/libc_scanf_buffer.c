@@ -2,10 +2,10 @@
 
 int main(void) {
     int value = -1;
-    char bytes[7];
+    char bytes[7] = {0};
 
-    /* The first format can live at VM address zero. The first read must also
-       leave a caller-provided input buffer intact until it is consumed. */
+    /* The first read must leave a caller-provided input buffer intact
+       until it is consumed. */
     __asm__ volatile ("inline data modify storage std:vm input.text set value \"123\"");
     if (scanf(SCANF_BUFFER, "%d", &value) != 1 || value != 123)
         return 101;

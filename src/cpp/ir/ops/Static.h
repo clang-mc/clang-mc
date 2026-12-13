@@ -18,15 +18,17 @@ private:
     std::string name;
     Hash nameHash;
     std::vector<i32> data;
+    u32 alignSlots;
 public:
-    explicit Static(const i32 lineNumber, std::string name, std::vector<i32> &&data) noexcept:
-            Op("static", lineNumber), name(std::move(name)), nameHash(hash(this->name)), data(std::move(data)) {
+    explicit Static(const i32 lineNumber, std::string name, std::vector<i32> &&data, u32 alignSlots = 1) noexcept:
+            Op("static", lineNumber), name(std::move(name)), nameHash(hash(this->name)), data(std::move(data)), alignSlots(alignSlots) {
     }
 
     [[nodiscard]] std::string toString() const noexcept override {
         return fmt::format(
-                "static {} [{}]",
-                name, string::join(stream::map(data, FUNC_WITH(std::to_string)), ", "));
+                "static {}{} [{}]", name,
+                alignSlots > 1 ? fmt::format(" align {}", alignSlots * 4) : "",
+                string::join(stream::map(data, FUNC_WITH(std::to_string)), ", "));
     }
 
     GETTER(Name, name)
@@ -34,6 +36,7 @@ public:
     GETTER_POD(NameHash, nameHash);
 
     GETTER(Data, data);
+    GETTER_POD(AlignSlots, alignSlots);
 };
 
 #endif //CLANG_MC_STATIC_H

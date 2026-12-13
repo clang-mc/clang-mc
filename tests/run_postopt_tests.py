@@ -9,8 +9,8 @@ Task 3 在后优化流水线（mcfunction 文本层，仅 -O2）加入两个整�
 
 隔离手法：内联/死码消除只在 -O2 运行，-O1 不运行（IR 级优化在 -O1/-O2 完全相同），
 故 -O1 与 -O2 的 mcfunction 差异恰好归因于后优化。用 `-g` 关闭名称混淆保留可读名，
-便于对具名函数做断言。fixture 选 function_pointer_direct.c（不触发 SpecialFunctionPass，
--g 下产物自洽），它经函数指针间接调用，且基本块以尾调用链接——正是内联的目标形态。
+便于对具名函数做断言。fixture 选 function_pointer_direct.c，
+它经函数指针间接调用，且基本块以尾调用链接——正是内联的目标形态。
 
 关于死函数消除：clang→mcasm 流水线只发射可达函数（clang 前端剪枝、IR 优化不孤立整函数、
 验证器拒绝手写不可达标签），故标准产物中通常无死函数可供删除——该 pass 是安全网，

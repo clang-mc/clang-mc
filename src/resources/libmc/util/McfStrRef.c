@@ -74,6 +74,8 @@ _McfStrRef_AllocSlot(McfStrRef ref)
         "inline function std:_internal/mcstr_alloc with storage std:vm s6\n"
         "inline scoreboard players operation %0 vm_regs = rax vm_regs"
         : "=r"(slot_id)
+        :
+        : "rax"
     );
     ref->slot_id = slot_id;
     return 0;
@@ -412,11 +414,14 @@ McfStrRef_Exec(McfStrRef ref)
     if (slot_id < 0) {
         return -1;
     }
+    /* A macro that just runs the command may fall through without
+     * reporting a result. Use the return-run helper and capture success,
+     * not the command's numeric value. A failed expansion leaves zero. */
     __asm volatile (
-        "inline data modify storage std:vm s6 set value %{id: -1%}\n"
-        "inline data modify storage std:vm s6.id set value %1\n"
-        "inline function std:_internal/mcstr_exec with storage std:vm s6\n"
-        "inline scoreboard players operation %0 vm_regs = rax vm_regs"
+        "inline $data modify storage std:vm s1.str set from storage std:vm mcstr.slots[%1].value\n"
+        "inline data modify storage std:vm s1.next set value \"\"\n"
+        "inline scoreboard players set %0 vm_regs 0\n"
+        "inline execute store success score %0 vm_regs run function std:_internal/exec_result with storage std:vm s1"
         : "=r"(ret)
         : "r"(slot_id)
     );

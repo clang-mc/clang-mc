@@ -37,6 +37,8 @@ ir.op.scale_out_of_range: scale value out of range
 ir.op.invalid_ptr: invalid memory operand
 ir.value.register.unknown_register: unknown register '{}'
 ir.errors_generated: "{} errors generated"
+ir.unsupported_cabi: "unsupported C ABI directive '{}', rebuild all C inputs and runtime libraries with ABI v2"
+ir.static_too_large: "static object '{}' exceeds C static data capacity"
 ir.invalid_op: "invalid instruction: '{}'"
 ir.invalid_pre_op: "invalid preprocessed instruction: '{}'"
 ir.invalid_pop: "pop could not pop '{}' no matching push"

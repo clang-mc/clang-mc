@@ -31,7 +31,17 @@
 #define TOO_SMALL_BIG_BLOCK(LEN) ((LEN) < BIG_BLOCK_SIZE)
 
 /* Macros for detecting endchar.  */
-#if ULONG_MAX == 4294967295UL
+#if defined(__MCASM__) && ULONG_MAX == 4294967295UL
+/* Mcasm has cheap multiplication and byte extraction, but a general
+ * bitwise AND requires a helper. The largest product, 255^4, fits in
+ * uint32_t. Hence a zero product identifies a zero byte exactly. */
+static inline int
+__mc_has_zero_byte(uint32_t x)
+{
+    return (x & 255u) * ((x >> 8) & 255u) * ((x >> 16) & 255u) * (x >> 24) == 0;
+}
+#define DETECT_NULL(X) __mc_has_zero_byte(X)
+#elif ULONG_MAX == 4294967295UL
 #define DETECT_NULL(X) (((X) - 0x01010101UL) & ~(X) & 0x80808080UL)
 #elif ULONG_MAX == 18446744073709551615UL
 /* Nonzero if X (a long int) contains a NULL byte.  */

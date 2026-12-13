@@ -10,6 +10,18 @@ _start:
     mul r1, 1
     mov r2, 8
     div r2, 2
+    mov r4, -7
+    div r4, 3
+    mov r5, -7
+    rem r5, 3
+    mov r6, 7
+    div r6, -3
+    mov r7, 7
+    rem r7, -3
+    mov x0, 7
+    div x0, 0
+    mov x1, 7
+    rem x1, 0
     mov r3, 2147483647
     add r3, 1
     ret

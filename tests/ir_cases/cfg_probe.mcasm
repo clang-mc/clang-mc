@@ -1,0 +1,26 @@
+// CFG constant-branch folding and unreachable-block elimination fixture.
+_start:
+    mov r0, -2
+    je r0, -2, je_taken
+    mov r1, 1
+je_taken:
+    jne r0, -2, jne_taken
+    mov r1, 2
+jne_taken:
+jl r0, 0, jl_taken
+    mov r1, 3
+jl_taken:
+    jg r0, 0, jg_taken
+    mov r1, 4
+jg_taken:
+jge r0, -2, jge_taken
+    mov r1, 5
+jge_taken:
+    jle r0, -2, jle_taken
+    mov r1, 6
+jle_taken:
+    ret
+
+unused:
+    mov r7, 99
+    ret
