@@ -22,8 +22,12 @@ static NOINLINE void change(unsigned char *p, int i, unsigned char x) { p[i] = x
 static NOINLINE int increment(int i) { return i + 1; }
 typedef int (*callback)(int);
 static callback volatile fn = increment;
-static int increment_alias(int) __attribute__((alias("increment")));
-static NOINLINE callback get_increment(void) { return increment_alias; }
+/* These names must not rewrite instructions or resolve to VM registers. */
+static int add(int) __attribute__((alias("increment")));
+static volatile int R0 = 17, rsp = 19, x15 = 23;
+static volatile int *volatile reg_ptr = &R0;
+static NOINLINE int indirect_tail(int n) { return fn(n); }
+static NOINLINE callback get_increment(void) { return add; }
 static NOINLINE int decrement(int i) { return i - 1; }
 static callback volatile callbacks[] = { increment, 0, decrement };
 
@@ -46,7 +50,7 @@ struct __attribute__((packed)) Links {
     callback f;
     unsigned char after;
 };
-static volatile struct Links links = {0x81, bytes + 2, increment_alias, 0xc3};
+static volatile struct Links links = {0x81, bytes + 2, add, 0xc3};
 
 struct __attribute__((packed)) Unaligned {
     uint16_t half;
@@ -162,8 +166,22 @@ static NOINLINE int allocator(void) {
     return 0;
 }
 
+NOINLINE int last_arg(int first, int b, int c, int d, int e, int f, int g, int h, int last) {
+    return first + last;
+}
+
+static NOINLINE int calls_across_vla(int n) {
+    int x = last_arg(3, 2, 3, 4, 5, 6, 7, 8, n);
+    volatile int buffer[n];
+    buffer[0] = 33;
+    return last_arg(x, 2, 3, 4, 5, 6, 7, 8, buffer[0]);
+}
+
 static volatile int length = 13;
 int main(void) {
+    CHECK(*reg_ptr == 17 && rsp == 19 && x15 == 23, 37);
+    CHECK(indirect_tail(41) == 42, 38);
+    CHECK(calls_across_vla(length) == 49, 39);
     CHECK(literal && literal[1] == 'B', 30);
     for (int i = 0; i < 4; ++i) CHECK(bridge(bytes, i), 31);
     CHECK(callbacks[0] && !callbacks[1] && callbacks[2]

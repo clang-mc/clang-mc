@@ -6,7 +6,6 @@ cabi 2
 #define __ltdf2 __ledf2
 #define __nedf2 __ledf2
 #define __gtdf2 __gedf2
-
 // -- Begin function __ledf2
 __ledf2:                                // @__ledf2
 // %bb.0:

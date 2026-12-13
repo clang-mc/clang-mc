@@ -6,7 +6,6 @@ cabi 2
 #define __ltsf2 __lesf2
 #define __nesf2 __lesf2
 #define __gtsf2 __gesf2
-
 // -- Begin function __lesf2
 __lesf2:                                // @__lesf2
 // %bb.0:
