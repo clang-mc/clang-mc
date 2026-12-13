@@ -18,6 +18,20 @@ English | [简体中文](./README_CN.md)
 > [!NOTE]
 > `clang-mc` is in the early stages of development, and many features are not yet complete. Contributions and feedback are welcome!
 
+## 🚀 Quick start
+
+With the [Mcasm toolchain](https://github.com/clang-mc/llvm-project) on your `PATH`, save this program as `hello.c`.
+
+```c
+#include <stdio.h>
+int main(void) {
+    puts("Hello, World!");
+    return 0;
+}
+```
+
+Run `clang hello.c` to produce `a.zip`. The default pack adapts to the features you use. This example targets Minecraft Java Edition 1.21.4 through 26.3. For one release, use `clang -Xclang-mc=--mc-version -Xclang-mc=26.3 hello.c`. See [pack compatibility](docs/compatible-datapacks.md).
+
 ## Introduction
 
 `clang-mc` is a **compiler toolchain** designed specifically for **Minecraft datapack development**. It aims to provide a more efficient and maintainable development environment while offering a standard library to reduce redundant implementations of common functionalities.

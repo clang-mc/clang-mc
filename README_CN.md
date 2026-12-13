@@ -18,6 +18,20 @@
 > [!NOTE]
 > clang-mc 正处于早期开发阶段，大部分功能还尚未完成，欢迎贡献和反馈！
 
+## 🚀 快速开始
+
+准备好 [Mcasm 工具链](https://github.com/clang-mc/llvm-project)，把程序保存成 `hello.c`。
+
+```c
+#include <stdio.h>
+int main(void) {
+    puts("Hello, World!");
+    return 0;
+}
+```
+
+运行 `clang hello.c` 即可得到 `a.zip`。默认包按程序使用的功能选择兼容范围，Hello World 适用于 Minecraft Java 版 1.21.4 至 26.3。要只为单一版本打包，可运行 `clang -Xclang-mc=--mc-version -Xclang-mc=26.3 hello.c`。详见[版本选择](docs/compatible-datapacks.md)。
+
 ## 简介
 
 `clang-mc` 是一个专为 **Minecraft 数据包开发** 设计的编译工具链，旨在提供更高效、更易维护的开发环境，并提供标准库来减少重复实现常见功能。

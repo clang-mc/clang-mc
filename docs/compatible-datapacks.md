@@ -1,0 +1,24 @@
+# Compatible datapacks
+
+Run `clang hello.c` with the project's Mcasm Clang and matching `clang-mc` in the same `bin` directory. The driver finds the bundled headers and produces `a.zip`. Place it in the world's `datapacks` folder before opening the world. Run `/reload` with a player online to see startup messages.
+
+| Input | Automatic range | Single release |
+| --- | --- | --- |
+| C | `clang hello.c` | `clang -Xclang-mc=--mc-version -Xclang-mc=26.3 hello.c` |
+| Assembly | `clang-mc -N demo hello.mcasm` | `clang-mc -N demo --mc-version 26.3 hello.mcasm` |
+
+## Choosing a range
+
+The linker starts at 1.21.4. Native dialogs require 1.21.6. Stopwatch commands, the bundled scheduler and the monotonic clock require 1.21.11. A known requirement raises the lower bound automatically. An explicit target below that requirement reports an error. The highest supported release is [26.3](https://www.minecraft.net/en-us/article/minecraft-java-edition-26-3).
+
+A constant `scanf` or `vscanf` selector such as `SCANF_BUFFER` or `SCANF_SIGN(0, 300, 0, 0)` omits the dialog reader. A dynamic selector retains it. A nonconstant coordinate can also prevent Clang from proving the mode constant. Check the emitted assembly for `std:input/dialog_open` when investigating an unexpected minimum version.
+
+The range covers the bundled runtime on supported releases. Check arbitrary inline commands, dynamically constructed resource names and additional content against each version you ship. Install a pack containing dialogs before server startup so the game can register its dialog resources. For custom data, files provided through `-D` override bundled paths. In automatic mode the linker sets the version fields in `pack.mcmeta` and preserves descriptions and unrelated sections. Use an explicit version to supply your own `overlays` or take full control of the metadata.
+
+## Runtime selection
+
+The program is compiled once. Each release with resource changes inherits its predecessor's runtime. With optimizations enabled, the linker follows references separately for each version. For example, older signs need JSON decoding helpers that later versions can omit.
+
+Files identical across all profiles live in `data/`. Each other file is stored once per contiguous range of identical contents in `clang_mc_<first>_<last>/data/`. Overlays cannot delete a base file. Keeping version-specific files out of the root lets later releases omit obsolete helpers. All matching entries apply, and one path has at most one applicable definition. If the reachable runtime is identical for every version, the metadata needs no overlays.
+
+See the [official pack metadata rules](https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-9) for the legacy and current range fields. To add a release, update `src/cpp/builder/RuntimePack.h`, include any changed assets and extend `tests/run_input_tests.py`. The test expands the default pack at each supported release and compares the effective `data/std/` tree to an explicit build. Run `python tests/run_sched_tests.py` to check command detection and tick registration.
