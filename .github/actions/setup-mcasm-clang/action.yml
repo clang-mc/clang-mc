@@ -4,7 +4,7 @@ inputs:
   revision:
     description: Commit of clang-mc/llvm-project used to produce the runtime
     required: false
-    default: "af8982fe526e6da114b8c001bef6b4c227322bc9"
+    default: "fcc5944bd9de04aacaa6a7f2d0cf3042032c0a29"
 runs:
   using: composite
   steps:
