@@ -160,6 +160,25 @@ def run_ir(fixture: str, flags: tuple[str, ...]) -> str:
         return mci.read_text(encoding="utf-8")
 
 
+def check_empty_units() -> None:
+    # A file may have no operations after preprocessing and ABI parsing.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "empty.mcasm").write_text("// no instructions\n", encoding="utf-8")
+        (root / "marker.mcasm").write_text("cabi 2\n", encoding="utf-8")
+        (root / "main.mcasm").write_text("_start:\n    mov rax, 42\n    ret\n", encoding="utf-8")
+        units = (["empty.mcasm"], ["marker.mcasm"], ["empty.mcasm", "marker.mcasm", "main.mcasm"])
+        for level in ("-O1", "-O2"):
+            for index, inputs in enumerate(units):
+                name = f"pack{level[2]}{index}"
+                result = subprocess.run(
+                    [str(BIN), *inputs, level, "-N", "demo", "-B", name + "-build", "-o", name],
+                    cwd=tmp, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+                )
+                if result.returncode or not (root / (name + ".zip")).is_file():
+                    raise RuntimeError(f"{inputs} {level} exited {result.returncode}: {result.stdout}{result.stderr}")
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
@@ -188,7 +207,15 @@ def main() -> int:
         else:
             print(f"PASS {check.name}")
 
-    print(f"\n{len(CHECKS) - failures}/{len(CHECKS)} checks passed")
+    try:
+        check_empty_units()
+        print("PASS empty_units")
+    except Exception as exc:  # noqa: BLE001
+        print(f"FAIL empty_units: {exc}")
+        failures += 1
+
+    total = len(CHECKS) + 1
+    print(f"\n{total - failures}/{total} checks passed")
     return 1 if failures else 0
 
 

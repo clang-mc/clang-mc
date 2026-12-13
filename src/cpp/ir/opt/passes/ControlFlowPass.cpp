@@ -44,6 +44,7 @@ void appendTarget(const HashMap<Hash, size_t> &labels, std::vector<size_t> &out,
 }
 
 Graph buildGraph(const std::vector<OpPtr> &values) {
+    if (values.empty()) return {};
     auto starts = std::vector<size_t>{0};
     for (size_t index = 0; index < values.size(); ++index) {
         if (dynamic_cast<const Label *>(values[index].get()) != nullptr) starts.emplace_back(index);
