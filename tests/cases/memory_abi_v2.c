@@ -1,5 +1,6 @@
 /* Byte-level checks must survive optimization across a call boundary. */
 #include <stdint.h>
+#include <mcasm_memory.h>
 #include <stdarg.h>
 #include <string.h>
 #include <stdlib.h>
@@ -9,19 +10,43 @@
 
 static uint32_t word = 0x44434241u;
 static _Alignas(4) unsigned char bytes[4] = {65, 66, 67, 68};
+static const char *volatile literal = "ABCD";
+static NOINLINE int bridge(volatile unsigned char *p, int i) {
+    uintptr_t slot = mcasm_slot_of(p + i);
+    return slot >= 0x4000u && slot < 0x20000u && mcasm_lane_of(p + i) == (unsigned)i
+        && mcasm_slot_base(slot) == p && mcasm_slot_base(slot)[i] == p[i];
+}
 static NOINLINE unsigned at(const unsigned char *p, int i) { return p[i]; }
 static NOINLINE void clear(void) { __builtin_memset(bytes, 0, sizeof(bytes)); }
 static NOINLINE void change(unsigned char *p, int i, unsigned char x) { p[i] = x; }
 static NOINLINE int increment(int i) { return i + 1; }
 typedef int (*callback)(int);
 static callback volatile fn = increment;
+static int increment_alias(int) __attribute__((alias("increment")));
+static NOINLINE callback get_increment(void) { return increment_alias; }
+static NOINLINE int decrement(int i) { return i - 1; }
+static callback volatile callbacks[] = { increment, 0, decrement };
+
+struct __attribute__((packed)) WideBytes {
+    unsigned char left;
+    uint64_t value;
+    _Bool flag;
+    unsigned char right;
+};
+static _Alignas(4) volatile struct WideBytes wide_bytes = {0x83, 0, 0, 0xa4};
+static NOINLINE int packed_wide(uint64_t v) {
+    wide_bytes.value = v;
+    wide_bytes.flag = v;
+    return wide_bytes.value == v && wide_bytes.flag == (v != 0)
+        && wide_bytes.left == 0x83 && wide_bytes.right == 0xa4;
+}
 struct __attribute__((packed)) Links {
     unsigned char before;
     unsigned char *p;
     callback f;
     unsigned char after;
 };
-static volatile struct Links links = {0x81, bytes + 2, increment, 0xc3};
+static volatile struct Links links = {0x81, bytes + 2, increment_alias, 0xc3};
 
 struct __attribute__((packed)) Unaligned {
     uint16_t half;
@@ -73,6 +98,12 @@ static NOINLINE int args(int first, ...) {
     for (int i = 0; i < 10; i++) sum += va_arg(ap, int);
     va_end(ap);
     return sum;
+}
+struct Payload { int count; char text[7]; };
+static NOINLINE int mutate(struct Payload value, const struct Payload *source) {
+    ++value.count;
+    value.text[2] = 'X';
+    return value.count - source->count + value.text[2] - source->text[2];
 }
 struct Result { int a, b, c, d, e; };
 static NOINLINE struct Result rotate(struct Result r) {
@@ -133,11 +164,17 @@ static NOINLINE int allocator(void) {
 
 static volatile int length = 13;
 int main(void) {
+    CHECK(literal && literal[1] == 'B', 30);
+    for (int i = 0; i < 4; ++i) CHECK(bridge(bytes, i), 31);
+    CHECK(callbacks[0] && !callbacks[1] && callbacks[2]
+        && callbacks[2](callbacks[0](20)) == 20, 32);
+    CHECK(packed_wide(big) && packed_wide(0), 33);
     CHECK(at((unsigned char *)&word, 1) == 66, 1);
     change((unsigned char *)&word, 2, 0xfe);
     CHECK(word == 0x44fe4241u, 2);
     CHECK(fn && fn(8) == 9, 3);
     CHECK(links.p == bytes + 2 && *links.p == 67, 4);
+    CHECK(links.f == fn && get_increment() == fn && get_increment()(8) == 9, 36);
     CHECK(links.before == 0x81 && links.after == 0xc3 && links.f(3) == 4, 5);
     clear();
     CHECK(at(bytes, 1) == 0 && filled(bytes, 4, 0), 6);
@@ -156,6 +193,9 @@ int main(void) {
         CHECK(strlen(high) == (size_t)i, 28);
     }
     CHECK(args(1,2,3,4,5,6,7,8,9,10,11) == 66, 18);
+    struct Payload source = {length, "abcdef"};
+    CHECK(mutate(source, &source) == 1 + 'X' - 'c', 34);
+    CHECK(source.count == 13 && source.text[2] == 'c', 35);
     struct Result r = rotate((struct Result){length, 2, 3, 4, 5});
     CHECK(r.a == 5 && r.b == 13 && r.e == 4, 19);
     CHECK(many(77, 1, 2, 3, 4, 5, 6, 0x8877665511223344ULL, 77), 20);

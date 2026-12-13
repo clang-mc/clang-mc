@@ -14,6 +14,8 @@ BUILD = ROOT / "build"
 CLANG = BUILD / "bin" / ("clang.exe" if sys.platform == "win32" else "clang")
 ABI = ROOT / "tests/cases/memory_abi_v2.c"
 DIFF = ROOT / "tests/memory_abi/differential.c"
+ALLOC = DIFF.with_name("allocation_strings.c")
+INLINE = DIFF.with_name("inline_memory.c")
 LENGTHS = [*range(34), 63, 64, 65]
 FLAGS = ["-target", "mcasm", "-fdeclspec", "-nostdinc"]
 for directory in ("include", "libmc/include", "libc/include"):
@@ -99,9 +101,14 @@ def main():
 
             if args.interp:
                 native = work / ("native.exe" if sys.platform == "win32" else "native")
-                run("host", [args.host_cc, DIFF, "-O2", "-DHOST", "-o", native], work, 30)
-                expected = int(run("reference", [native], work).read_text().strip())
-                report["reference"] = expected
+
+                def reference(source):
+                    label = source.stem
+                    run(label + "-host", [args.host_cc, source, "-O2", "-DHOST", "-o", native], work, 30)
+                    return int(run(label + "-reference", [native], work).read_text().strip())
+
+                expected = report["reference"] = reference(DIFF)
+                alloc = report["allocation_reference"] = reference(ALLOC)
                 modes = (0, 1, 2, 3, "lto") if args.lto else (0, 1, 2, 3)
                 # The slot allocators overwrite rax. Check that a live malloc
                 # result survives both a precompiled call and LTO inlining.
@@ -109,6 +116,8 @@ def main():
                 for source, oracle, options in (
                     (ABI, 0, modes),
                     (DIFF, expected, modes),
+                    (ALLOC, alloc, modes),
+                    (INLINE, 0, modes),
                     (ABI.parent / "libmc_nbt_heap_probe.c", 0, slot_modes),
                     (ABI.parent / "libmc_mcf_release_probe.c", 0, slot_modes),
                 ):
@@ -117,6 +126,8 @@ def main():
                         dest = work / name
                         dest.mkdir()
                         flags = ["-O2", "-flto"] if opt == "lto" else [f"-O{opt}"]
+                        if source == ALLOC:
+                            flags.append("-fno-builtin")
                         run(name, [CLANG, *FLAGS, *flags, source, "-Xclang-mc=-N",
                             "-Xclang-mc=abi", "-Xclang-mc=--mc-version", "-Xclang-mc=1.21.4",
                             "-o", "test.zip"], dest, 90)
