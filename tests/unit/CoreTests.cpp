@@ -102,7 +102,7 @@ TEST_CASE("parseMcVersion and ArgParser --mc-version validate target versions") 
     CHECK_FALSE(parseMcVersion("abc").has_value());
 
     Config cfg;
-    CHECK(cfg.getMcVersion() == McVersion{1, 21, 4});
+    CHECK_FALSE(cfg.getMcVersion().has_value());
     ArgParser parser(cfg);
     parser.next("--mc-version");
     parser.next("26.3");

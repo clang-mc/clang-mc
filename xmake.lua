@@ -73,6 +73,7 @@ target("clang-mc-core")
         "src/cpp/ir/obf/passes/ConstantHidingPass.cpp",
         "src/cpp/ir/obf/passes/IndirectCallPass.cpp",
         "src/cpp/builder/Builder.cpp",
+        "src/cpp/builder/RuntimePack.cpp",
         "src/cpp/builder/PostOptimizer.cpp",
         "src/cpp/builder/postopt/core/Pipeline.cpp",
         "src/cpp/builder/postopt/core/PostOptimizeContext.cpp",

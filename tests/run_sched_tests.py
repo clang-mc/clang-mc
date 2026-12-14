@@ -64,13 +64,22 @@ def test_time_init_packaged_and_scheduled_only_when_used_and_supported() -> None
             assert proc.returncode != 0, f"unsupported stopwatch accepted at {opt}"
             assert "--mc-version 1.21.11" in proc.stdout + proc.stderr
 
-        # Default target (1.21.4) must also reject unimplemented std:sched/start calls,
-        # while still permitting a user-provided -D override.
+        # An exact legacy target rejects the built-in scheduler. A compatible pack
+        # raises its floor unless the program supplies its own implementation.
         sched_start_mcasm = "api repro:main:\n    inline function std:sched/start\n    ret\n"
         for opt in ("-O0", "-O2"):
-            proc, _, _ = _compile(temp, "sched_start_default_" + opt, sched_start_mcasm, [opt])
+            proc, _, _ = _compile(temp, "sched_old_" + opt, sched_start_mcasm, [opt, "--mc-version", "1.21.4"])
             assert proc.returncode != 0, f"unsupported std:sched/start accepted at {opt}"
             assert "--mc-version 1.21.11" in proc.stdout + proc.stderr
+
+            proc, _, z_auto = _compile(temp, "sched_default_" + opt, sched_start_mcasm, [opt])
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            files = _zip_files(z_auto)
+            pack = json.loads(files["pack.mcmeta"])["pack"]
+            assert (pack["min_format"], pack["max_format"]) == (94, 121)
+            assert "supported_formats" not in pack
+            assert "data/std/function/sched/start.mcfunction" in files
+            assert "data/minecraft/tags/function/tick.json" in files
 
         custom_sched_dir = temp / "custom_sched"
         custom_start = custom_sched_dir / "data" / "std" / "function" / "sched" / "start.mcfunction"
@@ -127,7 +136,7 @@ def test_stopwatch_command_positions() -> None:
         for i, cmd in enumerate(calls + commands):
             src = f"api repro:wrapped:\n    inline {cmd}\n    ret\n"
             for opt in ("-O0", "-O2"):
-                proc, _, _ = _compile(temp, f"legacy_{i}_{opt}", src, [opt])
+                proc, _, _ = _compile(temp, f"legacy_{i}_{opt}", src, [opt, "--mc-version", "1.21.4"])
                 assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr, cmd
             flags = ["-D", str(custom)] if cmd in calls else ["--mc-version", "1.21.11"]
             proc, _, out = _compile(temp, f"supported_{i}", src, ["-O2", *flags])
@@ -153,11 +162,11 @@ def test_scheduler_tags_and_messages() -> None:
             assert "data/minecraft/tags/function/tick.json" not in files
             assert "data/std/function/time/init.mcfunction" not in files
             slot = "api repro:main:\n    inline schedule function std:sched/slot_0 1t\n    ret\n"
-            proc, _, _ = _compile(temp, "slot" + opt, slot, [opt])
+            proc, _, _ = _compile(temp, "slot" + opt, slot, [opt, "--mc-version", "1.21.4"])
             assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
             tag.write_text(r'{"values":["std:sched\/start"]}', encoding="utf-8")
             args = ["-D", str(data), opt]
-            proc, _, _ = _compile(temp, "tag" + opt, src, args)
+            proc, _, _ = _compile(temp, "tag" + opt, src, [*args, "--mc-version", "1.21.4"])
             assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
             proc, _, out = _compile(temp, "new_tag" + opt, src, [*args, "--mc-version", "1.21.11"])
             assert proc.returncode == 0, proc.stdout
@@ -165,8 +174,9 @@ def test_scheduler_tags_and_messages() -> None:
             assert "data/std/function/sched/tick_begin.mcfunction" in files
             assert "data/std/function/sched/start.mcfunction" in files
             tag.write_text('{"values":[{"id":"std:sched/start","required":false}]}', encoding="utf-8")
-            proc, _, _ = _compile(temp, "optional" + opt, src, args)
+            proc, _, optional = _compile(temp, "optional" + opt, src, args)
             assert proc.returncode == 0, proc.stdout
+            assert json.loads(_zip_files(optional)["pack.mcmeta"])["pack"]["min_format"] == 61
 
 
 def test_advancement_reward_function() -> None:
@@ -181,7 +191,7 @@ def test_advancement_reward_function() -> None:
         }), encoding="utf-8")
         src = "api repro:main:\n    ret\n"
         args = ["-D", str(data), "-O2"]
-        proc, _, _ = _compile(temp, "legacy_reward", src, args)
+        proc, _, _ = _compile(temp, "legacy_reward", src, [*args, "--mc-version", "1.21.4"])
         assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
         proc, _, out = _compile(temp, "reward", src, [*args, "--mc-version", "1.21.11"])
         init = "data/std/function/time/init.mcfunction"
@@ -190,6 +200,7 @@ def test_advancement_reward_function() -> None:
         (data / init).write_text("say provided\n", encoding="utf-8")
         proc, _, out = _compile(temp, "custom_reward", src, args)
         assert proc.returncode == 0 and "say provided" in _zip_files(out)[init]
+        assert json.loads(_zip_files(out)["pack.mcmeta"])["pack"]["min_format"] == 61
 
 
 def test_bounds_before_start() -> None:

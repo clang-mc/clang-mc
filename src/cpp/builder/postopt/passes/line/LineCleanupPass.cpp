@@ -15,11 +15,25 @@ std::string cleanupFunctionText(std::string_view code) {
     const auto lines = string::split(code, '\n');
     auto builder = StringBuilder();
     bool first = true;
-    for (const auto &line: lines) {
-        if (line.empty() || line.front() == '#') {
-            continue;
+    const auto trim = [](std::string_view line) {
+        constexpr auto whitespace = " \t\r\f\v";
+        const auto start = line.find_first_not_of(whitespace);
+        if (start == std::string_view::npos) return std::string_view{};
+        return line.substr(start, line.find_last_not_of(whitespace) - start + 1);
+    };
+    std::string joined;
+    for (size_t i = 0; i < lines.size(); ++i) {
+        auto fixedLine = trim(lines[i]);
+        // The game joins trimmed physical lines before recognizing comments
+        // or macros. A continuation can split even a command or resource ID.
+        if (fixedLine.ends_with('\\')) {
+            joined.assign(fixedLine);
+            while (joined.ends_with('\\') && i + 1 < lines.size()) {
+                joined.pop_back();
+                joined.append(trim(lines[++i]));
+            }
+            fixedLine = joined;
         }
-        auto fixedLine = string::trim(line);
         if (fixedLine.empty() || fixedLine.front() == '#') {
             continue;
         }

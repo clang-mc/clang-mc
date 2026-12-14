@@ -82,7 +82,7 @@ private:
     bool enableObf = false;
     bool enableFastSf = false;
     u8 optLevel = 0;
-    McVersion mcVersion = {1, 21, 4};
+    std::optional<McVersion> mcVersion;  // No explicit target: link a compatible pack.
 public:
     explicit Config() = default;
 
