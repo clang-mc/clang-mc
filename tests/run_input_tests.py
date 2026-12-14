@@ -180,6 +180,7 @@ def _view(files: dict[str, str], fmt: int) -> dict[str, str]:
     view = {path: body for path, body in files.items() if path.startswith("data/")}
     entries = meta.get("overlays", {}).get("entries", [])
     legacy = any(item["min_format"] < 82 for item in entries)
+    applied: set[str] = set()
     for item in entries:
         lo, hi = item["min_format"], item["max_format"]
         assert pack["min_format"] <= lo <= hi <= pack["max_format"]
@@ -190,9 +191,15 @@ def _view(files: dict[str, str], fmt: int) -> dict[str, str]:
         prefix = item["directory"] + "/"
         assert re.fullmatch(r"[a-z0-9_-]+/", prefix)
         layer = {p[len(prefix):]: body for p, body in files.items() if p.startswith(prefix)}
-        assert layer, prefix
+        if not layer:
+            # A legacy-only empty range is required when replacements begin
+            # after the metadata transition and the pack still supports 1.21.4.
+            assert (lo, hi) == (pack["min_format"], 81) and len(entries) > 1
+            assert all(other == item or other["min_format"] >= 82 for other in entries)
         if lo <= fmt <= hi:
-            assert not view.keys() & layer.keys(), (fmt, prefix)
+            # A version-specific hook can replace the root load function or tick tag.
+            assert not applied & layer.keys(), (fmt, prefix)
+            applied.update(layer)
             view.update(layer)
     return view
 
@@ -269,6 +276,133 @@ def test_compatible_features_and_custom_data() -> None:
         assert proc.returncode == 0 and json.loads(_zip_files(path)["pack.mcmeta"]) == meta
 
 
+def test_custom_resource_selection() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        extra = temp / "extra"
+        source = "api repro:main:\n    inline function std:input/read_sign\n    ret\n"
+        args = ["-O2", "-D", str(extra)]
+        (extra / "docs").mkdir(parents=True)
+        (extra / "docs/demo.mcfunction").write_text("stopwatch query std:mono 1000\n", encoding="utf-8")
+        meta = {"pack": {"description": "custom", "pack_format": 61}}
+        metadata = extra / "Pack.mcmeta"
+        metadata.write_text(json.dumps(meta), encoding="utf-8")
+        proc, path = _compile(temp, "alias", source, args)
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        files = _zip_files(path)
+        info = json.loads(files["pack.mcmeta"])
+        assert info["pack"]["description"] == "custom" and info["overlays"]["entries"]
+        assert "Pack.mcmeta" not in files and "docs/demo.mcfunction" in files
+        for fmt in (61, 80, 121):
+            _assert_no_dangling_functions(_view(files, fmt), str(fmt))
+
+        name = "data/demo/function/t.mcfunction"
+        for directory, body in (("v80", "dialog clear @a"), ("v61", "function std:input/player_keys"),
+                                ("v94", "function std:sched/start"), ("", "dialog clear @a")):
+            fn = extra / directory / name
+            fn.parent.mkdir(parents=True, exist_ok=True)
+            fn.write_text(body, encoding="utf-8")
+        meta["overlays"] = {"entries": [
+            {"directory": "v80", "formats": [80, 81], "min_format": 80, "max_format": 81},
+            {"directory": "v61", "formats": 61, "min_format": 61, "max_format": 61},
+            {"directory": "v94", "formats": [94, 121], "min_format": [94, 0], "max_format": 121},
+        ]}
+        metadata.write_text(json.dumps(meta), encoding="utf-8")
+        for version in ("1.21.4", "1.21.6", "26.3"):
+            proc, path = _compile(temp, "layers" + version.replace(".", "_"), source,
+                                  [*args, "--mc-version", version])
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            files = _zip_files(path)
+            assert json.loads(files["pack.mcmeta"]) == meta
+            assert all(folder + "/" + name in files for folder in ("v61", "v80", "v94"))
+            assert ("data/std/function/input/player_keys.mcfunction" in files) == (version == "1.21.4")
+            assert ("data/minecraft/tags/function/tick.json" in files) == (version == "26.3")
+
+
+def test_custom_minor_formats_and_binary_files() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        extra = temp / "extra"
+        name = "data/demo/function/test.mcfunction"
+        for folder, command in (("", "function std:input/player_keys"), ("changed", "say changed")):
+            path = extra / folder / name
+            path.parent.mkdir(parents=True)
+            path.write_text(command, encoding="utf-8")
+        png = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR"
+        (extra / "pack.png").write_bytes(png)
+        cases = (("1.21.9", [88, 1], 88, False), ("1.21.11", [94, 0], [94, 0], False),
+                 ("1.21.11", [94, 1], [94, 1], True), ("26.1", [101], [101], True),
+                 ("26.2", 107, [107, 0], False), ("26.2", [107, 1], 107, True),
+                 ("26.3", [121, 0], [121, 0], True))
+        for i, (version, lo, hi, active) in enumerate(cases):
+            entry = {"directory": "changed", "min_format": lo, "max_format": hi}
+            meta = {"pack": {"description": "test", "min_format": 88, "max_format": 121},
+                    "overlays": {"entries": [entry]}}
+            (extra / "pack.mcmeta").write_text(json.dumps(meta), encoding="utf-8")
+            proc, path = _compile(temp, f"minor_{i}", "api repro:main:\n    ret\n",
+                                  ["-O2", "-D", str(extra), "--mc-version", version])
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            with zipfile.ZipFile(path) as archive:
+                assert archive.read("pack.png") == png
+                assert ("data/std/function/input/player_keys.mcfunction" in archive.namelist()) == (not active)
+
+
+def test_optional_runtime_hooks() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        data = temp / "extra"
+        tick = "data/minecraft/tags/function/tick.json"
+        tag = data / tick
+        tag.parent.mkdir(parents=True)
+        entries = [{"id": fn, "required": False} for fn in ("std:sched/start", "std:time/init")]
+        tag.write_text(json.dumps({"replace": True, "values": entries}), encoding="utf-8")
+        source = "api repro:main:\n    ret\n"
+        for opt in ("-O0", "-O2"):
+            args = [opt, "-D", str(data)]
+            proc, path = _compile(temp, "opt" + opt, source, args)
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            files = _zip_files(path)
+            overlays = json.loads(files["pack.mcmeta"])["overlays"]["entries"]
+            assert all("formats" in item for item in overlays) and any(item["min_format"] == 61 for item in overlays)
+            for version, fmt in (("1.21.4", 61), ("1.21.9", 88), ("1.21.11", 94), ("26.3", 121)):
+                proc, single = _compile(temp, "opt" + opt + version.replace(".", "_"), source,
+                                        [*args, "--mc-version", version])
+                assert proc.returncode == 0, proc.stdout + proc.stderr
+                for view in (_view(files, fmt), _zip_files(single)):
+                    ns, fn = json.loads(view["data/minecraft/tags/function/load.json"])["values"][0].split(":")
+                    load = view[f"data/{ns}/function/{fn}.mcfunction"]
+                    assert ("schedule function std:time/init 1t" in load) == (fmt >= 94)
+                    values = json.loads(view[tick])
+                    assert values["replace"] and values["values"][:2] == entries
+                    assert ("std:sched/tick_begin" in values["values"]) == (fmt >= 94)
+                    for name in ("sched/start", "sched/tick_begin", "sched/slot_7", "time/init"):
+                        assert (f"data/std/function/{name}.mcfunction" in view) == (fmt >= 94)
+
+
+def test_continued_commands() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        extra = temp / "extra"
+        name = "data/demo/function/test.mcfunction"
+        fn = extra / name
+        fn.parent.mkdir(parents=True)
+        src = "api repro:main:\n    ret\n"
+        args = ["-O2", "-D", str(extra)]
+        for floor, body in ((61, "# ignored \\\n  stopwatch query std:mono 1000\nsay ok"),
+                            (80, "dia\\\n\tlog clear @a"),
+                            (94, "function \\\n std:sch\\\n ed/start")):
+            fn.write_text(body, encoding="utf-8")
+            proc, path = _compile(temp, "continued" + str(floor), src, args)
+            assert proc.returncode == 0, proc.stdout + proc.stderr
+            files = _zip_files(path)
+            assert json.loads(files["pack.mcmeta"])["pack"]["min_format"] == floor
+            assert "\\" not in files[name]
+            if floor == 94:
+                assert "data/std/function/sched/start.mcfunction" in files
+                proc, _ = _compile(temp, "continued_old", src, [*args, "--mc-version", "1.21.4"])
+                assert proc.returncode != 0 and "--mc-version 1.21.11" in proc.stdout + proc.stderr
+
+
 def test_c_driver_compatible_pack() -> None:
     clang = BIN.with_name("clang.exe" if sys.platform == "win32" else "clang")
     probes = (
@@ -313,6 +447,10 @@ def main() -> int:
     checks = (
         ("version_overlays_and_snbt_safety", test_version_overlays_and_snbt_safety),
         ("compatible_pack", test_compatible_pack),
+        ("optional_runtime_hooks", test_optional_runtime_hooks),
+        ("custom_minor_formats_and_binary_files", test_custom_minor_formats_and_binary_files),
+        ("continued_commands", test_continued_commands),
+        ("custom_resource_selection", test_custom_resource_selection),
         ("c_driver_compatible_pack", test_c_driver_compatible_pack),
         ("compatible_features_and_custom_data", test_compatible_features_and_custom_data),
         ("finish_text_clears_stale_ready_flags", test_finish_text_clears_stale_ready_flags),

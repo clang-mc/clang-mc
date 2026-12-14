@@ -58,15 +58,14 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
         const auto call = [&](std::string_view id, bool required = true) {
             const bool dialog = id.starts_with("std:input/dialog_") || id == "std:_internal/input_dialog_commit";
             if (!dialog && !id.starts_with("std:time/") && !id.starts_with("std:sched/")) return;
-            if (id.find("..") != std::string_view::npos || !required) return;
+            if (id.find("..") != std::string_view::npos) return;
             const auto rel = Path("data/std/function") / (std::string(id.substr(4)) + ".mcfunction");
             const auto layer = dialog ? "mc_1_21_6" : "mc_1_21_11";
             if (roots.contains(rel) || !is_regular_file(ASSETS_PATH / "stdlib_overlays" / layer / rel)) return;
-            if (dialog) {
-                requireVersion({1, 21, 6}, id);
-                return;
-            }
-            requireVersion({1, 21, 11}, id);
+            // Optional tag entries do not constrain the pack's minimum, but
+            // still need the function and its hooks on supported releases.
+            if (required) requireVersion(dialog ? McVersion{1, 21, 6} : McVersion{1, 21, 11}, id);
+            if (dialog) return;
             usage.scheduler |= id.starts_with("std:sched/");
             usage.tick |= id == "std:sched/start" || id == "std:sched/init";
             usage.clock |= id == "std:time/init";
@@ -356,16 +355,28 @@ static std::string resourceIdFromRawPath(const Path &rel) {
 
 // Read the program once. Runtime dependencies are evaluated separately
 // for each layer because a replacement can both add and remove references.
-static runtimepack::Files readPackFiles(const Path &root, bool generated) {
+static runtimepack::Files readPackFiles(const Path &root, bool generated,
+                                        std::vector<Path> *verbatim = nullptr) {
     runtimepack::Files files;
     if (root.empty()) return files;
     for (const auto &entry : std::filesystem::recursive_directory_iterator(root)) {
         if (!entry.is_regular_file()) continue;
         const auto &path = entry.path();
         if (generated && path.extension() != ".mcfunction") continue;
+        auto rel = path.lexically_relative(root);
+        if (!rel.has_parent_path() && string::equalsIgnoreCase(rel.string(), "pack.mcmeta")) {
+            // A differently cased alias would overwrite the generated metadata on Windows.
+            rel = "pack.mcmeta";
+            if (files.contains(rel)) throw ParseException("duplicate pack.mcmeta");
+        }
+        if (verbatim && rel != "pack.mcmeta" && rel.extension() != ".mcfunction" && rel.extension() != ".json") {
+            // Do not pass pack.png or compressed structures through text streams.
+            verbatim->push_back(std::move(rel));
+            continue;
+        }
         auto content = readFile(path);
         if (!generated && path.extension() == ".mcfunction") PostOptimizer::doSingleOptimize(content);
-        files.emplace(path.lexically_relative(root), std::move(content));
+        files.emplace(std::move(rel), std::move(content));
     }
     return files;
 }
@@ -422,9 +433,11 @@ static runtimepack::Files linkRuntime(const runtimepack::Files &runtime, const R
 }
 
 void Builder::link() const {
-    auto extra = readPackFiles(config.getDataDir(), false);
+    std::vector<Path> verbatim;
+    auto extra = readPackFiles(config.getDataDir(), false, &verbatim);
     auto roots = readPackFiles(config.getBuildDir(), true);
-    for (const auto &[path, body] : extra) roots.insert_or_assign(path, body);
+    const auto active = runtimepack::activeResources(extra, config.getMcVersion());
+    for (const auto &[path, source] : active) roots.insert_or_assign(path, extra.at(source));
     const auto usage = scanRuntimeUsage(config, roots);
     const auto &target = config.getMcVersion();
     const auto first = target.value_or(usage.minimum);
@@ -471,6 +484,36 @@ void Builder::link() const {
         for (auto &[path, body] : layer.files) runtime.insert_or_assign(path, std::move(body));
         profiles.push_back({layer.firstFormat, linkRuntime(runtime, usage, rootRefs, prune)});
     }
+    // Only profiles that can run the stopwatch commands may register their
+    // hooks. With an optional tag the original load/tick stays valid below 94.
+    const int stopwatchFormat = runtimepack::formatFor({1, 21, 11});
+    const auto registerHook = [&](const Path &path, const std::string &body) {
+        if (profiles.front().firstFormat >= stopwatchFormat) {
+            const auto it = active.find(path);
+            extra.insert_or_assign(it == active.end() ? path : it->second, body);
+        } else {
+            for (auto &profile : profiles) {
+                if (profile.firstFormat >= stopwatchFormat) profile.files.insert_or_assign(path, body);
+            }
+        }
+    };
+    if (profiles.back().firstFormat >= stopwatchFormat) {
+        if (usage.clock && !onLoadFuncPath.empty()) {
+            const auto path = onLoadFuncPath.lexically_relative(config.getBuildDir());
+            auto body = roots.at(path);
+            constexpr std::string_view anchor = "schedule function std:init_vm 1t";
+            if (body.starts_with(anchor)) {
+                body.insert(anchor.size(), "\nschedule function std:time/init 1t");
+                registerHook(path, body);
+            }
+        }
+        if (usage.tick) {
+            const Path tick = "data/minecraft/tags/function/tick.json";
+            const auto it = roots.find(tick);
+            registerHook(tick, mergeTickJsonWithSched(it == roots.end() ? R"({"values":[]})" : it->second));
+        }
+    }
+
     runtimepack::write(config, profiles, extra);
     for (const auto &[path, content] : extra) {
         const auto targetPath = config.getBuildDir() / path;
@@ -478,30 +521,10 @@ void Builder::link() const {
         writeFile(targetPath, content);
     }
 
-    // 仅当目标版本支持 `/stopwatch` 且程序使用了 <time.h> 时，在 onLoad 中排程 std:time/init。
-    if (usage.clock && !onLoadFuncPath.empty() && exists(onLoadFuncPath)) {
-        auto onLoadBody = readFile(onLoadFuncPath);
-        if (onLoadBody.find("std:time/init") == std::string::npos) {
-            const std::string anchor = "schedule function std:init_vm 1t";
-            const auto pos = onLoadBody.find(anchor);
-            if (pos != std::string::npos) {
-                onLoadBody.insert(pos + anchor.size(), "\nschedule function std:time/init 1t");
-            } else {
-                if (!onLoadBody.empty() && onLoadBody.back() != '\n') {
-                    onLoadBody.push_back('\n');
-                }
-                onLoadBody += "schedule function std:time/init 1t";
-            }
-            writeFile(onLoadFuncPath, onLoadBody);
-        }
-    }
-
-    // 仅当目标版本支持 `/stopwatch` 且程序引用了 std:sched/* 时自动写入/合并 #minecraft:tick 多槽标签。
-    if (usage.tick) {
-        auto tickJsonPath = config.getBuildDir() / "data" / "minecraft" / "tags" / "function" / "tick.json";
-        ensureParentDir(tickJsonPath);
-        const auto existing = exists(tickJsonPath) ? readFile(tickJsonPath) : R"({"values":[]})";
-        writeFile(tickJsonPath, mergeTickJsonWithSched(existing));
+    for (const auto &path : verbatim) {
+        const auto targetPath = config.getBuildDir() / path;
+        ensureParentDir(targetPath);
+        std::filesystem::copy_file(config.getDataDir() / path, targetPath, std::filesystem::copy_options::overwrite_existing);
     }
 
     auto output = config.getOutput();
