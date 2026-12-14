@@ -905,8 +905,8 @@ __mc_scanf(ScanfMode mode, _mc_dialog_reader dialog, const char *fmt, ...)
 #define _MC_SCANF_DIALOG_READER(mode) \
     (__builtin_constant_p((mode).kind) && (mode).kind != SCANF_MODE_DIALOG && \
      (mode).kind != SCANF_MODE_DIALOG_ALL ? (_mc_dialog_reader)0 : _mc_scanf_dialog)
-#define scanf(mode, ...)      __mc_scanf((mode), _MC_SCANF_DIALOG_READER(mode), __VA_ARGS__)
-#define vscanf(mode, fmt, ap) __mc_vscanf((mode), _MC_SCANF_DIALOG_READER(mode), (fmt), (ap))
+#define scanf(mode, ...)      __mc_scanf((mode), _MC_SCANF_DIALOG_READER((mode)), __VA_ARGS__)
+#define vscanf(mode, fmt, ap) __mc_vscanf((mode), _MC_SCANF_DIALOG_READER((mode)), (fmt), (ap))
 #define sscanf                __mc_sscanf
 #define vsscanf               __mc_vsscanf
 

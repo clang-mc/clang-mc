@@ -273,6 +273,8 @@ def test_c_driver_compatible_pack() -> None:
     clang = BIN.with_name("clang.exe" if sys.platform == "win32" else "clang")
     probes = (
         ('puts("Hello, World!")', 61),
+        ('scanf(SOURCE, "%d", &x)', 61),
+        ('scan_book("%d", &x)', 61),
         ('scanf(SCANF_SIGN(0, 300, 0, 0), "%d", &x)', 61),
         ('scanf(SCANF_DIALOG, "%d", &x)', 80),
         ('scanf(select_dialog ? SCANF_DIALOG_ALL : SCANF_BUFFER, "%d", &x)', 80),
@@ -285,6 +287,10 @@ def test_c_driver_compatible_pack() -> None:
                 work.mkdir()
                 (work / "hello.c").write_text(
                     "#include <stdio.h>\nvolatile int select_dialog;\n"
+                    "#define SOURCE (ScanfMode){.kind=SCANF_MODE_BOOK,.index=3}\n"
+                    "static inline int scan_book(const char *fmt, ...) {\n"
+                    "    va_list ap; va_start(ap, fmt); int r = vscanf(SOURCE, fmt, ap);\n"
+                    "    va_end(ap); return r;\n}\n"
                     f"int main(void) {{ int x; return {expr}; }}\n", encoding="utf-8",
                 )
                 proc = subprocess.run([str(clang), *opt, "hello.c"], cwd=work, capture_output=True,
