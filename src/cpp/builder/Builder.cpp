@@ -310,6 +310,13 @@ void Builder::build() {
             dataBuilder.appendLine(fmt::format("scoreboard players set shp vm_regs {}", context.staticBase()));
             // movd assigns the previous length as ID. Keep null out of circulation.
             dataBuilder.appendLine("data modify storage std:vm int2str_pool set value [\"\"]");
+            for (const auto value : context.getScoreConstants()) {
+                dataBuilder.appendLine(fmt::format("scoreboard players set #mc_i{} vm_regs {}", value, value));
+            }
+            for (const auto &reg : context.getHeapRegisters()) {
+                dataBuilder.appendLine(fmt::format(
+                        "data modify storage std:vm mc_mem_{0} set value {{ptr:0,result:\"{0}\",value:\"{0}\"}}", reg));
+            }
         }
         dataBuilder.appendLine(fmt::format("scoreboard players operation {} vm_regs = shp vm_regs",
                                            context.getStaticBaseReg()->getName()));

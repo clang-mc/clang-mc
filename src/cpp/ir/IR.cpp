@@ -5,6 +5,9 @@
 #include "IR.h"
 #include "ops/Nop.h"
 #include "ir/opt/passes/Compute.h"
+#include "ir/ops/Mul.h"
+#include "ir/ops/Div.h"
+#include "ir/ops/Rem.h"
 #include "utils/string/StringUtils.h"
 #include "ir/ops/Label.h"
 #include "ir/ops/Jmp.h"
@@ -368,6 +371,38 @@ static size_t findFirstLabelIndex(const std::vector<OpPtr>& values) {
     return values.size();
 }
 
+// ABI v2 always runs a data loader. Share immutable operands across units
+// and calls instead of setting up an s3 literal or a fresh macro on every use.
+static bool emitWithLoader(const OpPtr &op, BuildContext &context, StringBuilder &output) {
+    const auto *binary = INSTANCEOF(op, CmpLike);
+    if (!binary) return false;
+    const auto *reg = INSTANCEOF(binary->getLeft(), Register);
+    if (INSTANCEOF(op, Mov)) {
+        const bool load = reg != nullptr;
+        const auto *ptr = INSTANCEOF((load ? binary->getRight() : binary->getLeft()), Ptr);
+        if (!ptr || (!ptr->getBase() && !ptr->getIndex())) return false;
+        if (!load) reg = INSTANCEOF(binary->getRight(), Register);
+        if (!reg || !reg->getPushable()) return false;
+        context.getHeapRegisters().insert(reg->getName());
+        output.appendLine(ptr->accessWithRegister(*reg, load));
+        return true;
+    }
+    if (!reg || !reg->getPushable()) return false;
+    const auto *imm = INSTANCEOF(binary->getRight(), Immediate);
+    if (!imm) return false;
+    const char *operation;
+    if (INSTANCEOF(op, Mul)) operation = "*=";
+    else if (INSTANCEOF(op, Div)) operation = "/=";
+    else if (INSTANCEOF(op, Rem)) operation = "%=";
+    else return false;
+
+    const auto value = static_cast<i32>(imm->getValue());
+    context.getScoreConstants().insert(value);
+    output.appendLine(fmt::format("scoreboard players operation {} vm_regs {} #mc_i{} vm_regs",
+                                  reg->getName(), operation, value));
+    return true;
+}
+
 [[nodiscard]] McFunctions IR::compile() {
     preCompile();
 
@@ -452,6 +487,9 @@ static size_t findFirstLabelIndex(const std::vector<OpPtr>& values) {
                 i += count - 1;
                 continue;
             }
+        }
+        if (config.getOptLevel() >= 2 && context.getCAbi() && emitWithLoader(op, context, builder)) {
+            continue;
         }
         op->withIR(this);
         std::string compiled = op->compilePrefix();

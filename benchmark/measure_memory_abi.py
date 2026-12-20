@@ -15,7 +15,7 @@ OUT = ROOT / "run/memory-profile"
 SUFFIX = ".exe" if sys.platform == "win32" else ""
 
 
-def compile_pack(work, name, flags):
+def compile_pack(work, name, flags, version="1.21.4"):
     asm = work / "probe.mcasm"
     with (OUT / (name + ".log")).open("wb") as log:
         def command(args):
@@ -27,7 +27,7 @@ def compile_pack(work, name, flags):
                  "-I", BUILD / "libc/include", "-I", BUILD / "include",
                  "-I", BUILD / "libmc/include", *flags, "-o", asm])
         command([BIN / ("clang-mc" + SUFFIX), asm, "-N", "abi", "-O2",
-                 "--mc-version", "1.21.4", "-B", "pack", "-o", "bench"])
+                 "--mc-version", version, "-B", "pack", "-o", "bench"])
     # Compiler-emitted static lists exclude library includes and loader padding.
     return sum(line.count(",") + 1 for line in asm.read_text(encoding="utf8").splitlines()
                if line.startswith("static "))
@@ -82,9 +82,11 @@ def measure(pack, cases):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--interp", type=Path, required=True, help="McfInterp checkout")
-    sys.path.insert(0, str(parser.parse_args().interp.resolve()))
+    parser.add_argument("--mc-version", default="1.21.4", help="Minecraft version to target")
+    args = parser.parse_args()
+    sys.path.insert(0, str(args.interp.resolve()))
     OUT.mkdir(parents=True, exist_ok=True)
-    summary = {"passed": False, "packs": {}}
+    summary = {"passed": False, "mc_version": args.mc_version, "packs": {}}
     packs = [
         ("memory_abi", ["-fno-builtin"], {"int": 2016, "copy": 102, "string": 64, "format": 18}),
         ("coremark_entry", ["-I", BENCH / "coremark_port", "-I", BENCH / "third_party/coremark",
@@ -95,7 +97,7 @@ def main():
         for name, flags, cases in packs:
             with tempfile.TemporaryDirectory(dir=OUT) as dirname:
                 work = Path(dirname)
-                slots = compile_pack(work, name, flags)
+                slots = compile_pack(work, name, flags, args.mc_version)
                 summary["packs"][name] = {
                     "source_static_slots": slots,
                     "cases": dict(measure(work / "pack", cases)),
