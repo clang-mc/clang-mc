@@ -4,8 +4,8 @@
 /*
  * Native Minecraft Java Edition 26.3 `/compute` FPU & integer math primitives.
  *
- * Compile with `--mc-version 26.3` so the linker packages FPU providers and
- * functions. At -O1 and -O2 unused providers are pruned.
+ * Compile with `--mc-version 26.3` so `std:fpu/*`, `std:math/*`, and
+ * `std:fpu_fn/*` are packaged by the linker (pruned automatically under -O1/-O2).
  *
  * Native FPU register slots live in command storage `std:vm`:
  *   fpu_a, fpu_b, fpu_c     - scalar operands (NBT float)
@@ -37,6 +37,9 @@ static inline float __mcfpu_u2f(int32_t bits) {
 
 /* ---- Standard-ABI runtime entry points (implemented in compute_26_3/slots.mch) ---- */
 extern int32_t __mcfpu_isqrt(int32_t x);
+extern int32_t __mcfpu_shl(int32_t a, int32_t b);
+extern int32_t __mcfpu_sar(int32_t a, int32_t b);
+extern int32_t __mcfpu_shr(int32_t a, int32_t b);
 extern int32_t __mcfpu_read_r_f32(void);
 extern int32_t __mcfpu_hypotf(int32_t a_bits, int32_t b_bits);
 extern int32_t __mcfpu_length3f(int32_t a_bits, int32_t b_bits, int32_t c_bits);
@@ -66,6 +69,19 @@ __MCFPU_DECL_SLOT(b3)
 /* ---- Exact 32-bit integer square root (floor(sqrt(x)), 0 for x <= 0) ---- */
 static inline int32_t mc_isqrt(int32_t x) {
     return __mcfpu_isqrt(x);
+}
+
+/* ---- Dynamic shifts for counts 0..31 (zero macros) ---- */
+static inline int32_t mc_shl(int32_t a, int32_t b) {
+    return __mcfpu_shl(a, b);
+}
+
+static inline int32_t mc_sar(int32_t a, int32_t b) {
+    return __mcfpu_sar(a, b);
+}
+
+static inline uint32_t mc_shr(uint32_t a, int32_t b) {
+    return (uint32_t)__mcfpu_shr((int32_t)a, b);
 }
 
 /* ---- Move FPU result slot -> operand slot (1 command inline) ---- */

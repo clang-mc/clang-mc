@@ -11,7 +11,7 @@ void ParseManager::loadSource() {
     if (config.getEnableFastSf()) {
         pp.addPredefine("__CLANG_MC_FAST_SF", "1");
     }
-    if (config.getMcVersion() >= McVersion{26, 3, 0}) {
+    if (config.getMcVersion() && *config.getMcVersion() >= McVersion{26, 3, 0}) {
         pp.addPredefine("__CLANG_MC_MC263", "1");
     }
     pp.addIncludeDir(absolute(INCLUDE_PATH));

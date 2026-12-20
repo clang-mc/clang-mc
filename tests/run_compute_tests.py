@@ -68,24 +68,22 @@ def load_interp(zip_path: Path):
 
 
 def compile_mcasm(src: str, tmp: Path, name: str, extra_args: list[str]) -> Path:
+    proc, archive = compile_mcasm_raw(src, tmp, name, extra_args)
+    if proc.returncode:
+        raise AssertionError(f"clang-mc failed ({name}): {proc.stdout} {proc.stderr}")
+    return archive
+
+
+def compile_mcasm_raw(src: str, tmp: Path, name: str, extra_args: list[str]) -> tuple[subprocess.CompletedProcess[str], Path]:
     src_path = tmp / f"{name}.mcasm"
     bdir = tmp / f"build_{name}"
     out_base = tmp / f"out_{name}"
     src_path.write_text(src, encoding="utf-8")
     cmd = [
-        str(BIN),
-        str(src_path),
-        "-o", str(out_base),
-        "-B", str(bdir),
-        "-N", name,
-        *extra_args,
+        str(BIN), str(src_path), "-o", str(out_base), "-B", str(bdir), "-N", name, *extra_args,
     ]
-    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    if proc.returncode != 0:
-        raise AssertionError(
-            f"clang-mc failed ({name}): rc={proc.returncode}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
-        )
-    return Path(str(out_base) + ".zip")
+    proc = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return proc, Path(str(out_base) + ".zip")
 
 
 def test_version_gating_and_wpo(tmp: Path) -> None:
@@ -122,24 +120,48 @@ api test_gate:run:
         assert "data/std/context_float_provider/fpu/poly3.json" not in names
         assert "data/std/context_int_provider/bits/pow2_r0.json" not in names
         assert "data/std/context_int_provider/math/isqrt_r0.json" not in names
-    compat = compile_mcasm(src, tmp, "gate_compat", ["-O2"])
-    with zipfile.ZipFile(compat) as zf:
-        assert json.loads(zf.read("pack.mcmeta"))["pack"]["pack_format"] == 61
-        assert all(b"compute default" not in zf.read(path) for path in zf.namelist()
-                   if path.startswith("data/") and path.endswith(".mcfunction"))
+    for opt in ("-O0", "-O2"):
+        zcompat = compile_mcasm(src, tmp, f"gate_compat_{opt[1:].lower()}", [opt])
+        with zipfile.ZipFile(zcompat) as zf:
+            names = zf.namelist()
+            mcmeta = json.loads(zf.read("pack.mcmeta").decode("utf-8"))
+            assert mcmeta["pack"]["pack_format"] == 61
+            assert mcmeta["pack"]["min_format"] == 61
+            assert mcmeta["pack"]["max_format"] == 121
+            provs = [n for n in names if "context_int_provider" in n or "context_float_provider" in n or "/fpu_fn/" in n]
+            assert not provs, f"compatible non-compute build ({opt}) must not package 26.3 compute assets: {provs}"
+            for n in names:
+                if n.endswith(".mcfunction"):
+                    assert "compute default" not in zf.read(n).decode("utf-8")
 
+    # Direct /compute and std:fpu_fn/* usage raises compatible-pack floor to 26.3
+    # and produces a version diagnostic on explicit targets < 26.3.
+    compute_probes = [
+        ("cmd_compute", "api p:main:\n    inline execute store result score rax vm_regs run compute default integer std:bits/pow2_r0\n    ret\n"),
+        ("data_compute", "api p:main:\n    inline data modify storage std:vm fpu_r set compute default float std:fpu/sqrt\n    ret\n"),
+        ("fn_fpu", "api p:main:\n    inline function std:fpu_fn/isqrt\n    ret\n"),
+    ]
+    for tag, body in compute_probes:
+        for old_ver in ("1.21.4", "26.2"):
+            proc, _ = compile_mcasm_raw(body, tmp, f"{tag}_{old_ver.replace('.', '_')}", ["-O2", "--mc-version", old_ver])
+            assert proc.returncode != 0, f"{tag} unexpectedly accepted on {old_ver}"
+            assert "--mc-version 26.3.0" in proc.stdout + proc.stderr, proc.stdout + proc.stderr
+        proc, zauto = compile_mcasm_raw(body, tmp, f"{tag}_auto", ["-O2"])
+        assert proc.returncode == 0, f"{tag} auto failed:\n{proc.stdout}\n{proc.stderr}"
+        with zipfile.ZipFile(zauto) as zf:
+            meta = json.loads(zf.read("pack.mcmeta").decode("utf-8"))
+            assert (meta["pack"]["min_format"], meta["pack"]["max_format"]) == (121, 121), (tag, meta)
+
+    # Text mentions of compute must not trigger a 26.3 requirement.
+    msg_src = 'api p:main:\n    inline say compute default float std:fpu/sqrt\n    inline data modify storage p:s msg set value "compute"\n    ret\n'
+    proc, zmsg = compile_mcasm_raw(msg_src, tmp, "msg_only", ["-O2", "--mc-version", "1.21.4"])
+    assert proc.returncode == 0, f"message-only compute failed:\n{proc.stdout}\n{proc.stderr}"
+    with zipfile.ZipFile(zmsg) as zf:
+        assert json.loads(zf.read("pack.mcmeta").decode("utf-8"))["pack"]["pack_format"] == 61
     raw = """api test_gate:run:
     inline data modify storage std:vm fpu_r set compute default float std:fpu/sqrt
     ret
 """
-    with zipfile.ZipFile(compile_mcasm(raw, tmp, "gate_native", ["-O2"])) as zf:
-        assert json.loads(zf.read("pack.mcmeta"))["pack"]["pack_format"] == 121
-    try:
-        compile_mcasm(raw, tmp, "gate_incompatible", ["-O2", "--mc-version", "1.21.4"])
-    except AssertionError as exc:
-        assert "requires --mc-version 26.3" in str(exc), exc
-    else:
-        raise AssertionError("native FPU accepted for an older target")
     for op in ("append", "prepend", "insert 0"):
         name = "gate_" + op.split()[0]
         with zipfile.ZipFile(compile_mcasm(raw.replace("set compute", op + " compute"), tmp, name, ["-O2"])) as zf:
@@ -176,6 +198,15 @@ api t_shift:pow2u:
 """
     z1214 = compile_mcasm(src, tmp, "shifts_1214", ["-O2", "--mc-version", "1.21.4"])
     src += """
+api t_shift:mc_shl:
+    call __mcfpu_shl
+    ret
+api t_shift:mc_sar:
+    call __mcfpu_sar
+    ret
+api t_shift:mc_shr:
+    call __mcfpu_shr
+    ret
 api t_shift:isqrt:
     inline function std:fpu_fn/isqrt
     ret
@@ -234,14 +265,24 @@ api t_chain:wrap:
         0x7FFFFFFF, -0x80000000, -0x7FFFFFFF,
     ]
     stats = {k: ([], []) for k in ("shl", "sar", "shr")}
+    native = {k: [] for k in stats}
     for a in vals:
+        for b in (-1, 32):
+            assert call_op(m263, "t_shift:mc_shl", a, b)[0] == 0
         for b in range(32):
             for op, expected in (("shl", u32_to_i32(a << b)), ("sar", a >> b),
                                  ("shr", i32_to_u32(a) >> b)):
+                got, cmds = call_op(m263, "t_shift:mc_" + op, a, b)
+                assert got == u32_to_i32(expected), ("mc_" + op, a, b, got, expected)
+                if b in (0, 1, 2, 7, 15, 16, 23, 30, 31):
+                    native[op].append(cmds)
                 for idx, mod in enumerate((m1214, m263)):
                     got, cmds = call_op(mod, "_ll_shared:" + op, a, b)
                     assert got == u32_to_i32(expected), (op, a, b, got, expected)
                     stats[op][idx].append(cmds)
+
+    for op, samples in native.items():
+        print(f"  mc_{op}: {sum(samples)} commands / {len(samples)} calls (native helper)")
 
     # Exact isqrt including tricky float rounding boundary squares
     isqrt_cases = [
