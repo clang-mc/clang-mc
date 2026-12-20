@@ -63,6 +63,7 @@ target("clang-mc-core")
         "src/cpp/ir/verify/Verifier.cpp",
         "src/cpp/ir/opt/Optimizer.cpp",
         "src/cpp/ir/opt/core/Pipeline.cpp",
+        "src/cpp/ir/opt/passes/Compute.cpp",
         "src/cpp/ir/opt/passes/ValuePropagationPass.cpp",
         "src/cpp/ir/opt/passes/ControlFlowPass.cpp",
         "src/cpp/ir/opt/passes/DevirtualizePass.cpp",

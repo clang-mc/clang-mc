@@ -53,6 +53,7 @@ ir.unknown_op: "unknown instruction: '{}'"
 ir.unknown_symbol: "unknown symbol: '{}'"
 ir.verify.unreachable: code will never be executed
 ir.verify.unreachable_before: unreachable code before this point
+ir.verify.inline_return: "'inline' must fall through. A Minecraft 'return' may exit the caller after inlining. Use mcasm 'ret' or a conditional return."
 ir.verify.reserved_label: use of reserved label prefix '{}'
 ir.verify.label_redefinition: redefinition of label '{}'
 ir.verify.symbol_redefinition: redefinition of symbol '{}'

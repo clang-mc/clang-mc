@@ -4,6 +4,8 @@
 
 #include <execution>
 #include "Verifier.h"
+#include "builder/postopt/parser/ExecuteParser.h"
+#include "ir/ops/Inline.h"
 #include "ir/iops/CallLike.h"
 #include "ir/ops/Nop.h"
 #include "ir/iops/Special.h"
@@ -64,6 +66,26 @@ PURE static inline bool isAllOp(const std::vector<OpPtr> &ops, size_t start, siz
         }
     }
     return true;
+}
+
+// Diagnostic only. The IR always treats inline as an opaque, fall-through
+// instruction, including commands from mods that we know nothing about.
+static bool looksLikeInlineReturn(std::string_view code) {
+    if (code.find("return") == std::string_view::npos) return false;
+    const auto words = postopt::tokenizeCommand(code);
+    size_t i = 0;
+    while (i < words.size()) {
+        std::string_view cmd = words[i].text;
+        if (i == 0 && cmd.starts_with('$')) cmd.remove_prefix(1);
+        if (cmd != "execute") return cmd == "return";
+        ++i;
+        // Skip operands such as a score holder named "run".
+        while (i < words.size() && words[i].text != "run") {
+            i = postopt::nextExecuteClause(words, i);
+        }
+        ++i;
+    }
+    return false;
 }
 
 VerifyResult Verifier::handleSingle(IR &ir) {
@@ -184,6 +206,10 @@ VerifyResult Verifier::handleSingle(IR &ir) {
                 note(i18n("ir.verify.unreachable_before"), &ir, ops[nextLabel - 1].get());
             }
             unreachable = false;  // 防止报一连串的unreachable
+        }
+
+        if (const auto raw = INSTANCEOF(op, Inline); raw && looksLikeInlineReturn(raw->getCode())) {
+            warn(i18n("ir.verify.inline_return"));
         }
 
         if (const auto callLike = INSTANCEOF(op, CallLike)) {

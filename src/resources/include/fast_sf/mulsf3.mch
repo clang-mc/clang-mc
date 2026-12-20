@@ -54,7 +54,7 @@ __mulsf3:
 .as0:
     mov r0, 23
     sub r0, r7
-    inline execute store result score r6 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score r6 vm_regs run function __MC_POW2U_HELPER
     mul r3, r6
     mov r2, r7
     sub r2, 22
@@ -90,7 +90,7 @@ __mulsf3:
 .bs0:
     mov r0, 23
     sub r0, r7
-    inline execute store result score r6 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score r6 vm_regs run function __MC_POW2U_HELPER
     mul r5, r6
     mov r4, r7
     sub r4, 22
@@ -143,7 +143,7 @@ __mulsf3:
     jl r2, -23, .ret_zero
     mov r0, 1
     sub r0, r2
-    inline execute store result score r6 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score r6 vm_regs run function __MC_POW2U_HELPER
     mov r7, t0
     div r7, r6
     mov r4, t0

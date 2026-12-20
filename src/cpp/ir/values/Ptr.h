@@ -15,7 +15,7 @@ private:
     const i32 scale;
     const i32 displacement;
 
-    void setPtr(std::ostringstream &result, const std::string &fieldName) const {
+    void setPtr(std::ostringstream &result, std::string_view fieldName) const {
         const auto addDisplacementToS0 = [&]() {
             if (displacement != 0) {
                 if (displacement > 0) {
@@ -33,7 +33,7 @@ private:
             if (displacement == 0) {
                 result << fmt::format("scoreboard players operation s0 vm_regs = {} vm_regs\n", index->getName());
                 result << fmt::format(
-                        "execute store result storage std:vm s2.{} int {} run scoreboard players get s0 vm_regs\n",
+                        "execute store result storage std:vm {} int {} run scoreboard players get s0 vm_regs\n",
                         fieldName, scale);
             } else {
                 result << fmt::format("scoreboard players set s0 vm_regs {}\n", scale);
@@ -41,7 +41,7 @@ private:
                         "scoreboard players operation s0 vm_regs *= {} vm_regs\n", index->getName());
                 addDisplacementToS0();
                 result << fmt::format(
-                        "execute store result storage std:vm s2.{} int 1 run scoreboard players get s0 vm_regs\n",
+                        "execute store result storage std:vm {} int 1 run scoreboard players get s0 vm_regs\n",
                         fieldName);
             }
         } else if (index == nullptr) {
@@ -49,13 +49,13 @@ private:
             assert(scale == 1);
             if (displacement == 0) {
                 result << fmt::format(
-                        "execute store result storage std:vm s2.{} int 1 run scoreboard players get {} vm_regs\n",
+                        "execute store result storage std:vm {} int 1 run scoreboard players get {} vm_regs\n",
                         fieldName, base->getName());
             } else {
                 result << fmt::format("scoreboard players operation s0 vm_regs = {} vm_regs\n", base->getName());
                 addDisplacementToS0();
                 result << fmt::format(
-                        "execute store result storage std:vm s2.{} int 1 run scoreboard players get s0 vm_regs\n",
+                        "execute store result storage std:vm {} int 1 run scoreboard players get s0 vm_regs\n",
                         fieldName);
             }
         } else {
@@ -66,7 +66,7 @@ private:
             result << fmt::format("scoreboard players operation s0 vm_regs += {} vm_regs\n", base->getName());
             addDisplacementToS0();
             result << fmt::format(
-                    "execute store result storage std:vm s2.{} int 1 run scoreboard players get s0 vm_regs\n",
+                    "execute store result storage std:vm {} int 1 run scoreboard players get s0 vm_regs\n",
                     fieldName);
         }
     }
@@ -118,6 +118,17 @@ public:
         return fmt::format("[{}]", builder.toString());
     }
 
+    // The register name is fixed at compile time. With a preinitialized
+    // argument compound the only dynamic input to the macro is the address.
+    [[nodiscard]] std::string accessWithRegister(const Register &reg, bool load) const {
+        auto result = std::ostringstream();
+        const auto args = fmt::format("mc_mem_{}", reg.getName());
+        setPtr(result, args + ".ptr");
+        result << fmt::format("function std:_internal/{}_heap_custom with storage std:vm {}",
+                              load ? "load" : "store", args);
+        return result.str();
+    }
+
     /**
      * 把指针位置的内存加载到寄存器reg
      */
@@ -133,12 +144,12 @@ public:
 
         if (reg == *Registers::RAX) {
             result << "data modify storage std:vm s2 set value {ptr: -1}\n";
-            setPtr(result, "ptr");
+            setPtr(result, "s2.ptr");
             result << "function std:_internal/load_heap with storage std:vm s2";
         } else {
             result << fmt::format("data modify storage std:vm s2 set value {{result: \"{}\", ptr: -1}}\n",
                                   reg.getName());
-            setPtr(result, "ptr");
+            setPtr(result, "s2.ptr");
             result << "function std:_internal/load_heap_custom with storage std:vm s2";
         }
         return result.str();
@@ -160,12 +171,12 @@ public:
 
         if (reg == *Registers::R1) {
             result << "data modify storage std:vm s2 set value {ptr: -1}\n";
-            setPtr(result, "ptr");
+            setPtr(result, "s2.ptr");
             result << "function std:_internal/store_heap with storage std:vm s2";
         } else {
             result << fmt::format("data modify storage std:vm s2 set value {{ptr: -1, value: \"{}\"}}\n",
                                   reg.getName());
-            setPtr(result, "ptr");
+            setPtr(result, "s2.ptr");
             result << "function std:_internal/store_heap_custom with storage std:vm s2";
         }
 
@@ -187,7 +198,7 @@ public:
 
         result << fmt::format("data modify storage std:vm s2 set value {{ptr: -1, value: {}}}\n",
                               static_cast<i32>(immediate.getValue()));
-        setPtr(result, "ptr");
+        setPtr(result, "s2.ptr");
         result << "function std:_internal/store_heap_custom2 with storage std:vm s2";
         return result.str();
     }
@@ -206,8 +217,8 @@ public:
         auto result = std::ostringstream();
 
         result << "data modify storage std:vm s2 set value {to: -1, from: -1}\n";
-        setPtr(result, "to");
-        ptr.setPtr(result, "from");
+        setPtr(result, "s2.to");
+        ptr.setPtr(result, "s2.from");
         result << "function std:_internal/store_heap_custom3 with storage std:vm s2";
         return result.str();
     }

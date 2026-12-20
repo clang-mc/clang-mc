@@ -99,6 +99,25 @@ def test_abi_v2_layout(opt: str) -> None:
         raise AssertionError("movd must query the list length without numeric scaling")
 
 
+def test_shared_operands() -> None:
+    functions = compile_pack("abi_v2_first.mcasm", "abi_v2_operands.mcasm", opt="-O2")
+    loader = find_static_loader(functions, ("scoreboard players set shp vm_regs 16384",))
+    before_cinit = loader.split("function static_data_test:cinit/", 1)[0]
+    joined = "\n".join(functions)
+    for number in [4, -2147483648]:
+        setup = f"scoreboard players set #mc_i{number} vm_regs {number}"
+        assert before_cinit.count(setup) == joined.count(setup) == 1
+    for reg in ("rax", "r0", "r1"):
+        setup = f"data modify storage std:vm mc_mem_{reg} set value"
+        assert before_cinit.count(setup) == joined.count(setup) == 1
+        assert f"with storage std:vm mc_mem_{reg}" in joined
+    for op in ("/=", "%="):
+        assert f"{op} #mc_i4 vm_regs" in joined
+    for opt in ("-O0", "-O1"):
+        body = "\n".join(compile_pack("abi_v2_operands.mcasm", opt=opt))
+        assert "mc_mem_" not in body and "#mc_i" not in body
+
+
 def test_invalid_abi() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         temp = Path(tmp)
@@ -120,6 +139,7 @@ def main() -> int:
         ("multifile_static_layout_o1", lambda: test_multifile_layout("-O1")),
         ("abi_v2_layout_o0", lambda: test_abi_v2_layout("-O0")),
         ("abi_v2_layout_o2", lambda: test_abi_v2_layout("-O2")),
+        ("shared_operands", test_shared_operands),
         ("invalid_abi", test_invalid_abi),
         ("trailing_no_static_preserves_loader", test_trailing_no_static_input),
     )

@@ -5,6 +5,7 @@
 #ifndef CLANG_MC_BUILDCONTEXT_H
 #define CLANG_MC_BUILDCONTEXT_H
 
+#include <set>
 #include <string>
 #include "utils/Common.h"
 #include "ir/values/Register.h"
@@ -14,6 +15,9 @@ private:
     std::string startFunc;
     std::vector<i32> staticData;
     bool cAbi = false;
+    // Initialized once by the ABI v2 data loader, before any C initializer.
+    std::set<i32> scoreConstants;
+    std::set<std::string> heapRegisters;
     std::vector<std::string> cInitializers;
     std::shared_ptr<Register> staticBaseReg;
     // 编译期累积的内部（非 export/extern/api）函数 mc 名（ns:path 形式），
@@ -29,6 +33,8 @@ public:
 
     DATA(StaticData, staticData);
     DATA_POD(CAbi, cAbi);
+    GETTER(ScoreConstants, scoreConstants);
+    GETTER(HeapRegisters, heapRegisters);
     GETTER(CInitializers, cInitializers);
 
     // Physical slots. Raw assembly retains its original zero-based layout.

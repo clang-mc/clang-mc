@@ -21,7 +21,7 @@ __fixsfsi:
     jge t2, 23, .shift_left
     mov r0, 23
     sub r0, t2
-    inline execute store result score t4 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score t4 vm_regs run function __MC_POW2U_HELPER
     div t3, t4
     mul t3, t1
     mov rax, t3
@@ -29,7 +29,7 @@ __fixsfsi:
 .shift_left:
     mov r0, t2
     sub r0, 23
-    inline execute store result score t4 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score t4 vm_regs run function __MC_POW2U_HELPER
     mul t3, t4
     mul t3, t1
     mov rax, t3

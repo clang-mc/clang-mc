@@ -272,6 +272,50 @@ def _check_ordinary_label_is_sanitized() -> list[str]:
         return problems
 
 
+def _check_inline_control_flow() -> list[str]:
+    # The verifier diagnoses familiar native returns without assigning any
+    # control-flow semantics to a mod command or to words in an argument.
+    unsafe = [
+        "return 1",
+        "execute if score run state matches 0 run return fail",
+        "execute as @s run execute if entity @s run return run function demo:get",
+        "$return $(result)",
+        "$execute if score x state matches $(n) run return 1",
+    ]
+    safe = [
+        "mymod inspect run return fail",
+        "say run return 1",
+        "execute if score run state matches 1 run say run return 1",
+        'data modify storage demo:state msg set value "run return 1"',
+        "execute store result score rax vm_regs run function demo:return",
+        "function demo:check",
+    ]
+    with tempfile.TemporaryDirectory() as tmp_s:
+        tmp = Path(tmp_s)
+        source = tmp / "flow.mcasm"
+
+        def compile_commands(commands: list[str], *flags: str) -> subprocess.CompletedProcess[str]:
+            source.write_text("api demo:check_flow:\n" + "".join(f"    inline {s}\n" for s in commands)
+                              + "    ret\n", encoding="utf-8")
+            return _run(source, tmp / "build", "-c", "-O2", *flags)
+
+        result = compile_commands(unsafe)
+        output = _combined_output(result)
+        if result.returncode or any(f"flow.mcasm:{line}:" not in output for line in range(2, len(unsafe) + 2)):
+            return [f"missing inline warning or source location: {output}"]
+        if not compile_commands(unsafe, "-Werror").returncode:
+            return ["-Werror accepted a native return in inline"]
+        if compile_commands(unsafe, "-w", "-Werror").returncode:
+            return ["-w did not suppress the inline warning"]
+        result = compile_commands(safe, "-Werror")
+        if result.returncode:
+            return [f"unexpected diagnostic for an opaque command: {_combined_output(result)}"]
+        emitted = (tmp / "build/data/demo/function/check_flow.mcfunction").read_text(encoding="utf-8")
+        if safe[0] not in emitted.splitlines():
+            return ["the mod command was rewritten"]
+    return []
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
@@ -317,6 +361,7 @@ def main() -> int:
     for name, check in (
         ("valid_namespace_path_prefix", _check_safe_namespace_prefix),
         ("ordinary_dangerous_label_is_sanitized", _check_ordinary_label_is_sanitized),
+        ("inline_control_flow", _check_inline_control_flow),
     ):
         problems = check()
         if problems:
@@ -326,7 +371,7 @@ def main() -> int:
             print(f"PASS {name}")
 
     total = (len(INVALID_RESOURCE_FIXTURES) + len(ISSUE3_FIXTURES) + len(EMPTY_REFERENCE_FIXTURES)
-             + len(INVALID_NAMESPACE_ARGS) + len(VALID_EXPLICIT_EXPORTS) + 2)
+             + len(INVALID_NAMESPACE_ARGS) + len(VALID_EXPLICIT_EXPORTS) + 3)
     print(f"\n{total - failures}/{total} checks passed")
     return 1 if failures else 0
 

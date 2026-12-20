@@ -1,0 +1,12 @@
+cabi 2
+cinit
+    mov r0, [rsp+1]
+    div r0, 4
+    mov [rsp+1], r0
+    ret
+api pool:access:
+    mov rax, [r1]
+    rem rax, 4
+    mul rax, -2147483648
+    mov [r2], rax
+    ret

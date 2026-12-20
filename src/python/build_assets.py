@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 from internal import *
+from compute_providers import build_math_providers
 
 
 def initialize():
@@ -29,6 +30,8 @@ def main():
     shutil.copytree(Path(Const.RESOURCES_DIR, "include"), Path(Const.BUILD_DIR, "include"))
     shutil.copytree(Path(Const.RESOURCES_DIR, "libmc"), Path(Const.BUILD_DIR, "libmc"))
     shutil.copytree(Path(Const.RESOURCES_DIR, "libc"), Path(Const.BUILD_DIR, "libc"))
+
+    build_math_providers(Const.BUILD_DIR / "assets")
 
     # # 编译stdlib
     # print("Compiling stdlib...")

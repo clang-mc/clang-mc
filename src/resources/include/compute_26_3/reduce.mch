@@ -1,0 +1,300 @@
+cabi 2
+#include "_ll_std"
+
+// -- Begin function __mcfpu_reduce
+__mcfpu_reduce:                         // @__mcfpu_reduce
+// %bb.0:
+	mov	r3, r0
+	div	r3, 8388608
+	rem	r3, 256
+	mov	t0, r3
+add	t0, -88
+	mov	r6, r0
+	rem	r6, 8388608
+	mov	t1, r3
+add	t1, -120
+	mov	r5, __mcfpu_two_over_pi
+	mul	r5, 4
+	mov	r1, t1
+	div	r1, 8
+	rem	r1, 536870912
+	div	r1, 4
+	rem	r1, 134217728
+	mul	r1, 4
+	add	r1, r5
+add	r6, 8388608
+	mov	r2, r1
+	div	r2, 4
+	mov	r4, [r2]
+add	r1, 4
+	div	r1, 4
+	mov	r7, [r1]
+	rem	t1, 32
+	mov	r2, 32
+	mov	r1, 32
+	sub	r1, t1
+	mov	t1, r7
+	div	t1, 1073741824
+	div	t1, 2
+	mov	t2, r4
+	sub	t2, t1
+	mov	t1, r1
+	div	t1, 4
+	rem	t1, 2
+	mul	t1, 15
+add	t1, 1
+	mov	t3, r1
+	div	t3, 2
+	rem	t3, 2
+	mul	t3, 3
+add	t3, 1
+	mul	t3, t1
+	mov	t1, r1
+	div	t1, 8
+	rem	t1, 2
+	mul	t1, 255
+add	t1, 1
+	mul	t1, t3
+	mov	t3, r1
+	div	t3, 16
+	rem	t3, 2
+	mul	t3, 65535
+add	t3, 1
+	mul	t3, t1
+	mov	t1, -2147483648
+	div	t1, t3
+	mov	t4, r1
+	rem	t4, 2
+add	t4, 1
+	div	t1, t4
+	mul	t1, -2
+	mul	t2, t1
+	div	r7, t3
+	div	r7, t4
+	add	r7, t2
+	mov	t2, r4
+	div	t2, t3
+	div	t2, t4
+	div	r4, 1073741824
+	div	r4, 2
+	mov	t3, 0
+	sub	t3, r4
+	mul	t3, t1
+	add	t3, t2
+	sub	t3, r7
+	div	r1, 32
+	mov	r4, t0
+	div	r4, 8
+	rem	r4, 536870912
+	div	r4, 4
+	rem	r4, 134217728
+	mul	r4, 4
+	add	r4, r5
+	mul	r1, t3
+	mov	t2, r4
+	div	t2, 4
+add	r4, 4
+	div	r4, 4
+	mov	t1, [r4]
+	mov	t2, [t2]
+	rem	t0, 32
+	mov	r4, 32
+	sub	r4, t0
+	mov	t0, t1
+	div	t0, 1073741824
+	div	t0, 2
+	mov	t3, t2
+	sub	t3, t0
+	mov	t0, r4
+	div	t0, 4
+	rem	t0, 2
+	mul	t0, 15
+add	t0, 1
+	mov	t4, r4
+	div	t4, 2
+	rem	t4, 2
+	mul	t4, 3
+add	t4, 1
+	mul	t4, t0
+	mov	t0, r4
+	div	t0, 8
+	rem	t0, 2
+	mul	t0, 255
+add	t0, 1
+	mul	t0, t4
+	mov	t4, r4
+	div	t4, 16
+	rem	t4, 2
+	mul	t4, 65535
+add	t4, 1
+	mul	t4, t0
+	mov	t0, -2147483648
+	div	t0, t4
+	mov	t5, r4
+	rem	t5, 2
+add	t5, 1
+	div	t0, t5
+	mul	t0, -2
+	mul	t3, t0
+	div	t1, t4
+	div	t1, t5
+	add	t1, t3
+	mov	t3, t2
+	div	t3, t4
+	div	t3, t5
+	div	t2, 1073741824
+	div	t2, 2
+	mov	t4, 0
+	sub	t4, t2
+	mul	t4, t0
+	add	t4, t3
+	sub	t4, t1
+	div	r4, 32
+	mul	r4, t4
+	add	r4, t1
+	add	r1, r7
+	mov	r7, r4
+	div	r7, 65536
+	rem	r7, 65536
+	mov	t1, r4
+	mov	t0, r6
+	mul	r1, r6
+	mul	r4, r6
+	rem	r6, 65536
+	mov	t2, r7
+	rem	t1, 65536
+	mul	t2, r6
+	mov	t4, t1
+	mul	t4, r6
+	div	t4, 65536
+	rem	t4, 65536
+	add	t4, t2
+	mov	t3, -2147483648
+	mov	t2, t4
+	rem	t4, 65536
+	div	t0, 65536
+add	r3, -56
+	mul	t1, t0
+	mov	t5, r3
+	div	t5, 8
+	rem	t5, 536870912
+	div	t5, 4
+	rem	t5, 134217728
+	mul	t5, 4
+	add	t5, r5
+	add	t1, t4
+	mov	t4, t5
+add	t5, 4
+	div	t5, 4
+	mov	r5, [t5]
+	div	t4, 4
+	mov	t4, [t4]
+	rem	r3, 32
+	sub	r2, r3
+	mov	r3, r5
+	div	r3, 1073741824
+	div	r3, 2
+	mov	t5, t4
+	sub	t5, r3
+	mov	r3, r2
+	div	r3, 4
+	rem	r3, 2
+	mul	r3, 15
+add	r3, 1
+	mov	t6, r2
+	div	t6, 2
+	rem	t6, 2
+	mul	t6, 3
+add	t6, 1
+	mul	t6, r3
+	mov	r3, r2
+	div	r3, 8
+	rem	r3, 2
+	mul	r3, 255
+add	r3, 1
+	mul	r3, t6
+	mov	t6, r2
+	div	t6, 16
+	rem	t6, 2
+	mul	t6, 65535
+add	t6, 1
+	mul	t6, r3
+	div	t3, t6
+	mov	t7, r2
+	rem	t7, 2
+add	t7, 1
+	div	t3, t7
+	mul	t3, -2
+	mul	t5, t3
+	div	r5, t6
+	div	r5, t7
+	add	r5, t5
+	mov	t5, t4
+	div	t5, t6
+	mov	r3, 0
+	div	t2, 65536
+	rem	t2, 65536
+	div	t1, 65536
+	rem	t1, 65536
+	div	t5, t7
+	div	t4, 1073741824
+	div	t4, 2
+	mov	t6, 0
+	sub	t6, t4
+	mul	t6, t3
+	add	t6, t5
+	sub	t6, r5
+	div	r2, 32
+	mul	r2, t6
+	add	r2, r5
+	add	t1, t2
+	mov	r5, r2
+	div	r5, 65536
+	rem	r5, 65536
+	mul	r7, t0
+	mov	t2, r5
+	mul	t2, r6
+	rem	r2, 65536
+	mul	r6, r2
+	div	r6, 65536
+	rem	r6, 65536
+	add	r6, t2
+	add	r7, t1
+	mov	t1, r6
+	div	t1, 65536
+	rem	t1, 65536
+	rem	r6, 65536
+	mul	r2, t0
+	add	r2, r6
+	div	r2, 65536
+	rem	r2, 65536
+	add	r2, t1
+	mul	r5, t0
+	add	r5, r2
+	add	r1, r7
+	mov	r2, r5
+	add	r5, r4
+add	r2, -2147483648
+	mov	r4, r5
+add	r4, -2147483648
+	inline execute store success score r2 vm_regs if score r4 vm_regs < r2 vm_regs
+	add	r2, r1
+	inline execute store success score r1 vm_regs unless score r5 vm_regs matches 0
+	add	r1, r2
+	mov	t0, 0
+	sub	t0, r1
+	mov	rax, 0
+	sub	rax, r5
+	jl	r0, r3, .LBB0_2
+	jmp	.LBB0_1
+.LBB0_1:
+	mov	rax, r5
+	mov	t0, r2
+.LBB0_2:
+	mov	r0, rax
+	div	r0, 1073741824
+	div	r0, 2
+	sub	t0, r0
+	ret
+// -- End function
+static __mcfpu_two_over_pi [0, -1560706194, 1313084713, -64530479, -181084736, -614296167, 1011060801, -28220501]

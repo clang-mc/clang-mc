@@ -37,7 +37,7 @@ __floatsisf:
     jg t2, 23, .shift_right
     mov r0, 23
     sub r0, t2
-    inline execute store result score t4 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score t4 vm_regs run function __MC_POW2U_HELPER
     mov t5, t0
     mul t5, t4
     sub t5, 8388608
@@ -49,7 +49,7 @@ __floatsisf:
 .shift_right:
     mov r0, t2
     sub r0, 23
-    inline execute store result score t4 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score t4 vm_regs run function __MC_POW2U_HELPER
     mov t5, t0
     div t5, t4
     mov t6, t0

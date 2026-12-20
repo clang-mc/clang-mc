@@ -25,6 +25,10 @@ done < <(find libc -name "*.c")
 "$OPT" -O3 libc.merged.bc -o libc.opt.bc
 
 "$LLC" -verify-machineinstrs -O3 -mtriple=mcasm -filetype=asm libc.opt.bc -o include/_ll_libc.mch
+# Only the 26.3 math overlay uses the large-argument reduction routine.
+"$CLANG" -S -O2 -target mcasm -ffreestanding -nostdinc -nostdlib \
+    -I./libc/include -mllvm -verify-machineinstrs compute_26_3/reduce.c \
+    -o include/compute_26_3/reduce.mch
 sed -i '1i #once\n' include/_ll_libc.mch
 python - <<'PY'
 from pathlib import Path
@@ -37,6 +41,15 @@ text = re.sub(
     r'\1inline $scoreboard players set \2 vm_regs $(\3)',
     text,
 )
+# Keep ABI v2 startup and data unchanged. Only replace these definitions
+# when the assembler targets a release with context providers.
+mathf = "fabsf truncf floorf ceilf roundf sqrtf sinf cosf tanf expf powf fmodf".split()
+for name in mathf:
+    pattern = rf"(?ms)^// -- Begin function {name}\n.*?^// -- End function$"
+    text, count = re.subn(pattern, r"#ifndef __CLANG_MC_MC263\n\g<0>\n#endif", text)
+    if count != 1:
+        raise RuntimeError(f"expected one libc definition of {name}, got {count}")
+text += '\n#ifdef __CLANG_MC_MC263\n#include "compute_26_3/mathf.mch"\n#endif\n'
 path.write_text(text, encoding="utf-8")
 
 build_include = Path("../../build/include/_ll_libc.mch")
