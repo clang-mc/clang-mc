@@ -47,3 +47,9 @@
 #include "compiler_rt/mulsf3.mch"
 #include "compiler_rt/subsf3.mch"
 #endif
+
+// LTO supplies libc from bitcode and omits _ll_libc. Native slot calls
+// still need the assembly entry points in both link modes.
+#ifdef __CLANG_MC_MC263
+#include "compute_26_3/slots"
+#endif

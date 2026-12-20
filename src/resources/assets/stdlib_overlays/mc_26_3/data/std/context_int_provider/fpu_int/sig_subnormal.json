@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:from_float",
+  "input": {
+    "type": "minecraft:round",
+    "input": {
+      "type": "minecraft:mul",
+      "inputs": [
+        {
+          "type": "minecraft:mul",
+          "inputs": [
+            {
+              "type": "minecraft:storage",
+              "storage": "std:vm",
+              "path": "fpu_abs",
+              "fallback": 0.0
+            },
+            {
+              "type": "minecraft:pow",
+              "base": 2.0,
+              "exponent": 126.0
+            }
+          ]
+        },
+        8388608.0
+      ]
+    }
+  }
+}

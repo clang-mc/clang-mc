@@ -21,6 +21,12 @@ For an explicit target, the linker follows the root `data/` tree and the custom 
 
 ## Runtime selection
 
+With an explicit 26.3 target, `clang -O2 -Xclang-mc=--mc-version -Xclang-mc=26.3 demo.c` can fold long integer expressions into `compute` commands. The assembler keeps scoreboard arithmetic when an intermediate value might overflow. Automatic compatibility builds retain the software math implementations.
+
+The 26.3 runtime accelerates `fabsf`, `sqrtf`, `sinf`, `cosf`, `tanf`, `expf`, `powf`, `fmodf`, `floorf`, `ceilf`, `truncf` and `roundf` from `<math.h>`. The C trigonometric functions use argument reduction and polynomials. The slot operations in `<mcfpu.h>` expose Minecraft's own approximations and share scratch storage. Read the result before calling other code that uses the same slots. A failed native computation can write zero to storage.
+
+Whole-program LTO links the bundled libc bitcode before assembling the datapack. Accelerating the standard math calls with `-flto` requires an Mcasm Clang and `opt` that support the `mcasm-compute-math` pass. Use `clang -###` with the same build arguments to check the selected pipeline.
+
 The program is compiled once. Each release with resource changes inherits its predecessor's runtime. With optimizations enabled, the linker follows references separately for each version. For example, older signs need JSON decoding helpers that later versions can omit.
 
 Files identical across all profiles live in `data/`. Each other file is stored once per contiguous range of identical contents in `clang_mc_<first>_<last>/data/`. Overlays cannot delete a base file. Keeping version-specific files out of the root lets later releases omit obsolete helpers. All matching entries apply. At most one overlay replaces a given path, including the load or tick hook for optional dependencies. If the reachable runtime is identical for every version, the metadata needs no overlays.

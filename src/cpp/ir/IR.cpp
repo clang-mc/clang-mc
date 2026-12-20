@@ -4,6 +4,7 @@
 
 #include "IR.h"
 #include "ops/Nop.h"
+#include "ir/opt/passes/Compute.h"
 #include "utils/string/StringUtils.h"
 #include "ir/ops/Label.h"
 #include "ir/ops/Jmp.h"
@@ -445,6 +446,13 @@ static size_t findFirstLabelIndex(const std::vector<OpPtr>& values) {
             }
         }
 
+        if (config.getOptLevel() >= 2 && config.getMcVersion() >= McVersion{26, 3, 0}) {
+            const auto count = opt::emitCompute(std::span<const OpPtr>(values).subspan(i), builder);
+            if (count) {
+                i += count - 1;
+                continue;
+            }
+        }
         op->withIR(this);
         std::string compiled = op->compilePrefix();
         if (!compiled.empty()) {

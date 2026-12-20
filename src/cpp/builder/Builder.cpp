@@ -57,13 +57,18 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
         };
         const auto call = [&](std::string_view id, bool required = true) {
             const bool dialog = id.starts_with("std:input/dialog_") || id == "std:_internal/input_dialog_commit";
-            if (!dialog && !id.starts_with("std:time/") && !id.starts_with("std:sched/")) return;
+            const bool fpu = id.starts_with("std:fpu_fn/");
+            if (!dialog && !fpu && !id.starts_with("std:time/") && !id.starts_with("std:sched/")) return;
             if (id.find("..") != std::string_view::npos) return;
             const auto rel = Path("data/std/function") / (std::string(id.substr(4)) + ".mcfunction");
-            const auto layer = dialog ? "mc_1_21_6" : "mc_1_21_11";
+            const auto layer = fpu ? "mc_26_3" : dialog ? "mc_1_21_6" : "mc_1_21_11";
             if (roots.contains(rel) || !is_regular_file(ASSETS_PATH / "stdlib_overlays" / layer / rel)) return;
             // Optional tag entries do not constrain the pack's minimum, but
             // still need the function and its hooks on supported releases.
+            if (fpu) {
+                if (required) requireVersion({26, 3, 0}, id);
+                return;
+            }
             if (required) requireVersion(dialog ? McVersion{1, 21, 6} : McVersion{1, 21, 11}, id);
             if (dialog) return;
             usage.scheduler |= id.starts_with("std:sched/");
@@ -100,7 +105,8 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
         }
         for (auto line : string::split(body, '\n')) {
             if (line.find("stopwatch") == std::string_view::npos && line.find("std:time/") == std::string_view::npos
-                && line.find("std:sched/") == std::string_view::npos && line.find("dialog") == std::string_view::npos) {
+                && line.find("std:sched/") == std::string_view::npos && line.find("dialog") == std::string_view::npos
+                && line.find("compute") == std::string_view::npos && line.find("std:fpu_fn/") == std::string_view::npos) {
                 continue;
             }
             if (line.ends_with('\r')) {
@@ -130,6 +136,17 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
                         call(words[i + 2].text);
                     } else if (cmd == "function" && i + 1 < words.size()) {
                         call(words[i + 1].text);
+                    } else if (cmd == "compute") {
+                        requireVersion({26, 3, 0}, line);
+                    } else if (cmd == "data" && i + 6 < words.size() && words[i + 1].text == "modify") {
+                        // The target takes one token for storage/entity and three for a block.
+                        const auto op = i + (words[i + 2].text == "block" ? 7 : 5);
+                        if (op < words.size()) {
+                            const auto source = op + (words[op].text == "insert" ? 2 : 1);
+                            if (source < words.size() && words[source].text == "compute") {
+                                requireVersion({26, 3, 0}, line);
+                            }
+                        }
                     } else if (cmd == "dialog") {
                         requireVersion({1, 21, 6}, line);
                     } else if (cmd == "stopwatch") {

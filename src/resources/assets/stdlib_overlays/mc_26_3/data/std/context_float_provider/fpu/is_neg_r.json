@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:max",
+  "inputs": [
+    0.0,
+    {
+      "type": "minecraft:div",
+      "left": {
+        "type": "minecraft:negate",
+        "input": {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_r",
+          "fallback": 0.0
+        }
+      },
+      "right": {
+        "type": "minecraft:storage",
+        "storage": "std:vm",
+        "path": "fpu_abs",
+        "fallback": 0.0
+      }
+    }
+  ]
+}

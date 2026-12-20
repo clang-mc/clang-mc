@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:from_float",
+  "input": {
+    "type": "minecraft:floor",
+    "input": {
+      "type": "minecraft:sqrt",
+      "input": {
+        "type": "minecraft:from_int",
+        "input": {
+          "type": "minecraft:score",
+          "target": {
+            "type": "minecraft:fixed",
+            "name": "r0"
+          },
+          "score": "vm_regs",
+          "fallback": 0
+        }
+      }
+    }
+  }
+}
