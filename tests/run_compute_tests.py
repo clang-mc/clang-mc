@@ -176,6 +176,19 @@ api t_slots:root:
     mod.sset("r0", 144)
     mod.run_top("t_slots:root", None)
     assert mod.sget("rax") == 12
+    # A return inside a helper must not skip the caller's continuation.
+    # Keep the helper single-use to exercise the IR inliner.
+    caller = """#include "_ll_std"
+api t_caller:root:
+    call __mcfpu_sar
+    add rax, 7
+    ret
+"""
+    mod = load_interp(compile_mcasm(caller, tmp, "caller", ["-O2", "--mc-version", "26.3"]))
+    mod.sset("r0", -16)
+    mod.sset("r1", 2)
+    mod.run_top("t_caller:root", None)
+    assert mod.sget("rax") == 3, mod.sget("rax")
     print("PASS version_gating_and_wpo")
 
 
