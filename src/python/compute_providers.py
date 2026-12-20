@@ -8,10 +8,13 @@ def slot(name):
     return dict(type="minecraft:storage", storage="std:vm", path="fpu_" + name, fallback=0.0)
 
 
+def int_score(name):
+    return dict(type="minecraft:score", target=dict(type="minecraft:fixed", name=name),
+                score="vm_regs", fallback=0)
+
+
 def score(name):
-    return dict(type="minecraft:from_int", input=dict(
-        type="minecraft:score", target=dict(type="minecraft:fixed", name=name),
-        score="vm_regs", fallback=0))
+    return dict(type="minecraft:from_int", input=int_score(name))
 
 
 def mul(*args):
@@ -30,8 +33,41 @@ def polynomial(x, parity):
     return mul(x, result) if parity else result
 
 
+def exponent_providers():
+    # floor(min(1, |x| / 2^e)) is exactly the comparison bit. Each
+    # candidate is a normal power of two, so even the float immediately
+    # below it compares correctly. Reserve -127 for subnormals.
+    def bit(value):
+        return dict(type="minecraft:floor", input=dict(type="minecraft:min", inputs=[1.0, value]))
+
+    yield "exponent_start", add(-127, mul(127, bit(slot("abs"))))
+    lo = score("fpu_lo")
+    for step in (64, 32, 16, 8, 4, 2, 1):
+        threshold = dict(type="minecraft:pow", base=2.0, exponent=add(lo, step))
+        ratio = dict(type="minecraft:div", left=slot("abs"), right=threshold)
+        yield f"exponent_{step}", add(lo, mul(step, bit(ratio)))
+
+
+def bit_providers():
+    # Integer floor division and modulo extract fields without converting
+    # the original (possibly negative) 32-bit word to a lossy float.
+    bits = int_score("t0")
+    upper = dict(type="minecraft:floor_div", left=bits, right=1 << 23)
+    negative = dict(type="minecraft:max", inputs=[-1, dict(type="minecraft:min", inputs=[0, bits])])
+    yield "unpack_sign", add(1, mul(2, negative))
+    yield "unpack_exp", dict(type="minecraft:floor_mod", left=upper, right=256)
+    yield "unpack_man", dict(type="minecraft:floor_mod", left=bits, right=1 << 23)
+
+    # The significand already contains the implicit leading bit. Bias by
+    # 126 instead of 127 so a carry also advances the exponent naturally.
+    yield "pack_normal", add(mul(int_score("fpu_sgn"), -(1 << 31)),
+                             mul(add(int_score("fpu_lo"), 126), 1 << 23),
+                             int_score("fpu_sig"))
+
+
 def build_math_providers(assets: Path):
-    dest = assets / "stdlib_overlays/mc_26_3/data/std/context_float_provider/fpu"
+    std = assets / "stdlib_overlays/mc_26_3/data/std"
+    dest = std / "context_float_provider/fpu"
     k = score("fpu_k")
     y = dict(type="minecraft:abs", input=slot("b"))
     providers = {
@@ -56,5 +92,9 @@ def build_math_providers(assets: Path):
         "tan_even": dict(type="minecraft:div", left=slot("s"), right=slot("cx")),
         "tan_odd": dict(type="minecraft:div", left=slot("cx"), right=slot("s")),
     }
+    providers.update(exponent_providers())
     for name, provider in providers.items():
         (dest / (name + ".json")).write_text(json.dumps(provider, indent=2) + "\n", encoding="utf8")
+    for name, provider in bit_providers():
+        path = std / "context_int_provider/fpu_int" / (name + ".json")
+        path.write_text(json.dumps(provider, indent=2) + "\n", encoding="utf8")

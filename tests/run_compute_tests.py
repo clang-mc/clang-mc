@@ -281,14 +281,17 @@ api t_chain:wrap:
                     assert got == u32_to_i32(expected), (op, a, b, got, expected)
                     stats[op][idx].append(cmds)
 
+    # PR #14 averages are rounded. Compare totals over its exact matrix.
+    native_limits = {"shr": 792, "sar": 522, "shl": 828}
     for op, samples in native.items():
+        assert len(samples) == 162 and sum(samples) <= native_limits[op], (op, sum(samples))
         print(f"  mc_{op}: {sum(samples)} commands / {len(samples)} calls (native helper)")
 
     # Exact isqrt including tricky float rounding boundary squares
     isqrt_cases = [
         -100, -1, 0, 1, 2, 3, 4, 8, 9, 15, 16, 255, 256, 65535, 65536,
         16777215, 16777216, 16785408, 16785409, 16785410,
-        99999999, 100000000, 100000001,
+        99999999, 100000000, 100000001, 123456789,
         2147395599, 2147395600, 2147395601, 2147483647,
     ]
     isqrt_cmds = []
@@ -296,6 +299,8 @@ api t_chain:wrap:
         got, c263 = call_op(m263, "t_shift:isqrt", x)
         exp = math.isqrt(x) if x > 0 else 0
         assert got == exp, f"isqrt({x}): got {got}, expected {exp}"
+        if x == 123456789:
+            assert c263 <= 13, c263
         if x > 0:
             isqrt_cmds.append(c263)
 
@@ -410,9 +415,35 @@ api t_fpu:length3:
         0x7F7FFFFF,  # FLT_MAX
         0xFF7FFFFF,  # -FLT_MAX
     ]
+    # Exercise every branch of the binary exponent search, including
+    # both sides of every representable normal power of two.
+    for exponent in range(1, 255):
+        boundary = exponent << 23
+        for sign in (0, 0x80000000):
+            rt_bits.extend(sign | (boundary + delta) for delta in (-1, 0, 1))
     for u in rt_bits:
         got, _ = call_f("t_fpu:roundtrip", u)
         assert got == u, f"roundtrip(0x{u:08X} = {u32_f32(u)}): got 0x{got:08X} ({u32_f32(got)})"
+
+    # PR #14 inputs and command ceilings, measured with operands in r0/r1.
+    # Check the result too, so a cheaper early exit cannot pass the benchmark.
+    for name, fn, args, limit in (
+        ("powf", math.pow, (12.345, 3.25), 111),
+        ("expf", math.exp, (1.5,), 82),
+        ("sqrtf", math.sqrt, (12.345,), 80),
+        ("tanf", math.tan, (1.5,), 79),
+        ("sinf", math.sin, (1.5,), 78),
+        ("cosf", math.cos, (1.5,), 78),
+        ("fmodf", math.fmod, (12.345, 3.25), 108),
+        ("roundf", round, (-2.75,), 80),
+        ("floorf", math.floor, (-2.75,), 78),
+    ):
+        operands = tuple(map(f32_u32, args))
+        expected = f32_u32(fn(*map(u32_f32, operands)))
+        got, count = call_f("t_fpu:" + name, *operands)
+        assert ulp_dist(got, expected) <= 1, (name, got, expected)
+        assert count <= limit, (name, count, limit)
+        print(f"  {name}{args}: {count} commands (PR #14: {limit})")
 
     # 2) <math.h> *f() verification & command count stats
     cmd_stats = {}
@@ -523,6 +554,7 @@ api t_fpu:length3:
     got_poly3 = m.STORAGE["fpu_r"]
     # 1.5*8 - 2*4 + 3*2 + 4.5 = 12 - 8 + 6 + 4.5 = 14.5
     assert abs(got_poly3 - 14.5) < 1e-6, f"poly3 got {got_poly3}"
+    assert c_dot4 <= 3 and c_poly3 <= 3, (c_dot4, c_poly3)
 
     print("MC 26.3 /compute <math.h> *f() & <mcfpu.h> Benchmark (avg MC cmds/call, -O2):")
     for k, v in cmd_stats.items():
