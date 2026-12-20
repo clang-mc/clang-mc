@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:mul",
+  "inputs": [
+    {
+      "type": "minecraft:from_int",
+      "input": {
+        "type": "minecraft:score",
+        "target": {
+          "type": "minecraft:fixed",
+          "name": "fpu_sgn"
+        },
+        "score": "vm_regs",
+        "fallback": 0
+      }
+    },
+    {
+      "type": "minecraft:add",
+      "inputs": [
+        8388608.0,
+        {
+          "type": "minecraft:from_int",
+          "input": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "fpu_man"
+            },
+            "score": "vm_regs",
+            "fallback": 0
+          }
+        }
+      ]
+    },
+    {
+      "type": "minecraft:pow",
+      "base": 2.0,
+      "exponent": {
+        "type": "minecraft:from_int",
+        "input": {
+          "type": "minecraft:sub",
+          "left": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "fpu_exp"
+            },
+            "score": "vm_regs",
+            "fallback": 0
+          },
+          "right": 150
+        }
+      }
+    }
+  ]
+}

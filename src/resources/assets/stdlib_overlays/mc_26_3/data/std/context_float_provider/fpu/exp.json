@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:pow",
+  "base": 2.0,
+  "exponent": {
+    "type": "minecraft:mul",
+    "inputs": [
+      {
+        "type": "minecraft:storage",
+        "storage": "std:vm",
+        "path": "fpu_a",
+        "fallback": 0.0
+      },
+      1.4426950408889634
+    ]
+  }
+}

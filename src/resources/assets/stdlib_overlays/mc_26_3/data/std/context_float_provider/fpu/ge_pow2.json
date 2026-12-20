@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:min",
+  "inputs": [
+    1.0,
+    {
+      "type": "minecraft:floor",
+      "input": {
+        "type": "minecraft:div",
+        "left": {
+          "type": "minecraft:storage",
+          "storage": "std:vm",
+          "path": "fpu_abs",
+          "fallback": 0.0
+        },
+        "right": {
+          "type": "minecraft:pow",
+          "base": 2.0,
+          "exponent": {
+            "type": "minecraft:from_int",
+            "input": {
+              "type": "minecraft:score",
+              "target": {
+                "type": "minecraft:fixed",
+                "name": "fpu_mid"
+              },
+              "score": "vm_regs",
+              "fallback": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

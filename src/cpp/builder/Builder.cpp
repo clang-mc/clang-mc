@@ -43,7 +43,15 @@ struct RuntimeUsage {
     bool scheduler = false;
     bool tick = false;
     bool clock = false;
+    bool compute = false;
 };
+
+static bool isComputeRuntimeAsset(const Path &path, std::string_view id) {
+    if (id.starts_with("std:fpu_fn/")) return true;
+    const auto generic = path.generic_string();
+    return generic.starts_with("data/std/context_float_provider/")
+        || generic.starts_with("data/std/context_int_provider/");
+}
 
 static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Files &roots) {
     RuntimeUsage usage;
@@ -57,21 +65,36 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
         };
         const auto call = [&](std::string_view id, bool required = true) {
             const bool dialog = id.starts_with("std:input/dialog_") || id == "std:_internal/input_dialog_commit";
-            if (!dialog && !id.starts_with("std:time/") && !id.starts_with("std:sched/")) return;
+            const bool fpu = id.starts_with("std:fpu_fn/");
+            if (!dialog && !fpu && !id.starts_with("std:time/") && !id.starts_with("std:sched/")) return;
             if (id.find("..") != std::string_view::npos) return;
             const auto rel = Path("data/std/function") / (std::string(id.substr(4)) + ".mcfunction");
-            const auto layer = dialog ? "mc_1_21_6" : "mc_1_21_11";
+            const auto layer = dialog ? "mc_1_21_6" : (fpu ? "mc_26_3" : "mc_1_21_11");
             if (roots.contains(rel) || !is_regular_file(ASSETS_PATH / "stdlib_overlays" / layer / rel)) return;
             // Optional tag entries do not constrain the pack's minimum, but
             // still need the function and its hooks on supported releases.
-            if (required) requireVersion(dialog ? McVersion{1, 21, 6} : McVersion{1, 21, 11}, id);
+            if (required) {
+                const McVersion minVer = dialog ? McVersion{1, 21, 6}
+                                                : (fpu ? McVersion{26, 3, 0} : McVersion{1, 21, 11});
+                requireVersion(minVer, id);
+            }
             if (dialog) return;
+            if (fpu) {
+                usage.compute = true;
+                return;
+            }
             usage.scheduler |= id.starts_with("std:sched/");
             usage.tick |= id == "std:sched/start" || id == "std:sched/init";
             usage.clock |= id == "std:time/init";
         };
         if (path.extension() == ".json") {
             const auto rel = path.generic_string();
+            if (rel.find("/context_float_provider/") != std::string::npos
+                || rel.find("/context_int_provider/") != std::string::npos) {
+                requireVersion({26, 3, 0}, rel);
+                usage.compute = true;
+                return;
+            }
             const bool isTag = rel.find("/tags/function/") != std::string::npos;
             const bool isAdvancement = rel.find("/advancement/") != std::string::npos;
             if (!isTag && !isAdvancement) {
@@ -100,7 +123,8 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
         }
         for (auto line : string::split(body, '\n')) {
             if (line.find("stopwatch") == std::string_view::npos && line.find("std:time/") == std::string_view::npos
-                && line.find("std:sched/") == std::string_view::npos && line.find("dialog") == std::string_view::npos) {
+                && line.find("std:sched/") == std::string_view::npos && line.find("dialog") == std::string_view::npos
+                && line.find("compute") == std::string_view::npos && line.find("std:fpu_fn/") == std::string_view::npos) {
                 continue;
             }
             if (line.ends_with('\r')) {
@@ -135,6 +159,22 @@ static RuntimeUsage scanRuntimeUsage(const Config &config, const runtimepack::Fi
                     } else if (cmd == "stopwatch") {
                         requireVersion({1, 21, 11}, line);
                         usage.clock |= i + 2 < words.size() && words[i + 2].text == "std:mono";
+                    } else if (cmd == "compute") {
+                        requireVersion({26, 3, 0}, line);
+                        usage.compute = true;
+                    } else if (cmd == "data" && i + 1 < words.size() && words[i + 1].text == "modify") {
+                        for (size_t k = i + 2; k < words.size(); ++k) {
+                            const auto w = words[k].text;
+                            const bool isCompute =
+                                ((w == "set" || w == "append" || w == "prepend" || w == "merge")
+                                 && k + 1 < words.size() && words[k + 1].text == "compute")
+                                || (w == "insert" && k + 2 < words.size() && words[k + 2].text == "compute");
+                            if (isCompute) {
+                                requireVersion({26, 3, 0}, line);
+                                usage.compute = true;
+                                break;
+                            }
+                        }
                     }
                     break;
                 }
@@ -426,6 +466,7 @@ static runtimepack::Files linkRuntime(const runtimepack::Files &runtime, const R
         const auto id = runtimeId(path);
         if (!usage.scheduler && id.starts_with("std:sched/")) continue;
         if (!usage.clock && id.starts_with("std:time/")) continue;
+        if (!usage.compute && isComputeRuntimeAsset(path, id)) continue;
         if (prune && !id.empty() && !reachable.contains(id)) continue;
         linked.emplace(path, body);
     }

@@ -3,6 +3,10 @@
 cabi 2
 #include "_ll_std"
 
+#ifdef __CLANG_MC_MC263
+#include "compute_26_3/mathf.mch"
+#endif
+
 cinit
 	mov	r0, mcasm_static_6d174d051bace655fffc37ecbce9715b
 	mov	r1, mcasm_static_973ccd2c268086966fb11b27ca4fa677
@@ -984,6 +988,7 @@ sub	rsp, 2
 add	rsp, 2
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function fabsf
 fabsf:                                  // @fabsf
 // %bb.0:
@@ -999,6 +1004,7 @@ sub	rsp, 1
 add	rsp, 1
 	ret
 // -- End function
+#endif
 // -- Begin function fabsl
 fabsl:                                  // @fabsl
 // %bb.0:
@@ -1027,6 +1033,7 @@ trunc:                                  // @trunc
 	call	__floatsidf
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function truncf
 truncf:                                 // @truncf
 // %bb.0:
@@ -1035,6 +1042,7 @@ truncf:                                 // @truncf
 	call	__floatsisf
 	ret
 // -- End function
+#endif
 // -- Begin function truncl
 truncl:                                 // @truncl
 // %bb.0:
@@ -1071,6 +1079,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function floorf
 floorf:                                 // @floorf
 // %bb.0:
@@ -1102,6 +1111,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#endif
 // -- Begin function floorl
 floorl:                                 // @floorl
 // %bb.0:
@@ -1157,6 +1167,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function ceilf
 ceilf:                                  // @ceilf
 // %bb.0:
@@ -1187,6 +1198,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#endif
 // -- Begin function ceill
 ceill:                                  // @ceill
 // %bb.0:
@@ -1281,6 +1293,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function roundf
 roundf:                                 // @roundf
 // %bb.0:
@@ -1350,6 +1363,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#endif
 // -- Begin function roundl
 roundl:                                 // @roundl
 // %bb.0:
@@ -2047,6 +2061,7 @@ add	x3, 1072693248
 add	rsp, 4
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function sqrtf
 sqrtf:                                  // @sqrtf
 // %bb.0:
@@ -2059,6 +2074,7 @@ sqrtf:                                  // @sqrtf
 	call	__truncdfsf2
 	ret
 // -- End function
+#endif
 // -- Begin function sqrtl
 sqrtl:                                  // @sqrtl
 // %bb.0:
@@ -2238,6 +2254,7 @@ sub	rsp, 8
 add	rsp, 8
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function sinf
 sinf:                                   // @sinf
 // %bb.0:
@@ -2250,6 +2267,7 @@ sinf:                                   // @sinf
 	call	__truncdfsf2
 	ret
 // -- End function
+#endif
 // -- Begin function sinl
 sinl:                                   // @sinl
 // %bb.0:
@@ -2420,6 +2438,7 @@ sub	rsp, 6
 add	rsp, 6
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function cosf
 cosf:                                   // @cosf
 // %bb.0:
@@ -2432,6 +2451,7 @@ cosf:                                   // @cosf
 	call	__truncdfsf2
 	ret
 // -- End function
+#endif
 // -- Begin function cosl
 cosl:                                   // @cosl
 // %bb.0:
@@ -2491,6 +2511,7 @@ add	t0, 2146435072
 add	rsp, 5
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function tanf
 tanf:                                   // @tanf
 // %bb.0:
@@ -2551,6 +2572,7 @@ add	r1, 2146435072
 add	rsp, 6
 	ret
 // -- End function
+#endif
 // -- Begin function tanl
 tanl:                                   // @tanl
 // %bb.0:
@@ -2687,6 +2709,7 @@ add	x4, 1
 add	rsp, 8
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function expf
 expf:                                   // @expf
 // %bb.0:
@@ -2771,6 +2794,7 @@ add	x2, 1
 add	rsp, 8
 	ret
 // -- End function
+#endif
 // -- Begin function expl
 expl:                                   // @expl
 // %bb.0:
@@ -3681,6 +3705,7 @@ add	x3, 1
 add	rsp, 8
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function powf
 powf:                                   // @powf
 // %bb.0:
@@ -3708,6 +3733,7 @@ sub	rsp, 3
 add	rsp, 3
 	ret
 // -- End function
+#endif
 // -- Begin function powl
 powl:                                   // @powl
 // %bb.0:
@@ -3771,6 +3797,7 @@ sub	rsp, 5
 add	rsp, 5
 	ret
 // -- End function
+#ifndef __CLANG_MC_MC263
 // -- Begin function fmodf
 fmodf:                                  // @fmodf
 // %bb.0:
@@ -3831,6 +3858,7 @@ sub	rsp, 4
 add	rsp, 4
 	ret
 // -- End function
+#endif
 // -- Begin function fmodl
 fmodl:                                  // @fmodl
 // %bb.0:
