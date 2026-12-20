@@ -65,6 +65,27 @@ def bit_providers():
                              int_score("fpu_sig"))
 
 
+def shift_providers():
+    def div(a, b):
+        return dict(type="minecraft:floor_div", left=a, right=b)
+
+    def pow2(n):
+        return dict(type="minecraft:pow", base=2, exponent=n)
+
+    x, n = int_score("r0"), int_score("r1")
+    # Split off the last bit for n == 31. Both divisors fit in a signed int.
+    lo = dict(type="minecraft:min", inputs=[n, 30])
+    hi = dict(type="minecraft:max", inputs=[1, add(n, -29)])
+    yield "sar_r0_r1", div(div(x, pow2(lo)), hi)
+
+    # For n >= 1, x >>> 1 fits in int32. Subtract INT_MIN from x >> 1
+    # for negative x, then shift the non-negative result by n - 1.
+    sign = dict(type="minecraft:max", inputs=[-1, dict(type="minecraft:min", inputs=[0, x])])
+    negative = dict(type="minecraft:negate", input=sign)
+    half = dict(type="minecraft:sub", left=div(x, 2), right=mul(negative, -(1 << 31)))
+    yield "shr_r0_r1", div(half, pow2(add(n, -1)))
+
+
 def build_math_providers(assets: Path):
     std = assets / "stdlib_overlays/mc_26_3/data/std"
     dest = std / "context_float_provider/fpu"
@@ -97,4 +118,7 @@ def build_math_providers(assets: Path):
         (dest / (name + ".json")).write_text(json.dumps(provider, indent=2) + "\n", encoding="utf8")
     for name, provider in bit_providers():
         path = std / "context_int_provider/fpu_int" / (name + ".json")
+        path.write_text(json.dumps(provider, indent=2) + "\n", encoding="utf8")
+    for name, provider in shift_providers():
+        path = std / "context_int_provider/bits" / (name + ".json")
         path.write_text(json.dumps(provider, indent=2) + "\n", encoding="utf8")

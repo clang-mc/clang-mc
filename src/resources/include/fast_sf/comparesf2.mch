@@ -33,8 +33,9 @@ __lesf2:
     inline execute if score r1 vm_regs matches ..-1 run scoreboard players add t1 vm_regs 1
     jg t0, 2139095040, .ret_unord
     jg t1, 2139095040, .ret_unord
+    mov rax, 1
     inline execute if score t0 vm_regs matches 0 if score t1 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score t0 vm_regs matches 0 if score t1 vm_regs matches 0 run return 1
+    rz rax
     je r0, r1, .ret_eq
     jl r0, 0, .a_neg
     jl r0, r1, .ret_lt
@@ -66,8 +67,9 @@ __gesf2:
     inline execute if score r1 vm_regs matches ..-1 run scoreboard players add t1 vm_regs 1
     jg t0, 2139095040, .ret_lt
     jg t1, 2139095040, .ret_lt
+    mov rax, 1
     inline execute if score t0 vm_regs matches 0 if score t1 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score t0 vm_regs matches 0 if score t1 vm_regs matches 0 run return 1
+    rz rax
     je r0, r1, .ret_eq
     jl r0, 0, .a_neg
     jl r0, r1, .ret_lt

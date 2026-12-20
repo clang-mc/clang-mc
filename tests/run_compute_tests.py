@@ -176,8 +176,8 @@ api t_slots:root:
     mod.sset("r0", 144)
     mod.run_top("t_slots:root", None)
     assert mod.sget("rax") == 12
-    # A return inside a helper must not skip the caller's continuation.
-    # Keep the helper single-use to exercise the IR inliner.
+    # The single-use helper must fall through to the caller's addition after
+    # inlining. A raw Minecraft return used to skip the addition.
     caller = """#include "_ll_std"
 api t_caller:root:
     call __mcfpu_sar
@@ -185,10 +185,11 @@ api t_caller:root:
     ret
 """
     mod = load_interp(compile_mcasm(caller, tmp, "caller", ["-O2", "--mc-version", "26.3"]))
-    mod.sset("r0", -16)
-    mod.sset("r1", 2)
-    mod.run_top("t_caller:root", None)
-    assert mod.sget("rax") == 3, mod.sget("rax")
+    for shift, expected in [(2, 3), (31, 6), (32, 7)]:
+        mod.sset("r0", -16)
+        mod.sset("r1", shift)
+        mod.run_top("t_caller:root", None)
+        assert mod.sget("rax") == expected, mod.sget("rax")
     print("PASS version_gating_and_wpo")
 
 
@@ -281,7 +282,8 @@ api t_chain:wrap:
     native = {k: [] for k in stats}
     for a in vals:
         for b in (-1, 32):
-            assert call_op(m263, "t_shift:mc_shl", a, b)[0] == 0
+            for op in native:
+                assert call_op(m263, "t_shift:mc_" + op, a, b)[0] == 0
         for b in range(32):
             for op, expected in (("shl", u32_to_i32(a << b)), ("sar", a >> b),
                                  ("shr", i32_to_u32(a) >> b)):

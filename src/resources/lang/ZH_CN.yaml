@@ -55,6 +55,7 @@ ir.unknown_op: "未知指令: '{}'"
 ir.unknown_symbol: "未知符号: '{}'"
 ir.verify.unreachable: 此代码不会被执行
 ir.verify.unreachable_before: 此位置之前的代码不可达
+ir.verify.inline_return: "inline 必须顺序执行到下一条指令。Minecraft 的 return 在内联后可能退出调用方。请改用 mcasm 的 ret 或条件返回指令。"
 ir.verify.reserved_label: 使用了保留的标签前缀 '{}'
 ir.verify.label_redefinition: 标签 '{}' 重定义
 ir.verify.symbol_redefinition: 符号 '{}' 重定义

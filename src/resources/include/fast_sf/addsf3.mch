@@ -58,7 +58,7 @@ __addsf3:
     jge t6, 27, .diff_huge
     mov r0, t6
     sub r0, 3
-    inline execute store result score r6 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score r6 vm_regs run function __MC_POW2U_HELPER
     mov t5, r5
     div t5, r6
     mov r7, r5
@@ -134,7 +134,7 @@ __addsf3:
     mov r4, r5
 .shift_ok:
     mov r0, r4
-    inline execute store result score r6 vm_regs run function std:_internal/pow2u_helper
+    inline execute store result score r6 vm_regs run function __MC_POW2U_HELPER
     mul t4, r6
     sub r2, r4
 .round:

@@ -15,19 +15,13 @@ fabsf:
 
 // float sqrtf(float x)
 sqrtf:
-    // ±0.0 -> x
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    // x < 0 or NaN (> 0x7F800000) -> NaN (0x7FC00000 = 2143289344)
-    inline execute if score r0 vm_regs matches ..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches ..-1 run return 1
-    inline execute if score r0 vm_regs matches 2139095041.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095041.. run return 1
-    // +Inf -> +Inf
-    inline execute if score r0 vm_regs matches 2139095040 run scoreboard players set rax vm_regs 2139095040
-    inline execute if score r0 vm_regs matches 2139095040 run return 1
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    re r0, 2139095040
+    mov rax, 2143289344
+    rl r0, 0
+    rg r0, 2139095040
     inline scoreboard players operation t0 vm_regs = r0 vm_regs
     inline function std:fpu_fn/unpack_a
     inline data modify storage std:vm fpu_r set compute default float std:fpu/sqrt
@@ -69,14 +63,14 @@ __mcfpu_sincos:
     ret
 
 sinf:
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    // Non-finite arguments return a quiet NaN.
+    mov rax, 0
     inline execute if score r0 vm_regs matches 2139095040.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095040.. run return 1
     inline execute if score r0 vm_regs matches -8388608..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388608..-1 run return 1
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
+    rnz rax
     call __mcfpu_sincos
     inline execute if score fpu_k vm_regs matches 0 run data modify storage std:vm fpu_r set from storage std:vm fpu_s
     inline execute if score fpu_k vm_regs matches 1 run data modify storage std:vm fpu_r set from storage std:vm fpu_cx
@@ -84,14 +78,14 @@ sinf:
     ret
 
 cosf:
+    mov rax, 1065353216
+    rz r0
+    re r0, -2147483648
+    // Non-finite arguments return a quiet NaN.
+    mov rax, 0
     inline execute if score r0 vm_regs matches 2139095040.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095040.. run return 1
     inline execute if score r0 vm_regs matches -8388608..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388608..-1 run return 1
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
+    rnz rax
     call __mcfpu_sincos
     inline execute if score fpu_k vm_regs matches 0 run data modify storage std:vm fpu_r set from storage std:vm fpu_cx
     inline execute if score fpu_k vm_regs matches 1 run data modify storage std:vm fpu_r set from storage std:vm fpu_s
@@ -99,14 +93,14 @@ cosf:
     ret
 
 tanf:
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    // Non-finite arguments return a quiet NaN.
+    mov rax, 0
     inline execute if score r0 vm_regs matches 2139095040.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095040.. run return 1
     inline execute if score r0 vm_regs matches -8388608..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388608..-1 run return 1
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
+    rnz rax
     call __mcfpu_sincos
     inline execute if score fpu_k vm_regs matches 0 run data modify storage std:vm fpu_r set compute default float std:fpu/tan_even
     inline execute if score fpu_k vm_regs matches 1 run data modify storage std:vm fpu_r set compute default float std:fpu/tan_odd
@@ -115,52 +109,36 @@ tanf:
 
 // float expf(float x)
 expf:
-    // ±0.0 -> 1.0f
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    // NaN (exp == 255, man != 0) or +Inf / overflow (x >= 88.72284f = 0x42B17218 = 1118925336)
-    inline execute if score r0 vm_regs matches 2139095041.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095041.. run return 1
-    inline execute if score r0 vm_regs matches 1118925336..2139095040 run scoreboard players set rax vm_regs 2139095040
-    inline execute if score r0 vm_regs matches 1118925336..2139095040 run return 1
-    // Negative NaN (-Inf is 0xFF800000 = -8388608; negative NaN is -8388607..-1)
+    mov rax, 1065353216
+    rz r0
+    re r0, -2147483648
+    mov rax, 2143289344
+    rg r0, 2139095040
+    mov rax, 2139095040
+    rge r0, 1118925336
+    mov rax, 0
     inline execute if score r0 vm_regs matches -8388607..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388607..-1 run return 1
-    // Underflow to 0.0f for x <= -104.0f (0xC2D00000 = -1026555904; more negative has larger unsigned mag -> closer to -8388608)
-    inline execute if score r0 vm_regs matches -1026555904..-8388608 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches -1026555904..-8388608 run return 1
+    rnz rax
+    // Negative encodings in this range are <= -104, including -Inf.
+    inline execute store success score t0 vm_regs if score r0 vm_regs matches -1026555904..-8388608
+    rnz t0
     inline scoreboard players operation t0 vm_regs = r0 vm_regs
     inline function std:fpu_fn/unpack_a
     // set compute stores 0 for non-finite results. Validate the provider
     // directly, independent of whether the previous NBT value changed.
-    inline execute store success score fpu_cmp vm_regs run compute default float std:fpu/exp 0
-    inline execute if score fpu_cmp vm_regs matches 0 run scoreboard players set rax vm_regs 2139095040
-    inline execute if score fpu_cmp vm_regs matches 0 run return 1
+    inline execute store success score t0 vm_regs run compute default float std:fpu/exp 0
+    mov rax, 2139095040
+    rz t0
     inline data modify storage std:vm fpu_r set compute default float std:fpu/exp
     inline function std:fpu_fn/pack_r
     ret
 
 // float powf(float x, float y)
 powf:
-    // y == ±0.0 -> 1.0f
-    inline execute if score r1 vm_regs matches 0 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r1 vm_regs matches 0 run return 1
-    inline execute if score r1 vm_regs matches -2147483648 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r1 vm_regs matches -2147483648 run return 1
-    // x == 1.0f -> 1.0f
-    inline execute if score r0 vm_regs matches 1065353216 run scoreboard players set rax vm_regs 1065353216
-    inline execute if score r0 vm_regs matches 1065353216 run return 1
-    // NaN checks on x or y
-    inline execute if score r0 vm_regs matches 2139095041.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095041.. run return 1
-    inline execute if score r0 vm_regs matches -8388607..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388607..-1 run return 1
-    inline execute if score r1 vm_regs matches 2139095041.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches 2139095041.. run return 1
-    inline execute if score r1 vm_regs matches -8388607..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches -8388607..-1 run return 1
+    mov rax, 1065353216
+    rz r1
+    re r1, -2147483648
+    re r0, 1065353216
     // Compare magnitudes using the positive binary32 encoding.
     mov r2, r0
     jge r2, 0, .abs_y
@@ -170,6 +148,9 @@ powf:
     jge r3, 0, .special
     add r3, -2147483648
 .special:
+    mov rax, 2143289344
+    rg r2, 2139095040
+    rg r3, 2139095040
     je r3, 2139095040, .infinite_y
     inline scoreboard players operation t0 vm_regs = r1 vm_regs
     inline function std:fpu_fn/unpack_b
@@ -227,29 +208,21 @@ powf:
 
 // float fmodf(float x, float y)
 fmodf:
-    // y == ±0.0 -> NaN
-    inline execute if score r1 vm_regs matches 0 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches 0 run return 1
-    inline execute if score r1 vm_regs matches -2147483648 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches -2147483648 run return 1
-    // x == ±Inf or NaN, or y == NaN -> NaN
-    inline execute if score r0 vm_regs matches 2139095040.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches 2139095040.. run return 1
+    // Check the magnitudes for zero, infinity and NaN before unpacking.
+    mov rax, 2143289344
+    rz r1
+    re r1, -2147483648
+    rge r0, 2139095040
+    rg r1, 2139095040
+    mov rax, 0
     inline execute if score r0 vm_regs matches -8388608..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r0 vm_regs matches -8388608..-1 run return 1
-    inline execute if score r1 vm_regs matches 2139095041.. run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches 2139095041.. run return 1
     inline execute if score r1 vm_regs matches -8388607..-1 run scoreboard players set rax vm_regs 2143289344
-    inline execute if score r1 vm_regs matches -8388607..-1 run return 1
-    // x == ±0.0 or y == ±Inf -> x
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    inline execute if score r1 vm_regs matches 2139095040 run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score r1 vm_regs matches 2139095040 run return 1
-    inline execute if score r1 vm_regs matches -8388608 run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score r1 vm_regs matches -8388608 run return 1
+    rnz rax
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    re r1, 2139095040
+    re r1, -8388608
     inline scoreboard players operation t0 vm_regs = r0 vm_regs
     inline function std:fpu_fn/unpack_a
     inline scoreboard players operation t0 vm_regs = r1 vm_regs
@@ -262,29 +235,28 @@ fmodf:
 
 // float floorf(float x)
 floorf:
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    inline scoreboard players operation t0 vm_regs = r0 vm_regs
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    mov t0, r0
     inline function std:fpu_fn/unpack_a
-    // |x| >= 2^23 (exp >= 150, including ±Inf/NaN): already integral
-    inline execute if score fpu_exp vm_regs matches 150.. run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score fpu_exp vm_regs matches 150.. run return 1
+    // |x| >= 2^23 (including infinities and NaNs) needs no rounding.
+    inline scoreboard players operation t0 vm_regs = fpu_exp vm_regs
+    rge t0, 150
     inline data modify storage std:vm fpu_r set compute default float std:fpu/floor
     inline function std:fpu_fn/pack_r
     ret
 
 // float ceilf(float x)
 ceilf:
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    inline scoreboard players operation t0 vm_regs = r0 vm_regs
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    mov t0, r0
     inline function std:fpu_fn/unpack_a
-    inline execute if score fpu_exp vm_regs matches 150.. run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score fpu_exp vm_regs matches 150.. run return 1
+    // |x| >= 2^23 (including infinities and NaNs) needs no rounding.
+    inline scoreboard players operation t0 vm_regs = fpu_exp vm_regs
+    rge t0, 150
     inline data modify storage std:vm fpu_r set compute default float std:fpu/ceil
     inline function std:fpu_fn/pack_r
     inline execute if score rax vm_regs matches 0 if score r0 vm_regs matches ..-1 run scoreboard players set rax vm_regs -2147483648
@@ -292,14 +264,14 @@ ceilf:
 
 // float truncf(float x)
 truncf:
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    inline scoreboard players operation t0 vm_regs = r0 vm_regs
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    mov t0, r0
     inline function std:fpu_fn/unpack_a
-    inline execute if score fpu_exp vm_regs matches 150.. run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score fpu_exp vm_regs matches 150.. run return 1
+    // |x| >= 2^23 (including infinities and NaNs) needs no rounding.
+    inline scoreboard players operation t0 vm_regs = fpu_exp vm_regs
+    rge t0, 150
     inline data modify storage std:vm fpu_r set compute default float std:fpu/truncate
     inline function std:fpu_fn/pack_r
     inline execute if score rax vm_regs matches 0 if score r0 vm_regs matches ..-1 run scoreboard players set rax vm_regs -2147483648
@@ -307,14 +279,14 @@ truncf:
 
 // float roundf(float x) — C99 ties-away-from-zero via round(abs(x)) + input sign
 roundf:
-    inline execute if score r0 vm_regs matches 0 run scoreboard players set rax vm_regs 0
-    inline execute if score r0 vm_regs matches 0 run return 1
-    inline execute if score r0 vm_regs matches -2147483648 run scoreboard players set rax vm_regs -2147483648
-    inline execute if score r0 vm_regs matches -2147483648 run return 1
-    inline scoreboard players operation t0 vm_regs = r0 vm_regs
+    mov rax, r0
+    rz r0
+    re r0, -2147483648
+    mov t0, r0
     inline function std:fpu_fn/unpack_a
-    inline execute if score fpu_exp vm_regs matches 150.. run scoreboard players operation rax vm_regs = r0 vm_regs
-    inline execute if score fpu_exp vm_regs matches 150.. run return 1
+    // |x| >= 2^23 (including infinities and NaNs) needs no rounding.
+    inline scoreboard players operation t0 vm_regs = fpu_exp vm_regs
+    rge t0, 150
     inline data modify storage std:vm fpu_r set compute default float std:fpu/round_abs
     inline function std:fpu_fn/pack_r
     inline scoreboard players set t2 vm_regs -2147483648

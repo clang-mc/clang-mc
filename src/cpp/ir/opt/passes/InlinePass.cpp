@@ -15,7 +15,7 @@ namespace {
 // 函数体是否为“单直线块、以 ret 结尾”：区间 [start,end) 内除最后一条 Ret 外，
 // 不含任何控制流（Label/Jmp/Call/Calld/条件跳转）与 Static。返回末尾 Ret 的下标。
 // 不满足则返回 end。
-size_t straightLineRetEnd(const std::vector<OpPtr> &values, size_t start, size_t end, bool tailCall) {
+size_t straightLineRetEnd(const std::vector<OpPtr> &values, size_t start, size_t end) {
     if (start >= end) return end;
     // 找到最后一条非 Nop 指令，必须是 Ret
     size_t last = end;
@@ -33,13 +33,6 @@ size_t straightLineRetEnd(const std::vector<OpPtr> &values, size_t start, size_t
         if (dynamic_cast<const Call *>(op)) return end;         // 非叶子
         if (dynamic_cast<const Calld *>(op)) return end;        // 非叶子
         if (dynamic_cast<const Special *>(op)) return end;      // Static 等
-        // 原始命令中的 return（包括 execute ... run return）只应退出被调函数。
-        // 仅当调用方紧跟 ret 且返回值也为 1 时，提前返回与调用方的 ret 等价。
-        if (const auto *raw = dynamic_cast<const Inline *>(op)) {
-            const auto &code = raw->getCode();
-            if (code.find("return") != std::string::npos
-                && !(tailCall && (code == "return 1" || code.ends_with(" run return 1")))) return end;
-        }
     }
     return last;
 }
@@ -95,8 +88,7 @@ bool inlineCalls(IR &ir) {
                 if (dynamic_cast<const Label *>(values[k].get())) { bodyEnd = k; break; }
             }
 
-            const bool tailCall = i + 1 < values.size() && dynamic_cast<const Ret *>(values[i + 1].get());
-            const size_t retIdx = straightLineRetEnd(values, bodyStart, bodyEnd, tailCall);
+            const size_t retIdx = straightLineRetEnd(values, bodyStart, bodyEnd);
             if (retIdx == bodyEnd) continue;  // 非直线-ret 函数
 
             // fall-through 守卫：该函数不能被上一个代码块顺序落入。
