@@ -14,6 +14,7 @@
 #include "compiler_rt/extendsfdf2.mch"
 #include "compiler_rt/fixdfsi.mch"
 #include "compiler_rt/floatunsidf.mch"
+#include "compiler_rt/floatunsisf.mch"
 #include "compiler_rt/floatsidf.mch"
 #include "compiler_rt/fp_mode.mch"
 #include "compiler_rt/lshrdi3.mch"

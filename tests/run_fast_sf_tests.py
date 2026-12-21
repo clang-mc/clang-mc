@@ -262,6 +262,10 @@ api fast_sf_test:i2f:
     call __floatsisf
     ret
 
+api fast_sf_test:u2f:
+    call __floatunsisf
+    ret
+
 api fast_sf_test:f2i:
     call __fixsfsi
     ret
@@ -419,6 +423,19 @@ def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:
         if got_u != exp_u:
             raise AssertionError(f"[{label}] __floatsisf({v}): got 0x{got_u:08x}, exp 0x{exp_u:08x}")
         stats["i2f"].append(c)
+
+    # Unsigned inputs use the same 32 score bits. Exercise halfway cases
+    # with both parities, and the carry into the exponent at 2**32.
+    for v in (
+        0, 1, 255, (1 << 24) + 1, (1 << 24) + 3, 0x7FFFFFFF, 0x80000000,
+        0x8000007F, 0x80000080, 0x80000081, 0x80000180,
+        0xFFFFFF7F, 0xFFFFFF80, 0xFFFFFFFF,
+    ):
+        got_i, _ = _call_interp(interp, "fast_sf_test:u2f", u32_to_i32(v))
+        got_u = i32_to_u32(got_i)
+        exp_u = oracle_floatsisf(v)
+        if got_u != exp_u:
+            raise AssertionError(f"[{label}] __floatunsisf({v}): got 0x{got_u:08x}, exp 0x{exp_u:08x}")
 
     # 3) float -> int
     f2i_vals = [

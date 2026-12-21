@@ -24,6 +24,7 @@ extendsfdf2
 fixdfsi
 fixsfsi
 floatunsidf
+floatunsisf
 floatsidf
 floatsisf
 fp_mode
