@@ -13,6 +13,7 @@ from run_compute_tests import BIN, f32_u32, load_interp, u32_f32, u32_to_i32
 def test_c_compute_blocks(tmp: Path) -> None:
     source = tmp / "blocks.c"
     source.write_text("""#include <complex.h>
+#include <errno.h>
 #include <math.h>
 #define EXPORT __declspec(dllexport)
 typedef unsigned char bytes __attribute__((ext_vector_type(4)));
@@ -29,6 +30,8 @@ EXPORT int scale_in(float x) { return (int)(x * 0.25f); }
 EXPORT float scale_out(int x) { return (float)x * 0.25f; }
 EXPORT float scale_float(float x) { return x * 0.25f; }
 EXPORT float root(float x) { return __builtin_sqrtf(x); }
+EXPORT void set_error(int value) { errno = value; }
+EXPORT int get_error(void) { return errno; }
 EXPORT float mag(float x, float y) {
     float _Complex z;
     __real__ z = x;
@@ -109,6 +112,15 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
             else:
                 m.run_top("_ll_shared:" + fn, None)
             assert m.sget("rax") == u32_to_i32(want), (name, fn, m.sget("rax"), want)
+        # Separate exported callers must see the same errno as the selected library.
+        for word, want in [(f32_u32(-1), 33), (0xFF800000, 33), (0x80000000, 7),
+                           (0xFFC12345, 7), (0x7FC12345, 7), (f32_u32(4), 7)]:
+            m.sset("r0", 7)
+            m.run_top("_ll_shared:set_error", None)
+            m.sset("r0", u32_to_i32(word))
+            m.run_top("_ll_shared:root", None)
+            m.run_top("_ll_shared:get_error", None)
+            assert m.sget("rax") == want, (name, "errno", hex(word), m.sget("rax"), want)
     print("PASS c_compute_blocks")
 
 

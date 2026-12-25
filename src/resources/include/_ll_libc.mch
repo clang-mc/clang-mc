@@ -4,42 +4,44 @@ cabi 2
 #include "_ll_std"
 
 cinit
-	mov	r0, mcasm_static_36914da6bd59d815d8c81917939de4c9
-	mov	r1, mcasm_static_a4722d7b59115d329bef295b0b410b4c
+	mov	r0, mcasm_static_0ca18dc6c7407d464c08880073795a58
+	mov	r1, mcasm_static_d701b5dce02c7b559e1a069c5600aa7e
 	mul	r1, 4
 	mov	[r0], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+1], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+2], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+3], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+4], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+5], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+6], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+7], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+8], r1
-	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
+	mov	r1, mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c
 	mul	r1, 4
 	mov	[r0+9], r1
-	mov	r0, mcasm_static_51176b8ba9596b27d3a6effd2373a592
-	movd	r1, two_way_long_needle
+	mov	r0, mcasm_static_e275a564673ff1f841ce9427a05616ee
+	movd	r1, __mc_sqrtf_domain
 	mov	[r0], r1
-	movd	r1, two_way_long_needle.65
+	movd	r1, two_way_long_needle
 	mov	[r0+1], r1
+	movd	r1, two_way_long_needle.66
+	mov	[r0+2], r1
 	ret
 
 // -- Begin function cabs
@@ -712,7 +714,7 @@ add	r0, -2147483648
 	jg	r0, r2, .LBB30_25
 	jmp	.LBB30_1
 .LBB30_1:
-	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
+	mov	rax, mcasm_static_09219e9c9168507a572d54a64861d1a1
 	mul	rax, 4
 	jz	r1, .LBB30_25
 	jmp	.LBB30_2
@@ -741,7 +743,7 @@ add	r5, 1
 	jmp	.LBB30_4
 .LBB30_4:
 	mov	r3, [r4]
-	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
+	mov	rax, mcasm_static_09219e9c9168507a572d54a64861d1a1
 	mov	r5, 67
 	mul	rax, 4
 	je	r3, r5, .LBB30_25
@@ -753,7 +755,7 @@ add	r5, 1
 	jmp	.LBB30_6
 .LBB30_6:                               // %.preheader.i.preheader
 	mov	r5, 0
-	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
+	mov	r6, mcasm_static_9317c33de01f2f68f43aaacf2173602d
 	mul	r6, 4
 .LBB30_7:                               // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
@@ -798,13 +800,13 @@ add	t0, 1
 	jnz	r3, .LBB30_7
 	jmp	.LBB30_9
 .LBB30_9:                               // %strcmp.exitsplit
-	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
+	mov	r6, mcasm_static_9317c33de01f2f68f43aaacf2173602d
 	mul	r6, 4
 	add	r6, r5
 	mov	r3, 0
 	jmp	.LBB30_11
 .LBB30_10:                              // %.preheader.i.strcmp.exit_crit_edge
-	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
+	mov	r6, mcasm_static_9317c33de01f2f68f43aaacf2173602d
 	mul	r6, 4
 	add	r6, r5
 .LBB30_11:                              // %strcmp.exit
@@ -822,20 +824,20 @@ add	r7, 1
 	mul	r7, r5
 	div	r6, r7
 	rem	r6, 256
-	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
+	mov	rax, mcasm_static_09219e9c9168507a572d54a64861d1a1
 	rem	r3, 256
 	mul	rax, 4
 	je	r3, r6, .LBB30_25
 	jmp	.LBB30_12
 .LBB30_12:
-	mov	r3, mcasm_static_368956e07d994a0d9602a9c442d61606
+	mov	r3, mcasm_static_97a9cde00ca273e8f8850f5ff6772d85
 	mul	r3, 4
 	jnz	r2, .LBB30_18
 	jmp	.LBB30_13
 .LBB30_13:                              // %.thread24
 	mov	r0, [r4]
-	mov	r4, mcasm_static_368956e07d994a0d9602a9c442d61606
-	mov	r3, mcasm_static_368956e07d994a0d9602a9c442d61606
+	mov	r4, mcasm_static_97a9cde00ca273e8f8850f5ff6772d85
+	mov	r3, mcasm_static_97a9cde00ca273e8f8850f5ff6772d85
 	mov	r2, 1230196560
 	mul	r3, 4
 	jne	r0, r2, .LBB30_18
@@ -945,7 +947,7 @@ add	r1, 1
 	jne	r2, r3, .LBB30_25
 	jmp	.LBB30_24
 .LBB30_24:                              // %strcmp.exit3.thread
-	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
+	mov	rax, mcasm_static_09219e9c9168507a572d54a64861d1a1
 	mul	rax, 4
 .LBB30_25:                              // %strcmp.exit.thread
 	ret
@@ -953,8 +955,16 @@ add	r1, 1
 // -- Begin function localeconv
 localeconv:                             // @localeconv
 // %bb.0:
-	mov	rax, mcasm_static_36914da6bd59d815d8c81917939de4c9
+	mov	rax, mcasm_static_0ca18dc6c7407d464c08880073795a58
 	mul	rax, 4
+	ret
+// -- End function
+// -- Begin function __mc_sqrtf_domain
+__mc_sqrtf_domain:                      // @__mc_sqrtf_domain
+// %bb.0:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	rax, 2143289344
+	mov	[r0], 33
 	ret
 // -- End function
 // -- Begin function fabs
@@ -1223,76 +1233,6 @@ sub	rsp, 3
 	mov	x1, r0
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB44_2
-	jmp	.LBB44_1
-.LBB44_1:
-	mov	r2, 0
-	mov	r3, -1075838976
-	mov	r0, x1
-	mov	r1, x0
-	call	__adddf3
-	mov	x0, rax
-	mov	x1, t0
-	mov	r0, x0
-	mov	r1, x1
-	call	__fixdfsi
-	mov	x2, rax
-	mov	r0, x2
-	call	__floatsidf
-	mov	r3, t0
-	mov	r0, x0
-	mov	r1, x1
-	mov	r2, rax
-	call	__gtdf2
-	inline execute store success score r0 vm_regs unless score rax vm_regs matches ..0
-	add	r0, x2
-	jmp	.LBB44_3
-.LBB44_2:
-	mov	r2, 0
-	mov	r3, 1071644672
-	mov	r0, x1
-	mov	r1, x0
-	call	__adddf3
-	mov	x0, rax
-	mov	x1, t0
-	mov	r0, x0
-	mov	r1, x1
-	call	__fixdfsi
-	mov	x2, rax
-	mov	r0, x2
-	call	__floatsidf
-	mov	r3, t0
-	mov	r0, x0
-	mov	r1, x1
-	mov	r2, rax
-	call	__ltdf2
-	mov	r0, x2
-	inline execute store success score r1 vm_regs unless score rax vm_regs matches 0..
-	sub	r0, r1
-.LBB44_3:
-	call	__floatsidf
-	mov	x2, [rsp]
-	mov	x1, [rsp+1]
-	mov	x0, [rsp+2]
-add	rsp, 3
-	ret
-// -- End function
-#ifndef __CLANG_MC_MC263
-// -- Begin function roundf
-roundf:                                 // @roundf
-// %bb.0:
-sub	rsp, 3
-	mov	[rsp+2], x0
-	mov	[rsp+1], x1
-	mov	[rsp], x2
-	mov	x2, r0
-	call	__extendsfdf2
-	mov	r1, 0
-	mov	x1, rax
-	mov	x0, t0
-	mov	r0, x2
-	call	__ltsf2
-	mov	r0, -1
 	jg	rax, r0, .LBB45_2
 	jmp	.LBB45_1
 .LBB45_1:
@@ -1340,26 +1280,28 @@ sub	rsp, 3
 	inline execute store success score r1 vm_regs unless score rax vm_regs matches 0..
 	sub	r0, r1
 .LBB45_3:
-	call	__floatsisf
+	call	__floatsidf
 	mov	x2, [rsp]
 	mov	x1, [rsp+1]
 	mov	x0, [rsp+2]
 add	rsp, 3
 	ret
 // -- End function
-#endif
-// -- Begin function roundl
-roundl:                                 // @roundl
+#ifndef __CLANG_MC_MC263
+// -- Begin function roundf
+roundf:                                 // @roundf
 // %bb.0:
 sub	rsp, 3
 	mov	[rsp+2], x0
 	mov	[rsp+1], x1
 	mov	[rsp], x2
-	mov	r2, 0
-	mov	r3, 0
-	mov	x0, r1
-	mov	x1, r0
-	call	__ltdf2
+	mov	x2, r0
+	call	__extendsfdf2
+	mov	r1, 0
+	mov	x1, rax
+	mov	x0, t0
+	mov	r0, x2
+	call	__ltsf2
 	mov	r0, -1
 	jg	rax, r0, .LBB46_2
 	jmp	.LBB46_1
@@ -1408,6 +1350,74 @@ sub	rsp, 3
 	inline execute store success score r1 vm_regs unless score rax vm_regs matches 0..
 	sub	r0, r1
 .LBB46_3:
+	call	__floatsisf
+	mov	x2, [rsp]
+	mov	x1, [rsp+1]
+	mov	x0, [rsp+2]
+add	rsp, 3
+	ret
+// -- End function
+#endif
+// -- Begin function roundl
+roundl:                                 // @roundl
+// %bb.0:
+sub	rsp, 3
+	mov	[rsp+2], x0
+	mov	[rsp+1], x1
+	mov	[rsp], x2
+	mov	r2, 0
+	mov	r3, 0
+	mov	x0, r1
+	mov	x1, r0
+	call	__ltdf2
+	mov	r0, -1
+	jg	rax, r0, .LBB47_2
+	jmp	.LBB47_1
+.LBB47_1:
+	mov	r2, 0
+	mov	r3, -1075838976
+	mov	r0, x1
+	mov	r1, x0
+	call	__adddf3
+	mov	x0, rax
+	mov	x1, t0
+	mov	r0, x0
+	mov	r1, x1
+	call	__fixdfsi
+	mov	x2, rax
+	mov	r0, x2
+	call	__floatsidf
+	mov	r3, t0
+	mov	r0, x0
+	mov	r1, x1
+	mov	r2, rax
+	call	__gtdf2
+	inline execute store success score r0 vm_regs unless score rax vm_regs matches ..0
+	add	r0, x2
+	jmp	.LBB47_3
+.LBB47_2:
+	mov	r2, 0
+	mov	r3, 1071644672
+	mov	r0, x1
+	mov	r1, x0
+	call	__adddf3
+	mov	x0, rax
+	mov	x1, t0
+	mov	r0, x0
+	mov	r1, x1
+	call	__fixdfsi
+	mov	x2, rax
+	mov	r0, x2
+	call	__floatsidf
+	mov	r3, t0
+	mov	r0, x0
+	mov	r1, x1
+	mov	r2, rax
+	call	__ltdf2
+	mov	r0, x2
+	inline execute store success score r1 vm_regs unless score rax vm_regs matches 0..
+	sub	r0, r1
+.LBB47_3:
 	call	__floatsidf
 	mov	x2, [rsp]
 	mov	x1, [rsp+1]
@@ -1429,15 +1439,15 @@ sub	rsp, 4
 	mov	x1, r0
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB47_2
-	jmp	.LBB47_1
-.LBB47_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	rax, r0, .LBB48_2
+	jmp	.LBB48_1
+.LBB48_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	x0, 2146959360
 	mov	x1, 0
-	jmp	.LBB47_4
-.LBB47_2:
+	jmp	.LBB48_4
+.LBB48_2:
 	inline execute store success score r0 vm_regs unless score x1 vm_regs matches 0
 	inline execute store success score r1 vm_regs unless score x0 vm_regs matches 2146435072
 	add	r1, r0
@@ -1476,9 +1486,9 @@ sub	rsp, 4
 	inline function std:_internal/bit_and_nibble with storage std:vm bitand
 	mov	r1, rax
 	sub	r0, r1
-	jnz	r0, .LBB47_4
-	jmp	.LBB47_3
-.LBB47_3:
+	jnz	r0, .LBB48_4
+	jmp	.LBB48_3
+.LBB48_3:
 	mov	r2, 0
 	mov	r3, 1072693248
 	mov	r0, x1
@@ -2035,7 +2045,7 @@ add	x3, 1072693248
 	call	__muldf3
 	mov	x1, rax
 	mov	x0, t0
-.LBB47_4:
+.LBB48_4:
 	mov	rax, x1
 	mov	t0, x0
 	mov	x3, [rsp]
@@ -2056,52 +2066,52 @@ sqrtf:                                  // @sqrtf
 	mul	r1, -2147483648
 	sub	r0, r1
 	mov	r1, 2139095041
-	jl	r0, r1, .LBB48_2
-	jmp	.LBB48_1
-.LBB48_1:
+	jl	r0, r1, .LBB49_2
+	jmp	.LBB49_1
+.LBB49_1:
 	mov	r0, rax
 	div	r0, 4194304
 	rem	r0, 2
 	mul	r0, 4194304
 	sub	rax, r0
 add	rax, 4194304
-	jmp	.LBB48_101
-.LBB48_2:
+	jmp	.LBB49_101
+.LBB49_2:
 	mov	r1, 2139095040
-	je	rax, r1, .LBB48_101
-	jmp	.LBB48_3
-.LBB48_3:
-	jz	r0, .LBB48_101
-	jmp	.LBB48_4
-.LBB48_4:
+	je	rax, r1, .LBB49_101
+	jmp	.LBB49_3
+.LBB49_3:
+	jz	r0, .LBB49_101
+	jmp	.LBB49_4
+.LBB49_4:
 	mov	r0, -1
-	jg	rax, r0, .LBB48_6
-	jmp	.LBB48_5
-.LBB48_5:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	rax, r0, .LBB49_6
+	jmp	.LBB49_5
+.LBB49_5:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	rax, 2143289344
-	jmp	.LBB48_101
-.LBB48_6:
+	jmp	.LBB49_101
+.LBB49_6:
 	mov	r0, rax
 	div	r0, 8388608
 	rem	r0, 512
 	rem	rax, 8388608
-	jnz	r0, .LBB48_9
-	jmp	.LBB48_7
-.LBB48_7:                               // %.preheader.preheader
+	jnz	r0, .LBB49_9
+	jmp	.LBB49_7
+.LBB49_7:                               // %.preheader.preheader
 	mov	r0, 1
 	mov	r1, 4194304
-.LBB48_8:                               // %.preheader
+.LBB49_8:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, rax
 	mul	rax, 2
 add	r0, -1
-	jl	r2, r1, .LBB48_8
-	jmp	.LBB48_10
-.LBB48_9:
+	jl	r2, r1, .LBB49_8
+	jmp	.LBB49_10
+.LBB49_9:
 add	rax, 8388608
-.LBB48_10:                              // %.loopexit
+.LBB49_10:                              // %.loopexit
 	mov	r4, r0
 add	r4, -1
 	rem	r4, 2
@@ -2111,395 +2121,395 @@ add	r4, 1
 add	r4, -16777216
 	mov	r5, 20971520
 	mov	r3, 8388608
-	jl	r4, r5, .LBB48_12
-	jmp	.LBB48_11
-.LBB48_11:
+	jl	r4, r5, .LBB49_12
+	jmp	.LBB49_11
+.LBB49_11:
 	mov	r3, 12582912
-.LBB48_12:
+.LBB49_12:
 	mov	r2, 0
 	mov	r1, 0
-	jl	r4, r5, .LBB48_14
-	jmp	.LBB48_13
-.LBB48_13:
+	jl	r4, r5, .LBB49_14
+	jmp	.LBB49_13
+.LBB49_13:
 	mov	r1, -20971520
-.LBB48_14:
+.LBB49_14:
 	add	r1, r4
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 2097152
-	jl	r1, r4, .LBB48_16
-	jmp	.LBB48_15
-.LBB48_15:
+	jl	r1, r4, .LBB49_16
+	jmp	.LBB49_15
+.LBB49_15:
 	mov	r2, 2097152
-.LBB48_16:
+.LBB49_16:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_18
-	jmp	.LBB48_17
-.LBB48_17:
+	jl	r1, r4, .LBB49_18
+	jmp	.LBB49_17
+.LBB49_17:
 	mov	r5, r4
-.LBB48_18:
+.LBB49_18:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 1048576
-	jl	r1, r4, .LBB48_20
-	jmp	.LBB48_19
-.LBB48_19:
+	jl	r1, r4, .LBB49_20
+	jmp	.LBB49_19
+.LBB49_19:
 	mov	r3, 1048576
-.LBB48_20:
+.LBB49_20:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_22
-	jmp	.LBB48_21
-.LBB48_21:
+	jl	r1, r4, .LBB49_22
+	jmp	.LBB49_21
+.LBB49_21:
 	mov	r5, r4
-.LBB48_22:
+.LBB49_22:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 524288
-	jl	r1, r4, .LBB48_24
-	jmp	.LBB48_23
-.LBB48_23:
+	jl	r1, r4, .LBB49_24
+	jmp	.LBB49_23
+.LBB49_23:
 	mov	r2, 524288
-.LBB48_24:
+.LBB49_24:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_26
-	jmp	.LBB48_25
-.LBB48_25:
+	jl	r1, r4, .LBB49_26
+	jmp	.LBB49_25
+.LBB49_25:
 	mov	r5, r4
-.LBB48_26:
+.LBB49_26:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 262144
-	jl	r1, r4, .LBB48_28
-	jmp	.LBB48_27
-.LBB48_27:
+	jl	r1, r4, .LBB49_28
+	jmp	.LBB49_27
+.LBB49_27:
 	mov	r3, 262144
-.LBB48_28:
+.LBB49_28:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_30
-	jmp	.LBB48_29
-.LBB48_29:
+	jl	r1, r4, .LBB49_30
+	jmp	.LBB49_29
+.LBB49_29:
 	mov	r5, r4
-.LBB48_30:
+.LBB49_30:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 131072
-	jl	r1, r4, .LBB48_32
-	jmp	.LBB48_31
-.LBB48_31:
+	jl	r1, r4, .LBB49_32
+	jmp	.LBB49_31
+.LBB49_31:
 	mov	r2, 131072
-.LBB48_32:
+.LBB49_32:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_34
-	jmp	.LBB48_33
-.LBB48_33:
+	jl	r1, r4, .LBB49_34
+	jmp	.LBB49_33
+.LBB49_33:
 	mov	r5, r4
-.LBB48_34:
+.LBB49_34:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 65536
-	jl	r1, r4, .LBB48_36
-	jmp	.LBB48_35
-.LBB48_35:
+	jl	r1, r4, .LBB49_36
+	jmp	.LBB49_35
+.LBB49_35:
 	mov	r3, 65536
-.LBB48_36:
+.LBB49_36:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_38
-	jmp	.LBB48_37
-.LBB48_37:
+	jl	r1, r4, .LBB49_38
+	jmp	.LBB49_37
+.LBB49_37:
 	mov	r5, r4
-.LBB48_38:
+.LBB49_38:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 32768
-	jl	r1, r4, .LBB48_40
-	jmp	.LBB48_39
-.LBB48_39:
+	jl	r1, r4, .LBB49_40
+	jmp	.LBB49_39
+.LBB49_39:
 	mov	r2, 32768
-.LBB48_40:
+.LBB49_40:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_42
-	jmp	.LBB48_41
-.LBB48_41:
+	jl	r1, r4, .LBB49_42
+	jmp	.LBB49_41
+.LBB49_41:
 	mov	r5, r4
-.LBB48_42:
+.LBB49_42:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 16384
-	jl	r1, r4, .LBB48_44
-	jmp	.LBB48_43
-.LBB48_43:
+	jl	r1, r4, .LBB49_44
+	jmp	.LBB49_43
+.LBB49_43:
 	mov	r3, 16384
-.LBB48_44:
+.LBB49_44:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_46
-	jmp	.LBB48_45
-.LBB48_45:
+	jl	r1, r4, .LBB49_46
+	jmp	.LBB49_45
+.LBB49_45:
 	mov	r5, r4
-.LBB48_46:
+.LBB49_46:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 8192
-	jl	r1, r4, .LBB48_48
-	jmp	.LBB48_47
-.LBB48_47:
+	jl	r1, r4, .LBB49_48
+	jmp	.LBB49_47
+.LBB49_47:
 	mov	r2, 8192
-.LBB48_48:
+.LBB49_48:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_50
-	jmp	.LBB48_49
-.LBB48_49:
+	jl	r1, r4, .LBB49_50
+	jmp	.LBB49_49
+.LBB49_49:
 	mov	r5, r4
-.LBB48_50:
+.LBB49_50:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 4096
-	jl	r1, r4, .LBB48_52
-	jmp	.LBB48_51
-.LBB48_51:
+	jl	r1, r4, .LBB49_52
+	jmp	.LBB49_51
+.LBB49_51:
 	mov	r3, 4096
-.LBB48_52:
+.LBB49_52:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_54
-	jmp	.LBB48_53
-.LBB48_53:
+	jl	r1, r4, .LBB49_54
+	jmp	.LBB49_53
+.LBB49_53:
 	mov	r5, r4
-.LBB48_54:
+.LBB49_54:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 2048
-	jl	r1, r4, .LBB48_56
-	jmp	.LBB48_55
-.LBB48_55:
+	jl	r1, r4, .LBB49_56
+	jmp	.LBB49_55
+.LBB49_55:
 	mov	r2, 2048
-.LBB48_56:
+.LBB49_56:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_58
-	jmp	.LBB48_57
-.LBB48_57:
+	jl	r1, r4, .LBB49_58
+	jmp	.LBB49_57
+.LBB49_57:
 	mov	r5, r4
-.LBB48_58:
+.LBB49_58:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 1024
-	jl	r1, r4, .LBB48_60
-	jmp	.LBB48_59
-.LBB48_59:
+	jl	r1, r4, .LBB49_60
+	jmp	.LBB49_59
+.LBB49_59:
 	mov	r3, 1024
-.LBB48_60:
+.LBB49_60:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_62
-	jmp	.LBB48_61
-.LBB48_61:
+	jl	r1, r4, .LBB49_62
+	jmp	.LBB49_61
+.LBB49_61:
 	mov	r5, r4
-.LBB48_62:
+.LBB49_62:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 512
-	jl	r1, r4, .LBB48_64
-	jmp	.LBB48_63
-.LBB48_63:
+	jl	r1, r4, .LBB49_64
+	jmp	.LBB49_63
+.LBB49_63:
 	mov	r2, 512
-.LBB48_64:
+.LBB49_64:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_66
-	jmp	.LBB48_65
-.LBB48_65:
+	jl	r1, r4, .LBB49_66
+	jmp	.LBB49_65
+.LBB49_65:
 	mov	r5, r4
-.LBB48_66:
+.LBB49_66:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 256
-	jl	r1, r4, .LBB48_68
-	jmp	.LBB48_67
-.LBB48_67:
+	jl	r1, r4, .LBB49_68
+	jmp	.LBB49_67
+.LBB49_67:
 	mov	r3, 256
-.LBB48_68:
+.LBB49_68:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_70
-	jmp	.LBB48_69
-.LBB48_69:
+	jl	r1, r4, .LBB49_70
+	jmp	.LBB49_69
+.LBB49_69:
 	mov	r5, r4
-.LBB48_70:
+.LBB49_70:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 128
-	jl	r1, r4, .LBB48_72
-	jmp	.LBB48_71
-.LBB48_71:
+	jl	r1, r4, .LBB49_72
+	jmp	.LBB49_71
+.LBB49_71:
 	mov	r2, 128
-.LBB48_72:
+.LBB49_72:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_74
-	jmp	.LBB48_73
-.LBB48_73:
+	jl	r1, r4, .LBB49_74
+	jmp	.LBB49_73
+.LBB49_73:
 	mov	r5, r4
-.LBB48_74:
+.LBB49_74:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 add	r4, 64
-	jl	r1, r4, .LBB48_76
-	jmp	.LBB48_75
-.LBB48_75:
+	jl	r1, r4, .LBB49_76
+	jmp	.LBB49_75
+.LBB49_75:
 	mov	r3, 64
-.LBB48_76:
+.LBB49_76:
 	add	r3, r2
 	mov	r2, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_78
-	jmp	.LBB48_77
-.LBB48_77:
+	jl	r1, r4, .LBB49_78
+	jmp	.LBB49_77
+.LBB49_77:
 	mov	r5, r4
-.LBB48_78:
+.LBB49_78:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r4, r3
 	mul	r4, 2
 add	r4, 32
-	jl	r1, r4, .LBB48_80
-	jmp	.LBB48_79
-.LBB48_79:
+	jl	r1, r4, .LBB49_80
+	jmp	.LBB49_79
+.LBB49_79:
 	mov	r2, 32
-.LBB48_80:
+.LBB49_80:
 	add	r2, r3
 	mov	r3, 0
 	mov	r5, 0
-	jl	r1, r4, .LBB48_82
-	jmp	.LBB48_81
-.LBB48_81:
+	jl	r1, r4, .LBB49_82
+	jmp	.LBB49_81
+.LBB49_81:
 	mov	r5, r4
-.LBB48_82:
+.LBB49_82:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r5, r2
 	mul	r5, 2
 add	r5, 16
-	jl	r1, r5, .LBB48_84
-	jmp	.LBB48_83
-.LBB48_83:
+	jl	r1, r5, .LBB49_84
+	jmp	.LBB49_83
+.LBB49_83:
 	mov	r3, 16
-.LBB48_84:
+.LBB49_84:
 	add	r3, r2
 	mov	r4, 0
 	mov	r2, 0
-	jl	r1, r5, .LBB48_86
-	jmp	.LBB48_85
-.LBB48_85:
+	jl	r1, r5, .LBB49_86
+	jmp	.LBB49_85
+.LBB49_85:
 	mov	r2, r5
-.LBB48_86:
+.LBB49_86:
 	sub	r1, r2
 	mul	r1, 2
 	mov	r5, r3
 	mul	r5, 2
 add	r5, 8
-	jl	r1, r5, .LBB48_88
-	jmp	.LBB48_87
-.LBB48_87:
+	jl	r1, r5, .LBB49_88
+	jmp	.LBB49_87
+.LBB49_87:
 	mov	r4, 8
-.LBB48_88:
+.LBB49_88:
 	add	r4, r3
 	mov	r2, 0
 	mov	r3, 0
-	jl	r1, r5, .LBB48_90
-	jmp	.LBB48_89
-.LBB48_89:
+	jl	r1, r5, .LBB49_90
+	jmp	.LBB49_89
+.LBB49_89:
 	mov	r3, r5
-.LBB48_90:
+.LBB49_90:
 	sub	r1, r3
 	mul	r1, 2
 	mov	r3, r4
 	mul	r3, 2
 add	r3, 4
-	jl	r1, r3, .LBB48_92
-	jmp	.LBB48_91
-.LBB48_91:
+	jl	r1, r3, .LBB49_92
+	jmp	.LBB49_91
+.LBB49_91:
 	mov	r2, 4
-.LBB48_92:
+.LBB49_92:
 	add	r2, r4
 	mov	r4, 0
-	jl	r1, r3, .LBB48_94
-	jmp	.LBB48_93
-.LBB48_93:
+	jl	r1, r3, .LBB49_94
+	jmp	.LBB49_93
+.LBB49_93:
 	mov	r4, r3
-.LBB48_94:
+.LBB49_94:
 	sub	r1, r4
 	mul	r1, 2
 	mov	r4, r2
 	mul	r4, 2
 	mov	r3, 2
-	jg	r1, r4, .LBB48_96
-	jmp	.LBB48_95
-.LBB48_95:
+	jg	r1, r4, .LBB49_96
+	jmp	.LBB49_95
+.LBB49_95:
 	mov	r3, 0
-.LBB48_96:
+.LBB49_96:
 	mov	r5, r4
 add	r5, 2
 	add	r3, r2
-	jg	r1, r4, .LBB48_98
-	jmp	.LBB48_97
-.LBB48_97:
+	jg	r1, r4, .LBB49_98
+	jmp	.LBB49_97
+.LBB49_97:
 	mov	r5, 0
-.LBB48_98:
+.LBB49_98:
 	sub	r1, r5
 	mul	r1, 2
 	mov	r5, r3
@@ -2508,11 +2518,11 @@ add	r5, 2
 	sub	r4, r5
 	inline execute store success score r2 vm_regs if score r1 vm_regs > r5 vm_regs
 	add	r2, r3
-	jg	r1, r5, .LBB48_100
-	jmp	.LBB48_99
-.LBB48_99:
+	jg	r1, r5, .LBB49_100
+	jmp	.LBB49_99
+.LBB49_99:
 	mov	r4, 0
-.LBB48_100:
+.LBB49_100:
 	add	r4, r1
 add	r0, 127
 	inline execute store success score r1 vm_regs if score r4 vm_regs > r2 vm_regs
@@ -2526,7 +2536,7 @@ add	r0, 127
 	add	r0, r1
 add	r0, -8388608
 	mov	rax, r0
-.LBB48_101:
+.LBB49_101:
 	ret
 // -- End function
 #endif
@@ -2555,39 +2565,39 @@ sub	rsp, 8
 	sub	r2, r1
 	mov	r1, 2146435072
 	mov	x1, r0
-	jl	r2, r1, .LBB50_2
-	jmp	.LBB50_1
-.LBB50_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	r2, r1, .LBB51_2
+	jmp	.LBB51_1
+.LBB51_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	t0, 2146959360
 	mov	rax, 0
-	jmp	.LBB50_9
-.LBB50_2:
+	jmp	.LBB51_9
+.LBB51_2:
 	mov	r2, 1413754136
 	mov	r3, 1074340347
 	mov	r0, x1
 	mov	r1, x0
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB50_4
-	jmp	.LBB50_3
-.LBB50_3:                               // %.preheader5.preheader
+	jl	rax, r0, .LBB51_4
+	jmp	.LBB51_3
+.LBB51_3:                               // %.preheader5.preheader
 	mov	x2, 0
-	jmp	.LBB50_6
-.LBB50_4:                               // %.loopexit6
+	jmp	.LBB51_6
+.LBB51_4:                               // %.loopexit6
 	mov	r2, 1413754136
 	mov	r3, -1073143301
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB50_8
-	jmp	.LBB50_5
-.LBB50_5:                               // %.preheader.preheader
+	jg	rax, r0, .LBB51_8
+	jmp	.LBB51_5
+.LBB51_5:                               // %.preheader.preheader
 	mov	x2, 0
-	jmp	.LBB50_7
-.LBB50_6:                               // %.preheader5
+	jmp	.LBB51_7
+.LBB51_6:                               // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 1413754136
 	mov	r3, -1072094725
@@ -2601,9 +2611,9 @@ sub	rsp, 8
 	mov	r0, x1
 	mov	r1, x0
 	call	__gtdf2
-	jg	rax, x2, .LBB50_6
-	jmp	.LBB50_4
-.LBB50_7:                               // %.preheader
+	jg	rax, x2, .LBB51_6
+	jmp	.LBB51_4
+.LBB51_7:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 1413754136
 	mov	r3, 1075388923
@@ -2617,9 +2627,9 @@ sub	rsp, 8
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
-	jl	rax, x2, .LBB50_7
-	jmp	.LBB50_8
-.LBB50_8:                               // %.loopexit
+	jl	rax, x2, .LBB51_7
+	jmp	.LBB51_8
+.LBB51_8:                               // %.loopexit
 	mov	r0, x1
 	mov	r1, x0
 	mov	r2, x1
@@ -2697,7 +2707,7 @@ sub	rsp, 8
 	mov	r1, x0
 	mov	r2, rax
 	call	__muldf3
-.LBB50_9:
+.LBB51_9:
 	mov	x7, [rsp]
 	mov	x6, [rsp+1]
 	mov	x5, [rsp+2]
@@ -2746,39 +2756,39 @@ sub	rsp, 6
 	sub	r2, r1
 	mov	r1, 2146435072
 	mov	x1, r0
-	jl	r2, r1, .LBB53_2
-	jmp	.LBB53_1
-.LBB53_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	r2, r1, .LBB54_2
+	jmp	.LBB54_1
+.LBB54_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	t0, 2146959360
 	mov	rax, 0
-	jmp	.LBB53_9
-.LBB53_2:
+	jmp	.LBB54_9
+.LBB54_2:
 	mov	r2, 1413754136
 	mov	r3, 1074340347
 	mov	r0, x1
 	mov	r1, x0
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB53_4
-	jmp	.LBB53_3
-.LBB53_3:                               // %.preheader5.preheader
+	jl	rax, r0, .LBB54_4
+	jmp	.LBB54_3
+.LBB54_3:                               // %.preheader5.preheader
 	mov	x2, 0
-	jmp	.LBB53_6
-.LBB53_4:                               // %.loopexit6
+	jmp	.LBB54_6
+.LBB54_4:                               // %.loopexit6
 	mov	r2, 1413754136
 	mov	r3, -1073143301
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB53_8
-	jmp	.LBB53_5
-.LBB53_5:                               // %.preheader.preheader
+	jg	rax, r0, .LBB54_8
+	jmp	.LBB54_5
+.LBB54_5:                               // %.preheader.preheader
 	mov	x2, 0
-	jmp	.LBB53_7
-.LBB53_6:                               // %.preheader5
+	jmp	.LBB54_7
+.LBB54_6:                               // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 1413754136
 	mov	r3, -1072094725
@@ -2792,9 +2802,9 @@ sub	rsp, 6
 	mov	r0, x1
 	mov	r1, x0
 	call	__gtdf2
-	jg	rax, x2, .LBB53_6
-	jmp	.LBB53_4
-.LBB53_7:                               // %.preheader
+	jg	rax, x2, .LBB54_6
+	jmp	.LBB54_4
+.LBB54_7:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 1413754136
 	mov	r3, 1075388923
@@ -2808,9 +2818,9 @@ sub	rsp, 6
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
-	jl	rax, x2, .LBB53_7
-	jmp	.LBB53_8
-.LBB53_8:                               // %.loopexit
+	jl	rax, x2, .LBB54_7
+	jmp	.LBB54_8
+.LBB54_8:                               // %.loopexit
 	mov	r0, x1
 	mov	r1, x0
 	mov	r2, x1
@@ -2883,7 +2893,7 @@ sub	rsp, 6
 	mov	r1, x3
 	mov	r2, rax
 	call	__adddf3
-.LBB53_9:
+.LBB54_9:
 	mov	x5, [rsp]
 	mov	x4, [rsp+1]
 	mov	x3, [rsp+2]
@@ -2932,10 +2942,10 @@ sub	rsp, 5
 	mov	r0, x3
 	mov	r1, x4
 	call	__nedf2
-	jnz	rax, .LBB56_2
-	jmp	.LBB56_1
-.LBB56_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB57_2
+	jmp	.LBB57_1
+.LBB57_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	r2, 0
 	mov	r3, 0
 	mov	[r0], 34
@@ -2945,8 +2955,8 @@ sub	rsp, 5
 	inline execute store success score t0 vm_regs unless score rax vm_regs matches 0..
 	mul	t0, -2147483648
 add	t0, 2146435072
-	jmp	.LBB56_3
-.LBB56_2:
+	jmp	.LBB57_3
+.LBB57_2:
 	mov	r0, x2
 	mov	r1, x1
 	call	sin
@@ -2956,7 +2966,7 @@ add	t0, 2146435072
 	mov	r3, x4
 	call	__divdf3
 	mov	x0, rax
-.LBB56_3:
+.LBB57_3:
 	mov	rax, x0
 	mov	x4, [rsp]
 	mov	x3, [rsp+1]
@@ -2992,10 +3002,10 @@ sub	rsp, 6
 	mov	r0, x2
 	mov	r1, x3
 	call	__nedf2
-	jnz	rax, .LBB57_2
-	jmp	.LBB57_1
-.LBB57_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB58_2
+	jmp	.LBB58_1
+.LBB58_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	r1, 0
 	mov	[r0], 34
 	mov	r0, x1
@@ -3003,8 +3013,8 @@ sub	rsp, 6
 	inline execute store success score r1 vm_regs unless score rax vm_regs matches 0..
 	mul	r1, -2147483648
 add	r1, 2146435072
-	jmp	.LBB57_3
-.LBB57_2:
+	jmp	.LBB58_3
+.LBB58_2:
 	mov	r0, x4
 	mov	r1, x5
 	call	sin
@@ -3015,7 +3025,7 @@ add	r1, 2146435072
 	call	__divdf3
 	mov	x0, rax
 	mov	r1, t0
-.LBB57_3:
+.LBB58_3:
 	mov	r0, x0
 	call	__truncdfsf2
 	mov	x5, [rsp]
@@ -3048,10 +3058,10 @@ sub	rsp, 5
 	mov	r0, x3
 	mov	r1, x4
 	call	__nedf2
-	jnz	rax, .LBB58_2
-	jmp	.LBB58_1
-.LBB58_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB59_2
+	jmp	.LBB59_1
+.LBB59_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	r2, 0
 	mov	r3, 0
 	mov	[r0], 34
@@ -3061,8 +3071,8 @@ sub	rsp, 5
 	inline execute store success score t0 vm_regs unless score rax vm_regs matches 0..
 	mul	t0, -2147483648
 add	t0, 2146435072
-	jmp	.LBB58_3
-.LBB58_2:
+	jmp	.LBB59_3
+.LBB59_2:
 	mov	r0, x2
 	mov	r1, x1
 	call	sin
@@ -3072,7 +3082,7 @@ add	t0, 2146435072
 	mov	r3, x4
 	call	__divdf3
 	mov	x0, rax
-.LBB58_3:
+.LBB59_3:
 	mov	rax, x0
 	mov	x4, [rsp]
 	mov	x3, [rsp+1]
@@ -3101,30 +3111,30 @@ sub	rsp, 8
 	mov	x2, 0
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB59_2
-	jmp	.LBB59_1
-.LBB59_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	rax, r0, .LBB60_2
+	jmp	.LBB60_1
+.LBB60_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	x2, 2146435072
 	mov	x3, 0
-	jmp	.LBB59_5
-.LBB59_2:
+	jmp	.LBB60_5
+.LBB60_2:
 	mov	r2, 0
 	mov	r3, -1064876032
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
 	mov	x3, 0
-	jl	rax, x2, .LBB59_5
-	jmp	.LBB59_3
-.LBB59_3:                               // %.preheader.preheader
+	jl	rax, x2, .LBB60_5
+	jmp	.LBB60_3
+.LBB60_3:                               // %.preheader.preheader
 	mov	x2, 1072693248
 	mov	x4, 1
 	mov	x7, 40
 	mov	x5, 0
 	mov	x6, 1072693248
-.LBB59_4:                               // %.preheader
+.LBB60_4:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x4
 	call	__floatunsidf
@@ -3148,9 +3158,9 @@ sub	rsp, 8
 add	x4, 1
 	mov	x3, rax
 	mov	x2, t0
-	jne	x4, x7, .LBB59_4
-	jmp	.LBB59_5
-.LBB59_5:                               // %.loopexit
+	jne	x4, x7, .LBB60_4
+	jmp	.LBB60_5
+.LBB60_5:                               // %.loopexit
 	mov	rax, x3
 	mov	t0, x2
 	mov	x7, [rsp]
@@ -3185,29 +3195,29 @@ sub	rsp, 8
 	mov	r0, x2
 	call	__gtsf2
 	mov	r0, 1
-	jl	rax, r0, .LBB60_2
-	jmp	.LBB60_1
-.LBB60_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	rax, r0, .LBB61_2
+	jmp	.LBB61_1
+.LBB61_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	rax, 2139095040
-	jmp	.LBB60_6
-.LBB60_2:
+	jmp	.LBB61_6
+.LBB61_2:
 	mov	r1, -1002815488
 	mov	r0, x2
 	call	__ltsf2
 	mov	r0, rax
 	mov	rax, 0
-	jl	r0, rax, .LBB60_6
-	jmp	.LBB60_3
-.LBB60_3:                               // %.preheader.preheader
+	jl	r0, rax, .LBB61_6
+	jmp	.LBB61_3
+.LBB61_3:                               // %.preheader.preheader
 	mov	x3, 1072693248
 	mov	x4, 0
 	mov	x2, 1
 	mov	x7, 40
 	mov	x5, 0
 	mov	x6, 1072693248
-.LBB60_4:                               // %.preheader
+.LBB61_4:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x2
 	call	__floatunsidf
@@ -3231,13 +3241,13 @@ sub	rsp, 8
 add	x2, 1
 	mov	x4, rax
 	mov	x3, t0
-	jne	x2, x7, .LBB60_4
-	jmp	.LBB60_5
-.LBB60_5:
+	jne	x2, x7, .LBB61_4
+	jmp	.LBB61_5
+.LBB61_5:
 	mov	r0, x4
 	mov	r1, x3
 	call	__truncdfsf2
-.LBB60_6:
+.LBB61_6:
 	mov	x7, [rsp]
 	mov	x6, [rsp+1]
 	mov	x5, [rsp+2]
@@ -3269,30 +3279,30 @@ sub	rsp, 8
 	mov	x2, 0
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB61_2
-	jmp	.LBB61_1
-.LBB61_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	rax, r0, .LBB62_2
+	jmp	.LBB62_1
+.LBB62_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	x2, 2146435072
 	mov	x3, 0
-	jmp	.LBB61_5
-.LBB61_2:
+	jmp	.LBB62_5
+.LBB62_2:
 	mov	r2, 0
 	mov	r3, -1064876032
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltdf2
 	mov	x3, 0
-	jl	rax, x2, .LBB61_5
-	jmp	.LBB61_3
-.LBB61_3:                               // %.preheader.preheader
+	jl	rax, x2, .LBB62_5
+	jmp	.LBB62_3
+.LBB62_3:                               // %.preheader.preheader
 	mov	x2, 1072693248
 	mov	x4, 1
 	mov	x7, 40
 	mov	x5, 0
 	mov	x6, 1072693248
-.LBB61_4:                               // %.preheader
+.LBB62_4:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x4
 	call	__floatunsidf
@@ -3316,9 +3326,9 @@ sub	rsp, 8
 add	x4, 1
 	mov	x3, rax
 	mov	x2, t0
-	jne	x4, x7, .LBB61_4
-	jmp	.LBB61_5
-.LBB61_5:                               // %.loopexit
+	jne	x4, x7, .LBB62_4
+	jmp	.LBB62_5
+.LBB62_5:                               // %.loopexit
 	mov	rax, x3
 	mov	t0, x2
 	mov	x7, [rsp]
@@ -3349,29 +3359,29 @@ sub	rsp, 7
 	mov	x2, r0
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB62_2
-	jmp	.LBB62_1
-.LBB62_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	rax, r0, .LBB63_2
+	jmp	.LBB63_1
+.LBB63_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	x1, 2146959360
 	mov	x2, 0
-	jmp	.LBB62_12
-.LBB62_2:
+	jmp	.LBB63_12
+.LBB63_2:
 	mov	r2, 0
 	mov	r3, 0
 	mov	r0, x2
 	mov	r1, x1
 	call	__nedf2
-	jnz	rax, .LBB62_4
-	jmp	.LBB62_3
-.LBB62_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB63_4
+	jmp	.LBB63_3
+.LBB63_3:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	x1, -1048576
 	mov	x2, 0
-	jmp	.LBB62_12
-.LBB62_4:
+	jmp	.LBB63_12
+.LBB63_4:
 	mov	r0, x1
 	div	r0, 1073741824
 	div	r0, 2
@@ -3379,9 +3389,9 @@ sub	rsp, 7
 	mov	r1, x1
 	sub	r1, r0
 	mov	r0, 2146435071
-	jg	r1, r0, .LBB62_12
-	jmp	.LBB62_5
-.LBB62_5:
+	jg	r1, r0, .LBB63_12
+	jmp	.LBB63_5
+.LBB63_5:
 	mov	r2, 0
 	mov	r3, 1073741824
 	mov	x0, 0
@@ -3389,12 +3399,12 @@ sub	rsp, 7
 	mov	r1, x1
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB62_7
-	jmp	.LBB62_6
-.LBB62_6:                               // %.preheader4.preheader
+	jl	rax, r0, .LBB63_7
+	jmp	.LBB63_6
+.LBB63_6:                               // %.preheader4.preheader
 	mov	x3, 0
-	jmp	.LBB62_9
-.LBB62_7:                               // %.loopexit5
+	jmp	.LBB63_9
+.LBB63_7:                               // %.loopexit5
 	mov	r2, 0
 	mov	r3, 1071644672
 	mov	x3, 0
@@ -3402,11 +3412,11 @@ sub	rsp, 7
 	mov	r1, x1
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB62_11
-	jmp	.LBB62_8
-.LBB62_8:                               // %.preheader.preheader
-	jmp	.LBB62_10
-.LBB62_9:                               // %.preheader4
+	jg	rax, r0, .LBB63_11
+	jmp	.LBB63_8
+.LBB63_8:                               // %.preheader.preheader
+	jmp	.LBB63_10
+.LBB63_9:                               // %.preheader4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 0
 	mov	r3, 1071644672
@@ -3421,9 +3431,9 @@ add	x0, 1
 	mov	r0, x2
 	mov	r1, x1
 	call	__gtdf2
-	jg	rax, x3, .LBB62_9
-	jmp	.LBB62_7
-.LBB62_10:                              // %.preheader
+	jg	rax, x3, .LBB63_9
+	jmp	.LBB63_7
+.LBB63_10:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x2
 	mov	r1, x1
@@ -3438,9 +3448,9 @@ add	x0, -1
 	mov	r0, x2
 	mov	r1, x1
 	call	__ltdf2
-	jl	rax, x3, .LBB62_10
-	jmp	.LBB62_11
-.LBB62_11:                              // %.loopexit
+	jl	rax, x3, .LBB63_10
+	jmp	.LBB63_11
+.LBB63_11:                              // %.loopexit
 	mov	r2, 0
 	mov	r3, -1074790400
 	mov	r0, x2
@@ -3949,7 +3959,7 @@ add	x0, -1
 	call	__adddf3
 	mov	x2, rax
 	mov	x1, t0
-.LBB62_12:
+.LBB63_12:
 	mov	rax, x2
 	mov	t0, x1
 	mov	x6, [rsp]
@@ -4006,23 +4016,23 @@ sub	rsp, 8
 	mov	r1, x3
 	mov	r2, rax
 	call	__nedf2
-	jnz	rax, .LBB65_7
-	jmp	.LBB65_1
-.LBB65_1:
+	jnz	rax, .LBB66_7
+	jmp	.LBB66_1
+.LBB66_1:
 	mov	x4, 1072693248
 	mov	x3, 0
-	jz	x1, .LBB65_6
-	jmp	.LBB65_2
-.LBB65_2:
+	jz	x1, .LBB66_6
+	jmp	.LBB66_2
+.LBB66_2:
 	mov	r0, -1
 	mov	x5, x1
-	jg	x1, r0, .LBB65_4
-	jmp	.LBB65_3
-.LBB65_3:
+	jg	x1, r0, .LBB66_4
+	jmp	.LBB66_3
+.LBB66_3:
 	mov	x5, 0
 	sub	x5, x1
-.LBB65_4:
-.LBB65_5:                               // =>This Inner Loop Header: Depth=1
+.LBB66_4:
+.LBB66_5:                               // =>This Inner Loop Header: Depth=1
 	mov	r0, x5
 	rem	r0, 2
 	inline execute store success score x6 vm_regs if score r0 vm_regs matches 0
@@ -4049,9 +4059,9 @@ sub	rsp, 8
 	sub	x5, r0
 	mov	x2, rax
 	mov	x0, t0
-	jnz	x5, .LBB65_5
-	jmp	.LBB65_6
-.LBB65_6:                               // %.loopexit
+	jnz	x5, .LBB66_5
+	jmp	.LBB66_6
+.LBB66_6:                               // %.loopexit
 	mov	r0, 0
 	mov	r1, 1072693248
 	inline execute store success score x1 vm_regs unless score x1 vm_regs matches 0..
@@ -4066,22 +4076,22 @@ sub	rsp, 8
 	sub	x5, x3
 	mul	x5, x1
 	add	x5, x3
-	jmp	.LBB65_14
-.LBB65_7:
+	jmp	.LBB66_14
+.LBB66_7:
 	mov	r2, 0
 	mov	r3, 0
 	mov	x5, 0
 	mov	r0, x2
 	mov	r1, x0
 	call	__ledf2
-	jg	rax, x5, .LBB65_9
-	jmp	.LBB65_8
-.LBB65_8:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	rax, x5, .LBB66_9
+	jmp	.LBB66_8
+.LBB66_8:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	x0, 2146959360
-	jmp	.LBB65_14
-.LBB65_9:
+	jmp	.LBB66_14
+.LBB66_9:
 	mov	r0, x2
 	mov	r1, x0
 	call	log
@@ -4099,28 +4109,28 @@ sub	rsp, 8
 	mov	r1, x2
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB65_11
-	jmp	.LBB65_10
-.LBB65_10:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	rax, r0, .LBB66_11
+	jmp	.LBB66_10
+.LBB66_10:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	x0, 2146435072
-	jmp	.LBB65_14
-.LBB65_11:
+	jmp	.LBB66_14
+.LBB66_11:
 	mov	r2, 0
 	mov	r3, -1064876032
 	mov	r0, x1
 	mov	r1, x2
 	call	__ltdf2
-	jl	rax, x0, .LBB65_14
-	jmp	.LBB65_12
-.LBB65_12:                              // %.preheader.preheader
+	jl	rax, x0, .LBB66_14
+	jmp	.LBB66_12
+.LBB66_12:                              // %.preheader.preheader
 	mov	x0, 1072693248
 	mov	x3, 1
 	mov	x7, 40
 	mov	x4, 0
 	mov	x6, 1072693248
-.LBB65_13:                              // %.preheader
+.LBB66_13:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x3
 	call	__floatunsidf
@@ -4144,9 +4154,9 @@ sub	rsp, 8
 add	x3, 1
 	mov	x5, rax
 	mov	x0, t0
-	jne	x3, x7, .LBB65_13
-	jmp	.LBB65_14
-.LBB65_14:                              // %.loopexit4
+	jne	x3, x7, .LBB66_13
+	jmp	.LBB66_14
+.LBB66_14:                              // %.loopexit4
 	mov	rax, x5
 	mov	t0, x0
 	mov	x7, [rsp]
@@ -4213,14 +4223,14 @@ sub	rsp, 5
 	mov	r0, x3
 	mov	r1, x2
 	call	__nedf2
-	jnz	rax, .LBB68_2
-	jmp	.LBB68_1
-.LBB68_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB69_2
+	jmp	.LBB69_1
+.LBB69_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	t0, 2146959360
-	jmp	.LBB68_3
-.LBB68_2:
+	jmp	.LBB69_3
+.LBB69_2:
 	mov	r0, x1
 	mov	r1, x0
 	mov	r2, x3
@@ -4242,7 +4252,7 @@ sub	rsp, 5
 	mov	r2, rax
 	call	__subdf3
 	mov	x4, rax
-.LBB68_3:
+.LBB69_3:
 	mov	rax, x4
 	mov	x4, [rsp]
 	mov	x3, [rsp+1]
@@ -4266,14 +4276,14 @@ sub	rsp, 4
 	mov	x1, r0
 	mov	r0, x0
 	call	__nesf2
-	jnz	rax, .LBB69_2
-	jmp	.LBB69_1
-.LBB69_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB70_2
+	jmp	.LBB70_1
+.LBB70_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	rax, 2143289344
-	jmp	.LBB69_3
-.LBB69_2:
+	jmp	.LBB70_3
+.LBB70_2:
 	mov	r0, x0
 	call	__extendsfdf2
 	mov	x0, rax
@@ -4305,7 +4315,7 @@ sub	rsp, 4
 	mov	r1, t0
 	mov	r0, rax
 	call	__truncdfsf2
-.LBB69_3:
+.LBB70_3:
 	mov	x3, [rsp]
 	mov	x2, [rsp+1]
 	mov	x1, [rsp+2]
@@ -4333,14 +4343,14 @@ sub	rsp, 5
 	mov	r0, x3
 	mov	r1, x2
 	call	__nedf2
-	jnz	rax, .LBB70_2
-	jmp	.LBB70_1
-.LBB70_1:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	rax, .LBB71_2
+	jmp	.LBB71_1
+.LBB71_1:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 33
 	mov	t0, 2146959360
-	jmp	.LBB70_3
-.LBB70_2:
+	jmp	.LBB71_3
+.LBB71_2:
 	mov	r0, x1
 	mov	r1, x0
 	mov	r2, x3
@@ -4362,7 +4372,7 @@ sub	rsp, 5
 	mov	r2, rax
 	call	__subdf3
 	mov	x4, rax
-.LBB70_3:
+.LBB71_3:
 	mov	rax, x4
 	mov	x4, [rsp]
 	mov	x3, [rsp+1]
@@ -4473,9 +4483,9 @@ sub	rsp, 4
 	mov	r0, rax
 	mov	rax, x1
 	mov	t0, x3
-	jnz	r0, .LBB74_3
-	jmp	.LBB74_1
-.LBB74_1:
+	jnz	r0, .LBB75_3
+	jmp	.LBB75_1
+.LBB75_1:
 	mov	r0, x1
 	mov	r1, x3
 	mov	r2, x1
@@ -4484,9 +4494,9 @@ sub	rsp, 4
 	mov	r0, rax
 	mov	rax, x2
 	mov	t0, x0
-	jnz	r0, .LBB74_3
-	jmp	.LBB74_2
-.LBB74_2:
+	jnz	r0, .LBB75_3
+	jmp	.LBB75_2
+.LBB75_2:
 	mov	r0, x2
 	mov	r1, x0
 	mov	r2, x1
@@ -4501,7 +4511,7 @@ sub	rsp, 4
 	add	x2, x1
 	mov	rax, x2
 	mov	t0, x0
-.LBB74_3:
+.LBB75_3:
 	mov	x3, [rsp]
 	mov	x2, [rsp+1]
 	mov	x1, [rsp+2]
@@ -4521,17 +4531,17 @@ sub	rsp, 2
 	call	__unordsf2
 	mov	r0, rax
 	mov	rax, x0
-	jnz	r0, .LBB75_3
-	jmp	.LBB75_1
-.LBB75_1:
+	jnz	r0, .LBB76_3
+	jmp	.LBB76_1
+.LBB76_1:
 	mov	r0, x0
 	mov	r1, x0
 	call	__unordsf2
 	mov	r0, rax
 	mov	rax, x1
-	jnz	r0, .LBB75_3
-	jmp	.LBB75_2
-.LBB75_2:
+	jnz	r0, .LBB76_3
+	jmp	.LBB76_2
+.LBB76_2:
 	mov	r0, x1
 	mov	r1, x0
 	call	__ltsf2
@@ -4540,7 +4550,7 @@ sub	rsp, 2
 	mul	x1, r0
 	add	x1, x0
 	mov	rax, x1
-.LBB75_3:
+.LBB76_3:
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
 add	rsp, 2
@@ -4548,60 +4558,6 @@ add	rsp, 2
 // -- End function
 // -- Begin function fminl
 fminl:                                  // @fminl
-// %bb.0:
-sub	rsp, 4
-	mov	[rsp+3], x0
-	mov	[rsp+2], x1
-	mov	[rsp+1], x2
-	mov	[rsp], x3
-	mov	x3, r3
-	mov	x1, r2
-	mov	x0, r1
-	mov	x2, r0
-	mov	r2, x2
-	mov	r3, x0
-	call	__unorddf2
-	mov	r0, rax
-	mov	rax, x1
-	mov	t0, x3
-	jnz	r0, .LBB76_3
-	jmp	.LBB76_1
-.LBB76_1:
-	mov	r0, x1
-	mov	r1, x3
-	mov	r2, x1
-	mov	r3, x3
-	call	__unorddf2
-	mov	r0, rax
-	mov	rax, x2
-	mov	t0, x0
-	jnz	r0, .LBB76_3
-	jmp	.LBB76_2
-.LBB76_2:
-	mov	r0, x2
-	mov	r1, x0
-	mov	r2, x1
-	mov	r3, x3
-	call	__ltdf2
-	inline execute store success score r0 vm_regs unless score rax vm_regs matches 0..
-	sub	x0, x3
-	mul	x0, r0
-	add	x0, x3
-	sub	x2, x1
-	mul	x2, r0
-	add	x2, x1
-	mov	rax, x2
-	mov	t0, x0
-.LBB76_3:
-	mov	x3, [rsp]
-	mov	x2, [rsp+1]
-	mov	x1, [rsp+2]
-	mov	x0, [rsp+3]
-add	rsp, 4
-	ret
-// -- End function
-// -- Begin function fmax
-fmax:                                   // @fmax
 // %bb.0:
 sub	rsp, 4
 	mov	[rsp+3], x0
@@ -4636,6 +4592,60 @@ sub	rsp, 4
 	mov	r1, x0
 	mov	r2, x1
 	mov	r3, x3
+	call	__ltdf2
+	inline execute store success score r0 vm_regs unless score rax vm_regs matches 0..
+	sub	x0, x3
+	mul	x0, r0
+	add	x0, x3
+	sub	x2, x1
+	mul	x2, r0
+	add	x2, x1
+	mov	rax, x2
+	mov	t0, x0
+.LBB77_3:
+	mov	x3, [rsp]
+	mov	x2, [rsp+1]
+	mov	x1, [rsp+2]
+	mov	x0, [rsp+3]
+add	rsp, 4
+	ret
+// -- End function
+// -- Begin function fmax
+fmax:                                   // @fmax
+// %bb.0:
+sub	rsp, 4
+	mov	[rsp+3], x0
+	mov	[rsp+2], x1
+	mov	[rsp+1], x2
+	mov	[rsp], x3
+	mov	x3, r3
+	mov	x1, r2
+	mov	x0, r1
+	mov	x2, r0
+	mov	r2, x2
+	mov	r3, x0
+	call	__unorddf2
+	mov	r0, rax
+	mov	rax, x1
+	mov	t0, x3
+	jnz	r0, .LBB78_3
+	jmp	.LBB78_1
+.LBB78_1:
+	mov	r0, x1
+	mov	r1, x3
+	mov	r2, x1
+	mov	r3, x3
+	call	__unorddf2
+	mov	r0, rax
+	mov	rax, x2
+	mov	t0, x0
+	jnz	r0, .LBB78_3
+	jmp	.LBB78_2
+.LBB78_2:
+	mov	r0, x2
+	mov	r1, x0
+	mov	r2, x1
+	mov	r3, x3
 	call	__gtdf2
 	inline execute store success score r0 vm_regs unless score rax vm_regs matches ..0
 	sub	x0, x3
@@ -4646,7 +4656,7 @@ sub	rsp, 4
 	add	x2, x1
 	mov	rax, x2
 	mov	t0, x0
-.LBB77_3:
+.LBB78_3:
 	mov	x3, [rsp]
 	mov	x2, [rsp+1]
 	mov	x1, [rsp+2]
@@ -4666,17 +4676,17 @@ sub	rsp, 2
 	call	__unordsf2
 	mov	r0, rax
 	mov	rax, x0
-	jnz	r0, .LBB78_3
-	jmp	.LBB78_1
-.LBB78_1:
+	jnz	r0, .LBB79_3
+	jmp	.LBB79_1
+.LBB79_1:
 	mov	r0, x0
 	mov	r1, x0
 	call	__unordsf2
 	mov	r0, rax
 	mov	rax, x1
-	jnz	r0, .LBB78_3
-	jmp	.LBB78_2
-.LBB78_2:
+	jnz	r0, .LBB79_3
+	jmp	.LBB79_2
+.LBB79_2:
 	mov	r0, x1
 	mov	r1, x0
 	call	__gtsf2
@@ -4685,7 +4695,7 @@ sub	rsp, 2
 	mul	x1, r0
 	add	x1, x0
 	mov	rax, x1
-.LBB78_3:
+.LBB79_3:
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
 add	rsp, 2
@@ -4709,9 +4719,9 @@ sub	rsp, 4
 	mov	r0, rax
 	mov	rax, x1
 	mov	t0, x3
-	jnz	r0, .LBB79_3
-	jmp	.LBB79_1
-.LBB79_1:
+	jnz	r0, .LBB80_3
+	jmp	.LBB80_1
+.LBB80_1:
 	mov	r0, x1
 	mov	r1, x3
 	mov	r2, x1
@@ -4720,9 +4730,9 @@ sub	rsp, 4
 	mov	r0, rax
 	mov	rax, x2
 	mov	t0, x0
-	jnz	r0, .LBB79_3
-	jmp	.LBB79_2
-.LBB79_2:
+	jnz	r0, .LBB80_3
+	jmp	.LBB80_2
+.LBB80_2:
 	mov	r0, x2
 	mov	r1, x0
 	mov	r2, x1
@@ -4737,7 +4747,7 @@ sub	rsp, 4
 	add	x2, x1
 	mov	rax, x2
 	mov	t0, x0
-.LBB79_3:
+.LBB80_3:
 	mov	x3, [rsp]
 	mov	x2, [rsp+1]
 	mov	x1, [rsp+2]
@@ -4752,17 +4762,17 @@ signal:                                 // @signal
 add	r2, 2147483641
 	mov	r3, 2147483642
 	mov	rax, -1
-	jl	r2, r3, .LBB80_2
-	jmp	.LBB80_1
-.LBB80_1:
+	jl	r2, r3, .LBB81_2
+	jmp	.LBB81_1
+.LBB81_1:
 	mul	r0, 4
-	mov	r2, mcasm_static_46f38d6012f8968693a85d47fe614e7a
+	mov	r2, mcasm_static_58ced05d1f787fe03c9cfb202d9610a0
 	mul	r2, 4
 	add	r2, r0
 	div	r2, 4
 	mov	rax, [r2]
 	mov	[r2], r1
-.LBB80_2:
+.LBB81_2:
 	ret
 // -- End function
 // -- Begin function raise
@@ -4772,117 +4782,39 @@ raise:                                  // @raise
 add	r1, 2147483641
 	mov	r2, 2147483642
 	mov	rax, -1
-	jl	r1, r2, .LBB81_7
-	jmp	.LBB81_1
-.LBB81_1:
+	jl	r1, r2, .LBB82_7
+	jmp	.LBB82_1
+.LBB82_1:
 	mov	r1, r0
 	mul	r1, 4
-	mov	r2, mcasm_static_46f38d6012f8968693a85d47fe614e7a
+	mov	r2, mcasm_static_58ced05d1f787fe03c9cfb202d9610a0
 	mul	r2, 4
 	add	r2, r1
 	div	r2, 4
 	mov	r1, [r2]
 	mov	r2, 1
 	mov	rax, 0
-	je	r1, r2, .LBB81_7
-	jmp	.LBB81_2
-.LBB81_2:
-	jnz	r1, .LBB81_6
-	jmp	.LBB81_3
-.LBB81_3:
+	je	r1, r2, .LBB82_7
+	jmp	.LBB82_2
+.LBB82_2:
+	jnz	r1, .LBB82_6
+	jmp	.LBB82_3
+.LBB82_3:
 	mov	r1, 1
-	jne	r0, r1, .LBB81_7
-	jmp	.LBB81_4
-.LBB81_4:
+	jne	r0, r1, .LBB82_7
+	jmp	.LBB82_4
+.LBB82_4:
 	inline tellraw @a "[DataPack] Aborted! Program has crashed, run /reload to reset."
-.LBB81_5:                               // =>This Inner Loop Header: Depth=1
-	jmp	.LBB81_5
-.LBB81_6:
+.LBB82_5:                               // =>This Inner Loop Header: Depth=1
+	jmp	.LBB82_5
+.LBB82_6:
 	calld	r1
 	mov	rax, 0
-.LBB81_7:
+.LBB82_7:
 	ret
 // -- End function
 // -- Begin function __mc_str_begin_rt
 __mc_str_begin_rt:                      // @__mc_str_begin_rt
-// %bb.0:
-	jnz	r0, .LBB82_2
-	jmp	.LBB82_1
-.LBB82_1:
-	call	abort
-.LBB82_2:
-	mov	r2, r0
-	rem	r2, 2
-	mul	r2, 255
-add	r2, 1
-	mov	r3, r0
-	rem	r3, 4
-	div	r3, 2
-	mov	r1, r0
-	div	r1, 4
-	mov	r1, [r1]
-	mul	r3, 65535
-add	r3, 1
-	mul	r3, r2
-	div	r1, r3
-	rem	r1, 256
-	jnz	r1, .LBB82_4
-	jmp	.LBB82_3
-.LBB82_3:
-	inline data modify storage std:vm s1 set value {str: "", next: ""}
-	jmp	.LBB82_7
-.LBB82_4:
-	mov	r2, r0
-add	r2, 1
-	inline data modify storage std:vm ls0 set value {a: -1}
-	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
-	inline function _ll_shared:z/__mc_str_begin_rt_0 with storage std:vm ls0
-	mov	r3, r2
-	rem	r3, 2
-	mul	r3, 255
-add	r3, 1
-	mov	r4, r2
-	rem	r4, 4
-	div	r4, 2
-	div	r2, 4
-	mov	r1, [r2]
-	mul	r4, 65535
-add	r4, 1
-	mul	r4, r3
-	div	r1, r4
-	rem	r1, 256
-	jz	r1, .LBB82_7
-	jmp	.LBB82_5
-.LBB82_5:                               // %.preheader.preheader
-add	r0, 2
-.LBB82_6:                               // %.preheader
-                                        // =>This Inner Loop Header: Depth=1
-	inline data modify storage std:vm ls0 set value {a: -1}
-	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
-	inline function _ll_shared:z/__mc_str_begin_rt_1 with storage std:vm ls0
-	mov	r2, r0
-	rem	r2, 2
-	mul	r2, 255
-add	r2, 1
-	mov	r3, r0
-	rem	r3, 4
-	div	r3, 2
-	mov	r1, r0
-	div	r1, 4
-	mov	r1, [r1]
-	mul	r3, 65535
-add	r3, 1
-	mul	r3, r2
-	div	r1, r3
-	rem	r1, 256
-add	r0, 1
-	jnz	r1, .LBB82_6
-	jmp	.LBB82_7
-.LBB82_7:                               // %.loopexit
-	ret
-// -- End function
-// -- Begin function __mc_str_append_rt
-__mc_str_append_rt:                     // @__mc_str_append_rt
 // %bb.0:
 	jnz	r0, .LBB83_2
 	jmp	.LBB83_1
@@ -4904,14 +4836,17 @@ add	r3, 1
 	mul	r3, r2
 	div	r1, r3
 	rem	r1, 256
-	jz	r1, .LBB83_6
+	jnz	r1, .LBB83_4
 	jmp	.LBB83_3
 .LBB83_3:
+	inline data modify storage std:vm s1 set value {str: "", next: ""}
+	jmp	.LBB83_7
+.LBB83_4:
 	mov	r2, r0
 add	r2, 1
 	inline data modify storage std:vm ls0 set value {a: -1}
 	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
-	inline function _ll_shared:z/__mc_str_begin_rt_1 with storage std:vm ls0
+	inline function _ll_shared:z/__mc_str_begin_rt_0 with storage std:vm ls0
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -4926,11 +4861,11 @@ add	r4, 1
 	mul	r4, r3
 	div	r1, r4
 	rem	r1, 256
-	jz	r1, .LBB83_6
-	jmp	.LBB83_4
-.LBB83_4:                               // %.preheader.preheader
+	jz	r1, .LBB83_7
+	jmp	.LBB83_5
+.LBB83_5:                               // %.preheader.preheader
 add	r0, 2
-.LBB83_5:                               // %.preheader
+.LBB83_6:                               // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	inline data modify storage std:vm ls0 set value {a: -1}
 	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
@@ -4951,9 +4886,84 @@ add	r3, 1
 	div	r1, r3
 	rem	r1, 256
 add	r0, 1
-	jnz	r1, .LBB83_5
-	jmp	.LBB83_6
-.LBB83_6:                               // %.loopexit
+	jnz	r1, .LBB83_6
+	jmp	.LBB83_7
+.LBB83_7:                               // %.loopexit
+	ret
+// -- End function
+// -- Begin function __mc_str_append_rt
+__mc_str_append_rt:                     // @__mc_str_append_rt
+// %bb.0:
+	jnz	r0, .LBB84_2
+	jmp	.LBB84_1
+.LBB84_1:
+	call	abort
+.LBB84_2:
+	mov	r2, r0
+	rem	r2, 2
+	mul	r2, 255
+add	r2, 1
+	mov	r3, r0
+	rem	r3, 4
+	div	r3, 2
+	mov	r1, r0
+	div	r1, 4
+	mov	r1, [r1]
+	mul	r3, 65535
+add	r3, 1
+	mul	r3, r2
+	div	r1, r3
+	rem	r1, 256
+	jz	r1, .LBB84_6
+	jmp	.LBB84_3
+.LBB84_3:
+	mov	r2, r0
+add	r2, 1
+	inline data modify storage std:vm ls0 set value {a: -1}
+	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
+	inline function _ll_shared:z/__mc_str_begin_rt_1 with storage std:vm ls0
+	mov	r3, r2
+	rem	r3, 2
+	mul	r3, 255
+add	r3, 1
+	mov	r4, r2
+	rem	r4, 4
+	div	r4, 2
+	div	r2, 4
+	mov	r1, [r2]
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r3
+	div	r1, r4
+	rem	r1, 256
+	jz	r1, .LBB84_6
+	jmp	.LBB84_4
+.LBB84_4:                               // %.preheader.preheader
+add	r0, 2
+.LBB84_5:                               // %.preheader
+                                        // =>This Inner Loop Header: Depth=1
+	inline data modify storage std:vm ls0 set value {a: -1}
+	inline execute store result storage std:vm ls0.a int 1 run scoreboard players get r1 vm_regs
+	inline function _ll_shared:z/__mc_str_begin_rt_1 with storage std:vm ls0
+	mov	r2, r0
+	rem	r2, 2
+	mul	r2, 255
+add	r2, 1
+	mov	r3, r0
+	rem	r3, 4
+	div	r3, 2
+	mov	r1, r0
+	div	r1, 4
+	mov	r1, [r1]
+	mul	r3, 65535
+add	r3, 1
+	mul	r3, r2
+	div	r1, r3
+	rem	r1, 256
+add	r0, 1
+	jnz	r1, .LBB84_5
+	jmp	.LBB84_6
+.LBB84_6:                               // %.loopexit
 	ret
 // -- End function
 // -- Begin function __mc_string_begin
@@ -4992,14 +5002,14 @@ add	rsp, 8
 putchar:                                // @putchar
 // %bb.0:
 	mov	rax, r0
-	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r0, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
 	mov	r1, [r0]
 	rem	rax, 256
 	mov	r2, 10
-	jne	rax, r2, .LBB87_2
-	jmp	.LBB87_1
-.LBB87_1:
-	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	jne	rax, r2, .LBB88_2
+	jmp	.LBB88_1
+.LBB88_1:
+	mov	r2, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -5025,15 +5035,15 @@ add	r3, 1
 	inline data modify storage std:vm s1 set value {str: "", next: ""}
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
 	mov	[r0], 0
-	jmp	.LBB87_5
-.LBB87_2:
+	jmp	.LBB88_5
+.LBB88_2:
 	mov	r0, r1
 add	r0, -2147483648
 	mov	r2, -2147482625
-	jl	r0, r2, .LBB87_4
-	jmp	.LBB87_3
-.LBB87_3:
-	mov	r0, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	jl	r0, r2, .LBB88_4
+	jmp	.LBB88_3
+.LBB88_3:
+	mov	r0, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r0, 4
 	add	r0, r1
 	mov	r1, r0
@@ -5059,11 +5069,11 @@ add	r2, 1
 	inline data modify storage std:vm s1 set value {str: "", next: ""}
 	mov	r1, 0
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
-.LBB87_4:
+.LBB88_4:
 	mov	r0, r1
 add	r0, 1
-	mov	r2, mcasm_static_34be09132aa94ea6c44011704f6b43cb
-	mov	r3, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	mov	r2, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
+	mov	r3, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r3, 4
 	add	r3, r1
 	mov	[r2], r0
@@ -5087,17 +5097,17 @@ add	r1, 1
 	mul	r4, r1
 	add	r4, r2
 	mov	[r3], r4
-.LBB87_5:                               // %__stdout_linebuf_putc.exit
+.LBB88_5:                               // %__stdout_linebuf_putc.exit
 	ret
 // -- End function
 // -- Begin function puts
 puts:                                   // @puts
 // %bb.0:
-	jnz	r0, .LBB88_2
-	jmp	.LBB88_1
-.LBB88_1:
+	jnz	r0, .LBB89_2
+	jmp	.LBB89_1
+.LBB89_1:
 	call	abort
-.LBB88_2:
+.LBB89_2:
 	call	__mc_str_begin_rt
 	mov	rax, 1
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
@@ -5145,12 +5155,12 @@ add	rsp, 7
 // -- Begin function __stdout_linebuf_flush
 __stdout_linebuf_flush:                 // @__stdout_linebuf_flush
 // %bb.0:
-	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r0, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
 	mov	r1, [r0]
-	jz	r1, .LBB91_2
-	jmp	.LBB91_1
-.LBB91_1:
-	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	jz	r1, .LBB92_2
+	jmp	.LBB92_1
+.LBB92_1:
+	mov	r2, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -5176,7 +5186,7 @@ add	r3, 1
 	inline data modify storage std:vm s1 set value {str: "", next: ""}
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
 	mov	[r0], 0
-.LBB91_2:
+.LBB92_2:
 	mov	rax, 0
 	ret
 // -- End function
@@ -5184,14 +5194,14 @@ add	r3, 1
 __stdout_linebuf_putc:                  // @__stdout_linebuf_putc
 // %bb.0:
 	mov	rax, r0
-	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r0, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
 	mov	r1, [r0]
 	rem	rax, 256
 	mov	r2, 10
-	jne	rax, r2, .LBB92_2
-	jmp	.LBB92_1
-.LBB92_1:
-	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	jne	rax, r2, .LBB93_2
+	jmp	.LBB93_1
+.LBB93_1:
+	mov	r2, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -5217,15 +5227,15 @@ add	r3, 1
 	inline data modify storage std:vm s1 set value {str: "", next: ""}
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
 	mov	[r0], 0
-	jmp	.LBB92_5
-.LBB92_2:
+	jmp	.LBB93_5
+.LBB93_2:
 	mov	r0, r1
 add	r0, -2147483648
 	mov	r2, -2147482625
-	jl	r0, r2, .LBB92_4
-	jmp	.LBB92_3
-.LBB92_3:
-	mov	r0, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	jl	r0, r2, .LBB93_4
+	jmp	.LBB93_3
+.LBB93_3:
+	mov	r0, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r0, 4
 	add	r0, r1
 	mov	r1, r0
@@ -5251,11 +5261,11 @@ add	r2, 1
 	inline data modify storage std:vm s1 set value {str: "", next: ""}
 	mov	r1, 0
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
-.LBB92_4:
+.LBB93_4:
 	mov	r0, r1
 add	r0, 1
-	mov	r2, mcasm_static_34be09132aa94ea6c44011704f6b43cb
-	mov	r3, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	mov	r2, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
+	mov	r3, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r3, 4
 	add	r3, r1
 	mov	[r2], r0
@@ -5279,7 +5289,7 @@ add	r1, 1
 	mul	r4, r1
 	add	r4, r2
 	mov	[r3], r4
-.LBB92_5:
+.LBB93_5:
 	ret
 // -- End function
 // -- Begin function __stdout_linebuf_write
@@ -5300,50 +5310,50 @@ sub	rsp, 14
 	mov	[rsp+2], x11
 	mov	[rsp+1], x12
 	mov	[rsp], x13
-	jz	r1, .LBB93_42
-	jmp	.LBB93_1
-.LBB93_1:                               // %.preheader8.preheader
+	jz	r1, .LBB94_42
+	jmp	.LBB94_1
+.LBB94_1:                               // %.preheader8.preheader
 	mov	r2, -2147483644
 	mov	r3, 10
 	mov	r4, 168430090
 	mov	r5, -2147483645
-	mov	r6, mcasm_static_34be09132aa94ea6c44011704f6b43cb
-	mov	r7, mcasm_static_f1d48bbc8be1887bff67e6383933d433
+	mov	r6, mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd
+	mov	r7, mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d
 	mul	r7, 4
 	mov	t0, -2147482625
 	mov	t1, -2147483632
 	mov	t2, -2147483633
 	mov	x0, 3
-.LBB93_2:                               // %.preheader8
+.LBB94_2:                               // %.preheader8
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB93_4 Depth 2
-                                        //     Child Loop BB93_9 Depth 2
-                                        //     Child Loop BB93_13 Depth 2
-                                        //     Child Loop BB93_19 Depth 2
-                                        //       Child Loop BB93_21 Depth 3
-                                        //       Child Loop BB93_30 Depth 3
-                                        //       Child Loop BB93_27 Depth 3
-                                        //       Child Loop BB93_28 Depth 3
-                                        //       Child Loop BB93_34 Depth 3
+                                        //     Child Loop BB94_4 Depth 2
+                                        //     Child Loop BB94_9 Depth 2
+                                        //     Child Loop BB94_13 Depth 2
+                                        //     Child Loop BB94_19 Depth 2
+                                        //       Child Loop BB94_21 Depth 3
+                                        //       Child Loop BB94_30 Depth 3
+                                        //       Child Loop BB94_27 Depth 3
+                                        //       Child Loop BB94_28 Depth 3
+                                        //       Child Loop BB94_34 Depth 3
 	mov	t3, r0
 	rem	t3, 4
 	mov	t4, r1
 	mov	x1, r0
-	jz	t3, .LBB93_7
-	jmp	.LBB93_3
-.LBB93_3:                               // %.preheader5.preheader
-                                        //   in Loop: Header=BB93_2 Depth=1
+	jz	t3, .LBB94_7
+	jmp	.LBB94_3
+.LBB94_3:                               // %.preheader5.preheader
+                                        //   in Loop: Header=BB94_2 Depth=1
 	mov	t5, r0
 add	t5, 1
 	mov	x1, r0
 	mov	t4, r1
-.LBB93_4:                               // %.preheader5
-                                        //   Parent Loop BB93_2 Depth=1
+.LBB94_4:                               // %.preheader5
+                                        //   Parent Loop BB94_2 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t3, 0
-	jz	t4, .LBB93_15
-	jmp	.LBB93_5
-.LBB93_5:                               //   in Loop: Header=BB93_4 Depth=2
+	jz	t4, .LBB94_15
+	jmp	.LBB94_5
+.LBB94_5:                               //   in Loop: Header=BB94_4 Depth=2
 	mov	t3, x1
 	rem	t3, 2
 	mul	t3, 255
@@ -5360,27 +5370,27 @@ add	t6, 1
 	div	t7, t6
 	rem	t7, 256
 	mov	t3, x1
-	je	t7, r3, .LBB93_15
-	jmp	.LBB93_6
-.LBB93_6:                               //   in Loop: Header=BB93_4 Depth=2
+	je	t7, r3, .LBB94_15
+	jmp	.LBB94_6
+.LBB94_6:                               //   in Loop: Header=BB94_4 Depth=2
 add	x1, 1
 	mov	t3, t5
 	rem	t3, 4
 add	t5, 1
 add	t4, -1
-	jnz	t3, .LBB93_4
-	jmp	.LBB93_7
-.LBB93_7:                               // %.loopexit9.i
-                                        //   in Loop: Header=BB93_2 Depth=1
+	jnz	t3, .LBB94_4
+	jmp	.LBB94_7
+.LBB94_7:                               // %.loopexit9.i
+                                        //   in Loop: Header=BB94_2 Depth=1
 	mov	t3, t4
 add	t3, -2147483648
-	jl	t3, r2, .LBB93_11
-	jmp	.LBB93_8
-.LBB93_8:                               // %.preheader.preheader
-                                        //   in Loop: Header=BB93_2 Depth=1
+	jl	t3, r2, .LBB94_11
+	jmp	.LBB94_8
+.LBB94_8:                               // %.preheader.preheader
+                                        //   in Loop: Header=BB94_2 Depth=1
 	mov	x2, t4
-.LBB93_9:                               // %.preheader
-                                        //   Parent Loop BB93_2 Depth=1
+.LBB94_9:                               // %.preheader
+                                        //   Parent Loop BB94_2 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t3, x1
 	div	t3, 4
@@ -5405,27 +5415,27 @@ add	x3, 168430090
 	mul	x3, t3
 	mul	x3, t4
 	mul	x3, t5
-	jz	x3, .LBB93_12
-	jmp	.LBB93_10
-.LBB93_10:                              //   in Loop: Header=BB93_9 Depth=2
+	jz	x3, .LBB94_12
+	jmp	.LBB94_10
+.LBB94_10:                              //   in Loop: Header=BB94_9 Depth=2
 	mov	t4, x2
 add	t4, -4
 	mov	t3, x2
 add	t3, 2147483644
 add	x1, 4
 	mov	x2, t4
-	jg	t3, r5, .LBB93_9
-	jmp	.LBB93_11
-.LBB93_11:                              // %.loopexit6.i
-                                        //   in Loop: Header=BB93_2 Depth=1
+	jg	t3, r5, .LBB94_9
+	jmp	.LBB94_11
+.LBB94_11:                              // %.loopexit6.i
+                                        //   in Loop: Header=BB94_2 Depth=1
 	mov	t3, 0
 	mov	x2, t4
-	jz	t4, .LBB93_15
-	jmp	.LBB93_12
-.LBB93_12:                              // %.loopexit5.i.preheader
-                                        //   in Loop: Header=BB93_2 Depth=1
-.LBB93_13:                              // %.loopexit5.i
-                                        //   Parent Loop BB93_2 Depth=1
+	jz	t4, .LBB94_15
+	jmp	.LBB94_12
+.LBB94_12:                              // %.loopexit5.i.preheader
+                                        //   in Loop: Header=BB94_2 Depth=1
+.LBB94_13:                              // %.loopexit5.i
+                                        //   Parent Loop BB94_2 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t3, x1
 	rem	t3, 2
@@ -5443,34 +5453,34 @@ add	t4, 1
 	div	t5, t4
 	rem	t5, 256
 	mov	t3, x1
-	je	t5, r3, .LBB93_15
-	jmp	.LBB93_14
-.LBB93_14:                              //   in Loop: Header=BB93_13 Depth=2
+	je	t5, r3, .LBB94_15
+	jmp	.LBB94_14
+.LBB94_14:                              //   in Loop: Header=BB94_13 Depth=2
 add	x2, -1
 add	x1, 1
 	mov	t3, 0
-	jnz	x2, .LBB93_13
-	jmp	.LBB93_15
-.LBB93_15:                              // %memchr.exit
-                                        //   in Loop: Header=BB93_2 Depth=1
+	jnz	x2, .LBB94_13
+	jmp	.LBB94_15
+.LBB94_15:                              // %memchr.exit
+                                        //   in Loop: Header=BB94_2 Depth=1
 	mov	t4, r1
-	jz	t3, .LBB93_17
-	jmp	.LBB93_16
-.LBB93_16:                              //   in Loop: Header=BB93_2 Depth=1
+	jz	t3, .LBB94_17
+	jmp	.LBB94_16
+.LBB94_16:                              //   in Loop: Header=BB94_2 Depth=1
 	mov	t4, t3
 	sub	t4, r0
-.LBB93_17:                              //   in Loop: Header=BB93_2 Depth=1
-	jz	t4, .LBB93_39
-	jmp	.LBB93_18
-.LBB93_18:                              //   in Loop: Header=BB93_2 Depth=1
+.LBB94_17:                              //   in Loop: Header=BB94_2 Depth=1
+	jz	t4, .LBB94_39
+	jmp	.LBB94_18
+.LBB94_18:                              //   in Loop: Header=BB94_2 Depth=1
 	mov	rax, [r6]
-.LBB93_19:                              //   Parent Loop BB93_2 Depth=1
+.LBB94_19:                              //   Parent Loop BB94_2 Depth=1
                                         // =>  This Loop Header: Depth=2
-                                        //       Child Loop BB93_21 Depth 3
-                                        //       Child Loop BB93_30 Depth 3
-                                        //       Child Loop BB93_27 Depth 3
-                                        //       Child Loop BB93_28 Depth 3
-                                        //       Child Loop BB93_34 Depth 3
+                                        //       Child Loop BB94_21 Depth 3
+                                        //       Child Loop BB94_30 Depth 3
+                                        //       Child Loop BB94_27 Depth 3
+                                        //       Child Loop BB94_28 Depth 3
+                                        //       Child Loop BB94_34 Depth 3
 	mov	t6, 1023
 	sub	t6, rax
 	mov	t7, t4
@@ -5488,9 +5498,9 @@ add	x2, -2147483648
 	add	t6, rax
 	mov	x1, r0
 	mov	t7, t5
-	jl	x2, t1, .LBB93_32
-	jmp	.LBB93_20
-.LBB93_20:                              //   in Loop: Header=BB93_19 Depth=2
+	jl	x2, t1, .LBB94_32
+	jmp	.LBB94_20
+.LBB94_20:                              //   in Loop: Header=BB94_19 Depth=2
 	mov	t7, t6
 	rem	t7, 4
 	mov	x1, 8
@@ -5498,8 +5508,8 @@ add	x2, -2147483648
 	mov	x3, 0
 	mov	x4, 1
 	mov	x6, r0
-.LBB93_21:                              //   Parent Loop BB93_2 Depth=1
-                                        //     Parent Loop BB93_19 Depth=2
+.LBB94_21:                              //   Parent Loop BB94_2 Depth=1
+                                        //     Parent Loop BB94_19 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	x2, x4
 	mov	x5, t6
@@ -5543,38 +5553,38 @@ add	x9, 1
 add	x3, 1
 add	x6, 1
 add	x4, 1
-	jne	x1, x3, .LBB93_21
-	jmp	.LBB93_22
-.LBB93_22:                              //   in Loop: Header=BB93_19 Depth=2
+	jne	x1, x3, .LBB94_21
+	jmp	.LBB94_22
+.LBB94_22:                              //   in Loop: Header=BB94_19 Depth=2
 	mov	x1, r0
 	add	x1, x3
 	add	t7, t5
 	mov	x4, x1
 	rem	x4, 4
 add	t7, -8
-	jnz	x4, .LBB93_29
-	jmp	.LBB93_23
-.LBB93_23:                              //   in Loop: Header=BB93_19 Depth=2
+	jnz	x4, .LBB94_29
+	jmp	.LBB94_23
+.LBB94_23:                              //   in Loop: Header=BB94_19 Depth=2
 	mov	x2, t7
 add	x2, -2147483648
 	add	t6, x3
-	jl	x2, t1, .LBB93_25
-	jmp	.LBB93_24
-.LBB93_24:                              // %.preheader.i.preheader
-                                        //   in Loop: Header=BB93_19 Depth=2
-	jmp	.LBB93_27
-.LBB93_25:                              // %.preheader118
-                                        //   in Loop: Header=BB93_19 Depth=2
+	jl	x2, t1, .LBB94_25
+	jmp	.LBB94_24
+.LBB94_24:                              // %.preheader.i.preheader
+                                        //   in Loop: Header=BB94_19 Depth=2
+	jmp	.LBB94_27
+.LBB94_25:                              // %.preheader118
+                                        //   in Loop: Header=BB94_19 Depth=2
 	mov	x2, t7
 	mov	x3, t6
 	mov	x4, x1
-	jmp	.LBB93_28
-.LBB93_26:                              //   in Loop: Header=BB93_19 Depth=2
-	jg	t7, x0, .LBB93_25
-	jmp	.LBB93_32
-.LBB93_27:                              // %.preheader.i
-                                        //   Parent Loop BB93_2 Depth=1
-                                        //     Parent Loop BB93_19 Depth=2
+	jmp	.LBB94_28
+.LBB94_26:                              //   in Loop: Header=BB94_19 Depth=2
+	jg	t7, x0, .LBB94_25
+	jmp	.LBB94_32
+.LBB94_27:                              // %.preheader.i
+                                        //   Parent Loop BB94_2 Depth=1
+                                        //     Parent Loop BB94_19 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	x2, t7
 	mov	x3, x1
@@ -5611,10 +5621,10 @@ add	t6, 16
 	mov	[x5], x3
 add	x2, 2147483632
 add	t7, -16
-	jg	x2, t2, .LBB93_27
-	jmp	.LBB93_26
-.LBB93_28:                              //   Parent Loop BB93_2 Depth=1
-                                        //     Parent Loop BB93_19 Depth=2
+	jg	x2, t2, .LBB94_27
+	jmp	.LBB94_26
+.LBB94_28:                              //   Parent Loop BB94_2 Depth=1
+                                        //     Parent Loop BB94_19 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 add	x1, 4
 	div	x4, 4
@@ -5628,9 +5638,9 @@ add	x5, 2147483644
 	mov	x2, t7
 	mov	x3, t6
 	mov	x4, x1
-	jg	x5, r5, .LBB93_28
-	jmp	.LBB93_32
-.LBB93_29:                              //   in Loop: Header=BB93_19 Depth=2
+	jg	x5, r5, .LBB94_28
+	jmp	.LBB94_32
+.LBB94_29:                              //   in Loop: Header=BB94_19 Depth=2
 	mov	x5, 8
 	sub	x5, x4
 	rem	x6, 4
@@ -5643,8 +5653,8 @@ add	x5, 2147483644
 	mov	x3, rax
 add	x3, 4
 add	x5, -2147483648
-.LBB93_30:                              //   Parent Loop BB93_2 Depth=1
-                                        //     Parent Loop BB93_19 Depth=2
+.LBB94_30:                              //   Parent Loop BB94_2 Depth=1
+                                        //     Parent Loop BB94_19 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	x7, x3
 	add	x7, x2
@@ -5698,9 +5708,9 @@ add	t7, -4
 add	x8, 2147483644
 add	x2, 4
 	mov	x6, x7
-	jge	x8, x5, .LBB93_30
-	jmp	.LBB93_31
-.LBB93_31:                              //   in Loop: Header=BB93_19 Depth=2
+	jge	x8, x5, .LBB94_30
+	jmp	.LBB94_31
+.LBB94_31:                              //   in Loop: Header=BB94_19 Depth=2
 	mov	x3, x1
 	div	x3, 4
 	mul	x3, 4
@@ -5708,17 +5718,17 @@ add	x2, 4
 	add	x1, rax
 	add	x1, x2
 	add	t6, x2
-	jmp	.LBB93_33
-.LBB93_32:                              // %.loopexit8.i
-                                        //   in Loop: Header=BB93_19 Depth=2
-	jz	t7, .LBB93_36
-	jmp	.LBB93_33
-.LBB93_33:                              // %.preheader115
-                                        //   in Loop: Header=BB93_19 Depth=2
+	jmp	.LBB94_33
+.LBB94_32:                              // %.loopexit8.i
+                                        //   in Loop: Header=BB94_19 Depth=2
+	jz	t7, .LBB94_36
+	jmp	.LBB94_33
+.LBB94_33:                              // %.preheader115
+                                        //   in Loop: Header=BB94_19 Depth=2
 	mov	rax, x1
 	mov	x2, t6
-.LBB93_34:                              //   Parent Loop BB93_2 Depth=1
-                                        //     Parent Loop BB93_19 Depth=2
+.LBB94_34:                              //   Parent Loop BB94_2 Depth=1
+                                        //     Parent Loop BB94_19 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 add	t7, -1
 add	rax, 1
@@ -5759,20 +5769,20 @@ add	x4, 1
 	mov	[t6], x1
 	mov	t6, x2
 	mov	x1, rax
-	jnz	t7, .LBB93_34
-	jmp	.LBB93_35
-.LBB93_35:                              // %memcpy.exit.loopexit
-                                        //   in Loop: Header=BB93_19 Depth=2
+	jnz	t7, .LBB94_34
+	jmp	.LBB94_35
+.LBB94_35:                              // %memcpy.exit.loopexit
+                                        //   in Loop: Header=BB94_19 Depth=2
 	mov	rax, [r6]
-.LBB93_36:                              // %memcpy.exit
-                                        //   in Loop: Header=BB93_19 Depth=2
+.LBB94_36:                              // %memcpy.exit
+                                        //   in Loop: Header=BB94_19 Depth=2
 	add	rax, t5
 	mov	t6, rax
 add	t6, -2147483648
 	mov	[r6], rax
-	jl	t6, t0, .LBB93_38
-	jmp	.LBB93_37
-.LBB93_37:                              //   in Loop: Header=BB93_19 Depth=2
+	jl	t6, t0, .LBB94_38
+	jmp	.LBB94_37
+.LBB94_37:                              //   in Loop: Header=BB94_19 Depth=2
 	add	rax, r7
 	mov	t6, rax
 	rem	t6, 2
@@ -5798,17 +5808,17 @@ add	t7, 1
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
 	mov	[r6], 0
 	mov	rax, 0
-.LBB93_38:                              //   in Loop: Header=BB93_19 Depth=2
+.LBB94_38:                              //   in Loop: Header=BB94_19 Depth=2
 	add	r0, t5
 	sub	t4, t5
 	sub	r1, t5
-	jnz	t4, .LBB93_19
-	jmp	.LBB93_39
-.LBB93_39:                              // %.loopexit
-                                        //   in Loop: Header=BB93_2 Depth=1
-	jz	t3, .LBB93_41
-	jmp	.LBB93_40
-.LBB93_40:                              //   in Loop: Header=BB93_2 Depth=1
+	jnz	t4, .LBB94_19
+	jmp	.LBB94_39
+.LBB94_39:                              // %.loopexit
+                                        //   in Loop: Header=BB94_2 Depth=1
+	jz	t3, .LBB94_41
+	jmp	.LBB94_40
+.LBB94_40:                              //   in Loop: Header=BB94_2 Depth=1
 	mov	t3, [r6]
 	add	t3, r7
 add	r0, 1
@@ -5836,10 +5846,10 @@ add	t5, 1
 add	r1, -1
 	inline tellraw @a {"storage": "std:vm", "nbt": "s1.str"}
 	mov	[r6], 0
-.LBB93_41:                              //   in Loop: Header=BB93_2 Depth=1
-	jnz	r1, .LBB93_2
-	jmp	.LBB93_42
-.LBB93_42:                              // %.loopexit9
+.LBB94_41:                              //   in Loop: Header=BB94_2 Depth=1
+	jnz	r1, .LBB94_2
+	jmp	.LBB94_42
+.LBB94_42:                              // %.loopexit9
 	mov	rax, 0
 	mov	x13, [rsp]
 	mov	x12, [rsp+1]
@@ -5879,32 +5889,32 @@ sub	rsp, 133
 	mov	x1, rax
 	mov	r0, 0
 	mov	rax, -1
-	jl	x1, r0, .LBB94_9
-	jmp	.LBB94_1
-.LBB94_1:
+	jl	x1, r0, .LBB95_9
+	jmp	.LBB95_1
+.LBB95_1:
 	mov	r0, 511
-	jg	x1, r0, .LBB94_3
-	jmp	.LBB94_2
-.LBB94_2:                               // %.thread
+	jg	x1, r0, .LBB95_3
+	jmp	.LBB95_2
+.LBB95_2:                               // %.thread
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r1, x1
 	call	__stdout_linebuf_write
 	mov	rax, x1
-	jmp	.LBB94_9
-.LBB94_3:
+	jmp	.LBB95_9
+.LBB95_3:
 add	x1, 1
 	mov	r0, x1
 	call	malloc
 	mov	x2, rax
-	jnz	x2, .LBB94_5
-	jmp	.LBB94_4
-.LBB94_4:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	x2, .LBB95_5
+	jmp	.LBB95_4
+.LBB95_4:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 12
 	mov	rax, -1
-	jmp	.LBB94_9
-.LBB94_5:
+	jmp	.LBB95_9
+.LBB95_5:
 	mov	r0, [rsp+129]
 	mov	[rsp+128], r0
 	mov	r3, [rsp+128]
@@ -5913,14 +5923,14 @@ add	x1, 1
 	mov	r2, x0
 	call	vsnprintf
 	mov	r0, -1
-	jg	rax, r0, .LBB94_7
-	jmp	.LBB94_6
-.LBB94_6:
+	jg	rax, r0, .LBB95_7
+	jmp	.LBB95_6
+.LBB95_6:
 	mov	r0, x2
 	call	free
 	mov	rax, -1
-	jmp	.LBB94_9
-.LBB94_7:
+	jmp	.LBB95_9
+.LBB95_7:
 	mov	r0, x2
 	mov	r1, rax
 	mov	x0, rax
@@ -5928,13 +5938,13 @@ add	x1, 1
 	mov	rax, x0
 	mov	r0, rsp
 	mul	r0, 4
-	je	x2, r0, .LBB94_9
-	jmp	.LBB94_8
-.LBB94_8:
+	je	x2, r0, .LBB95_9
+	jmp	.LBB95_8
+.LBB95_8:
 	mov	r0, x2
 	call	free
 	mov	rax, x0
-.LBB94_9:
+.LBB95_9:
 	mov	x2, [rsp+130]
 	mov	x1, [rsp+131]
 	mov	x0, [rsp+132]
@@ -6000,27 +6010,27 @@ add	r0, 423
 	mov	x5, 35
 	mov	t1, 46
 	mov	x6, -2147483638
-	mov	r0, mcasm_static_714bfdd7f1b92a6d455ab2f422417b1a
+	mov	r0, mcasm_static_4f50d417a2235afe2f73dae90f4d277f
 	mul	r0, 4
 	mov	[rsp+18], r0
-	mov	r0, mcasm_static_27878e4d2e3100fff1109604f5edb02c
+	mov	r0, mcasm_static_5f339c1c547c65826c99b86c51aa66cc
 	mul	r0, 4
-	mov	r1, mcasm_static_72813e9a63e7d0df6e7b21f9d09ab4b8
+	mov	r1, mcasm_static_c9fc1c90045f3677bbcb41e788f1be6d
 	mul	r1, 4
 	mov	[rsp+7], r0
 	sub	r1, r0
 	mov	[rsp+6], r1
-	mov	r0, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
+	mov	r0, mcasm_static_a2e9d3ee7c5bfc30424be8b780b9f6c5
 	mul	r0, 4
-	mov	r1, mcasm_static_1ece623353b1cab8f105ecb3c96a6b2e
+	mov	r1, mcasm_static_7027c027df22c4272771e72cb0834ecb
 	mul	r1, 4
 	mov	[rsp+15], r0
 	sub	r1, r0
 	mov	[rsp+14], r1
-	mov	r0, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
+	mov	r0, mcasm_static_adf5165c6cc7f6256c6c2031663a1e3c
 	mul	r0, 4
 	mov	[rsp+8], r0
-	mov	r0, mcasm_static_cd151c8c883945b6891095bd78eb3dfb
+	mov	r0, mcasm_static_5ba6b95bc6c49106d0ddab21811f428e
 	mul	r0, 4
 	mov	[rsp+10], r0
 	mov	x10, 1
@@ -6029,73 +6039,73 @@ add	r0, 423
 	mov	t6, 45
 	mov	[rsp+19], x13
 	mov	[rsp+11], x14
-.LBB95_1:                               // =>This Loop Header: Depth=1
-                                        //     Child Loop BB95_44 Depth 2
-                                        //       Child Loop BB95_40 Depth 3
-                                        //         Child Loop BB95_36 Depth 4
-                                        //           Child Loop BB95_16 Depth 5
-                                        //             Child Loop BB95_24 Depth 6
-                                        //             Child Loop BB95_8 Depth 6
-                                        //     Child Loop BB95_58 Depth 2
-                                        //     Child Loop BB95_64 Depth 2
-                                        //     Child Loop BB95_449 Depth 2
-                                        //     Child Loop BB95_451 Depth 2
-                                        //     Child Loop BB95_453 Depth 2
-                                        //     Child Loop BB95_462 Depth 2
-                                        //     Child Loop BB95_471 Depth 2
-                                        //     Child Loop BB95_481 Depth 2
-                                        //     Child Loop BB95_180 Depth 2
-                                        //     Child Loop BB95_164 Depth 2
-                                        //     Child Loop BB95_505 Depth 2
-                                        //     Child Loop BB95_518 Depth 2
-                                        //     Child Loop BB95_211 Depth 2
-                                        //     Child Loop BB95_215 Depth 2
-                                        //     Child Loop BB95_223 Depth 2
-                                        //     Child Loop BB95_225 Depth 2
-                                        //     Child Loop BB95_230 Depth 2
-                                        //     Child Loop BB95_204 Depth 2
-                                        //     Child Loop BB95_206 Depth 2
-                                        //     Child Loop BB95_208 Depth 2
-                                        //     Child Loop BB95_314 Depth 2
-                                        //     Child Loop BB95_317 Depth 2
-                                        //     Child Loop BB95_320 Depth 2
-                                        //     Child Loop BB95_326 Depth 2
-                                        //     Child Loop BB95_329 Depth 2
-                                        //     Child Loop BB95_332 Depth 2
-                                        //     Child Loop BB95_338 Depth 2
-                                        //     Child Loop BB95_340 Depth 2
-                                        //     Child Loop BB95_342 Depth 2
-                                        //     Child Loop BB95_352 Depth 2
-                                        //     Child Loop BB95_355 Depth 2
-                                        //     Child Loop BB95_358 Depth 2
-                                        //     Child Loop BB95_368 Depth 2
-                                        //     Child Loop BB95_370 Depth 2
-                                        //     Child Loop BB95_372 Depth 2
-                                        //     Child Loop BB95_377 Depth 2
-                                        //     Child Loop BB95_380 Depth 2
-                                        //     Child Loop BB95_387 Depth 2
-                                        //     Child Loop BB95_394 Depth 2
-                                        //     Child Loop BB95_396 Depth 2
-                                        //     Child Loop BB95_398 Depth 2
-                                        //     Child Loop BB95_303 Depth 2
-                                        //     Child Loop BB95_305 Depth 2
-                                        //     Child Loop BB95_307 Depth 2
-                                        //     Child Loop BB95_255 Depth 2
-                                        //     Child Loop BB95_257 Depth 2
-                                        //     Child Loop BB95_258 Depth 2
-                                        //     Child Loop BB95_264 Depth 2
-                                        //     Child Loop BB95_268 Depth 2
-                                        //     Child Loop BB95_274 Depth 2
-                                        //     Child Loop BB95_280 Depth 2
-                                        //     Child Loop BB95_283 Depth 2
-                                        //     Child Loop BB95_289 Depth 2
-                                        //     Child Loop BB95_243 Depth 2
-                                        //     Child Loop BB95_245 Depth 2
-                                        //     Child Loop BB95_247 Depth 2
-                                        //     Child Loop BB95_406 Depth 2
-                                        //     Child Loop BB95_421 Depth 2
-                                        //     Child Loop BB95_430 Depth 2
-                                        //     Child Loop BB95_440 Depth 2
+.LBB96_1:                               // =>This Loop Header: Depth=1
+                                        //     Child Loop BB96_44 Depth 2
+                                        //       Child Loop BB96_40 Depth 3
+                                        //         Child Loop BB96_36 Depth 4
+                                        //           Child Loop BB96_16 Depth 5
+                                        //             Child Loop BB96_24 Depth 6
+                                        //             Child Loop BB96_8 Depth 6
+                                        //     Child Loop BB96_58 Depth 2
+                                        //     Child Loop BB96_64 Depth 2
+                                        //     Child Loop BB96_449 Depth 2
+                                        //     Child Loop BB96_451 Depth 2
+                                        //     Child Loop BB96_453 Depth 2
+                                        //     Child Loop BB96_462 Depth 2
+                                        //     Child Loop BB96_471 Depth 2
+                                        //     Child Loop BB96_481 Depth 2
+                                        //     Child Loop BB96_180 Depth 2
+                                        //     Child Loop BB96_164 Depth 2
+                                        //     Child Loop BB96_505 Depth 2
+                                        //     Child Loop BB96_518 Depth 2
+                                        //     Child Loop BB96_211 Depth 2
+                                        //     Child Loop BB96_215 Depth 2
+                                        //     Child Loop BB96_223 Depth 2
+                                        //     Child Loop BB96_225 Depth 2
+                                        //     Child Loop BB96_230 Depth 2
+                                        //     Child Loop BB96_204 Depth 2
+                                        //     Child Loop BB96_206 Depth 2
+                                        //     Child Loop BB96_208 Depth 2
+                                        //     Child Loop BB96_314 Depth 2
+                                        //     Child Loop BB96_317 Depth 2
+                                        //     Child Loop BB96_320 Depth 2
+                                        //     Child Loop BB96_326 Depth 2
+                                        //     Child Loop BB96_329 Depth 2
+                                        //     Child Loop BB96_332 Depth 2
+                                        //     Child Loop BB96_338 Depth 2
+                                        //     Child Loop BB96_340 Depth 2
+                                        //     Child Loop BB96_342 Depth 2
+                                        //     Child Loop BB96_352 Depth 2
+                                        //     Child Loop BB96_355 Depth 2
+                                        //     Child Loop BB96_358 Depth 2
+                                        //     Child Loop BB96_368 Depth 2
+                                        //     Child Loop BB96_370 Depth 2
+                                        //     Child Loop BB96_372 Depth 2
+                                        //     Child Loop BB96_377 Depth 2
+                                        //     Child Loop BB96_380 Depth 2
+                                        //     Child Loop BB96_387 Depth 2
+                                        //     Child Loop BB96_394 Depth 2
+                                        //     Child Loop BB96_396 Depth 2
+                                        //     Child Loop BB96_398 Depth 2
+                                        //     Child Loop BB96_303 Depth 2
+                                        //     Child Loop BB96_305 Depth 2
+                                        //     Child Loop BB96_307 Depth 2
+                                        //     Child Loop BB96_255 Depth 2
+                                        //     Child Loop BB96_257 Depth 2
+                                        //     Child Loop BB96_258 Depth 2
+                                        //     Child Loop BB96_264 Depth 2
+                                        //     Child Loop BB96_268 Depth 2
+                                        //     Child Loop BB96_274 Depth 2
+                                        //     Child Loop BB96_280 Depth 2
+                                        //     Child Loop BB96_283 Depth 2
+                                        //     Child Loop BB96_289 Depth 2
+                                        //     Child Loop BB96_243 Depth 2
+                                        //     Child Loop BB96_245 Depth 2
+                                        //     Child Loop BB96_247 Depth 2
+                                        //     Child Loop BB96_406 Depth 2
+                                        //     Child Loop BB96_421 Depth 2
+                                        //     Child Loop BB96_430 Depth 2
+                                        //     Child Loop BB96_440 Depth 2
 	mov	r1, x0
 	rem	r1, 2
 	mul	r1, 255
@@ -6111,13 +6121,13 @@ add	r2, 1
 	mul	r2, r1
 	div	r0, r2
 	rem	r0, 256
-	je	r0, x15, .LBB95_3
-	jmp	.LBB95_2
-.LBB95_2:                               //   in Loop: Header=BB95_1 Depth=1
-	jz	r0, .LBB95_529
-	jmp	.LBB95_4
-.LBB95_3:                               // %.preheader165.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r0, x15, .LBB96_3
+	jmp	.LBB96_2
+.LBB96_2:                               //   in Loop: Header=BB96_1 Depth=1
+	jz	r0, .LBB96_529
+	jmp	.LBB96_4
+.LBB96_3:                               // %.preheader165.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	x7, 0
 	mov	r1, 32
 	mov	r2, x0
@@ -6125,21 +6135,21 @@ add	r2, 1
 	mov	r0, 0
 	mov	r4, 0
 	mov	x1, 0
-	jmp	.LBB95_44
-.LBB95_4:                               //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_44
+.LBB96_4:                               //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, [rsp+24]
 	mov	r3, [rsp+23]
 	mov	r1, r2
 add	r1, 1
-	jz	r3, .LBB95_7
-	jmp	.LBB95_5
-.LBB95_5:                               //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_7
+	jmp	.LBB96_5
+.LBB96_5:                               //   in Loop: Header=BB96_1 Depth=1
 add	r3, -2147483648
 	mov	r4, r1
 add	r4, -2147483648
-	jge	r4, r3, .LBB95_7
-	jmp	.LBB95_6
-.LBB95_6:                               //   in Loop: Header=BB95_1 Depth=1
+	jge	r4, r3, .LBB96_7
+	jmp	.LBB96_6
+.LBB96_6:                               //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+22]
 	add	r1, r2
 	mov	r2, r1
@@ -6164,16 +6174,16 @@ add	r3, 1
 	mov	[r1], r0
 	mov	r1, [rsp+24]
 add	r1, 1
-.LBB95_7:                               //   in Loop: Header=BB95_1 Depth=1
+.LBB96_7:                               //   in Loop: Header=BB96_1 Depth=1
 add	x0, 1
 	mov	[rsp+24], r1
-	jmp	.LBB95_1
-.LBB95_8:                               // %.preheader
-                                        //   Parent Loop BB95_1 Depth=1
-                                        //     Parent Loop BB95_44 Depth=2
-                                        //       Parent Loop BB95_40 Depth=3
-                                        //         Parent Loop BB95_36 Depth=4
-                                        //           Parent Loop BB95_16 Depth=5
+	jmp	.LBB96_1
+.LBB96_8:                               // %.preheader
+                                        //   Parent Loop BB96_1 Depth=1
+                                        //     Parent Loop BB96_44 Depth=2
+                                        //       Parent Loop BB96_40 Depth=3
+                                        //         Parent Loop BB96_36 Depth=4
+                                        //           Parent Loop BB96_16 Depth=5
                                         // =>          This Inner Loop Header: Depth=6
 add	r2, 1
 	mov	r3, r2
@@ -6191,45 +6201,45 @@ add	r6, 1
 	mul	r6, r3
 	div	r5, r6
 	rem	r5, 256
-	je	r5, t6, .LBB95_8
-	jmp	.LBB95_9
-.LBB95_9:                               // %.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
-	jg	r5, t4, .LBB95_12
-	jmp	.LBB95_10
-.LBB95_10:                              // %.preheader
-                                        //   in Loop: Header=BB95_36 Depth=4
-	je	r5, x4, .LBB95_33
-	jmp	.LBB95_11
-.LBB95_11:                              // %.preheader
-                                        //   in Loop: Header=BB95_40 Depth=3
-	je	r5, x5, .LBB95_37
-	jmp	.LBB95_53
-.LBB95_12:                              // %.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
-	je	r5, x3, .LBB95_45
-	jmp	.LBB95_13
-.LBB95_13:                              // %.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
+	je	r5, t6, .LBB96_8
+	jmp	.LBB96_9
+.LBB96_9:                               // %.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
+	jg	r5, t4, .LBB96_12
+	jmp	.LBB96_10
+.LBB96_10:                              // %.preheader
+                                        //   in Loop: Header=BB96_36 Depth=4
+	je	r5, x4, .LBB96_33
+	jmp	.LBB96_11
+.LBB96_11:                              // %.preheader
+                                        //   in Loop: Header=BB96_40 Depth=3
+	je	r5, x5, .LBB96_37
+	jmp	.LBB96_53
+.LBB96_12:                              // %.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
+	je	r5, x3, .LBB96_45
+	jmp	.LBB96_13
+.LBB96_13:                              // %.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
 	mov	r3, 48
-	je	r5, r3, .LBB95_41
-	jmp	.LBB95_14
-.LBB95_14:                              // %.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
-	jne	r5, t2, .LBB95_53
-	jmp	.LBB95_15
-.LBB95_15:                              // %.loopexit99.outer.loopexit
-                                        //   in Loop: Header=BB95_16 Depth=5
+	je	r5, r3, .LBB96_41
+	jmp	.LBB96_14
+.LBB96_14:                              // %.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
+	jne	r5, t2, .LBB96_53
+	jmp	.LBB96_15
+.LBB96_15:                              // %.loopexit99.outer.loopexit
+                                        //   in Loop: Header=BB96_16 Depth=5
 	mov	r4, 1
 	mov	x1, 1
-.LBB95_16:                              // %.loopexit99.outer
-                                        //   Parent Loop BB95_1 Depth=1
-                                        //     Parent Loop BB95_44 Depth=2
-                                        //       Parent Loop BB95_40 Depth=3
-                                        //         Parent Loop BB95_36 Depth=4
+.LBB96_16:                              // %.loopexit99.outer
+                                        //   Parent Loop BB96_1 Depth=1
+                                        //     Parent Loop BB96_44 Depth=2
+                                        //       Parent Loop BB96_40 Depth=3
+                                        //         Parent Loop BB96_36 Depth=4
                                         // =>        This Loop Header: Depth=5
-                                        //             Child Loop BB95_24 Depth 6
-                                        //             Child Loop BB95_8 Depth 6
+                                        //             Child Loop BB96_24 Depth 6
+                                        //             Child Loop BB96_8 Depth 6
 	mov	r3, r2
 add	r3, 1
 	mov	r6, r3
@@ -6247,41 +6257,41 @@ add	r7, 1
 	mul	r7, r6
 	div	r5, r7
 	rem	r5, 256
-	jg	r5, x3, .LBB95_20
-	jmp	.LBB95_17
-.LBB95_17:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_36 Depth=4
-	je	r5, x4, .LBB95_35
-	jmp	.LBB95_18
-.LBB95_18:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_40 Depth=3
-	je	r5, x5, .LBB95_39
-	jmp	.LBB95_19
-.LBB95_19:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_1 Depth=1
-	je	r5, x3, .LBB95_47
-	jmp	.LBB95_55
-.LBB95_20:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_16 Depth=5
-	je	r5, t2, .LBB95_23
-	jmp	.LBB95_21
-.LBB95_21:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_16 Depth=5
-	je	r5, t6, .LBB95_32
-	jmp	.LBB95_22
-.LBB95_22:                              // %.loopexit99.outer
-                                        //   in Loop: Header=BB95_44 Depth=2
+	jg	r5, x3, .LBB96_20
+	jmp	.LBB96_17
+.LBB96_17:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_36 Depth=4
+	je	r5, x4, .LBB96_35
+	jmp	.LBB96_18
+.LBB96_18:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_40 Depth=3
+	je	r5, x5, .LBB96_39
+	jmp	.LBB96_19
+.LBB96_19:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_1 Depth=1
+	je	r5, x3, .LBB96_47
+	jmp	.LBB96_55
+.LBB96_20:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_16 Depth=5
+	je	r5, t2, .LBB96_23
+	jmp	.LBB96_21
+.LBB96_21:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_16 Depth=5
+	je	r5, t6, .LBB96_32
+	jmp	.LBB96_22
+.LBB96_22:                              // %.loopexit99.outer
+                                        //   in Loop: Header=BB96_44 Depth=2
 	mov	r2, 48
-	je	r5, r2, .LBB95_43
-	jmp	.LBB95_55
-.LBB95_23:                              // %.loopexit99.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
-.LBB95_24:                              // %.loopexit99
-                                        //   Parent Loop BB95_1 Depth=1
-                                        //     Parent Loop BB95_44 Depth=2
-                                        //       Parent Loop BB95_40 Depth=3
-                                        //         Parent Loop BB95_36 Depth=4
-                                        //           Parent Loop BB95_16 Depth=5
+	je	r5, r2, .LBB96_43
+	jmp	.LBB96_55
+.LBB96_23:                              // %.loopexit99.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
+.LBB96_24:                              // %.loopexit99
+                                        //   Parent Loop BB96_1 Depth=1
+                                        //     Parent Loop BB96_44 Depth=2
+                                        //       Parent Loop BB96_40 Depth=3
+                                        //         Parent Loop BB96_36 Depth=4
+                                        //           Parent Loop BB96_16 Depth=5
                                         // =>          This Inner Loop Header: Depth=6
 add	r3, 1
 	mov	r2, r3
@@ -6299,130 +6309,130 @@ add	r4, 1
 	mul	r4, r2
 	div	r5, r4
 	rem	r5, 256
-	je	r5, t2, .LBB95_24
-	jmp	.LBB95_25
-.LBB95_25:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_16 Depth=5
-	jg	r5, t4, .LBB95_28
-	jmp	.LBB95_26
-.LBB95_26:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_36 Depth=4
-	je	r5, x4, .LBB95_34
-	jmp	.LBB95_27
-.LBB95_27:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_40 Depth=3
-	je	r5, x5, .LBB95_38
-	jmp	.LBB95_54
-.LBB95_28:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_16 Depth=5
-	je	r5, x3, .LBB95_46
-	jmp	.LBB95_29
-.LBB95_29:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_16 Depth=5
+	je	r5, t2, .LBB96_24
+	jmp	.LBB96_25
+.LBB96_25:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_16 Depth=5
+	jg	r5, t4, .LBB96_28
+	jmp	.LBB96_26
+.LBB96_26:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_36 Depth=4
+	je	r5, x4, .LBB96_34
+	jmp	.LBB96_27
+.LBB96_27:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_40 Depth=3
+	je	r5, x5, .LBB96_38
+	jmp	.LBB96_54
+.LBB96_28:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_16 Depth=5
+	je	r5, x3, .LBB96_46
+	jmp	.LBB96_29
+.LBB96_29:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_16 Depth=5
 	mov	r2, 48
-	je	r5, r2, .LBB95_42
-	jmp	.LBB95_30
-.LBB95_30:                              // %.loopexit99
-                                        //   in Loop: Header=BB95_16 Depth=5
-	jne	r5, t6, .LBB95_54
-	jmp	.LBB95_31
-.LBB95_31:                              // %.preheader.preheader.loopexit
-                                        //   in Loop: Header=BB95_16 Depth=5
+	je	r5, r2, .LBB96_42
+	jmp	.LBB96_30
+.LBB96_30:                              // %.loopexit99
+                                        //   in Loop: Header=BB96_16 Depth=5
+	jne	r5, t6, .LBB96_54
+	jmp	.LBB96_31
+.LBB96_31:                              // %.preheader.preheader.loopexit
+                                        //   in Loop: Header=BB96_16 Depth=5
 	mov	r4, 1
-.LBB95_32:                              // %.preheader.preheader
-                                        //   in Loop: Header=BB95_16 Depth=5
+.LBB96_32:                              // %.preheader.preheader
+                                        //   in Loop: Header=BB96_16 Depth=5
 	mov	r2, r3
-	jmp	.LBB95_8
-.LBB95_33:                              // %.loopexit100.backedge.loopexit
-                                        //   in Loop: Header=BB95_36 Depth=4
+	jmp	.LBB96_8
+.LBB96_33:                              // %.loopexit100.backedge.loopexit
+                                        //   in Loop: Header=BB96_36 Depth=4
 	mov	r0, 1
 	mov	x1, 1
-	jmp	.LBB95_36
-.LBB95_34:                              // %.loopexit100.backedge.loopexit2
-                                        //   in Loop: Header=BB95_36 Depth=4
+	jmp	.LBB96_36
+.LBB96_34:                              // %.loopexit100.backedge.loopexit2
+                                        //   in Loop: Header=BB96_36 Depth=4
 	mov	r0, 1
 	mov	r2, r3
 	mov	r4, 1
-	jmp	.LBB95_36
-.LBB95_35:                              // %.loopexit100.backedge.loopexit7
-                                        //   in Loop: Header=BB95_36 Depth=4
+	jmp	.LBB96_36
+.LBB96_35:                              // %.loopexit100.backedge.loopexit7
+                                        //   in Loop: Header=BB96_36 Depth=4
 	mov	r0, 1
 	mov	r2, r3
-.LBB95_36:                              // %.loopexit100
-                                        //   Parent Loop BB95_1 Depth=1
-                                        //     Parent Loop BB95_44 Depth=2
-                                        //       Parent Loop BB95_40 Depth=3
+.LBB96_36:                              // %.loopexit100
+                                        //   Parent Loop BB96_1 Depth=1
+                                        //     Parent Loop BB96_44 Depth=2
+                                        //       Parent Loop BB96_40 Depth=3
                                         // =>      This Loop Header: Depth=4
-                                        //           Child Loop BB95_16 Depth 5
-                                        //             Child Loop BB95_24 Depth 6
-                                        //             Child Loop BB95_8 Depth 6
-	jmp	.LBB95_16
-.LBB95_37:                              // %.loopexit101.backedge.loopexit
-                                        //   in Loop: Header=BB95_40 Depth=3
+                                        //           Child Loop BB96_16 Depth 5
+                                        //             Child Loop BB96_24 Depth 6
+                                        //             Child Loop BB96_8 Depth 6
+	jmp	.LBB96_16
+.LBB96_37:                              // %.loopexit101.backedge.loopexit
+                                        //   in Loop: Header=BB96_40 Depth=3
 	mov	x2, 1
 	mov	x1, 1
-	jmp	.LBB95_40
-.LBB95_38:                              // %.loopexit101.backedge.loopexit3
-                                        //   in Loop: Header=BB95_40 Depth=3
+	jmp	.LBB96_40
+.LBB96_38:                              // %.loopexit101.backedge.loopexit3
+                                        //   in Loop: Header=BB96_40 Depth=3
 	mov	x2, 1
 	mov	r2, r3
 	mov	r4, 1
-	jmp	.LBB95_40
-.LBB95_39:                              // %.loopexit101.backedge.loopexit8
-                                        //   in Loop: Header=BB95_40 Depth=3
+	jmp	.LBB96_40
+.LBB96_39:                              // %.loopexit101.backedge.loopexit8
+                                        //   in Loop: Header=BB96_40 Depth=3
 	mov	x2, 1
 	mov	r2, r3
-.LBB95_40:                              // %.loopexit101
-                                        //   Parent Loop BB95_1 Depth=1
-                                        //     Parent Loop BB95_44 Depth=2
+.LBB96_40:                              // %.loopexit101
+                                        //   Parent Loop BB96_1 Depth=1
+                                        //     Parent Loop BB96_44 Depth=2
                                         // =>    This Loop Header: Depth=3
-                                        //         Child Loop BB95_36 Depth 4
-                                        //           Child Loop BB95_16 Depth 5
-                                        //             Child Loop BB95_24 Depth 6
-                                        //             Child Loop BB95_8 Depth 6
-	jmp	.LBB95_36
-.LBB95_41:                              // %.preheader165.backedge.loopexit
-                                        //   in Loop: Header=BB95_44 Depth=2
+                                        //         Child Loop BB96_36 Depth 4
+                                        //           Child Loop BB96_16 Depth 5
+                                        //             Child Loop BB96_24 Depth 6
+                                        //             Child Loop BB96_8 Depth 6
+	jmp	.LBB96_36
+.LBB96_41:                              // %.preheader165.backedge.loopexit
+                                        //   in Loop: Header=BB96_44 Depth=2
 	mov	x7, 1
 	mov	r1, r5
 	mov	x1, 1
-	jmp	.LBB95_44
-.LBB95_42:                              // %.preheader165.backedge.loopexit4
-                                        //   in Loop: Header=BB95_44 Depth=2
+	jmp	.LBB96_44
+.LBB96_42:                              // %.preheader165.backedge.loopexit4
+                                        //   in Loop: Header=BB96_44 Depth=2
 	mov	x7, 1
 	mov	r2, r3
 	mov	r1, r5
 	mov	r4, 1
-	jmp	.LBB95_44
-.LBB95_43:                              // %.preheader165.backedge.loopexit9
-                                        //   in Loop: Header=BB95_44 Depth=2
+	jmp	.LBB96_44
+.LBB96_43:                              // %.preheader165.backedge.loopexit9
+                                        //   in Loop: Header=BB96_44 Depth=2
 	mov	x7, 1
 	mov	r2, r3
 	mov	r1, r5
-.LBB95_44:                              // %.preheader165
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_44:                              // %.preheader165
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Loop Header: Depth=2
-                                        //       Child Loop BB95_40 Depth 3
-                                        //         Child Loop BB95_36 Depth 4
-                                        //           Child Loop BB95_16 Depth 5
-                                        //             Child Loop BB95_24 Depth 6
-                                        //             Child Loop BB95_8 Depth 6
-	jmp	.LBB95_40
-.LBB95_45:                              // %.loopexit103.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
+                                        //       Child Loop BB96_40 Depth 3
+                                        //         Child Loop BB96_36 Depth 4
+                                        //           Child Loop BB96_16 Depth 5
+                                        //             Child Loop BB96_24 Depth 6
+                                        //             Child Loop BB96_8 Depth 6
+	jmp	.LBB96_40
+.LBB96_45:                              // %.loopexit103.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r2, -1
 	mov	x1, 1
-	jmp	.LBB95_48
-.LBB95_46:                              // %.loopexit103.loopexit5
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_48
+.LBB96_46:                              // %.loopexit103.loopexit5
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r3, -1
 	mov	r4, 1
 	mov	r2, r3
-	jmp	.LBB95_48
-.LBB95_47:                              // %.loopexit103.loopexit10
-                                        //   in Loop: Header=BB95_1 Depth=1
-.LBB95_48:                              // %.loopexit103
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_48
+.LBB96_47:                              // %.loopexit103.loopexit10
+                                        //   in Loop: Header=BB96_1 Depth=1
+.LBB96_48:                              // %.loopexit103
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+25]
 	mov	r5, r3
 add	r5, 4
@@ -6431,19 +6441,19 @@ add	r5, 4
 	mov	r5, [r3]
 	mov	x11, r5
 	mov	r3, -1
-	jg	r5, r3, .LBB95_50
-	jmp	.LBB95_49
-.LBB95_49:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r3, .LBB96_50
+	jmp	.LBB96_49
+.LBB96_49:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	x11, 0
 	sub	x11, r5
-.LBB95_50:                              //   in Loop: Header=BB95_1 Depth=1
+.LBB96_50:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, 1
 	mov	r6, 0
-	jl	r5, r6, .LBB95_52
-	jmp	.LBB95_51
-.LBB95_51:                              //   in Loop: Header=BB95_1 Depth=1
+	jl	r5, r6, .LBB96_52
+	jmp	.LBB96_51
+.LBB96_51:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, x1
-.LBB95_52:                              //   in Loop: Header=BB95_1 Depth=1
+.LBB96_52:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 2
 	mov	r6, r2
 	rem	r6, 2
@@ -6461,33 +6471,33 @@ add	r7, 1
 	div	r5, r7
 	rem	r5, 256
 	mov	x1, r3
-	jmp	.LBB95_59
-.LBB95_53:                              // %.loopexit.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_59
+.LBB96_53:                              // %.loopexit.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	x1, 1
-	jmp	.LBB95_56
-.LBB95_54:                              // %.loopexit.loopexit1
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_56
+.LBB96_54:                              // %.loopexit.loopexit1
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, 1
 	mov	r2, r3
-	jmp	.LBB95_56
-.LBB95_55:                              // %.loopexit.loopexit6
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_56
+.LBB96_55:                              // %.loopexit.loopexit6
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r3
-.LBB95_56:                              // %.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_56:                              // %.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r5
 add	r3, -48
 	rem	r3, 256
 add	r3, -2147483648
 	mov	x11, 0
 	mov	r6, -2147483639
-	jg	r3, r6, .LBB95_59
-	jmp	.LBB95_57
-.LBB95_57:                              // %.preheader163.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-.LBB95_58:                              // %.preheader163
-                                        //   Parent Loop BB95_1 Depth=1
+	jg	r3, r6, .LBB96_59
+	jmp	.LBB96_57
+.LBB96_57:                              // %.preheader163.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+.LBB96_58:                              // %.preheader163
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mul	x11, 10
 add	r5, -48
@@ -6513,16 +6523,16 @@ add	r6, 1
 add	r3, -48
 	rem	r3, 256
 add	r3, -2147483648
-	jl	r3, x6, .LBB95_58
-	jmp	.LBB95_59
-.LBB95_59:                              // %.loopexit164
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, x6, .LBB96_58
+	jmp	.LBB96_59
+.LBB96_59:                              // %.loopexit164
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r6, r5
 	rem	r6, 256
 	mov	r3, -1
-	jne	r6, t1, .LBB95_65
-	jmp	.LBB95_60
-.LBB95_60:                              //   in Loop: Header=BB95_1 Depth=1
+	jne	r6, t1, .LBB96_65
+	jmp	.LBB96_60
+.LBB96_60:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r6, r2
 add	r6, 1
 	mov	r3, r6
@@ -6540,9 +6550,9 @@ add	r7, 1
 	mul	r7, r3
 	div	r5, r7
 	rem	r5, 256
-	jne	r5, x3, .LBB95_62
-	jmp	.LBB95_61
-.LBB95_61:                              //   in Loop: Header=BB95_1 Depth=1
+	jne	r5, x3, .LBB96_62
+	jmp	.LBB96_61
+.LBB96_61:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+25]
 	mov	r5, r3
 add	r5, 4
@@ -6569,8 +6579,8 @@ add	r7, 1
 add	r3, -1
 	div	r5, r7
 	rem	r5, 256
-	jmp	.LBB95_65
-.LBB95_62:                              //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_65
+.LBB96_62:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, r5
 add	r7, -48
 	rem	r7, 256
@@ -6578,13 +6588,13 @@ add	r7, -2147483648
 	mov	r3, 0
 	mov	r2, r6
 	mov	t0, -2147483639
-	jg	r7, t0, .LBB95_65
-	jmp	.LBB95_63
-.LBB95_63:                              // %.preheader161.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r7, t0, .LBB96_65
+	jmp	.LBB96_63
+.LBB96_63:                              // %.preheader161.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r6
-.LBB95_64:                              // %.preheader161
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_64:                              // %.preheader161
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mul	r3, 10
 add	r5, -48
@@ -6610,41 +6620,41 @@ add	r7, 1
 add	r6, -48
 	rem	r6, 256
 add	r6, -2147483648
-	jl	r6, x6, .LBB95_64
-	jmp	.LBB95_65
-.LBB95_65:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	r6, x6, .LBB96_64
+	jmp	.LBB96_65
+.LBB96_65:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	rem	r5, 256
 	mov	r6, 0
 	mov	r7, 107
-	jg	r5, r7, .LBB95_68
-	jmp	.LBB95_66
-.LBB95_66:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r7, .LBB96_68
+	jmp	.LBB96_66
+.LBB96_66:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 76
-	je	r5, r7, .LBB95_75
-	jmp	.LBB95_67
-.LBB95_67:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r7, .LBB96_75
+	jmp	.LBB96_67
+.LBB96_67:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 104
-	je	r5, r7, .LBB95_71
-	jmp	.LBB95_78
-.LBB95_68:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r7, .LBB96_71
+	jmp	.LBB96_78
+.LBB96_68:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 108
-	je	r5, r7, .LBB95_73
-	jmp	.LBB95_69
-.LBB95_69:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r7, .LBB96_73
+	jmp	.LBB96_69
+.LBB96_69:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 116
-	je	r5, r7, .LBB95_77
-	jmp	.LBB95_70
-.LBB95_70:                              // %.loopexit162
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r7, .LBB96_77
+	jmp	.LBB96_70
+.LBB96_70:                              // %.loopexit162
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 122
-	je	r5, r7, .LBB95_76
-	jmp	.LBB95_78
-.LBB95_71:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r7, .LBB96_76
+	jmp	.LBB96_78
+.LBB96_71:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	x0, r2
 add	x0, 1
 	mov	r5, x0
@@ -6664,13 +6674,13 @@ add	r6, 1
 	rem	x8, 256
 	mov	r6, 2
 	mov	r5, 104
-	jne	x8, r5, .LBB95_79
-	jmp	.LBB95_72
-.LBB95_72:                              //   in Loop: Header=BB95_1 Depth=1
+	jne	x8, r5, .LBB96_79
+	jmp	.LBB96_72
+.LBB96_72:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 2
 	mov	r6, 1
-	jmp	.LBB95_78
-.LBB95_73:                              //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_78
+.LBB96_73:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	x0, r2
 add	x0, 1
 	mov	r5, x0
@@ -6690,24 +6700,24 @@ add	r6, 1
 	rem	x8, 256
 	mov	r6, 3
 	mov	r5, 108
-	jne	x8, r5, .LBB95_79
-	jmp	.LBB95_74
-.LBB95_74:                              //   in Loop: Header=BB95_1 Depth=1
+	jne	x8, r5, .LBB96_79
+	jmp	.LBB96_74
+.LBB96_74:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 2
 	mov	r6, 4
-	jmp	.LBB95_78
-.LBB95_75:                              //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_78
+.LBB96_75:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 1
 	mov	r6, 5
-	jmp	.LBB95_78
-.LBB95_76:                              //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_78
+.LBB96_76:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 1
 	mov	r6, 6
-	jmp	.LBB95_78
-.LBB95_77:                              //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_78
+.LBB96_77:                              //   in Loop: Header=BB96_1 Depth=1
 add	r2, 1
 	mov	r6, 7
-.LBB95_78:                              //   in Loop: Header=BB95_1 Depth=1
+.LBB96_78:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, r2
 	rem	r5, 2
 	mul	r5, 255
@@ -6724,111 +6734,111 @@ add	r7, 1
 	div	x8, r7
 	rem	x8, 256
 	mov	x0, r2
-.LBB95_79:                              //   in Loop: Header=BB95_1 Depth=1
+.LBB96_79:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, x8
 	rem	r5, 256
-	jz	r5, .LBB95_529
-	jmp	.LBB95_80
-.LBB95_80:                              //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_529
+	jmp	.LBB96_80
+.LBB96_80:                              //   in Loop: Header=BB96_1 Depth=1
 add	x0, 1
 	mov	r2, 100
-	jg	r5, r2, .LBB95_87
-	jmp	.LBB95_81
-.LBB95_81:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r2, .LBB96_87
+	jmp	.LBB96_81
+.LBB96_81:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 87
-	jg	r5, r2, .LBB95_84
-	jmp	.LBB95_82
-.LBB95_82:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r2, .LBB96_84
+	jmp	.LBB96_82
+.LBB96_82:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r5
 add	r2, 2147483579
 	mov	r6, -2147483645
-	jl	r2, r6, .LBB95_184
-	jmp	.LBB95_83
-.LBB95_83:                              //   in Loop: Header=BB95_1 Depth=1
-	je	r5, x15, .LBB95_500
-	jmp	.LBB95_522
-.LBB95_84:                              //   in Loop: Header=BB95_1 Depth=1
+	jl	r2, r6, .LBB96_184
+	jmp	.LBB96_83
+.LBB96_83:                              //   in Loop: Header=BB96_1 Depth=1
+	je	r5, x15, .LBB96_500
+	jmp	.LBB96_522
+.LBB96_84:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 88
-	je	r5, r1, .LBB95_129
-	jmp	.LBB95_85
-.LBB95_85:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r1, .LBB96_129
+	jmp	.LBB96_85
+.LBB96_85:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 99
-	je	r5, r1, .LBB95_159
-	jmp	.LBB95_86
-.LBB95_86:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r1, .LBB96_159
+	jmp	.LBB96_86
+.LBB96_86:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 100
-	je	r5, r1, .LBB95_97
-	jmp	.LBB95_522
-.LBB95_87:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r1, .LBB96_97
+	jmp	.LBB96_522
+.LBB96_87:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 110
-	jg	r5, r1, .LBB95_91
-	jmp	.LBB95_88
-.LBB95_88:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r1, .LBB96_91
+	jmp	.LBB96_88
+.LBB96_88:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r5
 add	r1, 2147483547
 	mov	r2, -2147483645
-	jl	r1, r2, .LBB95_184
-	jmp	.LBB95_89
-.LBB95_89:                              //   in Loop: Header=BB95_1 Depth=1
+	jl	r1, r2, .LBB96_184
+	jmp	.LBB96_89
+.LBB96_89:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 105
-	je	r5, r1, .LBB95_97
-	jmp	.LBB95_90
-.LBB95_90:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r1, .LBB96_97
+	jmp	.LBB96_90
+.LBB96_90:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 110
-	je	r5, r0, .LBB95_486
-	jmp	.LBB95_522
-.LBB95_91:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_486
+	jmp	.LBB96_522
+.LBB96_91:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 114
-	jg	r5, r0, .LBB95_94
-	jmp	.LBB95_92
-.LBB95_92:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r5, r0, .LBB96_94
+	jmp	.LBB96_92
+.LBB96_92:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 111
-	je	r5, r0, .LBB95_144
-	jmp	.LBB95_93
-.LBB95_93:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_144
+	jmp	.LBB96_93
+.LBB96_93:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 112
-	je	r5, r0, .LBB95_485
-	jmp	.LBB95_522
-.LBB95_94:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_485
+	jmp	.LBB96_522
+.LBB96_94:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 115
-	je	r5, r0, .LBB95_445
-	jmp	.LBB95_95
-.LBB95_95:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_445
+	jmp	.LBB96_95
+.LBB96_95:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 117
-	je	r5, r0, .LBB95_114
-	jmp	.LBB95_96
-.LBB95_96:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_114
+	jmp	.LBB96_96
+.LBB96_96:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 120
-	je	r5, r0, .LBB95_129
-	jmp	.LBB95_522
-.LBB95_97:                              //   in Loop: Header=BB95_1 Depth=1
+	je	r5, r0, .LBB96_129
+	jmp	.LBB96_522
+.LBB96_97:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 3
-	jg	r6, r1, .LBB95_101
-	jmp	.LBB95_98
-.LBB95_98:                              //   in Loop: Header=BB95_1 Depth=1
-	je	r6, x10, .LBB95_104
-	jmp	.LBB95_99
-.LBB95_99:                              //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, r1, .LBB96_101
+	jmp	.LBB96_98
+.LBB96_98:                              //   in Loop: Header=BB96_1 Depth=1
+	je	r6, x10, .LBB96_104
+	jmp	.LBB96_99
+.LBB96_99:                              //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 2
-	je	r6, r1, .LBB95_105
-	jmp	.LBB95_100
-.LBB95_100:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_105
+	jmp	.LBB96_100
+.LBB96_100:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 3
-	je	r6, r1, .LBB95_106
-	jmp	.LBB95_110
-.LBB95_101:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_106
+	jmp	.LBB96_110
+.LBB96_101:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 4
-	je	r6, r1, .LBB95_107
-	jmp	.LBB95_102
-.LBB95_102:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_107
+	jmp	.LBB96_102
+.LBB96_102:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 6
-	je	r6, r1, .LBB95_108
-	jmp	.LBB95_103
-.LBB95_103:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_108
+	jmp	.LBB96_103
+.LBB96_103:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 7
-	je	r6, r1, .LBB95_109
-	jmp	.LBB95_110
-.LBB95_104:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_109
+	jmp	.LBB96_110
+.LBB96_104:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6845,8 +6855,8 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_111
-.LBB95_105:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_105:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6863,8 +6873,8 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_111
-.LBB95_106:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_106:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6874,8 +6884,8 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_111
-.LBB95_107:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_107:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6888,8 +6898,8 @@ add	r5, 4
 	mov	[rsp+25], r5
 	div	r2, 4
 	mov	r2, [r2]
-	jmp	.LBB95_111
-.LBB95_108:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_108:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6899,8 +6909,8 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_111
-.LBB95_109:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_109:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6910,8 +6920,8 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_111
-.LBB95_110:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_111
+.LBB96_110:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -6921,11 +6931,11 @@ add	r2, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-.LBB95_111:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_111:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, -1
-	jg	r2, r5, .LBB95_113
-	jmp	.LBB95_112
-.LBB95_112:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r2, r5, .LBB96_113
+	jmp	.LBB96_112
+.LBB96_112:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, 0
 	sub	r7, r1
 	inline execute store success score r1 vm_regs unless score r1 vm_regs matches 0
@@ -6967,8 +6977,8 @@ add	r0, 88
 	mov	t2, 43
 	mov	t4, 41
 	mov	t6, 45
-	jmp	.LBB95_1
-.LBB95_113:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_113:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, rsp
 	mul	r5, 4
 	mov	r6, r5
@@ -7002,35 +7012,35 @@ add	r0, 88
 	mov	t2, 43
 	mov	t4, 41
 	mov	t6, 45
-	jmp	.LBB95_1
-.LBB95_114:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_114:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	jg	r6, r0, .LBB95_118
-	jmp	.LBB95_115
-.LBB95_115:                             //   in Loop: Header=BB95_1 Depth=1
-	je	r6, x10, .LBB95_121
-	jmp	.LBB95_116
-.LBB95_116:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, r0, .LBB96_118
+	jmp	.LBB96_115
+.LBB96_115:                             //   in Loop: Header=BB96_1 Depth=1
+	je	r6, x10, .LBB96_121
+	jmp	.LBB96_116
+.LBB96_116:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 2
-	je	r6, r0, .LBB95_122
-	jmp	.LBB95_117
-.LBB95_117:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_122
+	jmp	.LBB96_117
+.LBB96_117:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	je	r6, r0, .LBB95_123
-	jmp	.LBB95_127
-.LBB95_118:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_123
+	jmp	.LBB96_127
+.LBB96_118:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 4
-	je	r6, r0, .LBB95_124
-	jmp	.LBB95_119
-.LBB95_119:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_124
+	jmp	.LBB96_119
+.LBB96_119:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 6
-	je	r6, r0, .LBB95_125
-	jmp	.LBB95_120
-.LBB95_120:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_125
+	jmp	.LBB96_120
+.LBB96_120:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 7
-	je	r6, r0, .LBB95_126
-	jmp	.LBB95_127
-.LBB95_121:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_126
+	jmp	.LBB96_127
+.LBB96_121:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7039,8 +7049,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 256
 	mov	r2, 0
-	jmp	.LBB95_128
-.LBB95_122:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_122:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7049,8 +7059,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 65536
 	mov	r2, 0
-	jmp	.LBB95_128
-.LBB95_123:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_123:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7058,8 +7068,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_128
-.LBB95_124:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_124:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7072,8 +7082,8 @@ add	r0, 4
 	mov	[rsp+25], r0
 	div	r2, 4
 	mov	r2, [r2]
-	jmp	.LBB95_128
-.LBB95_125:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_125:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7081,8 +7091,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_128
-.LBB95_126:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_126:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7092,8 +7102,8 @@ add	r1, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_128
-.LBB95_127:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_128
+.LBB96_127:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7101,7 +7111,7 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-.LBB95_128:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_128:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r4, r0
@@ -7135,35 +7145,35 @@ add	r0, 88
 	mov	t2, 43
 	mov	t4, 41
 	mov	t6, 45
-	jmp	.LBB95_1
-.LBB95_129:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_129:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	jg	r6, r0, .LBB95_133
-	jmp	.LBB95_130
-.LBB95_130:                             //   in Loop: Header=BB95_1 Depth=1
-	je	r6, x10, .LBB95_136
-	jmp	.LBB95_131
-.LBB95_131:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, r0, .LBB96_133
+	jmp	.LBB96_130
+.LBB96_130:                             //   in Loop: Header=BB96_1 Depth=1
+	je	r6, x10, .LBB96_136
+	jmp	.LBB96_131
+.LBB96_131:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 2
-	je	r6, r0, .LBB95_137
-	jmp	.LBB95_132
-.LBB95_132:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_137
+	jmp	.LBB96_132
+.LBB96_132:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	je	r6, r0, .LBB95_138
-	jmp	.LBB95_142
-.LBB95_133:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_138
+	jmp	.LBB96_142
+.LBB96_133:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 4
-	je	r6, r0, .LBB95_139
-	jmp	.LBB95_134
-.LBB95_134:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_139
+	jmp	.LBB96_134
+.LBB96_134:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 6
-	je	r6, r0, .LBB95_140
-	jmp	.LBB95_135
-.LBB95_135:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_140
+	jmp	.LBB96_135
+.LBB96_135:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 7
-	je	r6, r0, .LBB95_141
-	jmp	.LBB95_142
-.LBB95_136:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_141
+	jmp	.LBB96_142
+.LBB96_136:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7172,8 +7182,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 256
 	mov	r2, 0
-	jmp	.LBB95_143
-.LBB95_137:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_137:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7182,8 +7192,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 65536
 	mov	r2, 0
-	jmp	.LBB95_143
-.LBB95_138:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_138:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7191,8 +7201,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_143
-.LBB95_139:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_139:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7205,8 +7215,8 @@ add	r0, 4
 	mov	[rsp+25], r0
 	div	r2, 4
 	mov	r2, [r2]
-	jmp	.LBB95_143
-.LBB95_140:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_140:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7214,8 +7224,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_143
-.LBB95_141:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_141:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7225,8 +7235,8 @@ add	r1, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_143
-.LBB95_142:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_143
+.LBB96_142:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7234,7 +7244,7 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-.LBB95_143:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_143:                             //   in Loop: Header=BB96_1 Depth=1
 	inline execute store success score r5 vm_regs if score r5 vm_regs matches 88
 	mov	r0, rsp
 	mul	r0, 4
@@ -7268,35 +7278,35 @@ add	r0, 88
 	mov	t2, 43
 	mov	t4, 41
 	mov	t6, 45
-	jmp	.LBB95_1
-.LBB95_144:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_144:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	jg	r6, r0, .LBB95_148
-	jmp	.LBB95_145
-.LBB95_145:                             //   in Loop: Header=BB95_1 Depth=1
-	je	r6, x10, .LBB95_151
-	jmp	.LBB95_146
-.LBB95_146:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, r0, .LBB96_148
+	jmp	.LBB96_145
+.LBB96_145:                             //   in Loop: Header=BB96_1 Depth=1
+	je	r6, x10, .LBB96_151
+	jmp	.LBB96_146
+.LBB96_146:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 2
-	je	r6, r0, .LBB95_152
-	jmp	.LBB95_147
-.LBB95_147:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_152
+	jmp	.LBB96_147
+.LBB96_147:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 3
-	je	r6, r0, .LBB95_153
-	jmp	.LBB95_157
-.LBB95_148:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_153
+	jmp	.LBB96_157
+.LBB96_148:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 4
-	je	r6, r0, .LBB95_154
-	jmp	.LBB95_149
-.LBB95_149:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_154
+	jmp	.LBB96_149
+.LBB96_149:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 6
-	je	r6, r0, .LBB95_155
-	jmp	.LBB95_150
-.LBB95_150:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_155
+	jmp	.LBB96_150
+.LBB96_150:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 7
-	je	r6, r0, .LBB95_156
-	jmp	.LBB95_157
-.LBB95_151:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r0, .LBB96_156
+	jmp	.LBB96_157
+.LBB96_151:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7305,8 +7315,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 256
 	mov	r2, 0
-	jmp	.LBB95_158
-.LBB95_152:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_152:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7315,8 +7325,8 @@ add	r1, 4
 	mov	r1, [r0]
 	rem	r1, 65536
 	mov	r2, 0
-	jmp	.LBB95_158
-.LBB95_153:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_153:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7324,8 +7334,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_158
-.LBB95_154:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_154:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7338,8 +7348,8 @@ add	r0, 4
 	mov	[rsp+25], r0
 	div	r2, 4
 	mov	r2, [r2]
-	jmp	.LBB95_158
-.LBB95_155:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_155:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7347,8 +7357,8 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-	jmp	.LBB95_158
-.LBB95_156:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_156:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7358,8 +7368,8 @@ add	r1, 4
 	mov	r2, r1
 	div	r2, 1073741824
 	div	r2, 2
-	jmp	.LBB95_158
-.LBB95_157:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_158
+.LBB96_157:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7367,7 +7377,7 @@ add	r1, 4
 	div	r0, 4
 	mov	r1, [r0]
 	mov	r2, 0
-.LBB95_158:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_158:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r4, r0
@@ -7401,8 +7411,8 @@ add	r0, 88
 	mov	t2, 43
 	mov	t4, 41
 	mov	t6, 45
-	jmp	.LBB95_1
-.LBB95_159:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_159:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -7411,40 +7421,40 @@ add	r1, 4
 	mov	r1, [r0]
 	inline execute store success score r0 vm_regs unless score x11 vm_regs matches ..1
 add	x11, -1
-	jnz	x1, .LBB95_172
-	jmp	.LBB95_160
-.LBB95_160:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	x1, .LBB96_172
+	jmp	.LBB96_160
+.LBB96_160:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+23]
 	mov	r2, [rsp+24]
 	mul	r0, x11
-	jz	r0, .LBB95_168
-	jmp	.LBB95_161
-.LBB95_161:                             //   in Loop: Header=BB95_1 Depth=1
-	jz	r3, .LBB95_163
-	jmp	.LBB95_162
-.LBB95_162:                             // %.preheader113.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_168
+	jmp	.LBB96_161
+.LBB96_161:                             //   in Loop: Header=BB96_1 Depth=1
+	jz	r3, .LBB96_163
+	jmp	.LBB96_162
+.LBB96_162:                             // %.preheader113.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r0, 1
 	mov	r4, r2
-	jmp	.LBB95_164
-.LBB95_163:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_164
+.LBB96_163:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r2, r0
-	jmp	.LBB95_171
-.LBB95_164:                             // %.preheader113
-                                        //   Parent Loop BB95_1 Depth=1
+	jmp	.LBB96_171
+.LBB96_164:                             // %.preheader113
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 1
-	jz	r3, .LBB95_167
-	jmp	.LBB95_165
-.LBB95_165:                             // %.preheader113
-                                        //   in Loop: Header=BB95_164 Depth=2
+	jz	r3, .LBB96_167
+	jmp	.LBB96_165
+.LBB96_165:                             // %.preheader113
+                                        //   in Loop: Header=BB96_164 Depth=2
 	mov	r5, r3
 add	r5, -2147483648
 	mov	r6, r2
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_167
-	jmp	.LBB95_166
-.LBB95_166:                             //   in Loop: Header=BB95_164 Depth=2
+	jge	r6, r5, .LBB96_167
+	jmp	.LBB96_166
+.LBB96_166:                             //   in Loop: Header=BB96_164 Depth=2
 	mov	r2, [rsp+22]
 	add	r2, r4
 	mov	r3, r2
@@ -7470,25 +7480,25 @@ add	r4, 1
 	mov	r2, [rsp+24]
 	mov	r3, [rsp+23]
 add	r2, 1
-.LBB95_167:                             //   in Loop: Header=BB95_164 Depth=2
+.LBB96_167:                             //   in Loop: Header=BB96_164 Depth=2
 add	r0, -1
 	mov	[rsp+24], r2
 	mov	r4, r2
-	jg	r0, x10, .LBB95_164
-	jmp	.LBB95_168
-.LBB95_168:                             // %.loopexit114
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	r3, .LBB95_171
-	jmp	.LBB95_169
-.LBB95_169:                             // %.loopexit114
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r0, x10, .LBB96_164
+	jmp	.LBB96_168
+.LBB96_168:                             // %.loopexit114
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	r3, .LBB96_171
+	jmp	.LBB96_169
+.LBB96_169:                             // %.loopexit114
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r2
 add	r0, 1
 add	r3, -2147483648
 add	r0, -2147483648
-	jge	r0, r3, .LBB95_171
-	jmp	.LBB95_170
-.LBB95_170:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r0, r3, .LBB96_171
+	jmp	.LBB96_170
+.LBB96_170:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+22]
 	add	r0, r2
 	mov	r2, r0
@@ -7512,24 +7522,24 @@ add	r3, 1
 	add	r1, r4
 	mov	[r0], r1
 	mov	r2, [rsp+24]
-.LBB95_171:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_171:                             //   in Loop: Header=BB96_1 Depth=1
 add	r2, 1
 	mov	[rsp+24], r2
-	jmp	.LBB95_1
-.LBB95_172:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_172:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+24]
 	mov	r4, [rsp+23]
 	mov	r2, r3
 add	r2, 1
-	jz	r4, .LBB95_175
-	jmp	.LBB95_173
-.LBB95_173:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r4, .LBB96_175
+	jmp	.LBB96_173
+.LBB96_173:                             //   in Loop: Header=BB96_1 Depth=1
 add	r4, -2147483648
 	mov	r5, r2
 add	r5, -2147483648
-	jge	r5, r4, .LBB95_175
-	jmp	.LBB95_174
-.LBB95_174:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r5, r4, .LBB96_175
+	jmp	.LBB96_174
+.LBB96_174:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, [rsp+22]
 	add	r2, r3
 	mov	r3, r2
@@ -7555,42 +7565,42 @@ add	r4, 1
 	mov	r3, [rsp+24]
 	mov	r2, r3
 add	r2, 1
-.LBB95_175:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_175:                             //   in Loop: Header=BB96_1 Depth=1
 	mul	r0, x11
 	mov	[rsp+24], r2
-	jz	r0, .LBB95_1
-	jmp	.LBB95_176
-.LBB95_176:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_1
+	jmp	.LBB96_176
+.LBB96_176:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, [rsp+23]
-	jz	r4, .LBB95_178
-	jmp	.LBB95_177
-.LBB95_177:                             // %.preheader115.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r4, .LBB96_178
+	jmp	.LBB96_177
+.LBB96_177:                             // %.preheader115.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r2
-	jmp	.LBB95_180
-.LBB95_178:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_180
+.LBB96_178:                             //   in Loop: Header=BB96_1 Depth=1
 add	r0, 1
 	add	r3, r0
 	mov	[rsp+24], r3
-	jmp	.LBB95_1
-.LBB95_179:                             //   in Loop: Header=BB95_180 Depth=2
+	jmp	.LBB96_1
+.LBB96_179:                             //   in Loop: Header=BB96_180 Depth=2
 	mov	r4, [rsp+23]
 add	r0, -1
 	mov	r2, r1
-.LBB95_180:                             // %.preheader115
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_180:                             // %.preheader115
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r1, 1
-	jz	r4, .LBB95_183
-	jmp	.LBB95_181
-.LBB95_181:                             // %.preheader115
-                                        //   in Loop: Header=BB95_180 Depth=2
+	jz	r4, .LBB96_183
+	jmp	.LBB96_181
+.LBB96_181:                             // %.preheader115
+                                        //   in Loop: Header=BB96_180 Depth=2
 add	r4, -2147483648
 	mov	r3, r1
 add	r3, -2147483648
-	jge	r3, r4, .LBB95_183
-	jmp	.LBB95_182
-.LBB95_182:                             //   in Loop: Header=BB95_180 Depth=2
+	jge	r3, r4, .LBB96_183
+	jmp	.LBB96_182
+.LBB96_182:                             //   in Loop: Header=BB96_180 Depth=2
 	mov	r1, [rsp+22]
 	add	r1, r2
 	mov	r2, r1
@@ -7615,11 +7625,11 @@ add	r3, 1
 	mov	[r1], r5
 	mov	r1, [rsp+24]
 add	r1, 1
-.LBB95_183:                             //   in Loop: Header=BB95_180 Depth=2
+.LBB96_183:                             //   in Loop: Header=BB96_180 Depth=2
 	mov	[rsp+24], r1
-	jg	r0, x10, .LBB95_179
-	jmp	.LBB95_1
-.LBB95_184:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r0, x10, .LBB96_179
+	jmp	.LBB96_1
+.LBB96_184:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -7640,75 +7650,75 @@ add	r1, 4
 	mov	r1, r5
 add	r1, 32
 	mov	r7, 91
-	jl	r6, r7, .LBB95_186
-	jmp	.LBB95_185
-.LBB95_185:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r6, r7, .LBB96_186
+	jmp	.LBB96_185
+.LBB96_185:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r5
-.LBB95_186:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_186:                             //   in Loop: Header=BB96_1 Depth=1
 	div	r2, 4
 	mov	x5, [r2]
 	mov	r2, -1
-	jg	x5, r2, .LBB95_188
-	jmp	.LBB95_187
-.LBB95_187:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x5, r2, .LBB96_188
+	jmp	.LBB96_187
+.LBB96_187:                             //   in Loop: Header=BB96_1 Depth=1
 add	x5, -2147483648
 	mov	r2, 45
 	mov	t7, 0
 	mov	x12, -1
-	jmp	.LBB95_191
-.LBB95_188:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_191
+.LBB96_188:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 43
 	mov	t7, 0
 	mov	x12, -1
-	jnz	r4, .LBB95_191
-	jmp	.LBB95_189
-.LBB95_189:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	r4, .LBB96_191
+	jmp	.LBB96_189
+.LBB96_189:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	x12, 0
 	mov	t7, 1
 	mov	r2, 0
-	jz	r0, .LBB95_191
-	jmp	.LBB95_190
-.LBB95_190:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_191
+	jmp	.LBB96_190
+.LBB96_190:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 32
 	mov	t7, 0
 	mov	x12, -1
-.LBB95_191:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_191:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 101
 	mov	[rsp+21], r2
-	je	r1, r0, .LBB95_233
-	jmp	.LBB95_192
-.LBB95_192:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r1, r0, .LBB96_233
+	jmp	.LBB96_192
+.LBB96_192:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 103
-	je	r1, r0, .LBB95_293
-	jmp	.LBB95_193
-.LBB95_193:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r1, r0, .LBB96_293
+	jmp	.LBB96_193
+.LBB96_193:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 0
 	mov	r2, [rsp+18]
 	mov	r4, 102
-	jne	r1, r4, .LBB95_400
-	jmp	.LBB95_194
-.LBB95_194:                             //   in Loop: Header=BB95_1 Depth=1
+	jne	r1, r4, .LBB96_400
+	jmp	.LBB96_194
+.LBB96_194:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+17], x12
 	mov	x12, t7
 	mov	x13, 6
-	jl	r3, r0, .LBB95_196
-	jmp	.LBB95_195
-.LBB95_195:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, r0, .LBB96_196
+	jmp	.LBB96_195
+.LBB96_195:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r3
 add	r0, -9
 add	r3, -2147483648
 	inline execute store success score x13 vm_regs unless score r3 vm_regs matches -2147483639..
 	mul	x13, r0
 add	x13, 9
-.LBB95_196:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_196:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, x4
 	mov	r1, x5
 	mov	r2, x4
 	mov	r3, x5
 	call	__unorddf2
-	jz	rax, .LBB95_198
-	jmp	.LBB95_197
-.LBB95_197:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	rax, .LBB96_198
+	jmp	.LBB96_197
+.LBB96_197:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -7716,16 +7726,16 @@ add	x8, -2147483648
 	mul	r0, r1
 	mov	r1, [rsp+7]
 	add	r0, r1
-	jmp	.LBB95_200
-.LBB95_198:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_200
+.LBB96_198:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, -1
 	mov	r3, 2146435071
 	mov	r0, x4
 	mov	r1, x5
 	call	__gtdf2
-	jl	rax, x10, .LBB95_210
-	jmp	.LBB95_199
-.LBB95_199:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	rax, x10, .LBB96_210
+	jmp	.LBB96_199
+.LBB96_199:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -7733,8 +7743,8 @@ add	x8, -2147483648
 	mul	r0, r1
 	mov	r1, [rsp+15]
 	add	r0, r1
-.LBB95_200:                             // %memcpy.exit
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_200:                             // %memcpy.exit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r0
 add	r3, 1
 	mov	r1, r0
@@ -7899,22 +7909,22 @@ add	r5, 1
 	mov	t7, x12
 	mov	r0, [rsp+20]
 	mov	x12, [rsp+17]
-	jz	r0, .LBB95_205
-	jmp	.LBB95_201
-.LBB95_201:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_205
+	jmp	.LBB96_201
+.LBB96_201:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
-	jz	r2, .LBB95_209
-	jmp	.LBB95_202
-.LBB95_202:                             // %.preheader1.i.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_209
+	jmp	.LBB96_202
+.LBB96_202:                             // %.preheader1.i.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+16]
-	jmp	.LBB95_204
-.LBB95_203:                             //   in Loop: Header=BB95_204 Depth=2
+	jmp	.LBB96_204
+.LBB96_203:                             //   in Loop: Header=BB96_204 Depth=2
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -7931,23 +7941,23 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB95_209
-	jmp	.LBB95_204
-.LBB95_204:                             // %.preheader1.i
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r4, .LBB96_209
+	jmp	.LBB96_204
+.LBB96_204:                             // %.preheader1.i
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 4
-	jnz	r2, .LBB95_203
-	jmp	.LBB95_205
-.LBB95_205:                             // %.loopexit.i.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_203
+	jmp	.LBB96_205
+.LBB96_205:                             // %.loopexit.i.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -4
 add	r1, -1
-.LBB95_206:                             // %.loopexit.i
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_206:                             // %.loopexit.i
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 4
 	mov	r0, r2
@@ -7968,13 +7978,13 @@ add	r2, 4
 	mul	r3, r5
 	mul	r3, r6
 add	r1, 4
-	jnz	r3, .LBB95_206
-	jmp	.LBB95_207
-.LBB95_207:                             // %.preheader.i.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_206
+	jmp	.LBB96_207
+.LBB96_207:                             // %.preheader.i.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
-.LBB95_208:                             // %.preheader.i
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_208:                             // %.preheader.i
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r1
@@ -7994,16 +8004,16 @@ add	r5, 1
 	rem	r3, 256
 add	r0, 1
 add	r1, 1
-	jnz	r3, .LBB95_208
-	jmp	.LBB95_209
-.LBB95_209:                             // %strlen.exit
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_208
+	jmp	.LBB96_209
+.LBB96_209:                             // %strlen.exit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	sub	r0, r1
-	jmp	.LBB95_232
-.LBB95_210:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_232
+.LBB96_210:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	x15, x14
 	mov	x14, x9
 	mov	r0, x4
@@ -8045,7 +8055,7 @@ add	r1, 104
 	add	r0, x4
 	mov	x9, x13
 add	x9, 1
-.LBB95_211:                             //   Parent Loop BB95_1 Depth=1
+.LBB96_211:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, 0
 	mov	r3, 1076101120
@@ -8108,12 +8118,12 @@ add	r3, 1
 	mul	r0, r2
 add	x8, 1
 	add	r0, x4
-	jne	x9, x8, .LBB95_211
-	jmp	.LBB95_212
-.LBB95_212:                             //   in Loop: Header=BB95_1 Depth=1
-	jz	x13, .LBB95_219
-	jmp	.LBB95_213
-.LBB95_213:                             //   in Loop: Header=BB95_1 Depth=1
+	jne	x9, x8, .LBB96_211
+	jmp	.LBB96_212
+.LBB96_212:                             //   in Loop: Header=BB96_1 Depth=1
+	jz	x13, .LBB96_219
+	jmp	.LBB96_213
+.LBB96_213:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 360
@@ -8143,13 +8153,13 @@ add	r2, 1
 	mov	t6, 45
 	mov	t7, x12
 	mov	x12, [rsp+17]
-	jl	r0, r1, .LBB95_220
-	jmp	.LBB95_214
-.LBB95_214:                             // %.preheader128.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	r0, r1, .LBB96_220
+	jmp	.LBB96_214
+.LBB96_214:                             // %.preheader128.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, x13
-.LBB95_215:                             // %.preheader128
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_215:                             // %.preheader128
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r0, x14
 	add	r0, r1
@@ -8167,9 +8177,9 @@ add	r2, 1
 	mul	r2, r4
 	div	r3, r2
 	rem	r3, 256
-	jne	r3, r6, .LBB95_217
-	jmp	.LBB95_216
-.LBB95_216:                             //   in Loop: Header=BB95_215 Depth=2
+	jne	r3, r6, .LBB96_217
+	jmp	.LBB96_216
+.LBB96_216:                             //   in Loop: Header=BB96_215 Depth=2
 	mov	r3, [r0]
 add	r1, -1
 	mov	r4, r3
@@ -8182,9 +8192,9 @@ add	r1, -1
 	mov	r2, r1
 add	r2, 1
 	mov	[r0], r5
-	jg	r2, x10, .LBB95_215
-	jmp	.LBB95_218
-.LBB95_217:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r2, x10, .LBB96_215
+	jmp	.LBB96_218
+.LBB96_217:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [r0]
 add	r3, 1
 	rem	r3, 256
@@ -8195,11 +8205,11 @@ add	r3, 1
 	mul	r3, r2
 	add	r3, r1
 	mov	[r0], r3
-	jmp	.LBB95_220
-.LBB95_218:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_220
+.LBB96_218:                             //   in Loop: Header=BB96_1 Depth=1
 add	x3, 1
-	jmp	.LBB95_220
-.LBB95_219:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_220
+.LBB96_219:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 360
@@ -8228,16 +8238,16 @@ add	r2, 1
 	mov	t6, 45
 	mov	t7, x12
 	mov	x12, [rsp+17]
-.LBB95_220:                             //   in Loop: Header=BB95_1 Depth=1
-	jz	x3, .LBB95_222
-	jmp	.LBB95_221
-.LBB95_221:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_220:                             //   in Loop: Header=BB96_1 Depth=1
+	jz	x3, .LBB96_222
+	jmp	.LBB96_221
+.LBB96_221:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 0
 	mov	r3, 0
 	mov	r0, 0
 	mov	r1, r3
-	jmp	.LBB95_223
-.LBB95_222:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_223
+.LBB96_222:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 424
@@ -8262,8 +8272,8 @@ add	r2, 1
 	add	r4, r3
 	mov	[r0], r4
 	mov	r0, 1
-	jmp	.LBB95_224
-.LBB95_223:                             //   Parent Loop BB95_1 Depth=1
+	jmp	.LBB96_224
+.LBB96_223:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	div	r1, 2
 	mov	r5, r1
@@ -8388,13 +8398,13 @@ add	x3, -2147483648
 	mov	r2, r0
 	mov	x3, r3
 	mov	r3, r1
-	jnz	t1, .LBB95_223
-	jmp	.LBB95_224
-.LBB95_224:                             // %.loopexit127
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	t1, .LBB96_223
+	jmp	.LBB96_224
+.LBB96_224:                             // %.loopexit127
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
 	mov	r2, [rsp+9]
-.LBB95_225:                             //   Parent Loop BB95_1 Depth=1
+.LBB96_225:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r0
@@ -8439,9 +8449,9 @@ add	r6, 1
 	add	r3, r7
 	mov	[r5], r3
 add	r2, -1
-	jne	r0, r1, .LBB95_225
-	jmp	.LBB95_226
-.LBB95_226:                             //   in Loop: Header=BB95_1 Depth=1
+	jne	r0, r1, .LBB96_225
+	jmp	.LBB96_226
+.LBB96_226:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, x13
 	add	r2, x2
 	rem	x2, 2
@@ -8453,9 +8463,9 @@ add	r2, -1
 	mov	t1, 46
 	mov	t2, 43
 	mov	t4, 41
-	jz	r2, .LBB95_228
-	jmp	.LBB95_227
-.LBB95_227:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_228
+	jmp	.LBB96_227
+.LBB96_227:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
@@ -8482,17 +8492,17 @@ add	r3, 1
 	add	r5, r4
 	mov	[r2], r5
 	mov	r0, r1
-.LBB95_228:                             //   in Loop: Header=BB95_1 Depth=1
-	jz	x13, .LBB95_231
-	jmp	.LBB95_229
-.LBB95_229:                             // %.preheader125.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_228:                             //   in Loop: Header=BB96_1 Depth=1
+	jz	x13, .LBB96_231
+	jmp	.LBB96_229
+.LBB96_229:                             // %.preheader125.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 360
 	mov	r2, r0
-.LBB95_230:                             // %.preheader125
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_230:                             // %.preheader125
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r1
 	rem	r3, 2
@@ -8537,10 +8547,10 @@ add	r4, 1
 add	x13, -1
 add	r1, 1
 	mov	r2, r0
-	jnz	x13, .LBB95_230
-	jmp	.LBB95_231
-.LBB95_231:                             // %.loopexit126
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	x13, .LBB96_230
+	jmp	.LBB96_231
+.LBB96_231:                             // %.loopexit126
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
@@ -8566,28 +8576,28 @@ add	r3, 1
 	add	r5, r4
 	mov	[r1], r5
 	mov	x13, [rsp+19]
-.LBB95_232:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_232:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
-	jmp	.LBB95_400
-.LBB95_233:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_400
+.LBB96_233:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+12], t7
 	mov	x14, 6
 	mov	r0, 0
-	jl	r3, r0, .LBB95_235
-	jmp	.LBB95_234
-.LBB95_234:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, r0, .LBB96_235
+	jmp	.LBB96_234
+.LBB96_234:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	x14, r3
-.LBB95_235:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_235:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, x4
 	mov	r1, x5
 	mov	r2, x4
 	mov	r3, x5
 	call	__unorddf2
-	jz	rax, .LBB95_237
-	jmp	.LBB95_236
-.LBB95_236:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	rax, .LBB96_237
+	jmp	.LBB96_236
+.LBB96_236:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -8595,16 +8605,16 @@ add	x8, -2147483648
 	mul	r0, r1
 	mov	r1, [rsp+7]
 	add	r0, r1
-	jmp	.LBB95_239
-.LBB95_237:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_239
+.LBB96_237:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, -1
 	mov	r3, 2146435071
 	mov	r0, x4
 	mov	r1, x5
 	call	__gtdf2
-	jl	rax, x10, .LBB95_249
-	jmp	.LBB95_238
-.LBB95_238:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	rax, x10, .LBB96_249
+	jmp	.LBB96_238
+.LBB96_238:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -8612,8 +8622,8 @@ add	x8, -2147483648
 	mul	r0, r1
 	mov	r1, [rsp+15]
 	add	r0, r1
-.LBB95_239:                             // %memcpy.exit57
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_239:                             // %memcpy.exit57
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r0
 add	r3, 1
 	mov	r1, r0
@@ -8777,22 +8787,22 @@ add	r5, 1
 	mov	t6, 45
 	mov	t7, [rsp+12]
 	mov	r0, [rsp+20]
-	jz	r0, .LBB95_244
-	jmp	.LBB95_240
-.LBB95_240:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_244
+	jmp	.LBB96_240
+.LBB96_240:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
-	jz	r2, .LBB95_248
-	jmp	.LBB95_241
-.LBB95_241:                             // %.preheader1.i58.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_248
+	jmp	.LBB96_241
+.LBB96_241:                             // %.preheader1.i58.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+16]
-	jmp	.LBB95_243
-.LBB95_242:                             //   in Loop: Header=BB95_243 Depth=2
+	jmp	.LBB96_243
+.LBB96_242:                             //   in Loop: Header=BB96_243 Depth=2
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -8809,23 +8819,23 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB95_248
-	jmp	.LBB95_243
-.LBB95_243:                             // %.preheader1.i58
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r4, .LBB96_248
+	jmp	.LBB96_243
+.LBB96_243:                             // %.preheader1.i58
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 4
-	jnz	r2, .LBB95_242
-	jmp	.LBB95_244
-.LBB95_244:                             // %.loopexit.i59.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_242
+	jmp	.LBB96_244
+.LBB96_244:                             // %.loopexit.i59.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -4
 add	r1, -1
-.LBB95_245:                             // %.loopexit.i59
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_245:                             // %.loopexit.i59
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 4
 	mov	r0, r2
@@ -8846,13 +8856,13 @@ add	r2, 4
 	mul	r3, r5
 	mul	r3, r6
 add	r1, 4
-	jnz	r3, .LBB95_245
-	jmp	.LBB95_246
-.LBB95_246:                             // %.preheader.i60.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_245
+	jmp	.LBB96_246
+.LBB96_246:                             // %.preheader.i60.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
-.LBB95_247:                             // %.preheader.i60
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_247:                             // %.preheader.i60
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r1
@@ -8872,25 +8882,25 @@ add	r5, 1
 	rem	r3, 256
 add	r0, 1
 add	r1, 1
-	jnz	r3, .LBB95_247
-	jmp	.LBB95_248
-.LBB95_248:                             // %strlen.exit61
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_247
+	jmp	.LBB96_248
+.LBB96_248:                             // %strlen.exit61
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	sub	r0, r1
-	jmp	.LBB95_292
-.LBB95_249:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_292
+.LBB96_249:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+13]
 	mov	r2, 0
 	mov	r3, 0
 	mov	r0, x4
 	mov	r1, x5
 	call	__eqdf2
-	jz	rax, .LBB95_252
-	jmp	.LBB95_250
-.LBB95_250:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	rax, .LBB96_252
+	jmp	.LBB96_250
+.LBB96_250:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 0
 	mov	r3, 1076101120
 	mov	x15, 0
@@ -8898,12 +8908,12 @@ add	r1, 104
 	mov	r1, x5
 	call	__gedf2
 	mov	x3, 0
-	jl	rax, x15, .LBB95_253
-	jmp	.LBB95_251
-.LBB95_251:                             // %.preheader137.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_255
-.LBB95_252:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	rax, x15, .LBB96_253
+	jmp	.LBB96_251
+.LBB96_251:                             // %.preheader137.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_255
+.LBB96_252:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 425
@@ -8929,9 +8939,9 @@ add	r2, 1
 	add	r4, r3
 	mov	[r0], r4
 	mov	r1, 48
-	jmp	.LBB95_271
-.LBB95_253:                             // %.loopexit138
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_271
+.LBB96_253:                             // %.loopexit138
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+17], x12
 	mov	[rsp+5], x9
 	mov	r0, [rsp+20]
@@ -8941,13 +8951,13 @@ add	r2, 1
 	mov	r1, x5
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB95_256
-	jmp	.LBB95_254
-.LBB95_254:                             // %.preheader135.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_257
-.LBB95_255:                             // %.preheader137
-                                        //   Parent Loop BB95_1 Depth=1
+	jg	rax, r0, .LBB96_256
+	jmp	.LBB96_254
+.LBB96_254:                             // %.preheader135.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_257
+.LBB96_255:                             // %.preheader137
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, -1717986918
 	mov	r3, 1069128089
@@ -8962,18 +8972,18 @@ add	x15, 1
 	mov	r0, x4
 	mov	r1, x5
 	call	__ltdf2
-	jl	rax, x3, .LBB95_253
-	jmp	.LBB95_255
-.LBB95_256:                             // %.loopexit136
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	rax, x3, .LBB96_253
+	jmp	.LBB96_255
+.LBB96_256:                             // %.loopexit136
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	x9, x14
 add	x9, 1
 	mov	x13, x14
 add	x13, 2
 	mov	x12, 0
-	jmp	.LBB95_258
-.LBB95_257:                             // %.preheader135
-                                        //   Parent Loop BB95_1 Depth=1
+	jmp	.LBB96_258
+.LBB96_257:                             // %.preheader135
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, 0
 	mov	r3, 1076101120
@@ -8988,9 +8998,9 @@ add	x15, -1
 	mov	r0, x4
 	mov	r1, x5
 	call	__ltdf2
-	jl	rax, x3, .LBB95_257
-	jmp	.LBB95_256
-.LBB95_258:                             //   Parent Loop BB95_1 Depth=1
+	jl	rax, x3, .LBB96_257
+	jmp	.LBB96_256
+.LBB96_258:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r0, x4
 	mov	r1, x5
@@ -9055,9 +9065,9 @@ add	r4, 1
 	mul	x4, r0
 add	x12, 1
 	add	x4, x3
-	jne	x13, x12, .LBB95_258
-	jmp	.LBB95_259
-.LBB95_259:                             //   in Loop: Header=BB95_1 Depth=1
+	jne	x13, x12, .LBB96_258
+	jmp	.LBB96_259
+.LBB96_259:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 424
@@ -9084,12 +9094,12 @@ add	r2, 1
 	mov	r1, 53
 	mov	r6, 57
 	mov	x12, [rsp+17]
-	jg	r0, r1, .LBB95_263
-	jmp	.LBB95_260
-.LBB95_260:                             //   in Loop: Header=BB95_1 Depth=1
-	jne	r0, r1, .LBB95_270
-	jmp	.LBB95_261
-.LBB95_261:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r0, r1, .LBB96_263
+	jmp	.LBB96_260
+.LBB96_260:                             //   in Loop: Header=BB96_1 Depth=1
+	jne	r0, r1, .LBB96_270
+	jmp	.LBB96_261
+.LBB96_261:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, -400107883
 	mov	r3, 1041313291
 	mov	r0, x4
@@ -9097,9 +9107,9 @@ add	r2, 1
 	call	__gtdf2
 	mov	r6, 57
 	mov	r0, 0
-	jg	rax, r0, .LBB95_263
-	jmp	.LBB95_262
-.LBB95_262:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	rax, r0, .LBB96_263
+	jmp	.LBB96_262
+.LBB96_262:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 424
@@ -9119,12 +9129,12 @@ add	r2, 1
 	div	r0, r2
 	rem	r0, 256
 	rem	r0, 2
-	jz	r0, .LBB95_270
-	jmp	.LBB95_263
-.LBB95_263:                             // %.preheader1036
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_270
+	jmp	.LBB96_263
+.LBB96_263:                             // %.preheader1036
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, x14
-.LBB95_264:                             //   Parent Loop BB95_1 Depth=1
+.LBB96_264:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r1, rsp
 	mul	r1, 4
@@ -9144,9 +9154,9 @@ add	r3, 1
 	mul	r3, r2
 	div	r1, r3
 	rem	r1, 256
-	jne	r1, r6, .LBB95_267
-	jmp	.LBB95_265
-.LBB95_265:                             //   in Loop: Header=BB95_264 Depth=2
+	jne	r1, r6, .LBB96_267
+	jmp	.LBB96_265
+.LBB96_265:                             //   in Loop: Header=BB96_264 Depth=2
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 424
@@ -9174,14 +9184,14 @@ add	r3, 1
 add	r0, -1
 add	r2, 1
 	mov	[r1], r5
-	jg	r2, x10, .LBB95_264
-	jmp	.LBB95_266
-.LBB95_266:                             // %.preheader134.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r2, x10, .LBB96_264
+	jmp	.LBB96_266
+.LBB96_266:                             // %.preheader134.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, x14
 	mov	r0, r1
-	jmp	.LBB95_268
-.LBB95_267:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_268
+.LBB96_267:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 424
@@ -9207,9 +9217,9 @@ add	r3, 1
 	mul	r1, r3
 	add	r1, r4
 	mov	[r2], r1
-	jmp	.LBB95_270
-.LBB95_268:                             // %.preheader134
-                                        //   Parent Loop BB95_1 Depth=1
+	jmp	.LBB96_270
+.LBB96_268:                             // %.preheader134
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, rsp
 	mul	r3, 4
@@ -9255,9 +9265,9 @@ add	r0, -1
 add	r4, 1
 	mov	[r2], r3
 	mov	r1, r0
-	jg	r4, x10, .LBB95_268
-	jmp	.LBB95_269
-.LBB95_269:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r4, x10, .LBB96_268
+	jmp	.LBB96_269
+.LBB96_269:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 424
@@ -9282,7 +9292,7 @@ add	r2, 1
 	add	r4, r3
 	mov	[r0], r4
 add	x15, 1
-.LBB95_270:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_270:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 424
@@ -9322,7 +9332,7 @@ add	r3, 1
 	div	r1, r3
 	rem	r1, 256
 	mov	x9, [rsp+5]
-.LBB95_271:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_271:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
@@ -9359,9 +9369,9 @@ add	r3, 1
 	mov	t5, -2147483623
 	mov	t6, 45
 	mov	t7, [rsp+12]
-	jz	r2, .LBB95_276
-	jmp	.LBB95_272
-.LBB95_272:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_276
+	jmp	.LBB96_272
+.LBB96_272:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 105
@@ -9386,13 +9396,13 @@ add	r3, 1
 	add	r5, r4
 	mov	[r0], r5
 	mov	r0, 2
-	jz	x14, .LBB95_276
-	jmp	.LBB95_273
-.LBB95_273:                             // %.preheader132.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	x14, .LBB96_276
+	jmp	.LBB96_273
+.LBB96_273:                             // %.preheader132.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, 0
-.LBB95_274:                             // %.preheader132
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_274:                             // %.preheader132
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, x13
 	add	r2, r0
@@ -9433,13 +9443,13 @@ add	r5, 1
 	add	r2, r6
 add	r0, 1
 	mov	[r3], r2
-	jne	x14, r0, .LBB95_274
-	jmp	.LBB95_275
-.LBB95_275:                             // %.loopexit133.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jne	x14, r0, .LBB96_274
+	jmp	.LBB96_275
+.LBB96_275:                             // %.loopexit133.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r0, 2
-.LBB95_276:                             // %.loopexit133
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_276:                             // %.loopexit133
+                                        //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r3 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -9473,12 +9483,12 @@ add	r5, 1
 	mov	[r6], r4
 	mov	r3, x15
 	mov	r4, -1
-	jg	x15, r4, .LBB95_278
-	jmp	.LBB95_277
-.LBB95_277:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x15, r4, .LBB96_278
+	jmp	.LBB96_277
+.LBB96_277:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, 0
 	sub	r3, x15
-.LBB95_278:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_278:                             //   in Loop: Header=BB96_1 Depth=1
 	inline execute store success score r4 vm_regs unless score x15 vm_regs matches 0..
 	mul	r4, 2
 	mov	r5, r2
@@ -9508,16 +9518,16 @@ add	r7, 1
 add	r4, 2
 	mov	x14, [rsp+11]
 	mov	r5, 100
-	jl	r3, r5, .LBB95_284
-	jmp	.LBB95_279
-.LBB95_279:                             // %.preheader131.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, r5, .LBB96_284
+	jmp	.LBB96_279
+.LBB96_279:                             // %.preheader131.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, [rsp+16]
 	add	r5, r0
 	mov	r2, [rsp+13]
 	mov	x15, 37
-.LBB95_280:                             // %.preheader131
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_280:                             // %.preheader131
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r6, r3
 	mov	r2, r6
@@ -9572,22 +9582,22 @@ add	t2, 1
 	mov	[t0], r7
 add	r0, 1
 add	r5, 1
-	jg	r6, t4, .LBB95_280
-	jmp	.LBB95_281
-.LBB95_281:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, t4, .LBB96_280
+	jmp	.LBB96_281
+.LBB96_281:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r0
 add	r3, 1
 add	r0, 2
-	jge	r4, r3, .LBB95_286
-	jmp	.LBB95_282
-.LBB95_282:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r4, r3, .LBB96_286
+	jmp	.LBB96_282
+.LBB96_282:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, rsp
 	mul	r5, 4
 add	r5, 104
 	add	r5, r4
 	mov	r1, r5
 	mov	r3, r2
-.LBB95_283:                             //   Parent Loop BB95_1 Depth=1
+.LBB96_283:                             //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r4, r2
 add	r2, 1
@@ -9644,9 +9654,9 @@ add	t0, -2147483647
 	mov	[r6], t1
 	mov	r2, r3
 	mov	r5, r1
-	jl	t0, r4, .LBB95_283
-	jmp	.LBB95_285
-.LBB95_284:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	t0, r4, .LBB96_283
+	jmp	.LBB96_285
+.LBB96_284:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, r3
 	mul	r5, 205
 	div	r5, 2048
@@ -9709,8 +9719,8 @@ add	r4, 1
 	mov	[r2], r5
 	mov	r2, [rsp+13]
 	mov	x15, 37
-	jmp	.LBB95_286
-.LBB95_285:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_286
+.LBB96_285:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
@@ -9728,7 +9738,7 @@ add	r3, 1
 	mul	r3, r2
 	div	r1, r3
 	rem	r1, 256
-.LBB95_286:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_286:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
@@ -9757,26 +9767,26 @@ add	r4, 1
 	mov	r2, -2147483558
 	mov	t2, 43
 	mov	t4, 41
-	jg	x8, r2, .LBB95_292
-	jmp	.LBB95_287
-.LBB95_287:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x8, r2, .LBB96_292
+	jmp	.LBB96_287
+.LBB96_287:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 	rem	r2, 256
-	jz	r2, .LBB95_292
-	jmp	.LBB95_288
-.LBB95_288:                             // %.preheader129.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_292
+	jmp	.LBB96_288
+.LBB96_288:                             // %.preheader129.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, [rsp+16]
-.LBB95_289:                             // %.preheader129
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_289:                             // %.preheader129
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r1
 add	r3, -97
 	rem	r3, 256
 add	r3, -2147483648
-	jg	r3, t5, .LBB95_291
-	jmp	.LBB95_290
-.LBB95_290:                             //   in Loop: Header=BB95_289 Depth=2
+	jg	r3, t5, .LBB96_291
+	jmp	.LBB96_290
+.LBB96_290:                             //   in Loop: Header=BB96_289 Depth=2
 	mov	r3, r2
 add	r3, -1
 add	r1, -32
@@ -9800,7 +9810,7 @@ add	r5, 1
 	mul	r1, r5
 	add	r1, r6
 	mov	[r3], r1
-.LBB95_291:                             //   in Loop: Header=BB95_289 Depth=2
+.LBB96_291:                             //   in Loop: Header=BB96_289 Depth=2
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -9817,39 +9827,39 @@ add	r4, 1
 	div	r1, r4
 	rem	r1, 256
 add	r2, 1
-	jnz	r1, .LBB95_289
-	jmp	.LBB95_292
-.LBB95_292:                             // %.loopexit130
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r1, .LBB96_289
+	jmp	.LBB96_292
+.LBB96_292:                             // %.loopexit130
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
-	jmp	.LBB95_400
-.LBB95_293:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_400
+.LBB96_293:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	x13, x9
 	mov	x9, x14
 	mov	x14, x12
 	mov	x12, t7
 	mov	x3, 6
 	mov	r0, 0
-	jl	r3, r0, .LBB95_295
-	jmp	.LBB95_294
-.LBB95_294:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, r0, .LBB96_295
+	jmp	.LBB96_294
+.LBB96_294:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r3
 add	r0, -1
 add	r3, -2147483648
 	inline execute store success score x3 vm_regs unless score r3 vm_regs matches ..-2147483647
 	mul	x3, r0
 add	x3, 1
-.LBB95_295:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_295:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, x4
 	mov	r1, x5
 	mov	r2, x4
 	mov	r3, x5
 	call	__unorddf2
-	jz	rax, .LBB95_297
-	jmp	.LBB95_296
-.LBB95_296:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	rax, .LBB96_297
+	jmp	.LBB96_296
+.LBB96_296:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -9858,16 +9868,16 @@ add	x8, -2147483648
 	mov	r1, [rsp+7]
 	add	r0, r1
 	mov	t1, 46
-	jmp	.LBB95_299
-.LBB95_297:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_299
+.LBB96_297:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, -1
 	mov	r3, 2146435071
 	mov	r0, x4
 	mov	r1, x5
 	call	__gtdf2
-	jl	rax, x10, .LBB95_309
-	jmp	.LBB95_298
-.LBB95_298:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	rax, x10, .LBB96_309
+	jmp	.LBB96_298
+.LBB96_298:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	inline execute store success score r0 vm_regs unless score x8 vm_regs matches -2147483557..
@@ -9876,8 +9886,8 @@ add	x8, -2147483648
 	mov	r1, [rsp+15]
 	add	r0, r1
 	mov	t1, 46
-.LBB95_299:                             // %memcpy.exit63
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_299:                             // %memcpy.exit63
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r0
 add	r3, 1
 	mov	r1, r0
@@ -10044,22 +10054,22 @@ add	r5, 1
 	mov	x14, x9
 	mov	x9, x13
 	mov	x13, [rsp+19]
-	jz	r0, .LBB95_304
-	jmp	.LBB95_300
-.LBB95_300:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_304
+	jmp	.LBB96_300
+.LBB96_300:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
-	jz	r2, .LBB95_308
-	jmp	.LBB95_301
-.LBB95_301:                             // %.preheader1.i64.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_308
+	jmp	.LBB96_301
+.LBB96_301:                             // %.preheader1.i64.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+16]
-	jmp	.LBB95_303
-.LBB95_302:                             //   in Loop: Header=BB95_303 Depth=2
+	jmp	.LBB96_303
+.LBB96_302:                             //   in Loop: Header=BB96_303 Depth=2
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -10076,23 +10086,23 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB95_308
-	jmp	.LBB95_303
-.LBB95_303:                             // %.preheader1.i64
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r4, .LBB96_308
+	jmp	.LBB96_303
+.LBB96_303:                             // %.preheader1.i64
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 4
-	jnz	r2, .LBB95_302
-	jmp	.LBB95_304
-.LBB95_304:                             // %.loopexit.i65.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_302
+	jmp	.LBB96_304
+.LBB96_304:                             // %.loopexit.i65.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -4
 add	r1, -1
-.LBB95_305:                             // %.loopexit.i65
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_305:                             // %.loopexit.i65
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 4
 	mov	r0, r2
@@ -10113,13 +10123,13 @@ add	r2, 4
 	mul	r3, r5
 	mul	r3, r6
 add	r1, 4
-	jnz	r3, .LBB95_305
-	jmp	.LBB95_306
-.LBB95_306:                             // %.preheader.i66.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_305
+	jmp	.LBB96_306
+.LBB96_306:                             // %.preheader.i66.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
-.LBB95_307:                             // %.preheader.i66
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_307:                             // %.preheader.i66
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r1
@@ -10139,16 +10149,16 @@ add	r5, 1
 	rem	r3, 256
 add	r0, 1
 add	r1, 1
-	jnz	r3, .LBB95_307
-	jmp	.LBB95_308
-.LBB95_308:                             // %strlen.exit67
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_307
+	jmp	.LBB96_308
+.LBB96_308:                             // %strlen.exit67
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
 	sub	r0, r2
-	jmp	.LBB95_400
-.LBB95_309:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_400
+.LBB96_309:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, rsp
 	mul	r3, 4
 add	r3, 104
@@ -10166,24 +10176,24 @@ add	r3, 104
 	mov	t4, 41
 	mov	t6, 45
 	mov	t7, x12
-	jz	x2, .LBB95_384
-	jmp	.LBB95_310
-.LBB95_310:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	x2, .LBB96_384
+	jmp	.LBB96_310
+.LBB96_310:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+20]
-	jz	r1, .LBB95_312
-	jmp	.LBB95_311
-.LBB95_311:                             // %.preheader152.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r1, .LBB96_312
+	jmp	.LBB96_311
+.LBB96_311:                             // %.preheader152.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+13]
-	jmp	.LBB95_314
-.LBB95_312:                             // %.loopexit9.i
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_314
+.LBB96_312:                             // %.loopexit9.i
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
@@ -10201,13 +10211,13 @@ add	r0, 104
 	mul	r5, r2
 	mul	r5, r3
 	mul	r5, r4
-	jz	r5, .LBB95_319
-	jmp	.LBB95_313
-.LBB95_313:                             // %.preheader5.i.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_317
-.LBB95_314:                             // %.preheader152
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r5, .LBB96_319
+	jmp	.LBB96_313
+.LBB96_313:                             // %.preheader5.i.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_317
+.LBB96_314:                             // %.preheader152
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r0
 	rem	r3, 2
@@ -10224,19 +10234,19 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	jz	r2, .LBB95_322
-	jmp	.LBB95_315
-.LBB95_315:                             // %.preheader152
-                                        //   in Loop: Header=BB95_314 Depth=2
-	je	r2, r6, .LBB95_347
-	jmp	.LBB95_316
-.LBB95_316:                             //   in Loop: Header=BB95_314 Depth=2
+	jz	r2, .LBB96_322
+	jmp	.LBB96_315
+.LBB96_315:                             // %.preheader152
+                                        //   in Loop: Header=BB96_314 Depth=2
+	je	r2, r6, .LBB96_347
+	jmp	.LBB96_316
+.LBB96_316:                             //   in Loop: Header=BB96_314 Depth=2
 add	r1, -1
 add	r0, 1
-	jz	r1, .LBB95_312
-	jmp	.LBB95_314
-.LBB95_317:                             // %.preheader5.i
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r1, .LBB96_312
+	jmp	.LBB96_314
+.LBB96_317:                             // %.preheader5.i
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t4, r1
 	mov	t5, r7
@@ -10258,9 +10268,9 @@ add	r1, 1701143909
 	mul	r1, r2
 	mul	r1, r3
 	mul	r1, r4
-	jz	r1, .LBB95_319
-	jmp	.LBB95_318
-.LBB95_318:                             //   in Loop: Header=BB95_317 Depth=2
+	jz	r1, .LBB96_319
+	jmp	.LBB96_318
+.LBB96_318:                             //   in Loop: Header=BB96_317 Depth=2
 add	r0, 4
 	mov	r1, r0
 	div	r1, 4
@@ -10279,16 +10289,16 @@ add	r0, 4
 	mul	r5, r2
 	mul	r5, r3
 	mul	r5, r4
-	jnz	r5, .LBB95_317
-	jmp	.LBB95_319
-.LBB95_319:                             // %.loopexit6.i.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r5, .LBB96_317
+	jmp	.LBB96_319
+.LBB96_319:                             // %.loopexit6.i.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r0, -1
 	mov	t4, 41
 	mov	t6, 45
 	mov	t7, x12
-.LBB95_320:                             // %.loopexit6.i
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_320:                             // %.loopexit6.i
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
@@ -10306,29 +10316,29 @@ add	r3, 1
 	mul	r3, r2
 	div	r1, r3
 	rem	r1, 256
-	je	r1, r6, .LBB95_346
-	jmp	.LBB95_321
-.LBB95_321:                             // %.loopexit6.i
-                                        //   in Loop: Header=BB95_320 Depth=2
-	jnz	r1, .LBB95_320
-	jmp	.LBB95_322
-.LBB95_322:                             // %.loopexit150
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r1, r6, .LBB96_346
+	jmp	.LBB96_321
+.LBB96_321:                             // %.loopexit6.i
+                                        //   in Loop: Header=BB96_320 Depth=2
+	jnz	r1, .LBB96_320
+	jmp	.LBB96_322
+.LBB96_322:                             // %.loopexit150
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+20]
-	jz	r1, .LBB95_324
-	jmp	.LBB95_323
-.LBB95_323:                             // %.preheader146.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r1, .LBB96_324
+	jmp	.LBB96_323
+.LBB96_323:                             // %.preheader146.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+13]
-	jmp	.LBB95_326
-.LBB95_324:                             // %.loopexit9.i69
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_326
+.LBB96_324:                             // %.loopexit9.i69
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
@@ -10346,13 +10356,13 @@ add	r0, 104
 	mul	r5, r2
 	mul	r5, r3
 	mul	r5, r4
-	jz	r5, .LBB95_331
-	jmp	.LBB95_325
-.LBB95_325:                             // %.preheader5.i70.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_329
-.LBB95_326:                             // %.preheader146
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r5, .LBB96_331
+	jmp	.LBB96_325
+.LBB96_325:                             // %.preheader5.i70.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_329
+.LBB96_326:                             // %.preheader146
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r0
 	rem	r3, 2
@@ -10369,19 +10379,19 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	jz	r2, .LBB95_334
-	jmp	.LBB95_327
-.LBB95_327:                             // %.preheader146
-                                        //   in Loop: Header=BB95_326 Depth=2
-	je	r2, t2, .LBB95_345
-	jmp	.LBB95_328
-.LBB95_328:                             //   in Loop: Header=BB95_326 Depth=2
+	jz	r2, .LBB96_334
+	jmp	.LBB96_327
+.LBB96_327:                             // %.preheader146
+                                        //   in Loop: Header=BB96_326 Depth=2
+	je	r2, t2, .LBB96_345
+	jmp	.LBB96_328
+.LBB96_328:                             //   in Loop: Header=BB96_326 Depth=2
 add	r1, -1
 add	r0, 1
-	jz	r1, .LBB95_324
-	jmp	.LBB95_326
-.LBB95_329:                             // %.preheader5.i70
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r1, .LBB96_324
+	jmp	.LBB96_326
+.LBB96_329:                             // %.preheader5.i70
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, 1162167621
 	mov	t4, r1
@@ -10404,9 +10414,9 @@ add	r1, 1162167621
 	mul	r1, r2
 	mul	r1, r3
 	mul	r1, r4
-	jz	r1, .LBB95_331
-	jmp	.LBB95_330
-.LBB95_330:                             //   in Loop: Header=BB95_329 Depth=2
+	jz	r1, .LBB96_331
+	jmp	.LBB96_330
+.LBB96_330:                             //   in Loop: Header=BB96_329 Depth=2
 add	r0, 4
 	mov	r1, r0
 	div	r1, 4
@@ -10425,16 +10435,16 @@ add	r0, 4
 	mul	r5, r2
 	mul	r5, r3
 	mul	r5, r4
-	jnz	r5, .LBB95_329
-	jmp	.LBB95_331
-.LBB95_331:                             // %.loopexit6.i71.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r5, .LBB96_329
+	jmp	.LBB96_331
+.LBB96_331:                             // %.loopexit6.i71.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r0, -1
 	mov	t4, 41
 	mov	t6, 45
 	mov	t7, x12
-.LBB95_332:                             // %.loopexit6.i71
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_332:                             // %.loopexit6.i71
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
@@ -10452,21 +10462,21 @@ add	r3, 1
 	mul	r3, r2
 	div	r1, r3
 	rem	r1, 256
-	je	r1, t2, .LBB95_344
-	jmp	.LBB95_333
-.LBB95_333:                             // %.loopexit6.i71
-                                        //   in Loop: Header=BB95_332 Depth=2
-	jnz	r1, .LBB95_332
-	jmp	.LBB95_334
-.LBB95_334:                             // %.loopexit144
-                                        //   in Loop: Header=BB95_1 Depth=1
+	je	r1, t2, .LBB96_344
+	jmp	.LBB96_333
+.LBB96_333:                             // %.loopexit6.i71
+                                        //   in Loop: Header=BB96_332 Depth=2
+	jnz	r1, .LBB96_332
+	jmp	.LBB96_334
+.LBB96_334:                             // %.loopexit144
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	mov	r0, [rsp+20]
-	jz	r0, .LBB95_339
-	jmp	.LBB95_335
-.LBB95_335:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_339
+	jmp	.LBB96_335
+.LBB96_335:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
@@ -10485,16 +10495,16 @@ add	r2, 1
 	mul	r2, r1
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB95_343
-	jmp	.LBB95_336
-.LBB95_336:                             // %.preheader1.i74.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_343
+	jmp	.LBB96_336
+.LBB96_336:                             // %.preheader1.i74.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+16]
-	jmp	.LBB95_338
-.LBB95_337:                             //   in Loop: Header=BB95_338 Depth=2
+	jmp	.LBB96_338
+.LBB96_337:                             //   in Loop: Header=BB96_338 Depth=2
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -10511,23 +10521,23 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB95_343
-	jmp	.LBB95_338
-.LBB95_338:                             // %.preheader1.i74
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r4, .LBB96_343
+	jmp	.LBB96_338
+.LBB96_338:                             // %.preheader1.i74
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 4
-	jnz	r2, .LBB95_337
-	jmp	.LBB95_339
-.LBB95_339:                             // %.loopexit.i75.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_337
+	jmp	.LBB96_339
+.LBB96_339:                             // %.loopexit.i75.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -4
 add	r1, -1
-.LBB95_340:                             // %.loopexit.i75
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_340:                             // %.loopexit.i75
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 4
 	mov	r0, r2
@@ -10548,13 +10558,13 @@ add	r2, 4
 	mul	r3, r5
 	mul	r3, r6
 add	r1, 4
-	jnz	r3, .LBB95_340
-	jmp	.LBB95_341
-.LBB95_341:                             // %.preheader.i76.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_340
+	jmp	.LBB96_341
+.LBB96_341:                             // %.preheader.i76.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
-.LBB95_342:                             // %.preheader.i76
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_342:                             // %.preheader.i76
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r1
@@ -10574,39 +10584,39 @@ add	r5, 1
 	rem	r3, 256
 add	r0, 1
 add	r1, 1
-	jnz	r3, .LBB95_342
-	jmp	.LBB95_343
-.LBB95_343:                             // %strlen.exit77
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_348
-.LBB95_344:                             // %strchr.exit.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_348
-.LBB95_345:                             // %strchr.exit.loopexit13
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_348
-.LBB95_346:                             // %strchr.exit.loopexit14
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_348
-.LBB95_347:                             // %strchr.exit.loopexit16
-                                        //   in Loop: Header=BB95_1 Depth=1
-.LBB95_348:                             // %strchr.exit
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_342
+	jmp	.LBB96_343
+.LBB96_343:                             // %strlen.exit77
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_348
+.LBB96_344:                             // %strchr.exit.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_348
+.LBB96_345:                             // %strchr.exit.loopexit13
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_348
+.LBB96_346:                             // %strchr.exit.loopexit14
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_348
+.LBB96_347:                             // %strchr.exit.loopexit16
+                                        //   in Loop: Header=BB96_1 Depth=1
+.LBB96_348:                             // %strchr.exit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	mov	r2, [rsp+20]
-	jz	r2, .LBB95_350
-	jmp	.LBB95_349
-.LBB95_349:                             // %.preheader143.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_350
+	jmp	.LBB96_349
+.LBB96_349:                             // %.preheader143.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	mov	r2, [rsp+13]
-	jmp	.LBB95_352
-.LBB95_350:                             // %.loopexit9.i78
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_352
+.LBB96_350:                             // %.loopexit9.i78
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 	div	r2, 4
 	mov	r2, [r2]
@@ -10624,13 +10634,13 @@ add	r1, 104
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jz	r6, .LBB95_357
-	jmp	.LBB95_351
-.LBB95_351:                             // %.preheader5.i79.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_355
-.LBB95_352:                             // %.preheader143
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r6, .LBB96_357
+	jmp	.LBB96_351
+.LBB96_351:                             // %.preheader5.i79.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_355
+.LBB96_352:                             // %.preheader143
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r4, r1
 	rem	r4, 2
@@ -10647,19 +10657,19 @@ add	r5, 1
 	mul	r5, r4
 	div	r3, r5
 	rem	r3, 256
-	jz	r3, .LBB95_364
-	jmp	.LBB95_353
-.LBB95_353:                             // %.preheader143
-                                        //   in Loop: Header=BB95_352 Depth=2
-	je	r3, t1, .LBB95_361
-	jmp	.LBB95_354
-.LBB95_354:                             //   in Loop: Header=BB95_352 Depth=2
+	jz	r3, .LBB96_364
+	jmp	.LBB96_353
+.LBB96_353:                             // %.preheader143
+                                        //   in Loop: Header=BB96_352 Depth=2
+	je	r3, t1, .LBB96_361
+	jmp	.LBB96_354
+.LBB96_354:                             //   in Loop: Header=BB96_352 Depth=2
 add	r2, -1
 add	r1, 1
-	jz	r2, .LBB95_350
-	jmp	.LBB95_352
-.LBB95_355:                             // %.preheader5.i79
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r2, .LBB96_350
+	jmp	.LBB96_352
+.LBB96_355:                             // %.preheader5.i79
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t4, r2
 	mov	t5, t0
@@ -10681,9 +10691,9 @@ add	r2, 774778414
 	mul	r2, r3
 	mul	r2, r4
 	mul	r2, r5
-	jz	r2, .LBB95_357
-	jmp	.LBB95_356
-.LBB95_356:                             //   in Loop: Header=BB95_355 Depth=2
+	jz	r2, .LBB96_357
+	jmp	.LBB96_356
+.LBB96_356:                             //   in Loop: Header=BB96_355 Depth=2
 add	r1, 4
 	mov	r2, r1
 	div	r2, 4
@@ -10702,13 +10712,13 @@ add	r1, 4
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jnz	r6, .LBB95_355
-	jmp	.LBB95_357
-.LBB95_357:                             // %.loopexit6.i80.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r6, .LBB96_355
+	jmp	.LBB96_357
+.LBB96_357:                             // %.loopexit6.i80.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r1, -1
-.LBB95_358:                             // %.loopexit6.i80
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_358:                             // %.loopexit6.i80
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r1, 1
 	mov	r3, r1
@@ -10726,35 +10736,35 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	je	r2, t1, .LBB95_360
-	jmp	.LBB95_359
-.LBB95_359:                             // %.loopexit6.i80
-                                        //   in Loop: Header=BB95_358 Depth=2
-	jnz	r2, .LBB95_358
-	jmp	.LBB95_360
-.LBB95_360:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r2, t1, .LBB96_360
+	jmp	.LBB96_359
+.LBB96_359:                             // %.loopexit6.i80
+                                        //   in Loop: Header=BB96_358 Depth=2
+	jnz	r2, .LBB96_358
+	jmp	.LBB96_360
+.LBB96_360:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	r2, 256
 	inline execute store success score r2 vm_regs if score r2 vm_regs matches 46
 	mul	r1, r2
 	mov	t4, 41
 	mov	t6, 45
 	mov	t7, x12
-	jmp	.LBB95_362
-.LBB95_361:                             // %strchr.exit82.loopexit
-                                        //   in Loop: Header=BB95_1 Depth=1
-.LBB95_362:                             // %strchr.exit82
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	r1, .LBB95_364
-	jmp	.LBB95_363
-.LBB95_363:                             // %strchr.exit82
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_362
+.LBB96_361:                             // %strchr.exit82.loopexit
+                                        //   in Loop: Header=BB96_1 Depth=1
+.LBB96_362:                             // %strchr.exit82
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	r1, .LBB96_364
+	jmp	.LBB96_363
+.LBB96_363:                             // %strchr.exit82
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r0
 add	r2, -2147483648
 add	r1, -2147483648
-	jl	r1, r2, .LBB95_384
-	jmp	.LBB95_364
-.LBB95_364:                             // %strchr.exit82.thread
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	r1, r2, .LBB96_384
+	jmp	.LBB96_364
+.LBB96_364:                             // %strchr.exit82.thread
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, r0
 add	r4, 1
 	mov	r1, r0
@@ -10764,9 +10774,9 @@ add	r4, 1
 	mov	r2, r0
 	div	r2, 4
 	mov	r5, r0
-	jz	r1, .LBB95_369
-	jmp	.LBB95_365
-.LBB95_365:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r1, .LBB96_369
+	jmp	.LBB96_365
+.LBB96_365:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, r3
 	mul	r5, 255
 add	r5, 1
@@ -10779,14 +10789,14 @@ add	r6, 1
 	div	r7, r6
 	rem	r7, 256
 	mov	r6, r0
-	jz	r7, .LBB95_373
-	jmp	.LBB95_366
-.LBB95_366:                             // %.preheader1.i83.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r7, .LBB96_373
+	jmp	.LBB96_366
+.LBB96_366:                             // %.preheader1.i83.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r6, r0
 	mov	r5, r4
-	jmp	.LBB95_368
-.LBB95_367:                             //   in Loop: Header=BB95_368 Depth=2
+	jmp	.LBB96_368
+.LBB96_367:                             //   in Loop: Header=BB96_368 Depth=2
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -10803,23 +10813,23 @@ add	t0, 1
 	div	t1, t0
 	rem	t1, 256
 add	r5, 1
-	jz	t1, .LBB95_373
-	jmp	.LBB95_368
-.LBB95_368:                             // %.preheader1.i83
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	t1, .LBB96_373
+	jmp	.LBB96_368
+.LBB96_368:                             // %.preheader1.i83
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r6, 1
 	mov	r7, r6
 	rem	r7, 4
-	jnz	r7, .LBB95_367
-	jmp	.LBB95_369
-.LBB95_369:                             // %.loopexit.i84.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r7, .LBB96_367
+	jmp	.LBB96_369
+.LBB96_369:                             // %.loopexit.i84.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, r5
 add	r7, -4
 add	r5, -1
-.LBB95_370:                             // %.loopexit.i84
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_370:                             // %.loopexit.i84
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r7, 4
 	mov	r6, r7
@@ -10840,13 +10850,13 @@ add	r7, 4
 	mul	t0, t2
 	mul	t0, t3
 add	r5, 4
-	jnz	t0, .LBB95_370
-	jmp	.LBB95_371
-.LBB95_371:                             // %.preheader.i85.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	t0, .LBB96_370
+	jmp	.LBB96_371
+.LBB96_371:                             // %.preheader.i85.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, 0
-.LBB95_372:                             // %.preheader.i85
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_372:                             // %.preheader.i85
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t0, r7
 	add	t0, r5
@@ -10866,26 +10876,26 @@ add	t2, 1
 	rem	t0, 256
 add	r6, 1
 add	r5, 1
-	jnz	t0, .LBB95_372
-	jmp	.LBB95_373
-.LBB95_373:                             // %strlen.exit86
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	t0, .LBB96_372
+	jmp	.LBB96_373
+.LBB96_373:                             // %strlen.exit86
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, r6
 	sub	r5, r0
 add	r5, 1
 	mov	r7, 2
-	jl	r5, r7, .LBB95_381
-	jmp	.LBB95_374
-.LBB95_374:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r5, r7, .LBB96_381
+	jmp	.LBB96_374
+.LBB96_374:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r7, r6
 add	r7, 1
 	mov	t0, r5
 add	t0, -2147483648
 	add	r4, r5
 	mov	t1, -2147483644
-	jl	t0, t1, .LBB95_379
-	jmp	.LBB95_375
-.LBB95_375:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	t0, t1, .LBB96_379
+	jmp	.LBB96_375
+.LBB96_375:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	t4, r7
 	mov	t5, r4
 	call	__mcasm_and_255
@@ -10897,10 +10907,10 @@ add	t0, -2147483648
 	add	t1, r4
 	sub	t1, t0
 	rem	t1, 4
-	jnz	t1, .LBB95_379
-	jmp	.LBB95_376
-.LBB95_376:                             // %.preheader.i88.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	t1, .LBB96_379
+	jmp	.LBB96_376
+.LBB96_376:                             // %.preheader.i88.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, r0
 	add	r4, r6
 	mov	r7, 0
@@ -10908,8 +10918,8 @@ add	r6, 1
 	sub	r7, r0
 	mov	r5, r6
 	mov	t1, -2147483645
-.LBB95_377:                             // %.preheader.i88
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_377:                             // %.preheader.i88
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r6, r4
 	add	r6, r7
@@ -10925,23 +10935,23 @@ add	r5, -4
 	add	r6, r5
 add	r6, -2147483648
 add	r4, -4
-	jg	r6, t1, .LBB95_377
-	jmp	.LBB95_378
-.LBB95_378:                             // %.loopexit9.i89
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, t1, .LBB96_377
+	jmp	.LBB96_378
+.LBB96_378:                             // %.loopexit9.i89
+                                        //   in Loop: Header=BB96_1 Depth=1
 	sub	r4, r0
 	sub	r5, r0
 	mov	r7, r4
 add	r7, 1
 add	r4, 2
-	jz	r5, .LBB95_383
-	jmp	.LBB95_379
-.LBB95_379:                             // %.loopexit9.i89.thread.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_383
+	jmp	.LBB96_379
+.LBB96_379:                             // %.loopexit9.i89.thread.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r7, -1
 add	r4, -1
-.LBB95_380:                             // %.loopexit9.i89.thread
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_380:                             // %.loopexit9.i89.thread
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r5, -1
 	mov	r0, r7
@@ -10982,14 +10992,14 @@ add	r6, 1
 	mov	[t1], t0
 add	r7, -1
 add	r4, -1
-	jz	r5, .LBB95_383
-	jmp	.LBB95_380
-.LBB95_381:                             // %.loopexit11.i
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	r5, .LBB95_383
-	jmp	.LBB95_382
-.LBB95_382:                             // %memmove.exit.loopexit359
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_383
+	jmp	.LBB96_380
+.LBB96_381:                             // %.loopexit11.i
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	r5, .LBB96_383
+	jmp	.LBB96_382
+.LBB96_382:                             // %memmove.exit.loopexit359
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, r3
 	mul	r4, 255
 add	r4, 1
@@ -11022,8 +11032,8 @@ add	r5, 1
 	mul	r6, r5
 	add	r6, r7
 	mov	[r0], r6
-.LBB95_383:                             // %memmove.exit
-                                        //   in Loop: Header=BB95_1 Depth=1
+.LBB96_383:                             // %memmove.exit
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mul	r3, 255
 add	r3, 1
 	mov	r0, [r2]
@@ -11040,7 +11050,7 @@ add	r1, 1
 	add	r4, r0
 	mov	[r2], r4
 	mov	t1, 46
-.LBB95_384:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_384:                             //   in Loop: Header=BB96_1 Depth=1
 	rem	x8, 256
 add	x8, -2147483648
 	mov	r0, rsp
@@ -11052,9 +11062,9 @@ add	r0, 104
 	mov	x14, x9
 	mov	x9, x13
 	mov	x13, [rsp+19]
-	jg	x8, r1, .LBB95_390
-	jmp	.LBB95_385
-.LBB95_385:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x8, r1, .LBB96_390
+	jmp	.LBB96_385
+.LBB96_385:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -11071,21 +11081,21 @@ add	r3, 1
 	rem	r1, 256
 	mov	r0, r1
 	rem	r0, 256
-	jz	r0, .LBB95_390
-	jmp	.LBB95_386
-.LBB95_386:                             // %.preheader139.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_390
+	jmp	.LBB96_386
+.LBB96_386:                             // %.preheader139.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+16]
-.LBB95_387:                             // %.preheader139
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_387:                             // %.preheader139
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r2, r1
 add	r2, -97
 	rem	r2, 256
 add	r2, -2147483648
-	jg	r2, x4, .LBB95_389
-	jmp	.LBB95_388
-.LBB95_388:                             //   in Loop: Header=BB95_387 Depth=2
+	jg	r2, x4, .LBB96_389
+	jmp	.LBB96_388
+.LBB96_388:                             //   in Loop: Header=BB96_387 Depth=2
 	mov	r2, r0
 add	r2, -1
 add	r1, -32
@@ -11109,7 +11119,7 @@ add	r4, 1
 	mul	r1, r4
 	add	r1, r5
 	mov	[r2], r1
-.LBB95_389:                             //   in Loop: Header=BB95_387 Depth=2
+.LBB96_389:                             //   in Loop: Header=BB96_387 Depth=2
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -11126,17 +11136,17 @@ add	r3, 1
 	div	r1, r3
 	rem	r1, 256
 add	r0, 1
-	jnz	r1, .LBB95_387
-	jmp	.LBB95_390
-.LBB95_390:                             // %.loopexit140
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r1, .LBB96_387
+	jmp	.LBB96_390
+.LBB96_390:                             // %.loopexit140
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 add	r1, 104
 	mov	r0, [rsp+20]
-	jz	r0, .LBB95_395
-	jmp	.LBB95_391
-.LBB95_391:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r0, .LBB96_395
+	jmp	.LBB96_391
+.LBB96_391:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
@@ -11155,16 +11165,16 @@ add	r2, 1
 	mul	r2, r1
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB95_399
-	jmp	.LBB95_392
-.LBB95_392:                             // %.preheader1.i90.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_399
+	jmp	.LBB96_392
+.LBB96_392:                             // %.preheader1.i90.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, rsp
 	mul	r0, 4
 add	r0, 104
 	mov	r1, [rsp+16]
-	jmp	.LBB95_394
-.LBB95_393:                             //   in Loop: Header=BB95_394 Depth=2
+	jmp	.LBB96_394
+.LBB96_393:                             //   in Loop: Header=BB96_394 Depth=2
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -11181,23 +11191,23 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB95_399
-	jmp	.LBB95_394
-.LBB95_394:                             // %.preheader1.i90
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r4, .LBB96_399
+	jmp	.LBB96_394
+.LBB96_394:                             // %.preheader1.i90
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 4
-	jnz	r2, .LBB95_393
-	jmp	.LBB95_395
-.LBB95_395:                             // %.loopexit.i91.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_393
+	jmp	.LBB96_395
+.LBB96_395:                             // %.loopexit.i91.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -4
 add	r1, -1
-.LBB95_396:                             // %.loopexit.i91
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_396:                             // %.loopexit.i91
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r2, 4
 	mov	r0, r2
@@ -11218,13 +11228,13 @@ add	r2, 4
 	mul	r3, r5
 	mul	r3, r6
 add	r1, 4
-	jnz	r3, .LBB95_396
-	jmp	.LBB95_397
-.LBB95_397:                             // %.preheader.i92.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_396
+	jmp	.LBB96_397
+.LBB96_397:                             // %.preheader.i92.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 0
-.LBB95_398:                             // %.preheader.i92
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_398:                             // %.preheader.i92
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r2
 	add	r3, r1
@@ -11244,15 +11254,15 @@ add	r5, 1
 	rem	r3, 256
 add	r0, 1
 add	r1, 1
-	jnz	r3, .LBB95_398
-	jmp	.LBB95_399
-.LBB95_399:                             // %strlen.exit93
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_398
+	jmp	.LBB96_399
+.LBB96_399:                             // %strlen.exit93
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 104
 	sub	r0, r2
-.LBB95_400:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_400:                             //   in Loop: Header=BB96_1 Depth=1
 	sub	x11, r0
 	add	x11, x12
 	inline execute store success score r1 vm_regs unless score x11 vm_regs matches ..0
@@ -11267,43 +11277,43 @@ add	r2, 104
 	mul	r1, x11
 	mov	x4, 32
 	mov	x5, 35
-	jnz	r3, .LBB95_410
-	jmp	.LBB95_401
-.LBB95_401:                             //   in Loop: Header=BB95_1 Depth=1
-	jl	x11, x10, .LBB95_410
-	jmp	.LBB95_402
-.LBB95_402:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_410
+	jmp	.LBB96_401
+.LBB96_401:                             //   in Loop: Header=BB96_1 Depth=1
+	jl	x11, x10, .LBB96_410
+	jmp	.LBB96_402
+.LBB96_402:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r6, [rsp+23]
 	mov	r5, [rsp+24]
-	jz	r6, .LBB95_404
-	jmp	.LBB95_403
-.LBB95_403:                             // %.preheader123.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r6, .LBB96_404
+	jmp	.LBB96_403
+.LBB96_403:                             // %.preheader123.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r1
 	mov	r4, r5
-	jmp	.LBB95_406
-.LBB95_404:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_406
+.LBB96_404:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r5, r1
 	mov	[rsp+24], r5
-	jmp	.LBB95_410
-.LBB95_405:                             //   in Loop: Header=BB95_406 Depth=2
+	jmp	.LBB96_410
+.LBB96_405:                             //   in Loop: Header=BB96_406 Depth=2
 	mov	r6, [rsp+23]
 add	r3, -1
 	mov	r5, r4
-.LBB95_406:                             // %.preheader123
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_406:                             // %.preheader123
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r4, 1
-	jz	r6, .LBB95_409
-	jmp	.LBB95_407
-.LBB95_407:                             // %.preheader123
-                                        //   in Loop: Header=BB95_406 Depth=2
+	jz	r6, .LBB96_409
+	jmp	.LBB96_407
+.LBB96_407:                             // %.preheader123
+                                        //   in Loop: Header=BB96_406 Depth=2
 add	r6, -2147483648
 	mov	r7, r4
 add	r7, -2147483648
-	jge	r7, r6, .LBB95_409
-	jmp	.LBB95_408
-.LBB95_408:                             //   in Loop: Header=BB95_406 Depth=2
+	jge	r7, r6, .LBB96_409
+	jmp	.LBB96_408
+.LBB96_408:                             //   in Loop: Header=BB96_406 Depth=2
 	mov	r4, [rsp+22]
 	add	r4, r5
 	mov	r5, r4
@@ -11328,28 +11338,28 @@ add	r6, 1
 	mov	[r4], t0
 	mov	r4, [rsp+24]
 add	r4, 1
-.LBB95_409:                             //   in Loop: Header=BB95_406 Depth=2
+.LBB96_409:                             //   in Loop: Header=BB96_406 Depth=2
 	mov	[rsp+24], r4
-	jg	r3, x10, .LBB95_405
-	jmp	.LBB95_410
-.LBB95_410:                             // %.loopexit124
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jnz	t7, .LBB95_415
-	jmp	.LBB95_411
-.LBB95_411:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r3, x10, .LBB96_405
+	jmp	.LBB96_410
+.LBB96_410:                             // %.loopexit124
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jnz	t7, .LBB96_415
+	jmp	.LBB96_411
+.LBB96_411:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, [rsp+24]
 	mov	r5, [rsp+23]
 	mov	r3, r4
 add	r3, 1
-	jz	r5, .LBB95_414
-	jmp	.LBB95_412
-.LBB95_412:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_414
+	jmp	.LBB96_412
+.LBB96_412:                             //   in Loop: Header=BB96_1 Depth=1
 add	r5, -2147483648
 	mov	r6, r3
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_414
-	jmp	.LBB95_413
-.LBB95_413:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r6, r5, .LBB96_414
+	jmp	.LBB96_413
+.LBB96_413:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+22]
 	add	r3, r4
 	mov	r4, r3
@@ -11375,9 +11385,9 @@ add	r5, 1
 	mov	[r3], r7
 	mov	r3, [rsp+24]
 add	r3, 1
-.LBB95_414:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_414:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+24], r3
-.LBB95_415:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_415:                             //   in Loop: Header=BB96_1 Depth=1
 	inline execute store success score r3 vm_regs unless score x1 vm_regs matches 0
 	mov	r4, -1
 	sub	r4, x7
@@ -11387,43 +11397,43 @@ add	r3, 1
 	mul	r5, r3
 	add	r3, r4
 	sub	r3, r5
-	jnz	r3, .LBB95_425
-	jmp	.LBB95_416
-.LBB95_416:                             //   in Loop: Header=BB95_1 Depth=1
-	jl	x11, x10, .LBB95_425
-	jmp	.LBB95_417
-.LBB95_417:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	r3, .LBB96_425
+	jmp	.LBB96_416
+.LBB96_416:                             //   in Loop: Header=BB96_1 Depth=1
+	jl	x11, x10, .LBB96_425
+	jmp	.LBB96_417
+.LBB96_417:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r6, [rsp+23]
 	mov	r5, [rsp+24]
-	jz	r6, .LBB95_419
-	jmp	.LBB95_418
-.LBB95_418:                             // %.preheader121.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r6, .LBB96_419
+	jmp	.LBB96_418
+.LBB96_418:                             // %.preheader121.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r1
 	mov	r4, r5
-	jmp	.LBB95_421
-.LBB95_419:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_421
+.LBB96_419:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r5, r1
 	mov	[rsp+24], r5
-	jmp	.LBB95_425
-.LBB95_420:                             //   in Loop: Header=BB95_421 Depth=2
+	jmp	.LBB96_425
+.LBB96_420:                             //   in Loop: Header=BB96_421 Depth=2
 	mov	r6, [rsp+23]
 add	r3, -1
 	mov	r5, r4
-.LBB95_421:                             // %.preheader121
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_421:                             // %.preheader121
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r4, 1
-	jz	r6, .LBB95_424
-	jmp	.LBB95_422
-.LBB95_422:                             // %.preheader121
-                                        //   in Loop: Header=BB95_421 Depth=2
+	jz	r6, .LBB96_424
+	jmp	.LBB96_422
+.LBB96_422:                             // %.preheader121
+                                        //   in Loop: Header=BB96_421 Depth=2
 add	r6, -2147483648
 	mov	r7, r4
 add	r7, -2147483648
-	jge	r7, r6, .LBB95_424
-	jmp	.LBB95_423
-.LBB95_423:                             //   in Loop: Header=BB95_421 Depth=2
+	jge	r7, r6, .LBB96_424
+	jmp	.LBB96_423
+.LBB96_423:                             //   in Loop: Header=BB96_421 Depth=2
 	mov	r4, [rsp+22]
 	add	r4, r5
 	mov	r5, r4
@@ -11448,47 +11458,47 @@ add	r6, 1
 	mov	[r4], t0
 	mov	r4, [rsp+24]
 add	r4, 1
-.LBB95_424:                             //   in Loop: Header=BB95_421 Depth=2
+.LBB96_424:                             //   in Loop: Header=BB96_421 Depth=2
 	mov	[rsp+24], r4
-	jg	r3, x10, .LBB95_420
-	jmp	.LBB95_425
-.LBB95_425:                             // %.loopexit122
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	r0, .LBB95_434
-	jmp	.LBB95_426
-.LBB95_426:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r3, x10, .LBB96_420
+	jmp	.LBB96_425
+.LBB96_425:                             // %.loopexit122
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	r0, .LBB96_434
+	jmp	.LBB96_426
+.LBB96_426:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, [rsp+23]
 	mov	r3, [rsp+24]
-	jz	r5, .LBB95_428
-	jmp	.LBB95_427
-.LBB95_427:                             // %.preheader119.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_428
+	jmp	.LBB96_427
+.LBB96_427:                             // %.preheader119.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r0, -1
 	mov	r4, r3
-	jmp	.LBB95_430
-.LBB95_428:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_430
+.LBB96_428:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r3, r0
 	mov	[rsp+24], r3
-	jmp	.LBB95_434
-.LBB95_429:                             //   in Loop: Header=BB95_430 Depth=2
+	jmp	.LBB96_434
+.LBB96_429:                             //   in Loop: Header=BB96_430 Depth=2
 	mov	r5, [rsp+23]
 add	r2, 1
 add	r0, -1
 	mov	r3, r4
-.LBB95_430:                             // %.preheader119
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_430:                             // %.preheader119
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r4, 1
-	jz	r5, .LBB95_433
-	jmp	.LBB95_431
-.LBB95_431:                             // %.preheader119
-                                        //   in Loop: Header=BB95_430 Depth=2
+	jz	r5, .LBB96_433
+	jmp	.LBB96_431
+.LBB96_431:                             // %.preheader119
+                                        //   in Loop: Header=BB96_430 Depth=2
 add	r5, -2147483648
 	mov	r6, r4
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_433
-	jmp	.LBB95_432
-.LBB95_432:                             //   in Loop: Header=BB95_430 Depth=2
+	jge	r6, r5, .LBB96_433
+	jmp	.LBB96_432
+.LBB96_432:                             //   in Loop: Header=BB96_430 Depth=2
 	mov	r4, r2
 	rem	r4, 2
 	mul	r4, 255
@@ -11528,49 +11538,49 @@ add	r4, 1
 	mov	[r7], r6
 	mov	r4, [rsp+24]
 add	r4, 1
-.LBB95_433:                             //   in Loop: Header=BB95_430 Depth=2
+.LBB96_433:                             //   in Loop: Header=BB96_430 Depth=2
 	mov	[rsp+24], r4
-	jnz	r0, .LBB95_429
-	jmp	.LBB95_434
-.LBB95_434:                             // %.loopexit120
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	x1, .LBB95_444
-	jmp	.LBB95_435
-.LBB95_435:                             // %.loopexit120
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jl	x11, x10, .LBB95_444
-	jmp	.LBB95_436
-.LBB95_436:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	r0, .LBB96_429
+	jmp	.LBB96_434
+.LBB96_434:                             // %.loopexit120
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	x1, .LBB96_444
+	jmp	.LBB96_435
+.LBB96_435:                             // %.loopexit120
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jl	x11, x10, .LBB96_444
+	jmp	.LBB96_436
+.LBB96_436:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+23]
 	mov	r2, [rsp+24]
-	jz	r3, .LBB95_438
-	jmp	.LBB95_437
-.LBB95_437:                             // %.preheader117.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_438
+	jmp	.LBB96_437
+.LBB96_437:                             // %.preheader117.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r2
-	jmp	.LBB95_440
-.LBB95_438:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_440
+.LBB96_438:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r2, r1
 	mov	[rsp+24], r2
-	jmp	.LBB95_444
-.LBB95_439:                             //   in Loop: Header=BB95_440 Depth=2
+	jmp	.LBB96_444
+.LBB96_439:                             //   in Loop: Header=BB96_440 Depth=2
 	mov	r3, [rsp+23]
 add	r1, -1
 	mov	r2, r0
-.LBB95_440:                             // %.preheader117
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_440:                             // %.preheader117
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
-	jz	r3, .LBB95_443
-	jmp	.LBB95_441
-.LBB95_441:                             // %.preheader117
-                                        //   in Loop: Header=BB95_440 Depth=2
+	jz	r3, .LBB96_443
+	jmp	.LBB96_441
+.LBB96_441:                             // %.preheader117
+                                        //   in Loop: Header=BB96_440 Depth=2
 add	r3, -2147483648
 	mov	r4, r0
 add	r4, -2147483648
-	jge	r4, r3, .LBB95_443
-	jmp	.LBB95_442
-.LBB95_442:                             //   in Loop: Header=BB95_440 Depth=2
+	jge	r4, r3, .LBB96_443
+	jmp	.LBB96_442
+.LBB96_442:                             //   in Loop: Header=BB96_440 Depth=2
 	mov	r0, [rsp+22]
 	add	r0, r2
 	mov	r2, r0
@@ -11595,14 +11605,14 @@ add	r3, 1
 	mov	[r0], r5
 	mov	r0, [rsp+24]
 add	r0, 1
-.LBB95_443:                             //   in Loop: Header=BB95_440 Depth=2
+.LBB96_443:                             //   in Loop: Header=BB96_440 Depth=2
 	mov	[rsp+24], r0
-	jg	r1, x10, .LBB95_439
-	jmp	.LBB95_444
-.LBB95_444:                             // %.loopexit118
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jmp	.LBB95_1
-.LBB95_445:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r1, x10, .LBB96_439
+	jmp	.LBB96_444
+.LBB96_444:                             // %.loopexit118
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_445:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -11617,9 +11627,9 @@ add	r1, 4
 	mov	r1, r0
 	rem	r1, 4
 	mov	r2, r0
-	jz	r1, .LBB95_450
-	jmp	.LBB95_446
-.LBB95_446:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r1, .LBB96_450
+	jmp	.LBB96_446
+.LBB96_446:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -11634,15 +11644,15 @@ add	r1, 1
 	div	r4, r1
 	rem	r4, 256
 	mov	r1, r0
-	jz	r4, .LBB95_454
-	jmp	.LBB95_447
-.LBB95_447:                             // %.preheader1.i94.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r4, .LBB96_454
+	jmp	.LBB96_447
+.LBB96_447:                             // %.preheader1.i94.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r1, r0
-	jmp	.LBB95_449
-.LBB95_448:                             //   in Loop: Header=BB95_449 Depth=2
+	jmp	.LBB96_449
+.LBB96_448:                             //   in Loop: Header=BB96_449 Depth=2
 	mov	r4, r2
 	rem	r4, 2
 	mul	r4, 255
@@ -11659,23 +11669,23 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 add	r2, 1
-	jz	r6, .LBB95_454
-	jmp	.LBB95_449
-.LBB95_449:                             // %.preheader1.i94
-                                        //   Parent Loop BB95_1 Depth=1
+	jz	r6, .LBB96_454
+	jmp	.LBB96_449
+.LBB96_449:                             // %.preheader1.i94
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r1, 1
 	mov	r4, r1
 	rem	r4, 4
-	jnz	r4, .LBB95_448
-	jmp	.LBB95_450
-.LBB95_450:                             // %.loopexit.i95.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r4, .LBB96_448
+	jmp	.LBB96_450
+.LBB96_450:                             // %.loopexit.i95.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r4, r2
 add	r4, -4
 add	r2, -1
-.LBB95_451:                             // %.loopexit.i95
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_451:                             // %.loopexit.i95
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r4, 4
 	mov	r1, r4
@@ -11696,13 +11706,13 @@ add	r4, 4
 	mul	r5, r7
 	mul	r5, t0
 add	r2, 4
-	jnz	r5, .LBB95_451
-	jmp	.LBB95_452
-.LBB95_452:                             // %.preheader.i96.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r5, .LBB96_451
+	jmp	.LBB96_452
+.LBB96_452:                             // %.preheader.i96.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 0
-.LBB95_453:                             // %.preheader.i96
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_453:                             // %.preheader.i96
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r5, r4
 	add	r5, r2
@@ -11722,15 +11732,15 @@ add	r7, 1
 	rem	r5, 256
 add	r1, 1
 add	r2, 1
-	jnz	r5, .LBB95_453
-	jmp	.LBB95_454
-.LBB95_454:                             // %strlen.exit97
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jnz	r5, .LBB96_453
+	jmp	.LBB96_454
+.LBB96_454:                             // %strlen.exit97
+                                        //   in Loop: Header=BB96_1 Depth=1
 	sub	r1, r0
 	mov	r2, 0
-	jl	r3, r2, .LBB95_456
-	jmp	.LBB95_455
-.LBB95_455:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	r3, r2, .LBB96_456
+	jmp	.LBB96_455
+.LBB96_455:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r3
 	sub	r2, r1
 	mov	r4, r1
@@ -11739,45 +11749,45 @@ add	r3, -2147483648
 	inline execute store success score r3 vm_regs if score r3 vm_regs < r4 vm_regs
 	mul	r3, r2
 	add	r1, r3
-.LBB95_456:                             //   in Loop: Header=BB95_1 Depth=1
-	jnz	x1, .LBB95_466
-	jmp	.LBB95_457
-.LBB95_457:                             //   in Loop: Header=BB95_1 Depth=1
-	jle	x11, r1, .LBB95_466
-	jmp	.LBB95_458
-.LBB95_458:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_456:                             //   in Loop: Header=BB96_1 Depth=1
+	jnz	x1, .LBB96_466
+	jmp	.LBB96_457
+.LBB96_457:                             //   in Loop: Header=BB96_1 Depth=1
+	jle	x11, r1, .LBB96_466
+	jmp	.LBB96_458
+.LBB96_458:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, [rsp+23]
 	mov	r4, [rsp+24]
 	mov	r2, x11
 	sub	r2, r1
-	jz	r5, .LBB95_460
-	jmp	.LBB95_459
-.LBB95_459:                             // %.preheader159.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_460
+	jmp	.LBB96_459
+.LBB96_459:                             // %.preheader159.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r4
-	jmp	.LBB95_462
-.LBB95_460:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_462
+.LBB96_460:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r4, r2
 	mov	[rsp+24], r4
-	jmp	.LBB95_466
-.LBB95_461:                             //   in Loop: Header=BB95_462 Depth=2
+	jmp	.LBB96_466
+.LBB96_461:                             //   in Loop: Header=BB96_462 Depth=2
 	mov	r5, [rsp+23]
 add	r2, -1
 	mov	r4, r3
-.LBB95_462:                             // %.preheader159
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_462:                             // %.preheader159
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r3, 1
-	jz	r5, .LBB95_465
-	jmp	.LBB95_463
-.LBB95_463:                             // %.preheader159
-                                        //   in Loop: Header=BB95_462 Depth=2
+	jz	r5, .LBB96_465
+	jmp	.LBB96_463
+.LBB96_463:                             // %.preheader159
+                                        //   in Loop: Header=BB96_462 Depth=2
 add	r5, -2147483648
 	mov	r6, r3
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_465
-	jmp	.LBB95_464
-.LBB95_464:                             //   in Loop: Header=BB95_462 Depth=2
+	jge	r6, r5, .LBB96_465
+	jmp	.LBB96_464
+.LBB96_464:                             //   in Loop: Header=BB96_462 Depth=2
 	mov	r3, [rsp+22]
 	add	r3, r4
 	mov	r4, r3
@@ -11802,48 +11812,48 @@ add	r5, 1
 	mov	[r3], r7
 	mov	r3, [rsp+24]
 add	r3, 1
-.LBB95_465:                             //   in Loop: Header=BB95_462 Depth=2
+.LBB96_465:                             //   in Loop: Header=BB96_462 Depth=2
 	mov	[rsp+24], r3
-	jg	r2, x10, .LBB95_461
-	jmp	.LBB95_466
-.LBB95_466:                             // %.loopexit160
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	r1, .LBB95_475
-	jmp	.LBB95_467
-.LBB95_467:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r2, x10, .LBB96_461
+	jmp	.LBB96_466
+.LBB96_466:                             // %.loopexit160
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	r1, .LBB96_475
+	jmp	.LBB96_467
+.LBB96_467:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r5, [rsp+23]
 	mov	r3, [rsp+24]
-	jz	r5, .LBB95_469
-	jmp	.LBB95_468
-.LBB95_468:                             // %.preheader157.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r5, .LBB96_469
+	jmp	.LBB96_468
+.LBB96_468:                             // %.preheader157.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, r1
 add	r2, -1
 	mov	r4, r3
-	jmp	.LBB95_471
-.LBB95_469:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_471
+.LBB96_469:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r3, r1
 	mov	[rsp+24], r3
-	jmp	.LBB95_475
-.LBB95_470:                             //   in Loop: Header=BB95_471 Depth=2
+	jmp	.LBB96_475
+.LBB96_470:                             //   in Loop: Header=BB96_471 Depth=2
 	mov	r5, [rsp+23]
 add	r0, 1
 add	r2, -1
 	mov	r3, r4
-.LBB95_471:                             // %.preheader157
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_471:                             // %.preheader157
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r4, 1
-	jz	r5, .LBB95_474
-	jmp	.LBB95_472
-.LBB95_472:                             // %.preheader157
-                                        //   in Loop: Header=BB95_471 Depth=2
+	jz	r5, .LBB96_474
+	jmp	.LBB96_472
+.LBB96_472:                             // %.preheader157
+                                        //   in Loop: Header=BB96_471 Depth=2
 add	r5, -2147483648
 	mov	r6, r4
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_474
-	jmp	.LBB95_473
-.LBB95_473:                             //   in Loop: Header=BB95_471 Depth=2
+	jge	r6, r5, .LBB96_474
+	jmp	.LBB96_473
+.LBB96_473:                             //   in Loop: Header=BB96_471 Depth=2
 	mov	r4, r0
 	rem	r4, 2
 	mul	r4, 255
@@ -11883,50 +11893,50 @@ add	r4, 1
 	mov	[r7], r6
 	mov	r4, [rsp+24]
 add	r4, 1
-.LBB95_474:                             //   in Loop: Header=BB95_471 Depth=2
+.LBB96_474:                             //   in Loop: Header=BB96_471 Depth=2
 	mov	[rsp+24], r4
-	jnz	r2, .LBB95_470
-	jmp	.LBB95_475
-.LBB95_475:                             // %.loopexit158
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jz	x1, .LBB95_1
-	jmp	.LBB95_476
-.LBB95_476:                             // %.loopexit158
-                                        //   in Loop: Header=BB95_1 Depth=1
-	jle	x11, r1, .LBB95_1
-	jmp	.LBB95_477
-.LBB95_477:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	r2, .LBB96_470
+	jmp	.LBB96_475
+.LBB96_475:                             // %.loopexit158
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jz	x1, .LBB96_1
+	jmp	.LBB96_476
+.LBB96_476:                             // %.loopexit158
+                                        //   in Loop: Header=BB96_1 Depth=1
+	jle	x11, r1, .LBB96_1
+	jmp	.LBB96_477
+.LBB96_477:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+23]
 	mov	r2, [rsp+24]
 	sub	x11, r1
-	jz	r3, .LBB95_479
-	jmp	.LBB95_478
-.LBB95_478:                             // %.preheader155.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_479
+	jmp	.LBB96_478
+.LBB96_478:                             // %.preheader155.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r2
-	jmp	.LBB95_481
-.LBB95_479:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_481
+.LBB96_479:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r2, x11
 	mov	[rsp+24], r2
-	jmp	.LBB95_1
-.LBB95_480:                             //   in Loop: Header=BB95_481 Depth=2
+	jmp	.LBB96_1
+.LBB96_480:                             //   in Loop: Header=BB96_481 Depth=2
 	mov	r3, [rsp+23]
 add	x11, -1
 	mov	r2, r0
-.LBB95_481:                             // %.preheader155
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_481:                             // %.preheader155
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
-	jz	r3, .LBB95_484
-	jmp	.LBB95_482
-.LBB95_482:                             // %.preheader155
-                                        //   in Loop: Header=BB95_481 Depth=2
+	jz	r3, .LBB96_484
+	jmp	.LBB96_482
+.LBB96_482:                             // %.preheader155
+                                        //   in Loop: Header=BB96_481 Depth=2
 add	r3, -2147483648
 	mov	r1, r0
 add	r1, -2147483648
-	jge	r1, r3, .LBB95_484
-	jmp	.LBB95_483
-.LBB95_483:                             //   in Loop: Header=BB95_481 Depth=2
+	jge	r1, r3, .LBB96_484
+	jmp	.LBB96_483
+.LBB96_483:                             //   in Loop: Header=BB96_481 Depth=2
 	mov	r0, [rsp+22]
 	add	r0, r2
 	mov	r1, r0
@@ -11951,11 +11961,11 @@ add	r2, 1
 	mov	[r0], r4
 	mov	r0, [rsp+24]
 add	r0, 1
-.LBB95_484:                             //   in Loop: Header=BB95_481 Depth=2
+.LBB96_484:                             //   in Loop: Header=BB96_481 Depth=2
 	mov	[rsp+24], r0
-	jg	x11, x10, .LBB95_480
-	jmp	.LBB95_1
-.LBB95_485:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x11, x10, .LBB96_480
+	jmp	.LBB96_1
+.LBB96_485:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+25]
 	mov	r1, r0
 add	r1, 4
@@ -11996,36 +12006,36 @@ add	r0, 88
 	mov	t4, 41
 	mov	t2, 43
 	mov	t1, 46
-	jmp	.LBB95_1
-.LBB95_486:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_486:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+24]
 	mov	r1, 3
-	jg	r6, r1, .LBB95_490
-	jmp	.LBB95_487
-.LBB95_487:                             //   in Loop: Header=BB95_1 Depth=1
-	je	r6, x10, .LBB95_493
-	jmp	.LBB95_488
-.LBB95_488:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	r6, r1, .LBB96_490
+	jmp	.LBB96_487
+.LBB96_487:                             //   in Loop: Header=BB96_1 Depth=1
+	je	r6, x10, .LBB96_493
+	jmp	.LBB96_488
+.LBB96_488:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 2
-	je	r6, r1, .LBB95_494
-	jmp	.LBB95_489
-.LBB95_489:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_494
+	jmp	.LBB96_489
+.LBB96_489:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 3
-	je	r6, r1, .LBB95_495
-	jmp	.LBB95_499
-.LBB95_490:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_495
+	jmp	.LBB96_499
+.LBB96_490:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 4
-	je	r6, r1, .LBB95_496
-	jmp	.LBB95_491
-.LBB95_491:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_496
+	jmp	.LBB96_491
+.LBB96_491:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 6
-	je	r6, r1, .LBB95_497
-	jmp	.LBB95_492
-.LBB95_492:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_497
+	jmp	.LBB96_492
+.LBB96_492:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, 7
-	je	r6, r1, .LBB95_498
-	jmp	.LBB95_499
-.LBB95_493:                             //   in Loop: Header=BB95_1 Depth=1
+	je	r6, r1, .LBB96_498
+	jmp	.LBB96_499
+.LBB96_493:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12052,8 +12062,8 @@ add	r3, 1
 	mul	r0, r3
 	add	r0, r4
 	mov	[r1], r0
-	jmp	.LBB95_1
-.LBB95_494:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_494:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12075,8 +12085,8 @@ add	r1, 1
 	mul	r0, r1
 	add	r0, r3
 	mov	[r2], r0
-	jmp	.LBB95_1
-.LBB95_495:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_495:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12085,8 +12095,8 @@ add	r2, 4
 	mov	r1, [r1]
 	div	r1, 4
 	mov	[r1], r0
-	jmp	.LBB95_1
-.LBB95_496:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_496:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12099,8 +12109,8 @@ add	r2, 4
 add	r1, 4
 	div	r1, 4
 	mov	[r1], 0
-	jmp	.LBB95_1
-.LBB95_497:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_497:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12109,8 +12119,8 @@ add	r2, 4
 	mov	r1, [r1]
 	div	r1, 4
 	mov	[r1], r0
-	jmp	.LBB95_1
-.LBB95_498:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_498:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12119,8 +12129,8 @@ add	r2, 4
 	mov	r1, [r1]
 	div	r1, 4
 	mov	[r1], r0
-	jmp	.LBB95_1
-.LBB95_499:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_499:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+25]
 	mov	r2, r1
 add	r2, 4
@@ -12129,45 +12139,45 @@ add	r2, 4
 	mov	r1, [r1]
 	div	r1, 4
 	mov	[r1], r0
-	jmp	.LBB95_1
-.LBB95_500:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_500:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, [rsp+23]
 	mov	r0, [rsp+24]
-	jnz	x1, .LBB95_509
-	jmp	.LBB95_501
-.LBB95_501:                             //   in Loop: Header=BB95_1 Depth=1
+	jnz	x1, .LBB96_509
+	jmp	.LBB96_501
+.LBB96_501:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 2
-	jl	x11, r2, .LBB95_509
-	jmp	.LBB95_502
-.LBB95_502:                             //   in Loop: Header=BB95_1 Depth=1
-	jz	r3, .LBB95_504
-	jmp	.LBB95_503
-.LBB95_503:                             // %.preheader111.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jl	x11, r2, .LBB96_509
+	jmp	.LBB96_502
+.LBB96_502:                             //   in Loop: Header=BB96_1 Depth=1
+	jz	r3, .LBB96_504
+	jmp	.LBB96_503
+.LBB96_503:                             // %.preheader111.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, x11
 add	r2, 1
 	rem	r1, 256
 	mov	r4, r0
-	jmp	.LBB95_505
-.LBB95_504:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_505
+.LBB96_504:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r0, x11
 	mov	[rsp+24], r0
-	jmp	.LBB95_1
-.LBB95_505:                             // %.preheader111
-                                        //   Parent Loop BB95_1 Depth=1
+	jmp	.LBB96_1
+.LBB96_505:                             // %.preheader111
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
-	jz	r3, .LBB95_508
-	jmp	.LBB95_506
-.LBB95_506:                             // %.preheader111
-                                        //   in Loop: Header=BB95_505 Depth=2
+	jz	r3, .LBB96_508
+	jmp	.LBB96_506
+.LBB96_506:                             // %.preheader111
+                                        //   in Loop: Header=BB96_505 Depth=2
 	mov	r5, r3
 add	r5, -2147483648
 	mov	r6, r0
 add	r6, -2147483648
-	jge	r6, r5, .LBB95_508
-	jmp	.LBB95_507
-.LBB95_507:                             //   in Loop: Header=BB95_505 Depth=2
+	jge	r6, r5, .LBB96_508
+	jmp	.LBB96_507
+.LBB96_507:                             //   in Loop: Header=BB96_505 Depth=2
 	mov	r0, [rsp+22]
 	add	r0, r4
 	mov	r3, r0
@@ -12193,27 +12203,27 @@ add	r4, 1
 	mov	r0, [rsp+24]
 	mov	r3, [rsp+23]
 add	r0, 1
-.LBB95_508:                             //   in Loop: Header=BB95_505 Depth=2
+.LBB96_508:                             //   in Loop: Header=BB96_505 Depth=2
 add	r2, -1
 	mov	[rsp+24], r0
 	mov	r4, r0
 	mov	r5, 2
-	jg	r2, r5, .LBB95_505
-	jmp	.LBB95_509
-.LBB95_509:                             // %.loopexit112
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jg	r2, r5, .LBB96_505
+	jmp	.LBB96_509
+.LBB96_509:                             // %.loopexit112
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, r0
 add	r1, 1
-	jz	r3, .LBB95_512
-	jmp	.LBB95_510
-.LBB95_510:                             // %.loopexit112
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r3, .LBB96_512
+	jmp	.LBB96_510
+.LBB96_510:                             // %.loopexit112
+                                        //   in Loop: Header=BB96_1 Depth=1
 add	r3, -2147483648
 	mov	r2, r1
 add	r2, -2147483648
-	jge	r2, r3, .LBB95_512
-	jmp	.LBB95_511
-.LBB95_511:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r2, r3, .LBB96_512
+	jmp	.LBB96_511
+.LBB96_511:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+22]
 	add	r1, r0
 	mov	r0, r1
@@ -12239,44 +12249,44 @@ add	r2, 1
 	mov	r0, [rsp+24]
 	mov	r1, r0
 add	r1, 1
-.LBB95_512:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_512:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+24], r1
-	jz	x1, .LBB95_1
-	jmp	.LBB95_513
-.LBB95_513:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	x1, .LBB96_1
+	jmp	.LBB96_513
+.LBB96_513:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, 2
-	jl	x11, r2, .LBB95_1
-	jmp	.LBB95_514
-.LBB95_514:                             //   in Loop: Header=BB95_1 Depth=1
+	jl	x11, r2, .LBB96_1
+	jmp	.LBB96_514
+.LBB96_514:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r2, [rsp+23]
-	jz	r2, .LBB95_516
-	jmp	.LBB95_515
-.LBB95_515:                             // %.preheader109.preheader
-                                        //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_516
+	jmp	.LBB96_515
+.LBB96_515:                             // %.preheader109.preheader
+                                        //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, r1
-	jmp	.LBB95_518
-.LBB95_516:                             //   in Loop: Header=BB95_1 Depth=1
+	jmp	.LBB96_518
+.LBB96_516:                             //   in Loop: Header=BB96_1 Depth=1
 	add	r0, x11
 	mov	[rsp+24], r0
-	jmp	.LBB95_1
-.LBB95_517:                             //   in Loop: Header=BB95_518 Depth=2
+	jmp	.LBB96_1
+.LBB96_517:                             //   in Loop: Header=BB96_518 Depth=2
 	mov	r2, [rsp+23]
 add	x11, -1
 	mov	r1, r0
-.LBB95_518:                             // %.preheader109
-                                        //   Parent Loop BB95_1 Depth=1
+.LBB96_518:                             // %.preheader109
+                                        //   Parent Loop BB96_1 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 add	r0, 1
-	jz	r2, .LBB95_521
-	jmp	.LBB95_519
-.LBB95_519:                             // %.preheader109
-                                        //   in Loop: Header=BB95_518 Depth=2
+	jz	r2, .LBB96_521
+	jmp	.LBB96_519
+.LBB96_519:                             // %.preheader109
+                                        //   in Loop: Header=BB96_518 Depth=2
 add	r2, -2147483648
 	mov	r3, r0
 add	r3, -2147483648
-	jge	r3, r2, .LBB95_521
-	jmp	.LBB95_520
-.LBB95_520:                             //   in Loop: Header=BB95_518 Depth=2
+	jge	r3, r2, .LBB96_521
+	jmp	.LBB96_520
+.LBB96_520:                             //   in Loop: Header=BB96_518 Depth=2
 	mov	r0, [rsp+22]
 	add	r0, r1
 	mov	r1, r0
@@ -12301,26 +12311,26 @@ add	r2, 1
 	mov	[r0], r4
 	mov	r0, [rsp+24]
 add	r0, 1
-.LBB95_521:                             //   in Loop: Header=BB95_518 Depth=2
+.LBB96_521:                             //   in Loop: Header=BB96_518 Depth=2
 	mov	[rsp+24], r0
 	mov	r1, 2
-	jg	x11, r1, .LBB95_517
-	jmp	.LBB95_1
-.LBB95_522:                             //   in Loop: Header=BB95_1 Depth=1
+	jg	x11, r1, .LBB96_517
+	jmp	.LBB96_1
+.LBB96_522:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+24]
 	mov	r2, [rsp+23]
 	mov	r0, r1
 add	r0, 1
-	jz	r2, .LBB95_528
-	jmp	.LBB95_523
-.LBB95_523:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_528
+	jmp	.LBB96_523
+.LBB96_523:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, r0
 add	r4, -2147483648
-	jge	r4, r3, .LBB95_525
-	jmp	.LBB95_524
-.LBB95_524:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r4, r3, .LBB96_525
+	jmp	.LBB96_524
+.LBB96_524:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r0, [rsp+22]
 	add	r0, r1
 	mov	r1, r0
@@ -12347,17 +12357,17 @@ add	r2, 1
 	mov	r2, [rsp+23]
 	mov	r0, r1
 add	r0, 1
-.LBB95_525:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_525:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	[rsp+24], r0
-	jz	r2, .LBB95_528
-	jmp	.LBB95_526
-.LBB95_526:                             //   in Loop: Header=BB95_1 Depth=1
+	jz	r2, .LBB96_528
+	jmp	.LBB96_526
+.LBB96_526:                             //   in Loop: Header=BB96_1 Depth=1
 add	r1, 2
 add	r2, -2147483648
 add	r1, -2147483648
-	jge	r1, r2, .LBB95_528
-	jmp	.LBB95_527
-.LBB95_527:                             //   in Loop: Header=BB95_1 Depth=1
+	jge	r1, r2, .LBB96_528
+	jmp	.LBB96_527
+.LBB96_527:                             //   in Loop: Header=BB96_1 Depth=1
 	mov	r1, [rsp+22]
 	add	r1, r0
 	mov	r0, r1
@@ -12380,16 +12390,16 @@ add	r2, 1
 	add	r5, r3
 	mov	[r1], r5
 	mov	r0, [rsp+24]
-.LBB95_528:                             //   in Loop: Header=BB95_1 Depth=1
+.LBB96_528:                             //   in Loop: Header=BB96_1 Depth=1
 add	r0, 1
 	mov	[rsp+24], r0
-	jmp	.LBB95_1
-.LBB95_529:
+	jmp	.LBB96_1
+.LBB96_529:
 	mov	r0, [rsp+23]
 	mov	rax, [rsp+24]
-	jz	r0, .LBB95_531
-	jmp	.LBB95_530
-.LBB95_530:
+	jz	r0, .LBB96_531
+	jmp	.LBB96_530
+.LBB96_530:
 	mov	r1, r0
 add	r1, -1
 	mov	r2, rax
@@ -12422,7 +12432,7 @@ add	r1, 1
 	add	r0, r2
 	mov	[r3], r0
 	mov	rax, [rsp+24]
-.LBB95_531:
+.LBB96_531:
 	inline execute store success score r0 vm_regs unless score rax vm_regs matches ..-1
 add	rax, 1
 	mul	rax, r0
@@ -12480,22 +12490,22 @@ sub	rsp, 31
 	mov	x3, r4
 	mov	x7, r3
 	mov	x0, r0
-	jnz	r1, .LBB96_2
-	jmp	.LBB96_1
-.LBB96_1:
+	jnz	r1, .LBB97_2
+	jmp	.LBB97_1
+.LBB97_1:
 	mov	x10, 0
-	jz	x11, .LBB96_6
-	jmp	.LBB96_2
-.LBB96_2:
+	jz	x11, .LBB97_6
+	jmp	.LBB97_2
+.LBB97_2:
 	inline execute store success score r0 vm_regs if score r1 vm_regs matches 0
 	rem	r0, 2
-	jnz	r0, .LBB96_4
-	jmp	.LBB96_3
-.LBB96_3:
+	jnz	r0, .LBB97_4
+	jmp	.LBB97_3
+.LBB97_3:
 	inline execute store success score r0 vm_regs if score x2 vm_regs matches 0
-	mov	r1, mcasm_static_239e5e9659481212ddc5fbd1957554db
+	mov	r1, mcasm_static_642c9e643c107493f458c9ad08d5542a
 	mul	r1, 4
-	mov	x12, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
+	mov	x12, mcasm_static_adf5165c6cc7f6256c6c2031663a1e3c
 	mul	x12, 4
 	sub	x12, r1
 	mul	x12, r0
@@ -12506,8 +12516,8 @@ add	x13, -2147483648
 	mov	x8, x5
 	mov	x9, x4
 	mov	x10, 0
-	jmp	.LBB96_5
-.LBB96_4:
+	jmp	.LBB97_5
+.LBB97_4:
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r1, r0
@@ -12531,8 +12541,8 @@ add	r2, 1
 	add	r1, r3
 	mov	[r0], r1
 	mov	x10, 1
-	jmp	.LBB96_6
-.LBB96_5:                               // =>This Inner Loop Header: Depth=1
+	jmp	.LBB97_6
+.LBB97_5:                               // =>This Inner Loop Header: Depth=1
 	mov	r3, 0
 	mov	r0, x8
 	mov	r1, x9
@@ -12590,41 +12600,41 @@ add	r0, 1
 	mov	[r3], r2
 	mov	x14, x10
 	mov	x9, t0
-	jnz	r0, .LBB96_5
-	jmp	.LBB96_6
-.LBB96_6:                               // %.loopexit22
+	jnz	r0, .LBB97_5
+	jmp	.LBB97_6
+.LBB97_6:                               // %.loopexit22
 	mov	t0, 45
 	mov	r7, 0
 	mov	t3, 0
-	jnz	x7, .LBB96_9
-	jmp	.LBB96_7
-.LBB96_7:
+	jnz	x7, .LBB97_9
+	jmp	.LBB97_7
+.LBB97_7:
 	mov	r0, [rsp+31]
 	mov	t0, 43
-	jnz	r0, .LBB96_9
-	jmp	.LBB96_8
-.LBB96_8:
+	jnz	r0, .LBB97_9
+	jmp	.LBB97_8
+.LBB97_8:
 	mov	r0, [rsp+32]
 	inline execute store success score t3 vm_regs if score r0 vm_regs matches 0
 	mov	r0, t3
 	mul	r0, 32
 	mov	t0, 32
 	sub	t0, r0
-.LBB96_9:
+.LBB97_9:
 	mov	t4, 0
 	mov	t2, 0
 	mov	r0, 0
 	mov	r6, 0
-	jz	x6, .LBB96_17
-	jmp	.LBB96_10
-.LBB96_10:
+	jz	x6, .LBB97_17
+	jmp	.LBB97_10
+.LBB97_10:
 	mov	r0, 8
-	jne	x3, r0, .LBB96_14
-	jmp	.LBB96_11
-.LBB96_11:
-	jz	x10, .LBB96_13
-	jmp	.LBB96_12
-.LBB96_12:
+	jne	x3, r0, .LBB97_14
+	jmp	.LBB97_11
+.LBB97_11:
+	jz	x10, .LBB97_13
+	jmp	.LBB97_12
+.LBB97_12:
 	mov	r0, rsp
 	mul	r0, 4
 	add	r0, x10
@@ -12645,25 +12655,25 @@ add	r2, 1
 	rem	r3, 256
 	mov	r1, 48
 	mov	r0, 0
-	je	r3, r1, .LBB96_17
-	jmp	.LBB96_13
-.LBB96_13:
+	je	r3, r1, .LBB97_17
+	jmp	.LBB97_13
+.LBB97_13:
 	mov	r7, 48
 	mov	t4, 1
 	mov	r0, 1
-	jmp	.LBB96_17
-.LBB96_14:
+	jmp	.LBB97_17
+.LBB97_14:
 	inline execute store success score r0 vm_regs unless score x5 vm_regs matches 0
 	inline execute store success score r1 vm_regs unless score x4 vm_regs matches 0
 	add	r1, r0
 	mov	r0, 0
-	jz	r1, .LBB96_17
-	jmp	.LBB96_15
-.LBB96_15:
+	jz	r1, .LBB97_17
+	jmp	.LBB97_15
+.LBB97_15:
 	mov	r1, 16
-	jne	x3, r1, .LBB96_17
-	jmp	.LBB96_16
-.LBB96_16:
+	jne	x3, r1, .LBB97_17
+	jmp	.LBB97_16
+.LBB97_16:
 	inline execute store success score r6 vm_regs if score x2 vm_regs matches 0
 	mul	r6, 32
 add	r6, 88
@@ -12671,28 +12681,28 @@ add	r6, 88
 	mov	r0, 2
 	mov	t4, 1
 	mov	t2, 1
-.LBB96_17:
+.LBB97_17:
 	mov	r4, x11
 	sub	r4, x10
-	jg	x11, x10, .LBB96_19
-	jmp	.LBB96_18
-.LBB96_18:
+	jg	x11, x10, .LBB97_19
+	jmp	.LBB97_18
+.LBB97_18:
 	mov	r4, 0
-.LBB96_19:
+.LBB97_19:
 	mov	r2, -1
 	mov	r5, r4
-	jg	x11, r2, .LBB96_21
-	jmp	.LBB96_20
-.LBB96_20:
+	jg	x11, r2, .LBB97_21
+	jmp	.LBB97_20
+.LBB97_20:
 	mov	r5, 0
-.LBB96_21:
+.LBB97_21:
 	mov	r1, [rsp+34]
 	mov	t1, 0
-	jg	x11, r2, .LBB96_23
-	jmp	.LBB96_22
-.LBB96_22:
+	jg	x11, r2, .LBB97_23
+	jmp	.LBB97_22
+.LBB97_22:
 	mov	t1, [rsp+33]
-.LBB96_23:
+.LBB97_23:
 	mov	r2, r5
 	add	r2, x10
 	mov	t5, t3
@@ -12703,11 +12713,11 @@ add	t5, -1
 	mov	r0, r1
 	sub	r0, t5
 	mov	r3, r0
-	jg	r1, t5, .LBB96_25
-	jmp	.LBB96_24
-.LBB96_24:
+	jg	r1, t5, .LBB97_25
+	jmp	.LBB97_24
+.LBB97_24:
 	mov	r3, 0
-.LBB96_25:
+.LBB97_25:
 	mov	r1, x1
 	rem	r1, 2
 	mov	r2, t1
@@ -12720,49 +12730,49 @@ add	t5, -1
 add	r2, 4
 	mov	r1, x0
 add	r1, 8
-	jnz	t5, .LBB96_35
-	jmp	.LBB96_26
-.LBB96_26:
+	jnz	t5, .LBB97_35
+	jmp	.LBB97_26
+.LBB97_26:
 	mov	t5, 1
-	jl	r3, t5, .LBB96_35
-	jmp	.LBB96_27
-.LBB96_27:
+	jl	r3, t5, .LBB97_35
+	jmp	.LBB97_27
+.LBB97_27:
 	mov	t6, r2
 	div	t6, 4
 	mov	x4, [t6]
 	mov	t5, r1
 	div	t5, 4
 	mov	x3, [t5]
-	jz	x4, .LBB96_29
-	jmp	.LBB96_28
-.LBB96_28:                              // %.preheader20.preheader
+	jz	x4, .LBB97_29
+	jmp	.LBB97_28
+.LBB97_28:                              // %.preheader20.preheader
 	mov	t7, x0
 	div	t7, 4
 	mov	rax, 1
 	mov	x2, r0
 	mov	x5, x3
-	jmp	.LBB96_31
-.LBB96_29:
+	jmp	.LBB97_31
+.LBB97_29:
 	add	x3, r3
 	mov	[t5], x3
-	jmp	.LBB96_35
-.LBB96_30:                              //   in Loop: Header=BB96_31 Depth=1
+	jmp	.LBB97_35
+.LBB97_30:                              //   in Loop: Header=BB97_31 Depth=1
 	mov	x4, [t6]
 add	x2, -1
 	mov	x3, x5
-.LBB96_31:                              // %.preheader20
+.LBB97_31:                              // %.preheader20
                                         // =>This Inner Loop Header: Depth=1
 add	x5, 1
-	jz	x4, .LBB96_34
-	jmp	.LBB96_32
-.LBB96_32:                              // %.preheader20
-                                        //   in Loop: Header=BB96_31 Depth=1
+	jz	x4, .LBB97_34
+	jmp	.LBB97_32
+.LBB97_32:                              // %.preheader20
+                                        //   in Loop: Header=BB97_31 Depth=1
 add	x4, -2147483648
 	mov	x6, x5
 add	x6, -2147483648
-	jge	x6, x4, .LBB96_34
-	jmp	.LBB96_33
-.LBB96_33:                              //   in Loop: Header=BB96_31 Depth=1
+	jge	x6, x4, .LBB97_34
+	jmp	.LBB97_33
+.LBB97_33:                              //   in Loop: Header=BB97_31 Depth=1
 	mov	x4, [t7]
 	add	x4, x3
 	mov	x3, x4
@@ -12787,30 +12797,30 @@ add	x5, 1
 	mov	[x4], x7
 	mov	x5, [t5]
 add	x5, 1
-.LBB96_34:                              //   in Loop: Header=BB96_31 Depth=1
+.LBB97_34:                              //   in Loop: Header=BB97_31 Depth=1
 	mov	[t5], x5
-	jg	x2, rax, .LBB96_30
-	jmp	.LBB96_35
-.LBB96_35:                              // %.loopexit21
+	jg	x2, rax, .LBB97_30
+	jmp	.LBB97_35
+.LBB97_35:                              // %.loopexit21
 	rem	t3, 2
-	jnz	t3, .LBB96_40
-	jmp	.LBB96_36
-.LBB96_36:
+	jnz	t3, .LBB97_40
+	jmp	.LBB97_36
+.LBB97_36:
 	mov	t3, r2
 	div	t3, 4
 	mov	t5, [t3]
-	jz	t5, .LBB96_39
-	jmp	.LBB96_37
-.LBB96_37:
+	jz	t5, .LBB97_39
+	jmp	.LBB97_37
+.LBB97_37:
 	mov	t3, r1
 	div	t3, 4
 	mov	t3, [t3]
 add	t5, -2147483648
 	mov	t6, t3
 add	t6, -2147483647
-	jge	t6, t5, .LBB96_39
-	jmp	.LBB96_38
-.LBB96_38:
+	jge	t6, t5, .LBB97_39
+	jmp	.LBB97_38
+.LBB97_38:
 	mov	t5, x0
 	div	t5, 4
 	mov	t5, [t5]
@@ -12835,31 +12845,31 @@ add	t6, 1
 	mul	t0, t6
 	add	t0, t7
 	mov	[t5], t0
-.LBB96_39:
+.LBB97_39:
 	mov	t0, r1
 	div	t0, 4
 	mov	t3, [t0]
 add	t3, 1
 	mov	[t0], t3
-.LBB96_40:
-	jz	t4, .LBB96_45
-	jmp	.LBB96_41
-.LBB96_41:
+.LBB97_40:
+	jz	t4, .LBB97_45
+	jmp	.LBB97_41
+.LBB97_41:
 	mov	t0, r2
 	div	t0, 4
 	mov	t3, [t0]
-	jz	t3, .LBB96_44
-	jmp	.LBB96_42
-.LBB96_42:
+	jz	t3, .LBB97_44
+	jmp	.LBB97_42
+.LBB97_42:
 	mov	t0, r1
 	div	t0, 4
 	mov	t0, [t0]
 add	t3, -2147483648
 	mov	t4, t0
 add	t4, -2147483647
-	jge	t4, t3, .LBB96_44
-	jmp	.LBB96_43
-.LBB96_43:
+	jge	t4, t3, .LBB97_44
+	jmp	.LBB97_43
+.LBB97_43:
 	mov	t3, x0
 	div	t3, 4
 	mov	t3, [t3]
@@ -12884,31 +12894,31 @@ add	t4, 1
 	mul	r7, t4
 	add	r7, t5
 	mov	[t3], r7
-.LBB96_44:
+.LBB97_44:
 	mov	r7, r1
 	div	r7, 4
 	mov	t0, [r7]
 add	t0, 1
 	mov	[r7], t0
-.LBB96_45:
-	jz	t2, .LBB96_50
-	jmp	.LBB96_46
-.LBB96_46:
+.LBB97_45:
+	jz	t2, .LBB97_50
+	jmp	.LBB97_46
+.LBB97_46:
 	mov	r7, r2
 	div	r7, 4
 	mov	t0, [r7]
-	jz	t0, .LBB96_49
-	jmp	.LBB96_47
-.LBB96_47:
+	jz	t0, .LBB97_49
+	jmp	.LBB97_47
+.LBB97_47:
 	mov	r7, r1
 	div	r7, 4
 	mov	r7, [r7]
 add	t0, -2147483648
 	mov	t2, r7
 add	t2, -2147483647
-	jge	t2, t0, .LBB96_49
-	jmp	.LBB96_48
-.LBB96_48:
+	jge	t2, t0, .LBB97_49
+	jmp	.LBB97_48
+.LBB97_48:
 	mov	t0, x0
 	div	t0, 4
 	mov	t0, [t0]
@@ -12933,59 +12943,59 @@ add	t2, 1
 	mul	r6, t2
 	add	r6, t3
 	mov	[t0], r6
-.LBB96_49:
+.LBB97_49:
 	mov	r6, r1
 	div	r6, 4
 	mov	r7, [r6]
 add	r7, 1
 	mov	[r6], r7
-.LBB96_50:
-	jnz	x1, .LBB96_61
-	jmp	.LBB96_51
-.LBB96_51:
-	jz	t1, .LBB96_61
-	jmp	.LBB96_52
-.LBB96_52:
+.LBB97_50:
+	jnz	x1, .LBB97_61
+	jmp	.LBB97_51
+.LBB97_51:
+	jz	t1, .LBB97_61
+	jmp	.LBB97_52
+.LBB97_52:
 	mov	r6, 1
-	jl	r3, r6, .LBB96_61
-	jmp	.LBB96_53
-.LBB96_53:
+	jl	r3, r6, .LBB97_61
+	jmp	.LBB97_53
+.LBB97_53:
 	mov	r7, r2
 	div	r7, 4
 	mov	t4, [r7]
 	mov	r6, r1
 	div	r6, 4
 	mov	t3, [r6]
-	jz	t4, .LBB96_55
-	jmp	.LBB96_54
-.LBB96_54:                              // %.preheader18.preheader
+	jz	t4, .LBB97_55
+	jmp	.LBB97_54
+.LBB97_54:                              // %.preheader18.preheader
 	mov	t0, x0
 	div	t0, 4
 	mov	t1, 1
 	mov	t2, r0
 	mov	t5, t3
-	jmp	.LBB96_57
-.LBB96_55:
+	jmp	.LBB97_57
+.LBB97_55:
 	add	t3, r3
 	mov	[r6], t3
-	jmp	.LBB96_61
-.LBB96_56:                              //   in Loop: Header=BB96_57 Depth=1
+	jmp	.LBB97_61
+.LBB97_56:                              //   in Loop: Header=BB97_57 Depth=1
 	mov	t4, [r7]
 add	t2, -1
 	mov	t3, t5
-.LBB96_57:                              // %.preheader18
+.LBB97_57:                              // %.preheader18
                                         // =>This Inner Loop Header: Depth=1
 add	t5, 1
-	jz	t4, .LBB96_60
-	jmp	.LBB96_58
-.LBB96_58:                              // %.preheader18
-                                        //   in Loop: Header=BB96_57 Depth=1
+	jz	t4, .LBB97_60
+	jmp	.LBB97_58
+.LBB97_58:                              // %.preheader18
+                                        //   in Loop: Header=BB97_57 Depth=1
 add	t4, -2147483648
 	mov	t6, t5
 add	t6, -2147483648
-	jge	t6, t4, .LBB96_60
-	jmp	.LBB96_59
-.LBB96_59:                              //   in Loop: Header=BB96_57 Depth=1
+	jge	t6, t4, .LBB97_60
+	jmp	.LBB97_59
+.LBB97_59:                              //   in Loop: Header=BB97_57 Depth=1
 	mov	t4, [t0]
 	add	t4, t3
 	mov	t3, t4
@@ -13010,50 +13020,50 @@ add	t5, 1
 	mov	[t4], t7
 	mov	t5, [r6]
 add	t5, 1
-.LBB96_60:                              //   in Loop: Header=BB96_57 Depth=1
+.LBB97_60:                              //   in Loop: Header=BB97_57 Depth=1
 	mov	[r6], t5
-	jg	t2, t1, .LBB96_56
-	jmp	.LBB96_61
-.LBB96_61:                              // %.loopexit19
+	jg	t2, t1, .LBB97_56
+	jmp	.LBB97_61
+.LBB97_61:                              // %.loopexit19
 	mov	r6, 1
-	jl	r5, r6, .LBB96_70
-	jmp	.LBB96_62
-.LBB96_62:
+	jl	r5, r6, .LBB97_70
+	jmp	.LBB97_62
+.LBB97_62:
 	mov	t0, r2
 	div	t0, 4
 	mov	t4, [t0]
 	mov	r7, r1
 	div	r7, 4
 	mov	t2, [r7]
-	jz	t4, .LBB96_64
-	jmp	.LBB96_63
-.LBB96_63:                              // %.preheader16.preheader
+	jz	t4, .LBB97_64
+	jmp	.LBB97_63
+.LBB97_63:                              // %.preheader16.preheader
 	mov	r5, x0
 	div	r5, 4
 	mov	t1, 1
 	mov	t3, t2
-	jmp	.LBB96_66
-.LBB96_64:
+	jmp	.LBB97_66
+.LBB97_64:
 	add	t2, r5
 	mov	[r7], t2
-	jmp	.LBB96_70
-.LBB96_65:                              //   in Loop: Header=BB96_66 Depth=1
+	jmp	.LBB97_70
+.LBB97_65:                              //   in Loop: Header=BB97_66 Depth=1
 	mov	t4, [t0]
 add	r4, -1
 	mov	t2, t3
-.LBB96_66:                              // %.preheader16
+.LBB97_66:                              // %.preheader16
                                         // =>This Inner Loop Header: Depth=1
 add	t3, 1
-	jz	t4, .LBB96_69
-	jmp	.LBB96_67
-.LBB96_67:                              // %.preheader16
-                                        //   in Loop: Header=BB96_66 Depth=1
+	jz	t4, .LBB97_69
+	jmp	.LBB97_67
+.LBB97_67:                              // %.preheader16
+                                        //   in Loop: Header=BB97_66 Depth=1
 add	t4, -2147483648
 	mov	t5, t3
 add	t5, -2147483648
-	jge	t5, t4, .LBB96_69
-	jmp	.LBB96_68
-.LBB96_68:                              //   in Loop: Header=BB96_66 Depth=1
+	jge	t5, t4, .LBB97_69
+	jmp	.LBB97_68
+.LBB97_68:                              //   in Loop: Header=BB97_66 Depth=1
 	mov	t3, [r5]
 	add	t3, t2
 	mov	t2, t3
@@ -13078,23 +13088,23 @@ add	t4, 1
 	mov	[t3], t6
 	mov	t3, [r7]
 add	t3, 1
-.LBB96_69:                              //   in Loop: Header=BB96_66 Depth=1
+.LBB97_69:                              //   in Loop: Header=BB97_66 Depth=1
 	mov	[r7], t3
-	jg	r4, t1, .LBB96_65
-	jmp	.LBB96_70
-.LBB96_70:                              // %.loopexit17
-	jl	x10, r6, .LBB96_79
-	jmp	.LBB96_71
-.LBB96_71:
+	jg	r4, t1, .LBB97_65
+	jmp	.LBB97_70
+.LBB97_70:                              // %.loopexit17
+	jl	x10, r6, .LBB97_79
+	jmp	.LBB97_71
+.LBB97_71:
 	mov	r5, r2
 	div	r5, 4
 	mov	t3, [r5]
 	mov	r4, r1
 	div	r4, 4
 	mov	t1, [r4]
-	jz	t3, .LBB96_73
-	jmp	.LBB96_72
-.LBB96_72:                              // %.preheader14.preheader
+	jz	t3, .LBB97_73
+	jmp	.LBB97_72
+.LBB97_72:                              // %.preheader14.preheader
 	mov	r6, rsp
 	mul	r6, 4
 add	r6, -1
@@ -13102,28 +13112,28 @@ add	r6, -1
 	div	r7, 4
 	mov	t0, 1
 	mov	t2, t1
-	jmp	.LBB96_75
-.LBB96_73:
+	jmp	.LBB97_75
+.LBB97_73:
 	add	t1, x10
 	mov	[r4], t1
-	jmp	.LBB96_79
-.LBB96_74:                              //   in Loop: Header=BB96_75 Depth=1
+	jmp	.LBB97_79
+.LBB97_74:                              //   in Loop: Header=BB97_75 Depth=1
 	mov	t3, [r5]
 add	x10, -1
 	mov	t1, t2
-.LBB96_75:                              // %.preheader14
+.LBB97_75:                              // %.preheader14
                                         // =>This Inner Loop Header: Depth=1
 add	t2, 1
-	jz	t3, .LBB96_78
-	jmp	.LBB96_76
-.LBB96_76:                              // %.preheader14
-                                        //   in Loop: Header=BB96_75 Depth=1
+	jz	t3, .LBB97_78
+	jmp	.LBB97_76
+.LBB97_76:                              // %.preheader14
+                                        //   in Loop: Header=BB97_75 Depth=1
 add	t3, -2147483648
 	mov	t4, t2
 add	t4, -2147483648
-	jge	t4, t3, .LBB96_78
-	jmp	.LBB96_77
-.LBB96_77:                              //   in Loop: Header=BB96_75 Depth=1
+	jge	t4, t3, .LBB97_78
+	jmp	.LBB97_77
+.LBB97_77:                              //   in Loop: Header=BB97_75 Depth=1
 	mov	t2, r6
 	add	t2, x10
 	mov	t3, t2
@@ -13164,50 +13174,50 @@ add	t3, 1
 	mov	[t5], t2
 	mov	t2, [r4]
 add	t2, 1
-.LBB96_78:                              //   in Loop: Header=BB96_75 Depth=1
+.LBB97_78:                              //   in Loop: Header=BB97_75 Depth=1
 	mov	[r4], t2
-	jg	x10, t0, .LBB96_74
-	jmp	.LBB96_79
-.LBB96_79:                              // %.loopexit15
-	jz	x1, .LBB96_89
-	jmp	.LBB96_80
-.LBB96_80:                              // %.loopexit15
+	jg	x10, t0, .LBB97_74
+	jmp	.LBB97_79
+.LBB97_79:                              // %.loopexit15
+	jz	x1, .LBB97_89
+	jmp	.LBB97_80
+.LBB97_80:                              // %.loopexit15
 	mov	r4, 1
-	jl	r3, r4, .LBB96_89
-	jmp	.LBB96_81
-.LBB96_81:
+	jl	r3, r4, .LBB97_89
+	jmp	.LBB97_81
+.LBB97_81:
 	div	r2, 4
 	mov	r6, [r2]
 	div	r1, 4
 	mov	r4, [r1]
-	jz	r6, .LBB96_83
-	jmp	.LBB96_82
-.LBB96_82:                              // %.preheader.preheader
+	jz	r6, .LBB97_83
+	jmp	.LBB97_82
+.LBB97_82:                              // %.preheader.preheader
 	div	x0, 4
 	mov	r3, 1
 	mov	r5, r4
-	jmp	.LBB96_85
-.LBB96_83:
+	jmp	.LBB97_85
+.LBB97_83:
 	add	r4, r3
 	mov	[r1], r4
-	jmp	.LBB96_89
-.LBB96_84:                              //   in Loop: Header=BB96_85 Depth=1
+	jmp	.LBB97_89
+.LBB97_84:                              //   in Loop: Header=BB97_85 Depth=1
 	mov	r6, [r2]
 add	r0, -1
 	mov	r4, r5
-.LBB96_85:                              // %.preheader
+.LBB97_85:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r5, 1
-	jz	r6, .LBB96_88
-	jmp	.LBB96_86
-.LBB96_86:                              // %.preheader
-                                        //   in Loop: Header=BB96_85 Depth=1
+	jz	r6, .LBB97_88
+	jmp	.LBB97_86
+.LBB97_86:                              // %.preheader
+                                        //   in Loop: Header=BB97_85 Depth=1
 add	r6, -2147483648
 	mov	r7, r5
 add	r7, -2147483648
-	jge	r7, r6, .LBB96_88
-	jmp	.LBB96_87
-.LBB96_87:                              //   in Loop: Header=BB96_85 Depth=1
+	jge	r7, r6, .LBB97_88
+	jmp	.LBB97_87
+.LBB97_87:                              //   in Loop: Header=BB97_85 Depth=1
 	mov	r5, [x0]
 	add	r5, r4
 	mov	r4, r5
@@ -13232,11 +13242,11 @@ add	r6, 1
 	mov	[r5], t0
 	mov	r5, [r1]
 add	r5, 1
-.LBB96_88:                              //   in Loop: Header=BB96_85 Depth=1
+.LBB97_88:                              //   in Loop: Header=BB97_85 Depth=1
 	mov	[r1], r5
-	jg	r0, r3, .LBB96_84
-	jmp	.LBB96_89
-.LBB96_89:                              // %.loopexit
+	jg	r0, r3, .LBB97_84
+	jmp	.LBB97_89
+.LBB97_89:                              // %.loopexit
 	mov	x14, [rsp+16]
 	mov	x13, [rsp+17]
 	mov	x12, [rsp+18]
@@ -13269,8 +13279,8 @@ vsprintf:                               // @vsprintf
 abort:                                  // @abort
 // %bb.0:
 	inline tellraw @a "[DataPack] Aborted! Program has crashed, run /reload to reset."
-.LBB98_1:                               // =>This Inner Loop Header: Depth=1
-	jmp	.LBB98_1
+.LBB99_1:                               // =>This Inner Loop Header: Depth=1
+	jmp	.LBB99_1
 // -- End function
 // -- Begin function atexit
 atexit:                                 // @atexit
@@ -13283,13 +13293,13 @@ abs:                                    // @abs
 // %bb.0:
 	mov	r1, -1
 	mov	rax, r0
-	jg	rax, r1, .LBB100_2
-	jmp	.LBB100_1
-.LBB100_1:
+	jg	rax, r1, .LBB101_2
+	jmp	.LBB101_1
+.LBB101_1:
 	mov	r0, 0
 	sub	r0, rax
 	mov	rax, r0
-.LBB100_2:
+.LBB101_2:
 	ret
 // -- End function
 // -- Begin function atoi
@@ -13443,6 +13453,13 @@ add	x1, 12
 add	rsp, 5
 	ret
 // -- End function
+// -- Begin function __errno_location
+__errno_location:                       // @__errno_location
+// %bb.0:
+	mov	rax, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mul	rax, 4
+	ret
+// -- End function
 // -- Begin function gcvt
 gcvt:                                   // @gcvt
 // %bb.0:
@@ -13456,13 +13473,13 @@ sub	rsp, 265
 	mov	[rsp+258], x6
 	mov	[rsp+257], x7
 	mov	x0, r3
-	jz	x0, .LBB107_83
-	jmp	.LBB107_1
-.LBB107_1:
+	jz	x0, .LBB109_83
+	jmp	.LBB109_1
+.LBB109_1:
 	mov	r3, 0
-	jg	r2, r3, .LBB107_3
-	jmp	.LBB107_2
-.LBB107_2:
+	jg	r2, r3, .LBB109_3
+	jmp	.LBB109_2
+.LBB109_2:
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -13483,8 +13500,8 @@ add	r1, 1
 	mul	r3, r1
 	add	r3, r4
 	mov	[r2], r3
-	jmp	.LBB107_83
-.LBB107_3:
+	jmp	.LBB109_83
+.LBB109_3:
 	mov	r3, r2
 add	r3, -112
 	mov	x5, r2
@@ -13502,9 +13519,9 @@ add	x2, 1048576
 	mov	x1, rsp
 	mul	x1, 4
 add	x1, 4
-	jl	r2, r3, .LBB107_6
-	jmp	.LBB107_4
-.LBB107_4:
+	jl	r2, r3, .LBB109_6
+	jmp	.LBB109_4
+.LBB109_4:
 	mov	x1, r0
 	mov	r0, x2
 	mov	x3, r2
@@ -13514,13 +13531,13 @@ add	x1, 4
 	mov	r1, x4
 	mov	r2, x3
 	mov	x1, rax
-	jnz	x1, .LBB107_6
-	jmp	.LBB107_5
-.LBB107_5:
+	jnz	x1, .LBB109_6
+	jmp	.LBB109_5
+.LBB109_5:
 	mov	r3, x0
 	call	gcvt_fast
-	jmp	.LBB107_83
-.LBB107_6:
+	jmp	.LBB109_83
+.LBB109_6:
 	mov	x7, r2
 add	r2, -1
 add	x6, 1048176
@@ -13532,11 +13549,11 @@ add	x6, 1048176
 add	r0, -2147483648
 add	x2, -2147483648
 add	x6, 399
-	jl	r0, x2, .LBB107_8
-	jmp	.LBB107_7
-.LBB107_7:
+	jl	r0, x2, .LBB109_8
+	jmp	.LBB109_7
+.LBB109_7:
 	mov	rax, x6
-.LBB107_8:
+.LBB109_8:
 	add	rax, x1
 	mov	r0, rax
 	rem	r0, 2
@@ -13560,9 +13577,9 @@ add	r1, 1
 	mov	r1, x1
 	rem	r1, 4
 	mov	[rax], r0
-	jz	r1, .LBB107_10
-	jmp	.LBB107_9
-.LBB107_9:
+	jz	r1, .LBB109_10
+	jmp	.LBB109_9
+.LBB109_9:
 	mov	r2, x1
 	rem	r2, 2
 	mul	r2, 255
@@ -13577,30 +13594,30 @@ add	r3, 1
 	mul	r3, r2
 	div	r0, r3
 	rem	r0, 256
-	jmp	.LBB107_11
-.LBB107_10:
+	jmp	.LBB109_11
+.LBB109_10:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r2, 5136718
-	je	r0, r2, .LBB107_25
-	jmp	.LBB107_11
-.LBB107_11:
-	mov	r6, mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97
-	mov	r2, mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97
+	je	r0, r2, .LBB109_25
+	jmp	.LBB109_11
+.LBB109_11:
+	mov	r6, mcasm_static_dd41dd3d516ac085a65f36d5d7992547
+	mov	r2, mcasm_static_dd41dd3d516ac085a65f36d5d7992547
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
 	mov	r5, 0
-	jz	r3, .LBB107_16
-	jmp	.LBB107_12
-.LBB107_12:                             // %.preheader.i.preheader
+	jz	r3, .LBB109_16
+	jmp	.LBB109_12
+.LBB109_12:                             // %.preheader.i.preheader
 	mul	r6, 4
 	mov	r3, x1
 add	r3, 1
 	mov	r4, r0
 	mov	r2, r6
-.LBB107_13:                             // %.preheader.i
+.LBB109_13:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	rem	r5, 2
@@ -13620,9 +13637,9 @@ add	r6, 1
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, r4
-	jne	r6, r7, .LBB107_15
-	jmp	.LBB107_14
-.LBB107_14:                             //   in Loop: Header=BB107_13 Depth=1
+	jne	r6, r7, .LBB109_15
+	jmp	.LBB109_14
+.LBB109_14:                             //   in Loop: Header=BB109_13 Depth=1
 	mov	r5, r3
 	rem	r5, 2
 	mul	r5, 255
@@ -13641,11 +13658,11 @@ add	r2, 1
 	rem	r4, 256
 add	r3, 1
 	mov	r5, 0
-	jnz	r4, .LBB107_13
-	jmp	.LBB107_15
-.LBB107_15:
+	jnz	r4, .LBB109_13
+	jmp	.LBB109_15
+.LBB109_15:
 	rem	r5, 256
-.LBB107_16:                             // %strcmp.exit
+.LBB109_16:                             // %strcmp.exit
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -13660,34 +13677,34 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	je	r5, r2, .LBB107_25
-	jmp	.LBB107_17
-.LBB107_17:
-	jnz	r1, .LBB107_19
-	jmp	.LBB107_18
-.LBB107_18:
+	je	r5, r2, .LBB109_25
+	jmp	.LBB109_17
+.LBB109_17:
+	jnz	r1, .LBB109_19
+	jmp	.LBB109_18
+.LBB109_18:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r2, 7233902
-	je	r0, r2, .LBB107_25
-	jmp	.LBB107_19
-.LBB107_19:
-	mov	r6, mcasm_static_27878e4d2e3100fff1109604f5edb02c
-	mov	r2, mcasm_static_27878e4d2e3100fff1109604f5edb02c
+	je	r0, r2, .LBB109_25
+	jmp	.LBB109_19
+.LBB109_19:
+	mov	r6, mcasm_static_5f339c1c547c65826c99b86c51aa66cc
+	mov	r2, mcasm_static_5f339c1c547c65826c99b86c51aa66cc
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
 	mov	r5, 0
-	jz	r3, .LBB107_24
-	jmp	.LBB107_20
-.LBB107_20:                             // %.preheader.i4.preheader
+	jz	r3, .LBB109_24
+	jmp	.LBB109_20
+.LBB109_20:                             // %.preheader.i4.preheader
 	mul	r6, 4
 	mov	r3, x1
 add	r3, 1
 	mov	r4, r0
 	mov	r2, r6
-.LBB107_21:                             // %.preheader.i4
+.LBB109_21:                             // %.preheader.i4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	rem	r5, 2
@@ -13707,9 +13724,9 @@ add	r6, 1
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, r4
-	jne	r6, r7, .LBB107_23
-	jmp	.LBB107_22
-.LBB107_22:                             //   in Loop: Header=BB107_21 Depth=1
+	jne	r6, r7, .LBB109_23
+	jmp	.LBB109_22
+.LBB109_22:                             //   in Loop: Header=BB109_21 Depth=1
 	mov	r5, r3
 	rem	r5, 2
 	mul	r5, 255
@@ -13728,11 +13745,11 @@ add	r2, 1
 	rem	r4, 256
 add	r3, 1
 	mov	r5, 0
-	jnz	r4, .LBB107_21
-	jmp	.LBB107_23
-.LBB107_23:
+	jnz	r4, .LBB109_21
+	jmp	.LBB109_23
+.LBB109_23:
 	rem	r5, 256
-.LBB107_24:                             // %strcmp.exit6
+.LBB109_24:                             // %strcmp.exit6
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -13747,9 +13764,9 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	jne	r5, r2, .LBB107_27
-	jmp	.LBB107_25
-.LBB107_25:                             // %strcmp.exit.thread
+	jne	r5, r2, .LBB109_27
+	jmp	.LBB109_25
+.LBB109_25:                             // %strcmp.exit.thread
 	mov	r1, x0
 add	r1, 1
 	mov	r0, x0
@@ -13838,33 +13855,33 @@ add	r2, 1
 	add	r0, r3
 	mov	r2, -2147483023
 	mov	[r1], r0
-	jl	x5, r2, .LBB107_83
-	jmp	.LBB107_26
-.LBB107_26:
+	jl	x5, r2, .LBB109_83
+	jmp	.LBB109_26
+.LBB109_26:
 	mov	r0, x1
 	call	free
-	jmp	.LBB107_83
-.LBB107_27:
-	mov	r2, mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886
+	jmp	.LBB109_83
+.LBB109_27:
+	mov	r2, mcasm_static_bce6b3ce2d159fec8b82a3c0c07d4682
 	mul	r2, 4
 	mov	r4, r0
 	mov	r3, x1
-	jnz	r1, .LBB107_33
-	jmp	.LBB107_28
-.LBB107_28:
+	jnz	r1, .LBB109_33
+	jmp	.LBB109_28
+.LBB109_28:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r5, 1768320585
 	mov	r4, r0
 	mov	r3, x1
-	jne	r0, r5, .LBB107_33
-	jmp	.LBB107_29
-.LBB107_29:                             // %.preheader5.i8.preheader
-	mov	r2, mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886
+	jne	r0, r5, .LBB109_33
+	jmp	.LBB109_29
+.LBB109_29:                             // %.preheader5.i8.preheader
+	mov	r2, mcasm_static_bce6b3ce2d159fec8b82a3c0c07d4682
 	mul	r2, 4
 	mov	r3, x1
-.LBB107_30:                             // %.preheader5.i8
+.LBB109_30:                             // %.preheader5.i8
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r5
 	rem	r4, 256
@@ -13879,9 +13896,9 @@ add	r2, 1
 	mul	r5, r4
 	mul	r5, r6
 	mul	r5, r7
-	jz	r5, .LBB107_47
-	jmp	.LBB107_31
-.LBB107_31:                             //   in Loop: Header=BB107_30 Depth=1
+	jz	r5, .LBB109_47
+	jmp	.LBB109_31
+.LBB109_31:                             //   in Loop: Header=BB109_30 Depth=1
 add	r3, 4
 add	r2, 4
 	mov	r4, r3
@@ -13890,19 +13907,19 @@ add	r2, 4
 	mov	r4, r2
 	div	r4, 4
 	mov	r4, [r4]
-	je	r5, r4, .LBB107_30
-	jmp	.LBB107_32
-.LBB107_32:
+	je	r5, r4, .LBB109_30
+	jmp	.LBB109_32
+.LBB109_32:
 	mov	r4, r5
-.LBB107_33:
+.LBB109_33:
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, 0
-	jz	r6, .LBB107_38
-	jmp	.LBB107_34
-.LBB107_34:                             // %.preheader.i7.preheader
+	jz	r6, .LBB109_38
+	jmp	.LBB109_34
+.LBB109_34:                             // %.preheader.i7.preheader
 add	r3, 1
-.LBB107_35:                             // %.preheader.i7
+.LBB109_35:                             // %.preheader.i7
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	rem	r5, 2
@@ -13922,9 +13939,9 @@ add	r6, 1
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, r4
-	jne	r6, r7, .LBB107_37
-	jmp	.LBB107_36
-.LBB107_36:                             //   in Loop: Header=BB107_35 Depth=1
+	jne	r6, r7, .LBB109_37
+	jmp	.LBB109_36
+.LBB109_36:                             //   in Loop: Header=BB109_35 Depth=1
 	mov	r5, r3
 	rem	r5, 2
 	mul	r5, 255
@@ -13943,11 +13960,11 @@ add	r2, 1
 	rem	r4, 256
 add	r3, 1
 	mov	r5, 0
-	jnz	r4, .LBB107_35
-	jmp	.LBB107_37
-.LBB107_37:
+	jnz	r4, .LBB109_35
+	jmp	.LBB109_37
+.LBB109_37:
 	rem	r5, 256
-.LBB107_38:                             // %strcmp.exit9
+.LBB109_38:                             // %strcmp.exit9
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -13962,34 +13979,34 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	je	r5, r2, .LBB107_47
-	jmp	.LBB107_39
-.LBB107_39:
-	jnz	r1, .LBB107_41
-	jmp	.LBB107_40
-.LBB107_40:
+	je	r5, r2, .LBB109_47
+	jmp	.LBB109_39
+.LBB109_39:
+	jnz	r1, .LBB109_41
+	jmp	.LBB109_40
+.LBB109_40:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r2, 6712937
-	je	r0, r2, .LBB107_47
-	jmp	.LBB107_41
-.LBB107_41:
-	mov	r6, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
-	mov	r2, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
+	je	r0, r2, .LBB109_47
+	jmp	.LBB109_41
+.LBB109_41:
+	mov	r6, mcasm_static_a2e9d3ee7c5bfc30424be8b780b9f6c5
+	mov	r2, mcasm_static_a2e9d3ee7c5bfc30424be8b780b9f6c5
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
 	mov	r5, 0
-	jz	r3, .LBB107_46
-	jmp	.LBB107_42
-.LBB107_42:                             // %.preheader.i10.preheader
+	jz	r3, .LBB109_46
+	jmp	.LBB109_42
+.LBB109_42:                             // %.preheader.i10.preheader
 	mul	r6, 4
 	mov	r3, x1
 add	r3, 1
 	mov	r4, r0
 	mov	r2, r6
-.LBB107_43:                             // %.preheader.i10
+.LBB109_43:                             // %.preheader.i10
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	rem	r5, 2
@@ -14009,9 +14026,9 @@ add	r6, 1
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, r4
-	jne	r6, r7, .LBB107_45
-	jmp	.LBB107_44
-.LBB107_44:                             //   in Loop: Header=BB107_43 Depth=1
+	jne	r6, r7, .LBB109_45
+	jmp	.LBB109_44
+.LBB109_44:                             //   in Loop: Header=BB109_43 Depth=1
 	mov	r5, r3
 	rem	r5, 2
 	mul	r5, 255
@@ -14030,11 +14047,11 @@ add	r2, 1
 	rem	r4, 256
 add	r3, 1
 	mov	r5, 0
-	jnz	r4, .LBB107_43
-	jmp	.LBB107_45
-.LBB107_45:
+	jnz	r4, .LBB109_43
+	jmp	.LBB109_45
+.LBB109_45:
 	rem	r5, 256
-.LBB107_46:                             // %strcmp.exit12
+.LBB109_46:                             // %strcmp.exit12
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -14049,9 +14066,9 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	jne	r5, r2, .LBB107_49
-	jmp	.LBB107_47
-.LBB107_47:                             // %strcmp.exit9.thread
+	jne	r5, r2, .LBB109_49
+	jmp	.LBB109_47
+.LBB109_47:                             // %strcmp.exit9.thread
 	mov	r0, x0
 add	r0, 1
 	mov	r1, x0
@@ -14140,33 +14157,33 @@ add	r2, 1
 	add	r1, r3
 	mov	r2, -2147483023
 	mov	[r0], r1
-	jl	x5, r2, .LBB107_83
-	jmp	.LBB107_48
-.LBB107_48:
+	jl	x5, r2, .LBB109_83
+	jmp	.LBB109_48
+.LBB109_48:
 	mov	r0, x1
 	call	free
-	jmp	.LBB107_83
-.LBB107_49:
-	mov	r2, mcasm_static_43b17c675882d75c627e42789c6be2c6
+	jmp	.LBB109_83
+.LBB109_49:
+	mov	r2, mcasm_static_7601f0ef9bca0b9a86bb0880c4f62112
 	mul	r2, 4
 	mov	r4, r0
 	mov	r3, x1
-	jnz	r1, .LBB107_55
-	jmp	.LBB107_50
-.LBB107_50:
+	jnz	r1, .LBB109_55
+	jmp	.LBB109_50
+.LBB109_50:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r5, 1718503725
 	mov	r4, r0
 	mov	r3, x1
-	jne	r0, r5, .LBB107_55
-	jmp	.LBB107_51
-.LBB107_51:                             // %.preheader5.i15.preheader
-	mov	r2, mcasm_static_43b17c675882d75c627e42789c6be2c6
+	jne	r0, r5, .LBB109_55
+	jmp	.LBB109_51
+.LBB109_51:                             // %.preheader5.i15.preheader
+	mov	r2, mcasm_static_7601f0ef9bca0b9a86bb0880c4f62112
 	mul	r2, 4
 	mov	r3, x1
-.LBB107_52:                             // %.preheader5.i15
+.LBB109_52:                             // %.preheader5.i15
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r5
 	rem	r4, 256
@@ -14181,9 +14198,9 @@ add	r2, 1
 	mul	r5, r4
 	mul	r5, r6
 	mul	r5, r7
-	jz	r5, .LBB107_73
-	jmp	.LBB107_53
-.LBB107_53:                             //   in Loop: Header=BB107_52 Depth=1
+	jz	r5, .LBB109_73
+	jmp	.LBB109_53
+.LBB109_53:                             //   in Loop: Header=BB109_52 Depth=1
 add	r3, 4
 add	r2, 4
 	mov	r4, r3
@@ -14192,19 +14209,19 @@ add	r2, 4
 	mov	r4, r2
 	div	r4, 4
 	mov	r4, [r4]
-	je	r5, r4, .LBB107_52
-	jmp	.LBB107_54
-.LBB107_54:
+	je	r5, r4, .LBB109_52
+	jmp	.LBB109_54
+.LBB109_54:
 	mov	r4, r5
-.LBB107_55:
+.LBB109_55:
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, 0
-	jz	r6, .LBB107_60
-	jmp	.LBB107_56
-.LBB107_56:                             // %.preheader.i14.preheader
+	jz	r6, .LBB109_60
+	jmp	.LBB109_56
+.LBB109_56:                             // %.preheader.i14.preheader
 add	r3, 1
-.LBB107_57:                             // %.preheader.i14
+.LBB109_57:                             // %.preheader.i14
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	rem	r5, 2
@@ -14224,9 +14241,9 @@ add	r6, 1
 	mov	r6, r4
 	rem	r6, 256
 	mov	r5, r4
-	jne	r6, r7, .LBB107_59
-	jmp	.LBB107_58
-.LBB107_58:                             //   in Loop: Header=BB107_57 Depth=1
+	jne	r6, r7, .LBB109_59
+	jmp	.LBB109_58
+.LBB109_58:                             //   in Loop: Header=BB109_57 Depth=1
 	mov	r5, r3
 	rem	r5, 2
 	mul	r5, 255
@@ -14245,11 +14262,11 @@ add	r2, 1
 	rem	r4, 256
 add	r3, 1
 	mov	r5, 0
-	jnz	r4, .LBB107_57
-	jmp	.LBB107_59
-.LBB107_59:
+	jnz	r4, .LBB109_57
+	jmp	.LBB109_59
+.LBB109_59:
 	rem	r5, 256
-.LBB107_60:                             // %strcmp.exit16
+.LBB109_60:                             // %strcmp.exit16
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -14264,27 +14281,27 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	je	r5, r2, .LBB107_73
-	jmp	.LBB107_61
-.LBB107_61:
-	mov	r2, mcasm_static_8c2d8f6c217e4728de8446ab3309138c
+	je	r5, r2, .LBB109_73
+	jmp	.LBB109_61
+.LBB109_61:
+	mov	r2, mcasm_static_27a62d0ba77357b7c49a10c587cb217e
 	mul	r2, 4
 	mov	r3, x1
-	jnz	r1, .LBB107_67
-	jmp	.LBB107_62
-.LBB107_62:
+	jnz	r1, .LBB109_67
+	jmp	.LBB109_62
+.LBB109_62:
 	mov	r0, x1
 	div	r0, 4
 	mov	r0, [r0]
 	mov	r1, 1718511917
 	mov	r3, x1
-	jne	r0, r1, .LBB107_67
-	jmp	.LBB107_63
-.LBB107_63:                             // %.preheader5.i18.preheader
-	mov	r2, mcasm_static_8c2d8f6c217e4728de8446ab3309138c
+	jne	r0, r1, .LBB109_67
+	jmp	.LBB109_63
+.LBB109_63:                             // %.preheader5.i18.preheader
+	mov	r2, mcasm_static_27a62d0ba77357b7c49a10c587cb217e
 	mul	r2, 4
 	mov	r3, x1
-.LBB107_64:                             // %.preheader5.i18
+.LBB109_64:                             // %.preheader5.i18
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, r1
 	rem	r0, 256
@@ -14299,9 +14316,9 @@ add	r4, 1
 	mul	r1, r0
 	mul	r1, r4
 	mul	r1, r5
-	jz	r1, .LBB107_73
-	jmp	.LBB107_65
-.LBB107_65:                             //   in Loop: Header=BB107_64 Depth=1
+	jz	r1, .LBB109_73
+	jmp	.LBB109_65
+.LBB109_65:                             //   in Loop: Header=BB109_64 Depth=1
 add	r3, 4
 add	r2, 4
 	mov	r0, r3
@@ -14310,19 +14327,19 @@ add	r2, 4
 	mov	r0, r2
 	div	r0, 4
 	mov	r0, [r0]
-	je	r1, r0, .LBB107_64
-	jmp	.LBB107_66
-.LBB107_66:
+	je	r1, r0, .LBB109_64
+	jmp	.LBB109_66
+.LBB109_66:
 	mov	r0, r1
-.LBB107_67:
+.LBB109_67:
 	mov	r4, r0
 	rem	r4, 256
 	mov	r1, 0
-	jz	r4, .LBB107_72
-	jmp	.LBB107_68
-.LBB107_68:                             // %.preheader.i17.preheader
+	jz	r4, .LBB109_72
+	jmp	.LBB109_68
+.LBB109_68:                             // %.preheader.i17.preheader
 add	r3, 1
-.LBB107_69:                             // %.preheader.i17
+.LBB109_69:                             // %.preheader.i17
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r2
 	rem	r1, 2
@@ -14342,9 +14359,9 @@ add	r4, 1
 	mov	r4, r0
 	rem	r4, 256
 	mov	r1, r0
-	jne	r4, r5, .LBB107_71
-	jmp	.LBB107_70
-.LBB107_70:                             //   in Loop: Header=BB107_69 Depth=1
+	jne	r4, r5, .LBB109_71
+	jmp	.LBB109_70
+.LBB109_70:                             //   in Loop: Header=BB109_69 Depth=1
 	mov	r1, r3
 	rem	r1, 2
 	mul	r1, 255
@@ -14363,11 +14380,11 @@ add	r2, 1
 	rem	r0, 256
 add	r3, 1
 	mov	r1, 0
-	jnz	r0, .LBB107_69
-	jmp	.LBB107_71
-.LBB107_71:
+	jnz	r0, .LBB109_69
+	jmp	.LBB109_71
+.LBB109_71:
 	rem	r1, 256
-.LBB107_72:                             // %strcmp.exit19
+.LBB109_72:                             // %strcmp.exit19
 	mov	r0, r2
 	rem	r0, 2
 	mul	r0, 255
@@ -14382,9 +14399,9 @@ add	r3, 1
 	mul	r3, r0
 	div	r2, r3
 	rem	r2, 256
-	jne	r1, r2, .LBB107_75
-	jmp	.LBB107_73
-.LBB107_73:                             // %strcmp.exit16.thread
+	jne	r1, r2, .LBB109_75
+	jmp	.LBB109_73
+.LBB109_73:                             // %strcmp.exit16.thread
 	mov	r0, x0
 add	r0, 1
 	mov	r1, x0
@@ -14495,28 +14512,28 @@ add	r2, 1
 	add	r0, r3
 	mov	r2, -2147483023
 	mov	[r1], r0
-	jl	x5, r2, .LBB107_83
-	jmp	.LBB107_74
-.LBB107_74:
+	jl	x5, r2, .LBB109_83
+	jmp	.LBB109_74
+.LBB109_74:
 	mov	r0, x1
 	call	free
-	jmp	.LBB107_83
-.LBB107_75:
+	jmp	.LBB109_83
+.LBB109_75:
 	mov	r1, rsp
 	mul	r1, 4
 	mov	r0, x1
 	call	parse_exp10
-	jnz	rax, .LBB107_81
-	jmp	.LBB107_76
-.LBB107_76:
+	jnz	rax, .LBB109_81
+	jmp	.LBB109_76
+.LBB109_76:
 	mov	r0, [rsp]
 	mov	r1, -4
-	jl	r0, r1, .LBB107_81
-	jmp	.LBB107_77
-.LBB107_77:
-	jge	r0, x7, .LBB107_81
-	jmp	.LBB107_78
-.LBB107_78:
+	jl	r0, r1, .LBB109_81
+	jmp	.LBB109_77
+.LBB109_77:
+	jge	r0, x7, .LBB109_81
+	jmp	.LBB109_78
+.LBB109_78:
 	sub	x7, r0
 add	x7, -1
 	inline execute store success score r2 vm_regs unless score x7 vm_regs matches ..0
@@ -14527,11 +14544,11 @@ add	x7, -1
 	call	d2fixed_buffered_n
 	mov	r0, rax
 add	r0, -2147483648
-	jl	r0, x2, .LBB107_80
-	jmp	.LBB107_79
-.LBB107_79:
+	jl	r0, x2, .LBB109_80
+	jmp	.LBB109_79
+.LBB109_79:
 	mov	rax, x6
-.LBB107_80:
+.LBB109_80:
 	add	rax, x1
 	mov	r0, rax
 	rem	r0, 2
@@ -14553,7 +14570,7 @@ add	r1, 1
 	mul	r0, r1
 	add	r0, r2
 	mov	[rax], r0
-.LBB107_81:
+.LBB109_81:
 	mov	r0, x1
 	call	trim_trailing_zeros_g
 	mov	r0, x1
@@ -14564,12 +14581,12 @@ add	rax, 1
 	mov	r2, rax
 	call	memcpy
 	mov	r0, -2147483023
-	jl	x5, r0, .LBB107_83
-	jmp	.LBB107_82
-.LBB107_82:
+	jl	x5, r0, .LBB109_83
+	jmp	.LBB109_82
+.LBB109_82:
 	mov	r0, x1
 	call	free
-.LBB107_83:
+.LBB109_83:
 	mov	rax, x0
 	mov	x7, [rsp+257]
 	mov	x6, [rsp+258]
@@ -14588,15 +14605,15 @@ parse_exp10:                            // @parse_exp10
 	mov	r2, r0
 	rem	r2, 4
 	mov	r3, r0
-	jz	r2, .LBB108_2
-	jmp	.LBB108_1
-.LBB108_1:                              // %.preheader12.preheader
+	jz	r2, .LBB110_2
+	jmp	.LBB110_1
+.LBB110_1:                              // %.preheader12.preheader
 	mov	r4, r0
 add	r4, 1
 	mov	r5, 101
 	mov	r3, r0
-	jmp	.LBB108_4
-.LBB108_2:                              // %.loopexit9.i
+	jmp	.LBB110_4
+.LBB110_2:                              // %.loopexit9.i
 	mov	r4, r3
 	div	r4, 4
 	mov	r4, [r4]
@@ -14614,12 +14631,12 @@ add	r4, 1
 	mul	t0, r5
 	mul	t0, r6
 	mul	t0, r7
-	jz	t0, .LBB108_9
-	jmp	.LBB108_3
-.LBB108_3:                              // %.preheader5.i.preheader
+	jz	t0, .LBB110_9
+	jmp	.LBB110_3
+.LBB110_3:                              // %.preheader5.i.preheader
 	mov	r5, 1701143909
-	jmp	.LBB108_7
-.LBB108_4:                              // %.preheader12
+	jmp	.LBB110_7
+.LBB110_4:                              // %.preheader12
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r3
 	rem	r7, 2
@@ -14636,20 +14653,20 @@ add	t0, 1
 	mul	t0, r7
 	div	r6, t0
 	rem	r6, 256
-	jz	r6, .LBB108_12
-	jmp	.LBB108_5
-.LBB108_5:                              // %.preheader12
-                                        //   in Loop: Header=BB108_4 Depth=1
-	je	r6, r5, .LBB108_27
-	jmp	.LBB108_6
-.LBB108_6:                              //   in Loop: Header=BB108_4 Depth=1
+	jz	r6, .LBB110_12
+	jmp	.LBB110_5
+.LBB110_5:                              // %.preheader12
+                                        //   in Loop: Header=BB110_4 Depth=1
+	je	r6, r5, .LBB110_27
+	jmp	.LBB110_6
+.LBB110_6:                              //   in Loop: Header=BB110_4 Depth=1
 add	r3, 1
 	mov	r6, r4
 	rem	r6, 4
 add	r4, 1
-	jz	r6, .LBB108_2
-	jmp	.LBB108_4
-.LBB108_7:                              // %.preheader5.i
+	jz	r6, .LBB110_2
+	jmp	.LBB110_4
+.LBB110_7:                              // %.preheader5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r4
 	mov	t5, r5
@@ -14671,9 +14688,9 @@ add	r4, 1701143909
 	mul	r4, r6
 	mul	r4, r7
 	mul	r4, t0
-	jz	r4, .LBB108_9
-	jmp	.LBB108_8
-.LBB108_8:                              //   in Loop: Header=BB108_7 Depth=1
+	jz	r4, .LBB110_9
+	jmp	.LBB110_8
+.LBB110_8:                              //   in Loop: Header=BB110_7 Depth=1
 add	r3, 4
 	mov	r4, r3
 	div	r4, 4
@@ -14692,12 +14709,12 @@ add	r3, 4
 	mul	t1, r6
 	mul	t1, r7
 	mul	t1, t0
-	jnz	t1, .LBB108_7
-	jmp	.LBB108_9
-.LBB108_9:                              // %.loopexit6.i.preheader
+	jnz	t1, .LBB110_7
+	jmp	.LBB110_9
+.LBB110_9:                              // %.loopexit6.i.preheader
 add	r3, -1
 	mov	r4, 101
-.LBB108_10:                             // %.loopexit6.i
+.LBB110_10:                             // %.loopexit6.i
                                         // =>This Inner Loop Header: Depth=1
 add	r3, 1
 	mov	r6, r3
@@ -14715,21 +14732,21 @@ add	r7, 1
 	mul	r7, r6
 	div	r5, r7
 	rem	r5, 256
-	je	r5, r4, .LBB108_26
-	jmp	.LBB108_11
-.LBB108_11:                             // %.loopexit6.i
-                                        //   in Loop: Header=BB108_10 Depth=1
-	jnz	r5, .LBB108_10
-	jmp	.LBB108_12
-.LBB108_12:                             // %.loopexit
-	jz	r2, .LBB108_14
-	jmp	.LBB108_13
-.LBB108_13:                             // %.preheader7.preheader
+	je	r5, r4, .LBB110_26
+	jmp	.LBB110_11
+.LBB110_11:                             // %.loopexit6.i
+                                        //   in Loop: Header=BB110_10 Depth=1
+	jnz	r5, .LBB110_10
+	jmp	.LBB110_12
+.LBB110_12:                             // %.loopexit
+	jz	r2, .LBB110_14
+	jmp	.LBB110_13
+.LBB110_13:                             // %.preheader7.preheader
 	mov	r2, r0
 add	r2, 1
 	mov	r3, 69
-	jmp	.LBB108_16
-.LBB108_14:                             // %.loopexit9.i2
+	jmp	.LBB110_16
+.LBB110_14:                             // %.loopexit9.i2
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
@@ -14747,12 +14764,12 @@ add	r2, 1
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jz	r6, .LBB108_21
-	jmp	.LBB108_15
-.LBB108_15:                             // %.preheader5.i3.preheader
+	jz	r6, .LBB110_21
+	jmp	.LBB110_15
+.LBB110_15:                             // %.preheader5.i3.preheader
 	mov	r3, 1162167621
-	jmp	.LBB108_19
-.LBB108_16:                             // %.preheader7
+	jmp	.LBB110_19
+.LBB110_16:                             // %.preheader7
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r0
 	rem	r5, 2
@@ -14769,20 +14786,20 @@ add	r6, 1
 	mul	r6, r5
 	div	r4, r6
 	rem	r4, 256
-	jz	r4, .LBB108_37
-	jmp	.LBB108_17
-.LBB108_17:                             // %.preheader7
-                                        //   in Loop: Header=BB108_16 Depth=1
-	je	r4, r3, .LBB108_25
-	jmp	.LBB108_18
-.LBB108_18:                             //   in Loop: Header=BB108_16 Depth=1
+	jz	r4, .LBB110_37
+	jmp	.LBB110_17
+.LBB110_17:                             // %.preheader7
+                                        //   in Loop: Header=BB110_16 Depth=1
+	je	r4, r3, .LBB110_25
+	jmp	.LBB110_18
+.LBB110_18:                             //   in Loop: Header=BB110_16 Depth=1
 add	r0, 1
 	mov	r4, r2
 	rem	r4, 4
 add	r2, 1
-	jz	r4, .LBB108_14
-	jmp	.LBB108_16
-.LBB108_19:                             // %.preheader5.i3
+	jz	r4, .LBB110_14
+	jmp	.LBB110_16
+.LBB110_19:                             // %.preheader5.i3
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r2
 	mov	t5, r3
@@ -14804,9 +14821,9 @@ add	r2, 1162167621
 	mul	r2, r4
 	mul	r2, r5
 	mul	r2, r6
-	jz	r2, .LBB108_21
-	jmp	.LBB108_20
-.LBB108_20:                             //   in Loop: Header=BB108_19 Depth=1
+	jz	r2, .LBB110_21
+	jmp	.LBB110_20
+.LBB110_20:                             //   in Loop: Header=BB110_19 Depth=1
 add	r0, 4
 	mov	r2, r0
 	div	r2, 4
@@ -14825,12 +14842,12 @@ add	r0, 4
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jnz	r7, .LBB108_19
-	jmp	.LBB108_21
-.LBB108_21:                             // %.loopexit6.i4.preheader
+	jnz	r7, .LBB110_19
+	jmp	.LBB110_21
+.LBB110_21:                             // %.loopexit6.i4.preheader
 add	r0, -1
 	mov	r2, 69
-.LBB108_22:                             // %.loopexit6.i4
+.LBB110_22:                             // %.loopexit6.i4
                                         // =>This Inner Loop Header: Depth=1
 add	r0, 1
 	mov	r4, r0
@@ -14848,22 +14865,22 @@ add	r5, 1
 	mul	r5, r4
 	div	r3, r5
 	rem	r3, 256
-	jz	r3, .LBB108_36
-	jmp	.LBB108_23
-.LBB108_23:                             // %.loopexit6.i4
-                                        //   in Loop: Header=BB108_22 Depth=1
-	jne	r3, r2, .LBB108_22
-	jmp	.LBB108_24
-.LBB108_24:                             // %strchr.exit.loopexit
-	jmp	.LBB108_28
-.LBB108_25:                             // %strchr.exit.loopexit2
-	jmp	.LBB108_28
-.LBB108_26:                             // %strchr.exit.loopexit3
+	jz	r3, .LBB110_36
+	jmp	.LBB110_23
+.LBB110_23:                             // %.loopexit6.i4
+                                        //   in Loop: Header=BB110_22 Depth=1
+	jne	r3, r2, .LBB110_22
+	jmp	.LBB110_24
+.LBB110_24:                             // %strchr.exit.loopexit
+	jmp	.LBB110_28
+.LBB110_25:                             // %strchr.exit.loopexit2
+	jmp	.LBB110_28
+.LBB110_26:                             // %strchr.exit.loopexit3
 	mov	r0, r3
-	jmp	.LBB108_28
-.LBB108_27:                             // %strchr.exit.loopexit5
+	jmp	.LBB110_28
+.LBB110_27:                             // %strchr.exit.loopexit5
 	mov	r0, r3
-.LBB108_28:                             // %strchr.exit
+.LBB110_28:                             // %strchr.exit
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r2
@@ -14882,22 +14899,22 @@ add	r5, 1
 	div	r4, r5
 	rem	r4, 256
 	mov	r3, 45
-	je	r4, r3, .LBB108_31
-	jmp	.LBB108_29
-.LBB108_29:                             // %strchr.exit
+	je	r4, r3, .LBB110_31
+	jmp	.LBB110_29
+.LBB110_29:                             // %strchr.exit
 	mov	r5, 43
 	mov	r3, 1
-	jne	r4, r5, .LBB108_32
-	jmp	.LBB108_30
-.LBB108_30:
+	jne	r4, r5, .LBB110_32
+	jmp	.LBB110_30
+.LBB110_30:
 add	r0, 2
 	mov	r2, r0
-	jmp	.LBB108_32
-.LBB108_31:
+	jmp	.LBB110_32
+.LBB110_31:
 add	r0, 2
 	mov	r3, -1
 	mov	r2, r0
-.LBB108_32:
+.LBB110_32:
 	mov	r0, r2
 	rem	r0, 2
 	mul	r0, 255
@@ -14919,13 +14936,13 @@ add	r0, -58
 add	r0, -2147483648
 	mov	r5, -2147483402
 	mov	rax, -1
-	jl	r0, r5, .LBB108_38
-	jmp	.LBB108_33
-.LBB108_33:                             // %.preheader.preheader
+	jl	r0, r5, .LBB110_38
+	jmp	.LBB110_33
+.LBB110_33:                             // %.preheader.preheader
 add	r2, 1
 	mov	r0, 0
 	mov	r5, -2147483638
-.LBB108_34:                             // %.preheader
+.LBB110_34:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r4, -48
 	rem	r4, 256
@@ -14953,20 +14970,20 @@ add	r6, -48
 	rem	r6, 256
 add	r6, -2147483648
 add	r2, 1
-	jl	r6, r5, .LBB108_34
-	jmp	.LBB108_35
-.LBB108_35:
+	jl	r6, r5, .LBB110_34
+	jmp	.LBB110_35
+.LBB110_35:
 	mul	r0, r3
 	div	r1, 4
 	mov	[r1], r0
 	mov	rax, 0
-	jmp	.LBB108_38
-.LBB108_36:                             // %strchr.exit5.thread.loopexit
+	jmp	.LBB110_38
+.LBB110_36:                             // %strchr.exit5.thread.loopexit
 	mov	rax, -1
-	jmp	.LBB108_38
-.LBB108_37:                             // %strchr.exit5.thread.loopexit1
+	jmp	.LBB110_38
+.LBB110_37:                             // %strchr.exit5.thread.loopexit1
 	mov	rax, -1
-.LBB108_38:                             // %strchr.exit5.thread
+.LBB110_38:                             // %strchr.exit5.thread
 	ret
 // -- End function
 // -- Begin function trim_trailing_zeros_g
@@ -14975,15 +14992,15 @@ trim_trailing_zeros_g:                  // @trim_trailing_zeros_g
 	mov	r2, r0
 	rem	r2, 4
 	mov	r1, r0
-	jz	r2, .LBB109_2
-	jmp	.LBB109_1
-.LBB109_1:                              // %.preheader31.preheader
+	jz	r2, .LBB111_2
+	jmp	.LBB111_1
+.LBB111_1:                              // %.preheader31.preheader
 	mov	r3, r0
 add	r3, 1
 	mov	r4, 101
 	mov	r1, r0
-	jmp	.LBB109_4
-.LBB109_2:                              // %.loopexit9.i
+	jmp	.LBB111_4
+.LBB111_2:                              // %.loopexit9.i
 	mov	r3, r1
 	div	r3, 4
 	mov	r3, [r3]
@@ -15001,12 +15018,12 @@ add	r3, 1
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jz	r7, .LBB109_9
-	jmp	.LBB109_3
-.LBB109_3:                              // %.preheader5.i.preheader
+	jz	r7, .LBB111_9
+	jmp	.LBB111_3
+.LBB111_3:                              // %.preheader5.i.preheader
 	mov	r4, 1701143909
-	jmp	.LBB109_7
-.LBB109_4:                              // %.preheader31
+	jmp	.LBB111_7
+.LBB111_4:                              // %.preheader31
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r1
 	rem	r6, 2
@@ -15023,20 +15040,20 @@ add	r7, 1
 	mul	r7, r6
 	div	r5, r7
 	rem	r5, 256
-	jz	r5, .LBB109_12
-	jmp	.LBB109_5
-.LBB109_5:                              // %.preheader31
-                                        //   in Loop: Header=BB109_4 Depth=1
-	je	r5, r4, .LBB109_37
-	jmp	.LBB109_6
-.LBB109_6:                              //   in Loop: Header=BB109_4 Depth=1
+	jz	r5, .LBB111_12
+	jmp	.LBB111_5
+.LBB111_5:                              // %.preheader31
+                                        //   in Loop: Header=BB111_4 Depth=1
+	je	r5, r4, .LBB111_37
+	jmp	.LBB111_6
+.LBB111_6:                              //   in Loop: Header=BB111_4 Depth=1
 add	r1, 1
 	mov	r5, r3
 	rem	r5, 4
 add	r3, 1
-	jz	r5, .LBB109_2
-	jmp	.LBB109_4
-.LBB109_7:                              // %.preheader5.i
+	jz	r5, .LBB111_2
+	jmp	.LBB111_4
+.LBB111_7:                              // %.preheader5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r3
 	mov	t5, r4
@@ -15058,9 +15075,9 @@ add	r3, 1701143909
 	mul	r3, r5
 	mul	r3, r6
 	mul	r3, r7
-	jz	r3, .LBB109_9
-	jmp	.LBB109_8
-.LBB109_8:                              //   in Loop: Header=BB109_7 Depth=1
+	jz	r3, .LBB111_9
+	jmp	.LBB111_8
+.LBB111_8:                              //   in Loop: Header=BB111_7 Depth=1
 add	r1, 4
 	mov	r3, r1
 	div	r3, 4
@@ -15079,12 +15096,12 @@ add	r1, 4
 	mul	t0, r5
 	mul	t0, r6
 	mul	t0, r7
-	jnz	t0, .LBB109_7
-	jmp	.LBB109_9
-.LBB109_9:                              // %.loopexit6.i.preheader
+	jnz	t0, .LBB111_7
+	jmp	.LBB111_9
+.LBB111_9:                              // %.loopexit6.i.preheader
 add	r1, -1
 	mov	r3, 101
-.LBB109_10:                             // %.loopexit6.i
+.LBB111_10:                             // %.loopexit6.i
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 1
 	mov	r5, r1
@@ -15102,23 +15119,23 @@ add	r6, 1
 	mul	r6, r5
 	div	r4, r6
 	rem	r4, 256
-	je	r4, r3, .LBB109_36
-	jmp	.LBB109_11
-.LBB109_11:                             // %.loopexit6.i
-                                        //   in Loop: Header=BB109_10 Depth=1
-	jnz	r4, .LBB109_10
-	jmp	.LBB109_12
-.LBB109_12:                             // %.loopexit29
+	je	r4, r3, .LBB111_36
+	jmp	.LBB111_11
+.LBB111_11:                             // %.loopexit6.i
+                                        //   in Loop: Header=BB111_10 Depth=1
+	jnz	r4, .LBB111_10
+	jmp	.LBB111_12
+.LBB111_12:                             // %.loopexit29
 	mov	r1, r0
-	jz	r2, .LBB109_14
-	jmp	.LBB109_13
-.LBB109_13:                             // %.preheader25.preheader
+	jz	r2, .LBB111_14
+	jmp	.LBB111_13
+.LBB111_13:                             // %.preheader25.preheader
 	mov	r3, r0
 add	r3, 1
 	mov	r4, 69
 	mov	r1, r0
-	jmp	.LBB109_16
-.LBB109_14:                             // %.loopexit9.i5
+	jmp	.LBB111_16
+.LBB111_14:                             // %.loopexit9.i5
 	mov	r3, r1
 	div	r3, 4
 	mov	r3, [r3]
@@ -15136,12 +15153,12 @@ add	r3, 1
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jz	r7, .LBB109_21
-	jmp	.LBB109_15
-.LBB109_15:                             // %.preheader5.i6.preheader
+	jz	r7, .LBB111_21
+	jmp	.LBB111_15
+.LBB111_15:                             // %.preheader5.i6.preheader
 	mov	r4, 1162167621
-	jmp	.LBB109_19
-.LBB109_16:                             // %.preheader25
+	jmp	.LBB111_19
+.LBB111_16:                             // %.preheader25
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r1
 	rem	r6, 2
@@ -15158,20 +15175,20 @@ add	r7, 1
 	mul	r7, r6
 	div	r5, r7
 	rem	r5, 256
-	jz	r5, .LBB109_24
-	jmp	.LBB109_17
-.LBB109_17:                             // %.preheader25
-                                        //   in Loop: Header=BB109_16 Depth=1
-	je	r5, r4, .LBB109_35
-	jmp	.LBB109_18
-.LBB109_18:                             //   in Loop: Header=BB109_16 Depth=1
+	jz	r5, .LBB111_24
+	jmp	.LBB111_17
+.LBB111_17:                             // %.preheader25
+                                        //   in Loop: Header=BB111_16 Depth=1
+	je	r5, r4, .LBB111_35
+	jmp	.LBB111_18
+.LBB111_18:                             //   in Loop: Header=BB111_16 Depth=1
 add	r1, 1
 	mov	r5, r3
 	rem	r5, 4
 add	r3, 1
-	jz	r5, .LBB109_14
-	jmp	.LBB109_16
-.LBB109_19:                             // %.preheader5.i6
+	jz	r5, .LBB111_14
+	jmp	.LBB111_16
+.LBB111_19:                             // %.preheader5.i6
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r3
 	mov	t5, r4
@@ -15193,9 +15210,9 @@ add	r3, 1162167621
 	mul	r3, r5
 	mul	r3, r6
 	mul	r3, r7
-	jz	r3, .LBB109_21
-	jmp	.LBB109_20
-.LBB109_20:                             //   in Loop: Header=BB109_19 Depth=1
+	jz	r3, .LBB111_21
+	jmp	.LBB111_20
+.LBB111_20:                             //   in Loop: Header=BB111_19 Depth=1
 add	r1, 4
 	mov	r3, r1
 	div	r3, 4
@@ -15214,12 +15231,12 @@ add	r1, 4
 	mul	t0, r5
 	mul	t0, r6
 	mul	t0, r7
-	jnz	t0, .LBB109_19
-	jmp	.LBB109_21
-.LBB109_21:                             // %.loopexit6.i7.preheader
+	jnz	t0, .LBB111_19
+	jmp	.LBB111_21
+.LBB111_21:                             // %.loopexit6.i7.preheader
 add	r1, -1
 	mov	r3, 69
-.LBB109_22:                             // %.loopexit6.i7
+.LBB111_22:                             // %.loopexit6.i7
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 1
 	mov	r5, r1
@@ -15237,17 +15254,17 @@ add	r6, 1
 	mul	r6, r5
 	div	r4, r6
 	rem	r4, 256
-	je	r4, r3, .LBB109_34
-	jmp	.LBB109_23
-.LBB109_23:                             // %.loopexit6.i7
-                                        //   in Loop: Header=BB109_22 Depth=1
-	jnz	r4, .LBB109_22
-	jmp	.LBB109_24
-.LBB109_24:                             // %.loopexit
+	je	r4, r3, .LBB111_34
+	jmp	.LBB111_23
+.LBB111_23:                             // %.loopexit6.i7
+                                        //   in Loop: Header=BB111_22 Depth=1
+	jnz	r4, .LBB111_22
+	jmp	.LBB111_24
+.LBB111_24:                             // %.loopexit
 	mov	r3, r0
-	jz	r2, .LBB109_29
-	jmp	.LBB109_25
-.LBB109_25:
+	jz	r2, .LBB111_29
+	jmp	.LBB111_25
+.LBB111_25:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -15263,14 +15280,14 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 	mov	r1, r0
-	jz	r4, .LBB109_33
-	jmp	.LBB109_26
-.LBB109_26:                             // %.preheader1.i.preheader
+	jz	r4, .LBB111_33
+	jmp	.LBB111_26
+.LBB111_26:                             // %.preheader1.i.preheader
 	mov	r3, r0
 add	r3, 1
 	mov	r1, r0
-	jmp	.LBB109_28
-.LBB109_27:                             //   in Loop: Header=BB109_28 Depth=1
+	jmp	.LBB111_28
+.LBB111_27:                             //   in Loop: Header=BB111_28 Depth=1
 	mov	r4, r3
 	rem	r4, 2
 	mul	r4, 255
@@ -15287,19 +15304,19 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 add	r3, 1
-	jz	r6, .LBB109_33
-	jmp	.LBB109_28
-.LBB109_28:                             // %.preheader1.i
+	jz	r6, .LBB111_33
+	jmp	.LBB111_28
+.LBB111_28:                             // %.preheader1.i
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 1
 	mov	r4, r1
 	rem	r4, 4
-	jnz	r4, .LBB109_27
-	jmp	.LBB109_29
-.LBB109_29:                             // %.loopexit.i.preheader
+	jnz	r4, .LBB111_27
+	jmp	.LBB111_29
+.LBB111_29:                             // %.loopexit.i.preheader
 	mov	r4, r3
 add	r4, -1
-.LBB109_30:                             // %.loopexit.i
+.LBB111_30:                             // %.loopexit.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r3
 	div	r1, 4
@@ -15320,11 +15337,11 @@ add	r4, -1
 	mul	r5, t0
 add	r3, 4
 add	r4, 4
-	jnz	r5, .LBB109_30
-	jmp	.LBB109_31
-.LBB109_31:                             // %.preheader.i.preheader
+	jnz	r5, .LBB111_30
+	jmp	.LBB111_31
+.LBB111_31:                             // %.preheader.i.preheader
 	mov	r4, -4
-.LBB109_32:                             // %.preheader.i
+.LBB111_32:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r3
 	add	r5, r4
@@ -15344,26 +15361,26 @@ add	r7, 1
 	rem	r5, 256
 add	r1, 1
 add	r4, 1
-	jnz	r5, .LBB109_32
-	jmp	.LBB109_33
-.LBB109_33:                             // %strlen.exit
-	jmp	.LBB109_38
-.LBB109_34:                             // %strchr.exit.loopexit
-	jmp	.LBB109_38
-.LBB109_35:                             // %strchr.exit.loopexit4
-	jmp	.LBB109_38
-.LBB109_36:                             // %strchr.exit.loopexit5
-	jmp	.LBB109_38
-.LBB109_37:                             // %strchr.exit.loopexit7
-.LBB109_38:                             // %strchr.exit
-	jz	r2, .LBB109_40
-	jmp	.LBB109_39
-.LBB109_39:                             // %.preheader.preheader
+	jnz	r5, .LBB111_32
+	jmp	.LBB111_33
+.LBB111_33:                             // %strlen.exit
+	jmp	.LBB111_38
+.LBB111_34:                             // %strchr.exit.loopexit
+	jmp	.LBB111_38
+.LBB111_35:                             // %strchr.exit.loopexit4
+	jmp	.LBB111_38
+.LBB111_36:                             // %strchr.exit.loopexit5
+	jmp	.LBB111_38
+.LBB111_37:                             // %strchr.exit.loopexit7
+.LBB111_38:                             // %strchr.exit
+	jz	r2, .LBB111_40
+	jmp	.LBB111_39
+.LBB111_39:                             // %.preheader.preheader
 	mov	r2, r0
 add	r2, 1
 	mov	r3, 46
-	jmp	.LBB109_42
-.LBB109_40:                             // %.loopexit9.i9
+	jmp	.LBB111_42
+.LBB111_40:                             // %.loopexit9.i9
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
@@ -15381,12 +15398,12 @@ add	r2, 1
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jz	r6, .LBB109_47
-	jmp	.LBB109_41
-.LBB109_41:                             // %.preheader5.i10.preheader
+	jz	r6, .LBB111_47
+	jmp	.LBB111_41
+.LBB111_41:                             // %.preheader5.i10.preheader
 	mov	r3, 774778414
-	jmp	.LBB109_45
-.LBB109_42:                             // %.preheader
+	jmp	.LBB111_45
+.LBB111_42:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r0
 	rem	r5, 2
@@ -15403,20 +15420,20 @@ add	r6, 1
 	mul	r6, r5
 	div	r4, r6
 	rem	r4, 256
-	jz	r4, .LBB109_87
-	jmp	.LBB109_43
-.LBB109_43:                             // %.preheader
-                                        //   in Loop: Header=BB109_42 Depth=1
-	je	r4, r3, .LBB109_51
-	jmp	.LBB109_44
-.LBB109_44:                             //   in Loop: Header=BB109_42 Depth=1
+	jz	r4, .LBB111_87
+	jmp	.LBB111_43
+.LBB111_43:                             // %.preheader
+                                        //   in Loop: Header=BB111_42 Depth=1
+	je	r4, r3, .LBB111_51
+	jmp	.LBB111_44
+.LBB111_44:                             //   in Loop: Header=BB111_42 Depth=1
 add	r0, 1
 	mov	r4, r2
 	rem	r4, 4
 add	r2, 1
-	jz	r4, .LBB109_40
-	jmp	.LBB109_42
-.LBB109_45:                             // %.preheader5.i10
+	jz	r4, .LBB111_40
+	jmp	.LBB111_42
+.LBB111_45:                             // %.preheader5.i10
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r2
 	mov	t5, r3
@@ -15438,9 +15455,9 @@ add	r2, 774778414
 	mul	r2, r4
 	mul	r2, r5
 	mul	r2, r6
-	jz	r2, .LBB109_47
-	jmp	.LBB109_46
-.LBB109_46:                             //   in Loop: Header=BB109_45 Depth=1
+	jz	r2, .LBB111_47
+	jmp	.LBB111_46
+.LBB111_46:                             //   in Loop: Header=BB111_45 Depth=1
 add	r0, 4
 	mov	r2, r0
 	div	r2, 4
@@ -15459,12 +15476,12 @@ add	r0, 4
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jnz	r7, .LBB109_45
-	jmp	.LBB109_47
-.LBB109_47:                             // %.loopexit6.i11.preheader
+	jnz	r7, .LBB111_45
+	jmp	.LBB111_47
+.LBB111_47:                             // %.loopexit6.i11.preheader
 add	r0, -1
 	mov	r2, 46
-.LBB109_48:                             // %.loopexit6.i11
+.LBB111_48:                             // %.loopexit6.i11
                                         // =>This Inner Loop Header: Depth=1
 add	r0, 1
 	mov	r4, r0
@@ -15482,29 +15499,29 @@ add	r5, 1
 	mul	r5, r4
 	div	r3, r5
 	rem	r3, 256
-	je	r3, r2, .LBB109_50
-	jmp	.LBB109_49
-.LBB109_49:                             // %.loopexit6.i11
-                                        //   in Loop: Header=BB109_48 Depth=1
-	jnz	r3, .LBB109_48
-	jmp	.LBB109_50
-.LBB109_50:
+	je	r3, r2, .LBB111_50
+	jmp	.LBB111_49
+.LBB111_49:                             // %.loopexit6.i11
+                                        //   in Loop: Header=BB111_48 Depth=1
+	jnz	r3, .LBB111_48
+	jmp	.LBB111_50
+.LBB111_50:
 	rem	r3, 256
 	inline execute store success score r2 vm_regs if score r3 vm_regs matches 46
 	mul	r0, r2
-	jmp	.LBB109_52
-.LBB109_51:                             // %strchr.exit13.loopexit
-.LBB109_52:                             // %strchr.exit13
-	jz	r0, .LBB109_87
-	jmp	.LBB109_53
-.LBB109_53:                             // %strchr.exit13
+	jmp	.LBB111_52
+.LBB111_51:                             // %strchr.exit13.loopexit
+.LBB111_52:                             // %strchr.exit13
+	jz	r0, .LBB111_87
+	jmp	.LBB111_53
+.LBB111_53:                             // %strchr.exit13
 	mov	r7, r1
 add	r7, -2147483648
 	mov	r2, r0
 add	r2, -2147483648
-	jge	r2, r7, .LBB109_87
-	jmp	.LBB109_54
-.LBB109_54:
+	jge	r2, r7, .LBB111_87
+	jmp	.LBB111_54
+.LBB111_54:
 add	r0, 1
 	mov	t2, 1
 	mov	t3, 0
@@ -15513,15 +15530,15 @@ add	r0, 1
 add	r3, -2147483648
 	mov	t0, 48
 	mov	t1, r1
-.LBB109_55:                             // =>This Inner Loop Header: Depth=1
+.LBB111_55:                             // =>This Inner Loop Header: Depth=1
 	mov	r2, t1
 add	t1, -2147483648
 	mov	r4, t2
 	mov	r5, t4
 	mov	r6, t3
-	jle	t1, r3, .LBB109_57
-	jmp	.LBB109_56
-.LBB109_56:                             //   in Loop: Header=BB109_55 Depth=1
+	jle	t1, r3, .LBB111_57
+	jmp	.LBB111_56
+.LBB111_56:                             //   in Loop: Header=BB111_55 Depth=1
 	mov	t1, r2
 add	t1, -1
 	mov	t2, t1
@@ -15545,18 +15562,18 @@ add	t2, -1
 add	t4, -1
 	mov	t3, r6
 add	t3, -1
-	je	t5, t0, .LBB109_55
-	jmp	.LBB109_57
-.LBB109_57:
+	je	t5, t0, .LBB111_55
+	jmp	.LBB111_57
+.LBB111_57:
 	inline execute store success score r0 vm_regs if score r2 vm_regs = r0 vm_regs
 	mov	r3, 0
 	mov	t0, r1
 	rem	t0, 4
 	sub	r2, r0
 	mov	t1, r1
-	jz	t0, .LBB109_62
-	jmp	.LBB109_58
-.LBB109_58:
+	jz	t0, .LBB111_62
+	jmp	.LBB111_58
+.LBB111_58:
 	mov	t1, r1
 	rem	t1, 2
 	mul	t1, 255
@@ -15571,14 +15588,14 @@ add	t0, 1
 	div	t2, t0
 	rem	t2, 256
 	mov	t0, r1
-	jz	t2, .LBB109_66
-	jmp	.LBB109_59
-.LBB109_59:                             // %.preheader1.i14.preheader
+	jz	t2, .LBB111_66
+	jmp	.LBB111_59
+.LBB111_59:                             // %.preheader1.i14.preheader
 	mov	t1, r1
 add	t1, 1
 	mov	t0, r1
-	jmp	.LBB109_61
-.LBB109_60:                             //   in Loop: Header=BB109_61 Depth=1
+	jmp	.LBB111_61
+.LBB111_60:                             //   in Loop: Header=BB111_61 Depth=1
 	mov	t2, t1
 	rem	t2, 2
 	mul	t2, 255
@@ -15595,19 +15612,19 @@ add	t3, 1
 	div	t4, t3
 	rem	t4, 256
 add	t1, 1
-	jz	t4, .LBB109_66
-	jmp	.LBB109_61
-.LBB109_61:                             // %.preheader1.i14
+	jz	t4, .LBB111_66
+	jmp	.LBB111_61
+.LBB111_61:                             // %.preheader1.i14
                                         // =>This Inner Loop Header: Depth=1
 add	t0, 1
 	mov	t2, t0
 	rem	t2, 4
-	jnz	t2, .LBB109_60
-	jmp	.LBB109_62
-.LBB109_62:                             // %.loopexit.i15.preheader
+	jnz	t2, .LBB111_60
+	jmp	.LBB111_62
+.LBB111_62:                             // %.loopexit.i15.preheader
 	mov	t2, t1
 add	t2, -1
-.LBB109_63:                             // %.loopexit.i15
+.LBB111_63:                             // %.loopexit.i15
                                         // =>This Inner Loop Header: Depth=1
 	mov	t0, t1
 	div	t0, 4
@@ -15628,11 +15645,11 @@ add	t2, -1
 	mul	t3, t6
 add	t1, 4
 add	t2, 4
-	jnz	t3, .LBB109_63
-	jmp	.LBB109_64
-.LBB109_64:                             // %.preheader.i16.preheader
+	jnz	t3, .LBB111_63
+	jmp	.LBB111_64
+.LBB111_64:                             // %.preheader.i16.preheader
 	mov	t2, -4
-.LBB109_65:                             // %.preheader.i16
+.LBB111_65:                             // %.preheader.i16
                                         // =>This Inner Loop Header: Depth=1
 	mov	t3, t1
 	add	t3, t2
@@ -15652,32 +15669,32 @@ add	t5, 1
 	rem	t3, 256
 add	t0, 1
 add	t2, 1
-	jnz	t3, .LBB109_65
-	jmp	.LBB109_66
-.LBB109_66:                             // %strlen.exit17
+	jnz	t3, .LBB111_65
+	jmp	.LBB111_66
+.LBB111_66:                             // %strlen.exit17
 	sub	r3, r0
 	mov	r0, t0
 	sub	r0, r1
 	mov	t1, r2
 add	t1, -2147483648
 add	r0, 1
-	jge	r7, t1, .LBB109_76
-	jmp	.LBB109_67
-.LBB109_67:
+	jge	r7, t1, .LBB111_76
+	jmp	.LBB111_67
+.LBB111_67:
 	mov	r7, r1
 	add	r7, r0
 	mov	t2, r7
 add	t2, -2147483648
-	jge	t1, t2, .LBB109_76
-	jmp	.LBB109_68
-.LBB109_68:
+	jge	t1, t2, .LBB111_76
+	jmp	.LBB111_68
+.LBB111_68:
 	mov	r6, r0
 add	r6, -2147483648
 	mov	t1, -2147483644
 	add	r2, r0
-	jl	r6, t1, .LBB109_73
-	jmp	.LBB109_69
-.LBB109_69:
+	jl	r6, t1, .LBB111_73
+	jmp	.LBB111_69
+.LBB111_69:
 	mov	t4, r7
 	mov	t5, r2
 	call	__mcasm_and_255
@@ -15686,9 +15703,9 @@ add	r6, -2147483648
 	add	t1, r2
 	sub	t1, r6
 	rem	t1, 4
-	jnz	t1, .LBB109_74
-	jmp	.LBB109_70
-.LBB109_70:                             // %.preheader.i19.preheader
+	jnz	t1, .LBB111_74
+	jmp	.LBB111_70
+.LBB111_70:                             // %.preheader.i19.preheader
 	mov	r2, 0
 	sub	r2, r1
 	mov	r6, r1
@@ -15696,7 +15713,7 @@ add	r6, -2147483648
 	add	r4, r3
 	add	r5, r3
 	mov	r3, -2147483645
-.LBB109_71:                             // %.preheader.i19
+.LBB111_71:                             // %.preheader.i19
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, r6
 	add	r0, r2
@@ -15714,21 +15731,21 @@ add	r4, -4
 	mov	r7, r0
 add	r7, -2147483647
 add	r5, -4
-	jg	r7, r3, .LBB109_71
-	jmp	.LBB109_72
-.LBB109_72:                             // %.loopexit9.i20.loopexit
+	jg	r7, r3, .LBB111_71
+	jmp	.LBB111_72
+.LBB111_72:                             // %.loopexit9.i20.loopexit
 add	r0, 1
 	add	r1, r0
 	add	r4, t0
 	mov	r2, r4
 	mov	r7, r1
-.LBB109_73:                             // %.loopexit9.i20
-	jz	r0, .LBB109_87
-	jmp	.LBB109_74
-.LBB109_74:                             // %.preheader227
+.LBB111_73:                             // %.loopexit9.i20
+	jz	r0, .LBB111_87
+	jmp	.LBB111_74
+.LBB111_74:                             // %.preheader227
 add	r7, -1
 add	r2, -1
-.LBB109_75:                             // =>This Inner Loop Header: Depth=1
+.LBB111_75:                             // =>This Inner Loop Header: Depth=1
 add	r0, -1
 	mov	r1, r7
 	rem	r1, 2
@@ -15768,15 +15785,15 @@ add	r3, 1
 	mov	[r5], r4
 add	r7, -1
 add	r2, -1
-	jz	r0, .LBB109_87
-	jmp	.LBB109_75
-.LBB109_76:
+	jz	r0, .LBB111_87
+	jmp	.LBB111_75
+.LBB111_76:
 	mov	r4, r0
 add	r4, -2147483648
 	mov	r5, -2147483644
-	jl	r4, r5, .LBB109_84
-	jmp	.LBB109_77
-.LBB109_77:
+	jl	r4, r5, .LBB111_84
+	jmp	.LBB111_77
+.LBB111_77:
 	mov	t4, r2
 	mov	t5, r1
 	call	__mcasm_and_255
@@ -15785,30 +15802,30 @@ add	r4, -2147483648
 	add	r7, r1
 	sub	r7, r5
 	rem	r7, 4
-	jnz	r7, .LBB109_85
-	jmp	.LBB109_78
-.LBB109_78:
+	jnz	r7, .LBB111_85
+	jmp	.LBB111_78
+.LBB111_78:
 	mov	r5, -2147483632
-	jl	r4, r5, .LBB109_80
-	jmp	.LBB109_79
-.LBB109_79:                             // %.preheader12.i.preheader
+	jl	r4, r5, .LBB111_80
+	jmp	.LBB111_79
+.LBB111_79:                             // %.preheader12.i.preheader
 	add	r3, r6
 	mov	r2, -2147483633
 	mov	r4, r1
-	jmp	.LBB109_82
-.LBB109_80:                             // %.preheader237
+	jmp	.LBB111_82
+.LBB111_80:                             // %.preheader237
 	mov	r3, -2147483645
 	mov	r6, r1
 	mov	r4, r2
 	mov	r5, r0
-	jmp	.LBB109_83
-.LBB109_81:
+	jmp	.LBB111_83
+.LBB111_81:
 	add	r3, r1
 	mov	r4, 3
 	mov	r2, r3
-	jg	r0, r4, .LBB109_80
-	jmp	.LBB109_84
-.LBB109_82:                             // %.preheader12.i
+	jg	r0, r4, .LBB111_80
+	jmp	.LBB111_84
+.LBB111_82:                             // %.preheader12.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r4
 	mov	r6, r4
@@ -15845,9 +15862,9 @@ add	r1, 16
 add	r7, 2147483632
 add	r0, -16
 	mov	r4, r1
-	jg	r7, r2, .LBB109_82
-	jmp	.LBB109_81
-.LBB109_83:                             // =>This Inner Loop Header: Depth=1
+	jg	r7, r2, .LBB111_82
+	jmp	.LBB111_81
+.LBB111_83:                             // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r6, 4
 	mov	r6, [r6]
@@ -15860,15 +15877,15 @@ add	r7, 2147483644
 	mov	r6, r1
 	mov	r4, r2
 	mov	r5, r0
-	jg	r7, r3, .LBB109_83
-	jmp	.LBB109_84
-.LBB109_84:                             // %.loopexit11.i
-	jz	r0, .LBB109_87
-	jmp	.LBB109_85
-.LBB109_85:                             // %.preheader232
+	jg	r7, r3, .LBB111_83
+	jmp	.LBB111_84
+.LBB111_84:                             // %.loopexit11.i
+	jz	r0, .LBB111_87
+	jmp	.LBB111_85
+.LBB111_85:                             // %.preheader232
 	mov	r3, r1
 	mov	r4, r2
-.LBB109_86:                             // =>This Inner Loop Header: Depth=1
+.LBB111_86:                             // =>This Inner Loop Header: Depth=1
 add	r0, -1
 add	r3, 1
 	mov	r5, r1
@@ -15908,9 +15925,9 @@ add	r6, 1
 	mov	[r2], r1
 	mov	r1, r3
 	mov	r2, r4
-	jnz	r0, .LBB109_86
-	jmp	.LBB109_87
-.LBB109_87:                             // %memmove.exit
+	jnz	r0, .LBB111_86
+	jmp	.LBB111_87
+.LBB111_87:                             // %memmove.exit
 	ret
 // -- End function
 // -- Begin function gcvt_fast
@@ -15929,13 +15946,13 @@ sub	rsp, 25
 	mov	x0, r3
 	mov	x1, r1
 	mov	x2, r0
-	jz	x0, .LBB110_102
-	jmp	.LBB110_1
-.LBB110_1:
+	jz	x0, .LBB112_102
+	jmp	.LBB112_1
+.LBB112_1:
 	mov	r0, 0
-	jg	r2, r0, .LBB110_3
-	jmp	.LBB110_2
-.LBB110_2:
+	jg	r2, r0, .LBB112_3
+	jmp	.LBB112_2
+.LBB112_2:
 	mov	r1, x0
 	rem	r1, 2
 	mul	r1, 255
@@ -15956,17 +15973,17 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r4
 	mov	[r3], r0
-	jmp	.LBB110_102
-.LBB110_3:
+	jmp	.LBB112_102
+.LBB112_3:
 	mov	x8, r2
 	mov	r0, x2
 	mov	r1, x1
 	mov	r2, x2
 	mov	r3, x1
 	call	__unorddf2
-	jz	rax, .LBB110_5
-	jmp	.LBB110_4
-.LBB110_4:
+	jz	rax, .LBB112_5
+	jmp	.LBB112_4
+.LBB112_4:
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -16054,8 +16071,8 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[r1], r0
-	jmp	.LBB110_102
-.LBB110_5:
+	jmp	.LBB112_102
+.LBB112_5:
 	mov	r0, x1
 	div	r0, 1073741824
 	div	r0, 2
@@ -16068,9 +16085,9 @@ add	r2, 1
 	mov	r0, x2
 	call	__gtdf2
 	mov	r0, 1
-	jl	rax, r0, .LBB110_9
-	jmp	.LBB110_6
-.LBB110_6:
+	jl	rax, r0, .LBB112_9
+	jmp	.LBB112_6
+.LBB112_6:
 	mov	r2, 0
 	mov	r3, 0
 	mov	x3, 0
@@ -16078,9 +16095,9 @@ add	r2, 1
 	mov	r1, x1
 	call	__ltdf2
 	mov	r0, x0
-	jg	rax, x4, .LBB110_8
-	jmp	.LBB110_7
-.LBB110_7:
+	jg	rax, x4, .LBB112_8
+	jmp	.LBB112_7
+.LBB112_7:
 	mov	r0, x0
 add	r0, 1
 	mov	r1, x0
@@ -16104,7 +16121,7 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r4
 	mov	[r3], r1
-.LBB110_8:
+.LBB112_8:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -16190,17 +16207,17 @@ add	r2, 1
 	mul	x3, r2
 	add	x3, r3
 	mov	[r0], x3
-	jmp	.LBB110_102
-.LBB110_9:
+	jmp	.LBB112_102
+.LBB112_9:
 	mov	r2, 0
 	mov	r3, 0
 	mov	r0, x2
 	mov	r1, x1
 	call	__ltdf2
 	mov	x6, x0
-	jg	rax, x4, .LBB110_11
-	jmp	.LBB110_10
-.LBB110_10:
+	jg	rax, x4, .LBB112_11
+	jmp	.LBB112_10
+.LBB112_10:
 	mov	x6, x0
 add	x6, 1
 	mov	r0, x0
@@ -16225,16 +16242,16 @@ add	r1, 1
 	add	r0, r3
 	mov	[r2], r0
 add	x1, -2147483648
-.LBB110_11:
+.LBB112_11:
 	mov	r2, 0
 	mov	r3, 0
 	mov	x3, 0
 	mov	r0, x2
 	mov	r1, x1
 	call	__nedf2
-	jnz	rax, .LBB110_13
-	jmp	.LBB110_12
-.LBB110_12:
+	jnz	rax, .LBB112_13
+	jmp	.LBB112_12
+.LBB112_12:
 	mov	r0, x6
 	rem	r0, 2
 	mul	r0, 255
@@ -16276,8 +16293,8 @@ add	r1, 1
 	mul	x3, r1
 	add	x3, r2
 	mov	[x6], x3
-	jmp	.LBB110_102
-.LBB110_13:
+	jmp	.LBB112_102
+.LBB112_13:
 	mov	r0, x8
 	mov	r1, r0
 add	r1, -2147483648
@@ -16290,18 +16307,18 @@ add	x7, 63
 	mov	r0, x2
 	mov	r1, x1
 	call	__ltdf2
-	jl	rax, x3, .LBB110_43
-	jmp	.LBB110_14
-.LBB110_14:
+	jl	rax, x3, .LBB112_43
+	jmp	.LBB112_14
+.LBB112_14:
 	mov	r2, -4194304
 	mov	r3, 1105199103
 	mov	r0, x2
 	mov	r1, x1
 	call	__gtdf2
 	mov	r0, 0
-	jg	rax, r0, .LBB110_43
-	jmp	.LBB110_15
-.LBB110_15:
+	jg	rax, r0, .LBB112_43
+	jmp	.LBB112_15
+.LBB112_15:
 	mov	r0, x2
 	mov	r1, x1
 	call	__fixdfsi
@@ -16313,19 +16330,19 @@ add	x7, 63
 	mov	r1, x1
 	mov	r2, rax
 	call	__nedf2
-	jnz	rax, .LBB110_28
-	jmp	.LBB110_16
-.LBB110_16:
+	jnz	rax, .LBB112_28
+	jmp	.LBB112_16
+.LBB112_16:
 	mov	r0, x3
 add	r0, -2147483648
 	mov	r1, -2147483638
-	jl	r0, r1, .LBB110_22
-	jmp	.LBB110_17
-.LBB110_17:                             // %.preheader38.preheader
+	jl	r0, r1, .LBB112_22
+	jmp	.LBB112_17
+.LBB112_17:                             // %.preheader38.preheader
 	mov	r0, 0
 	mov	r1, -2147483549
 	mov	r2, x3
-.LBB110_18:                             // %.preheader38
+.LBB112_18:                             // %.preheader38
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r2
 	div	r3, 2
@@ -16346,20 +16363,20 @@ add	r4, -2147483648
 add	r5, -2147483648
 add	r0, 1
 	mov	r2, r3
-	jg	r5, r1, .LBB110_18
-	jmp	.LBB110_19
-.LBB110_19:
-	jge	r0, x7, .LBB110_43
-	jmp	.LBB110_20
-.LBB110_20:
-.LBB110_21:                             // %.preheader183
+	jg	r5, r1, .LBB112_18
+	jmp	.LBB112_19
+.LBB112_19:
+	jge	r0, x7, .LBB112_43
+	jmp	.LBB112_20
+.LBB112_20:
+.LBB112_21:                             // %.preheader183
 	mov	r0, 0
 	mov	r1, -2147483639
-	jmp	.LBB110_24
-.LBB110_22:
-	jnz	x3, .LBB110_21
-	jmp	.LBB110_23
-.LBB110_23:
+	jmp	.LBB112_24
+.LBB112_22:
+	jnz	x3, .LBB112_21
+	jmp	.LBB112_23
+.LBB112_23:
 	mov	r1, x6
 add	r1, 1
 	mov	r0, x6
@@ -16382,8 +16399,8 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[x6], r0
-	jmp	.LBB110_27
-.LBB110_24:                             // =>This Inner Loop Header: Depth=1
+	jmp	.LBB112_27
+.LBB112_24:                             // =>This Inner Loop Header: Depth=1
 	mov	r2, x3
 	div	r2, 2
 	mov	r3, r2
@@ -16436,14 +16453,14 @@ add	r6, 1
 add	r4, -2147483648
 	mov	[r5], r3
 	mov	x3, r2
-	jg	r4, r1, .LBB110_24
-	jmp	.LBB110_25
-.LBB110_25:                             // %.preheader36.preheader
+	jg	r4, r1, .LBB112_24
+	jmp	.LBB112_25
+.LBB112_25:                             // %.preheader36.preheader
 add	r0, -1
 	mov	r2, 1
 	mov	r1, x6
 	mov	r3, r0
-.LBB110_26:                             // %.preheader36
+.LBB112_26:                             // %.preheader36
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, rsp
 	mul	r4, 4
@@ -16488,9 +16505,9 @@ add	r5, 1
 	mov	[x6], r4
 	mov	r0, r3
 	mov	x6, r1
-	jg	r5, r2, .LBB110_26
-	jmp	.LBB110_27
-.LBB110_27:                             // %.loopexit37
+	jg	r5, r2, .LBB112_26
+	jmp	.LBB112_27
+.LBB112_27:                             // %.loopexit37
 	mov	r0, r1
 	rem	r0, 2
 	mul	r0, 255
@@ -16511,21 +16528,21 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[r1], r0
-	jmp	.LBB110_102
-.LBB110_28:
+	jmp	.LBB112_102
+.LBB112_28:
 	mov	r0, 1
-	je	x8, r0, .LBB110_43
-	jmp	.LBB110_29
-.LBB110_29:
+	je	x8, r0, .LBB112_43
+	jmp	.LBB112_29
+.LBB112_29:
 	mov	r2, -8388608
 	mov	r3, 1104150527
 	mov	r0, x2
 	mov	r1, x1
 	call	__ledf2
 	mov	r0, 0
-	jg	rax, r0, .LBB110_43
-	jmp	.LBB110_30
-.LBB110_30:
+	jg	rax, r0, .LBB112_43
+	jmp	.LBB112_30
+.LBB112_30:
 	mov	r0, x2
 	mov	r1, x1
 	mov	r2, x2
@@ -16544,14 +16561,14 @@ add	r2, 1
 	mov	r1, x5
 	mov	r2, rax
 	call	__nedf2
-	jnz	rax, .LBB110_43
-	jmp	.LBB110_31
-.LBB110_31:
+	jnz	rax, .LBB112_43
+	jmp	.LBB112_31
+.LBB112_31:
 	mov	r0, x3
 	rem	r0, 2
-	jz	r0, .LBB110_43
-	jmp	.LBB110_32
-.LBB110_32:
+	jz	r0, .LBB112_43
+	jmp	.LBB112_32
+.LBB112_32:
 	mov	r1, x3
 	div	r1, 1073741824
 	div	r1, 2
@@ -16562,12 +16579,12 @@ add	r2, 1
 add	r2, -2147483648
 	mov	r3, -2147483638
 	mov	r1, 1
-	jl	r2, r3, .LBB110_35
-	jmp	.LBB110_33
-.LBB110_33:                             // %.preheader42.preheader
+	jl	r2, r3, .LBB112_35
+	jmp	.LBB112_33
+.LBB112_33:                             // %.preheader42.preheader
 	mov	r2, -2147483549
 	mov	r3, r0
-.LBB110_34:                             // %.preheader42
+.LBB112_34:                             // %.preheader42
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r3
 	div	r4, 2
@@ -16588,21 +16605,21 @@ add	r5, -2147483648
 add	r6, -2147483648
 add	r1, 1
 	mov	r3, r4
-	jg	r6, r2, .LBB110_34
-	jmp	.LBB110_35
-.LBB110_35:                             // %.loopexit43
-	jge	r1, x7, .LBB110_43
-	jmp	.LBB110_36
-.LBB110_36:
+	jg	r6, r2, .LBB112_34
+	jmp	.LBB112_35
+.LBB112_35:                             // %.loopexit43
+	jge	r1, x7, .LBB112_43
+	jmp	.LBB112_36
+.LBB112_36:
 add	x3, -2147483647
 	mov	r1, -2147483645
-	jl	x3, r1, .LBB110_38
-	jmp	.LBB110_37
-.LBB110_37:                             // %.preheader41.preheader
+	jl	x3, r1, .LBB112_38
+	jmp	.LBB112_37
+.LBB112_37:                             // %.preheader41.preheader
 	mov	r1, 0
 	mov	r2, -2147483639
-	jmp	.LBB110_39
-.LBB110_38:
+	jmp	.LBB112_39
+.LBB112_38:
 	mov	r0, x6
 add	r0, 1
 	mov	r1, x6
@@ -16625,8 +16642,8 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[x6], r1
-	jmp	.LBB110_42
-.LBB110_39:                             // %.preheader41
+	jmp	.LBB112_42
+.LBB112_39:                             // %.preheader41
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	div	r3, 2
@@ -16680,14 +16697,14 @@ add	r7, 1
 add	r5, -2147483648
 	mov	[r6], r4
 	mov	r0, r3
-	jg	r5, r2, .LBB110_39
-	jmp	.LBB110_40
-.LBB110_40:                             // %.preheader39.preheader
+	jg	r5, r2, .LBB112_39
+	jmp	.LBB112_40
+.LBB112_40:                             // %.preheader39.preheader
 add	r1, -1
 	mov	r2, 1
 	mov	r0, x6
 	mov	r3, r1
-.LBB110_41:                             // %.preheader39
+.LBB112_41:                             // %.preheader39
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, rsp
 	mul	r4, 4
@@ -16732,9 +16749,9 @@ add	r5, 1
 	mov	[x6], r4
 	mov	r1, r3
 	mov	x6, r0
-	jg	r5, r2, .LBB110_41
-	jmp	.LBB110_42
-.LBB110_42:                             // %.loopexit40
+	jg	r5, r2, .LBB112_41
+	jmp	.LBB112_42
+.LBB112_42:                             // %.loopexit40
 	mov	r1, r0
 add	r1, 1
 	mov	r2, r0
@@ -16799,20 +16816,20 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[r0], r1
-	jmp	.LBB110_102
-.LBB110_43:
+	jmp	.LBB112_102
+.LBB112_43:
 	mov	r2, 0
 	mov	r3, 1076101120
 	mov	x3, 0
 	mov	r0, x2
 	mov	r1, x1
 	call	__gedf2
-	jl	rax, x3, .LBB110_45
-	jmp	.LBB110_44
-.LBB110_44:                             // %.preheader34.preheader
+	jl	rax, x3, .LBB112_45
+	jmp	.LBB112_44
+.LBB112_44:                             // %.preheader34.preheader
 	mov	x4, 0
-	jmp	.LBB110_47
-.LBB110_45:                             // %.loopexit35
+	jmp	.LBB112_47
+.LBB112_45:                             // %.loopexit35
 	mov	r2, 0
 	mov	r3, 1072693248
 	mov	x4, 0
@@ -16820,12 +16837,12 @@ add	r2, 1
 	mov	r1, x1
 	call	__ltdf2
 	mov	r0, -1
-	jg	rax, r0, .LBB110_48
-	jmp	.LBB110_46
-.LBB110_46:                             // %.preheader32.preheader
+	jg	rax, r0, .LBB112_48
+	jmp	.LBB112_46
+.LBB112_46:                             // %.preheader32.preheader
 	mov	x5, 0
-	jmp	.LBB110_49
-.LBB110_47:                             // %.preheader34
+	jmp	.LBB112_49
+.LBB112_47:                             // %.preheader34
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, -1717986918
 	mov	r3, 1069128089
@@ -16840,13 +16857,13 @@ add	x3, 1
 	mov	r0, x2
 	mov	r1, x1
 	call	__ltdf2
-	jl	rax, x4, .LBB110_45
-	jmp	.LBB110_47
-.LBB110_48:                             // %.loopexit33
+	jl	rax, x4, .LBB112_45
+	jmp	.LBB112_47
+.LBB112_48:                             // %.loopexit33
 	mov	x5, x7
 add	x5, 1
-	jmp	.LBB110_50
-.LBB110_49:                             // %.preheader32
+	jmp	.LBB112_50
+.LBB112_49:                             // %.preheader32
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, 0
 	mov	r3, 1076101120
@@ -16861,9 +16878,9 @@ add	x3, -1
 	mov	r0, x2
 	mov	r1, x1
 	call	__ltdf2
-	jl	rax, x5, .LBB110_49
-	jmp	.LBB110_48
-.LBB110_50:                             // =>This Inner Loop Header: Depth=1
+	jl	rax, x5, .LBB112_49
+	jmp	.LBB112_48
+.LBB112_50:                             // =>This Inner Loop Header: Depth=1
 	mov	r0, x2
 	mov	r1, x1
 	call	__fixdfsi
@@ -16907,9 +16924,9 @@ add	r3, 1
 add	x4, 1
 	mov	x2, rax
 	mov	x1, t0
-	jne	x5, x4, .LBB110_50
-	jmp	.LBB110_51
-.LBB110_51:
+	jne	x5, x4, .LBB112_50
+	jmp	.LBB112_51
+.LBB112_51:
 	mov	x4, rsp
 	mul	x4, 4
 	add	x4, x7
@@ -16932,12 +16949,12 @@ add	r2, 1
 	div	r0, 16777216
 	mov	r2, 53
 	mov	r1, x8
-	jg	r0, r2, .LBB110_55
-	jmp	.LBB110_52
-.LBB110_52:
-	jne	r0, r2, .LBB110_62
-	jmp	.LBB110_53
-.LBB110_53:
+	jg	r0, r2, .LBB112_55
+	jmp	.LBB112_52
+.LBB112_52:
+	jne	r0, r2, .LBB112_62
+	jmp	.LBB112_53
+.LBB112_53:
 	mov	r2, -400107883
 	mov	r3, 1041313291
 	mov	r0, x2
@@ -16945,9 +16962,9 @@ add	r2, 1
 	call	__gtdf2
 	mov	r1, x8
 	mov	r0, 0
-	jg	rax, r0, .LBB110_55
-	jmp	.LBB110_54
-.LBB110_54:
+	jg	rax, r0, .LBB112_55
+	jmp	.LBB112_54
+.LBB112_54:
 add	x4, -1
 	mov	r0, x4
 	rem	r0, 2
@@ -16964,14 +16981,14 @@ add	r2, 1
 	div	r3, r2
 	rem	r3, 256
 	rem	r3, 2
-	jz	r3, .LBB110_62
-	jmp	.LBB110_55
-.LBB110_55:                             // %.preheader172
+	jz	r3, .LBB112_62
+	jmp	.LBB112_55
+.LBB112_55:                             // %.preheader172
 	mov	r0, x7
 add	r0, -1
 	mov	r2, 57
 	mov	r3, 1
-.LBB110_56:                             // =>This Inner Loop Header: Depth=1
+.LBB112_56:                             // =>This Inner Loop Header: Depth=1
 	mov	r4, rsp
 	mul	r4, 4
 	add	r4, r0
@@ -16989,9 +17006,9 @@ add	r6, 1
 	mul	r6, r5
 	div	r4, r6
 	rem	r4, 256
-	jne	r4, r2, .LBB110_59
-	jmp	.LBB110_57
-.LBB110_57:                             //   in Loop: Header=BB110_56 Depth=1
+	jne	r4, r2, .LBB112_59
+	jmp	.LBB112_57
+.LBB112_57:                             //   in Loop: Header=BB112_56 Depth=1
 	mov	r4, rsp
 	mul	r4, 4
 	add	r4, r0
@@ -17018,13 +17035,13 @@ add	r6, 1
 add	r0, -1
 add	r5, 1
 	mov	[r4], t0
-	jg	r5, r3, .LBB110_56
-	jmp	.LBB110_58
-.LBB110_58:                             // %.preheader31.preheader
+	jg	r5, r3, .LBB112_56
+	jmp	.LBB112_58
+.LBB112_58:                             // %.preheader31.preheader
 	mov	r0, 1
 	mov	r2, x7
-	jmp	.LBB110_60
-.LBB110_59:
+	jmp	.LBB112_60
+.LBB112_59:
 	mov	r2, rsp
 	mul	r2, 4
 	add	r2, r0
@@ -17049,8 +17066,8 @@ add	r3, 1
 	mul	r4, r3
 	add	r4, r5
 	mov	[r2], r4
-	jmp	.LBB110_62
-.LBB110_60:                             // %.preheader31
+	jmp	.LBB112_62
+.LBB112_60:                             // %.preheader31
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r2
 	mov	r4, rsp
@@ -17093,9 +17110,9 @@ add	r7, 1
 	add	r5, t0
 	mov	[r4], r5
 add	r2, -1
-	jg	r3, r0, .LBB110_60
-	jmp	.LBB110_61
-.LBB110_61:
+	jg	r3, r0, .LBB112_60
+	jmp	.LBB112_61
+.LBB112_61:
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r2, r0
@@ -17119,17 +17136,17 @@ add	r3, 1
 	add	r2, r4
 	mov	[r0], r2
 add	x3, 1
-.LBB110_62:
+.LBB112_62:
 	mov	r2, 1
 	mov	r0, x7
-	je	r1, r2, .LBB110_68
-	jmp	.LBB110_63
-.LBB110_63:                             // %.preheader29.preheader
+	je	r1, r2, .LBB112_68
+	jmp	.LBB112_63
+.LBB112_63:                             // %.preheader29.preheader
 	mov	r1, x7
 add	r1, -1
 	mov	r2, 48
 	mov	r3, 2
-.LBB110_64:                             // %.preheader29
+.LBB112_64:                             // %.preheader29
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, rsp
 	mul	r0, 4
@@ -17148,32 +17165,32 @@ add	r5, 1
 	mul	r5, r4
 	div	r0, r5
 	rem	r0, 256
-	jne	r0, r2, .LBB110_66
-	jmp	.LBB110_65
-.LBB110_65:                             //   in Loop: Header=BB110_64 Depth=1
+	jne	r0, r2, .LBB112_66
+	jmp	.LBB112_65
+.LBB112_65:                             //   in Loop: Header=BB112_64 Depth=1
 	mov	r4, r1
 add	r1, -1
 add	r4, 1
 	mov	r0, 1
-	jg	r4, r3, .LBB110_64
-	jmp	.LBB110_68
-.LBB110_66:
+	jg	r4, r3, .LBB112_64
+	jmp	.LBB112_68
+.LBB112_66:
 	mov	r0, r1
 	mov	r2, -4
 add	r0, 1
-	jl	x3, r2, .LBB110_71
-	jmp	.LBB110_67
-.LBB110_67:
-	jge	x3, x7, .LBB110_71
-	jmp	.LBB110_85
-.LBB110_68:                             // %.loopexit30
+	jl	x3, r2, .LBB112_71
+	jmp	.LBB112_67
+.LBB112_67:
+	jge	x3, x7, .LBB112_71
+	jmp	.LBB112_85
+.LBB112_68:                             // %.loopexit30
 	mov	r1, -4
-	jl	x3, r1, .LBB110_70
-	jmp	.LBB110_69
-.LBB110_69:                             // %.loopexit30
-	jl	x3, x7, .LBB110_85
-	jmp	.LBB110_70
-.LBB110_70:
+	jl	x3, r1, .LBB112_70
+	jmp	.LBB112_69
+.LBB112_69:                             // %.loopexit30
+	jl	x3, x7, .LBB112_85
+	jmp	.LBB112_70
+.LBB112_70:
 	mov	r0, rsp
 	mul	r0, 4
 	mov	r1, r0
@@ -17213,8 +17230,8 @@ add	r3, 1
 	add	r0, r4
 	mov	[x6], r0
 	mov	x6, r1
-	jmp	.LBB110_75
-.LBB110_71:
+	jmp	.LBB112_75
+.LBB112_71:
 	mov	r2, rsp
 	mul	r2, 4
 	mov	r3, r2
@@ -17276,14 +17293,14 @@ add	r4, 1
 	add	r3, r5
 	mov	r4, 2
 	mov	[r2], r3
-	jl	r0, r4, .LBB110_75
-	jmp	.LBB110_72
-.LBB110_72:                             // %.preheader27.preheader
+	jl	r0, r4, .LBB112_75
+	jmp	.LBB112_72
+.LBB112_72:                             // %.preheader27.preheader
 	mov	r0, 0
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 1
-.LBB110_73:                             // %.preheader27
+.LBB112_73:                             // %.preheader27
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, x6
 	mov	r4, r2
@@ -17324,11 +17341,11 @@ add	r6, 1
 	add	r4, r7
 add	r0, 1
 	mov	[r3], r4
-	jne	r1, r0, .LBB110_73
-	jmp	.LBB110_74
-.LBB110_74:                             // %.loopexit28.loopexit
+	jne	r1, r0, .LBB112_73
+	jmp	.LBB112_74
+.LBB112_74:                             // %.loopexit28.loopexit
 	add	x6, r0
-.LBB110_75:                             // %.loopexit28
+.LBB112_75:                             // %.loopexit28
 	mov	r0, x6
 	rem	r0, 2
 	mul	r0, 255
@@ -17354,13 +17371,13 @@ add	r1, 1
 	mul	r0, 2
 	mov	r1, -1
 add	r0, 43
-	jg	x3, r1, .LBB110_77
-	jmp	.LBB110_76
-.LBB110_76:
+	jg	x3, r1, .LBB112_77
+	jmp	.LBB112_76
+.LBB112_76:
 	mov	r1, 0
 	sub	r1, x3
 	mov	x3, r1
-.LBB110_77:
+.LBB112_77:
 	mov	r1, x6
 add	r1, 1
 	mov	r2, r1
@@ -17384,16 +17401,16 @@ add	r3, 1
 	add	r0, r4
 	mov	r2, 10
 	mov	[r1], r0
-	jl	x3, r2, .LBB110_79
-	jmp	.LBB110_78
-.LBB110_78:                             // %.preheader.preheader
+	jl	x3, r2, .LBB112_79
+	jmp	.LBB112_78
+.LBB112_78:                             // %.preheader.preheader
 	mov	r1, x6
 add	r1, 2
 	mov	r2, 0
 	mov	r0, 99
 	mov	r4, x3
-	jmp	.LBB110_80
-.LBB110_79:
+	jmp	.LBB112_80
+.LBB112_79:
 	mov	r0, x6
 add	x6, 2
 add	r0, 3
@@ -17417,8 +17434,8 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[x6], r1
-	jmp	.LBB110_84
-.LBB110_80:                             // %.preheader
+	jmp	.LBB112_84
+.LBB112_80:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r4
 	div	r4, 2
@@ -17467,20 +17484,20 @@ add	t0, 1
 	add	r6, t1
 	mov	[r5], r6
 add	r2, 1
-	jg	r3, r0, .LBB110_80
-	jmp	.LBB110_81
-.LBB110_81:
+	jg	r3, r0, .LBB112_80
+	jmp	.LBB112_81
+.LBB112_81:
 	add	x6, r2
 add	r2, 1
 	mov	r0, x6
 	mov	r3, 3
 add	r0, 2
-	jl	r2, r3, .LBB110_84
-	jmp	.LBB110_82
-.LBB110_82:
+	jl	r2, r3, .LBB112_84
+	jmp	.LBB112_82
+.LBB112_82:
 	mov	r2, r1
 	mov	r3, x6
-.LBB110_83:                             // =>This Inner Loop Header: Depth=1
+.LBB112_83:                             // =>This Inner Loop Header: Depth=1
 	mov	r4, x6
 add	x6, 1
 	mov	r5, r1
@@ -17536,9 +17553,9 @@ add	r7, -2147483647
 	mov	[r5], t0
 	mov	x6, r3
 	mov	r1, r2
-	jl	r7, r4, .LBB110_83
-	jmp	.LBB110_84
-.LBB110_84:                             // %.loopexit
+	jl	r7, r4, .LBB112_83
+	jmp	.LBB112_84
+.LBB112_84:                             // %.loopexit
 	mov	r1, x3
 	div	r1, 2
 	mov	r2, r1
@@ -17576,19 +17593,19 @@ add	r3, 1
 	mul	x3, r3
 	add	x3, r4
 	mov	[r0], x3
-	jmp	.LBB110_101
-.LBB110_85:
+	jmp	.LBB112_101
+.LBB112_85:
 	mov	r3, 0
-	jl	x3, r3, .LBB110_93
-	jmp	.LBB110_86
-.LBB110_86:                             // %.preheader136.preheader
-.LBB110_87:                             // %.preheader136
+	jl	x3, r3, .LBB112_93
+	jmp	.LBB112_86
+.LBB112_86:                             // %.preheader136.preheader
+.LBB112_87:                             // %.preheader136
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r3
 	mov	r3, 48
-	jge	r2, r0, .LBB110_89
-	jmp	.LBB110_88
-.LBB110_88:                             //   in Loop: Header=BB110_87 Depth=1
+	jge	r2, r0, .LBB112_89
+	jmp	.LBB112_88
+.LBB112_88:                             //   in Loop: Header=BB112_87 Depth=1
 	mov	r1, rsp
 	mul	r1, 4
 	add	r1, r2
@@ -17606,7 +17623,7 @@ add	r5, 1
 	mul	r5, r4
 	div	r3, r5
 	rem	r3, 256
-.LBB110_89:                             //   in Loop: Header=BB110_87 Depth=1
+.LBB112_89:                             //   in Loop: Header=BB112_87 Depth=1
 	mov	r1, x6
 add	r1, 1
 	mov	r4, x6
@@ -17632,14 +17649,14 @@ add	r5, 1
 	mov	r3, r2
 add	r3, 1
 	mov	x6, r1
-	jne	r2, x3, .LBB110_87
-	jmp	.LBB110_90
-.LBB110_90:
+	jne	r2, x3, .LBB112_87
+	jmp	.LBB112_90
+.LBB112_90:
 	mov	r2, x3
 add	r2, 1
-	jle	r0, r2, .LBB110_101
-	jmp	.LBB110_91
-.LBB110_91:
+	jle	r0, r2, .LBB112_101
+	jmp	.LBB112_91
+.LBB112_91:
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -17666,7 +17683,7 @@ add	r3, 1
 	mul	r2, 4
 	add	r2, x3
 	mov	r3, 1
-.LBB110_92:                             // =>This Inner Loop Header: Depth=1
+.LBB112_92:                             // =>This Inner Loop Header: Depth=1
 	mov	r4, r1
 	mov	r5, r2
 	add	r5, r3
@@ -17706,9 +17723,9 @@ add	r7, 1
 	add	r5, t0
 add	r3, 1
 	mov	[r4], r5
-	je	r0, r3, .LBB110_100
-	jmp	.LBB110_92
-.LBB110_93:
+	je	r0, r3, .LBB112_100
+	jmp	.LBB112_92
+.LBB112_93:
 	mov	r2, x6
 add	r2, 1
 	mov	r1, x6
@@ -17755,24 +17772,24 @@ add	r4, 1
 	add	r6, r5
 	mov	r3, -1
 	mov	[r2], r6
-	je	x3, r3, .LBB110_96
-	jmp	.LBB110_94
-.LBB110_94:                             // %.preheader25.preheader
+	je	x3, r3, .LBB112_96
+	jmp	.LBB112_94
+.LBB112_94:                             // %.preheader25.preheader
 	mov	r1, 2
-	jmp	.LBB110_98
-.LBB110_95:                             // %.loopexit26.loopexit
+	jmp	.LBB112_98
+.LBB112_95:                             // %.loopexit26.loopexit
 	add	x6, r1
 	mov	r1, x6
-.LBB110_96:                             // %.loopexit26
+.LBB112_96:                             // %.loopexit26
 	mov	r2, 1
-	jl	r0, r2, .LBB110_101
-	jmp	.LBB110_97
-.LBB110_97:                             // %.preheader23.preheader
+	jl	r0, r2, .LBB112_101
+	jmp	.LBB112_97
+.LBB112_97:                             // %.preheader23.preheader
 	mov	r2, rsp
 	mul	r2, 4
 	mov	r3, r1
-	jmp	.LBB110_99
-.LBB110_98:                             // %.preheader25
+	jmp	.LBB112_99
+.LBB112_98:                             // %.preheader25
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, x6
 	add	r2, r1
@@ -17806,9 +17823,9 @@ add	r2, -1
 	add	r4, r4
 	sub	r2, r4
 add	r1, 1
-	je	r2, r3, .LBB110_95
-	jmp	.LBB110_98
-.LBB110_99:                             // %.preheader23
+	je	r2, r3, .LBB112_95
+	jmp	.LBB112_98
+.LBB112_99:                             // %.preheader23
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r2
 	rem	r4, 2
@@ -17849,11 +17866,11 @@ add	r5, 1
 add	r0, -1
 add	r2, 1
 	mov	r3, r1
-	jz	r0, .LBB110_101
-	jmp	.LBB110_99
-.LBB110_100:                            // %.loopexit22.loopexit
+	jz	r0, .LBB112_101
+	jmp	.LBB112_99
+.LBB112_100:                            // %.loopexit22.loopexit
 	add	r1, r3
-.LBB110_101:                            // %.loopexit22
+.LBB112_101:                            // %.loopexit22
 	mov	r0, r1
 	rem	r0, 2
 	mul	r0, 255
@@ -17874,7 +17891,7 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[r1], r0
-.LBB110_102:
+.LBB112_102:
 	mov	rax, x0
 	mov	x8, [rsp+16]
 	mov	x7, [rsp+17]
@@ -17896,9 +17913,9 @@ sub	rsp, 4
 add	r3, 2147483611
 	mov	r4, 2147483612
 	mov	rax, r1
-	jg	r3, r4, .LBB111_2
-	jmp	.LBB111_1
-.LBB111_1:
+	jg	r3, r4, .LBB113_2
+	jmp	.LBB113_1
+.LBB113_1:
 	mov	r0, rax
 	mov	r1, rax
 	rem	rax, 2
@@ -17920,16 +17937,16 @@ add	r0, 1
 	mul	r4, r0
 	add	r4, r2
 	mov	[r1], r4
-	jmp	.LBB111_20
-.LBB111_2:
+	jmp	.LBB113_20
+.LBB113_2:
 	mov	r1, -1
-	jg	r0, r1, .LBB111_5
-	jmp	.LBB111_3
-.LBB111_3:
+	jg	r0, r1, .LBB113_5
+	jmp	.LBB113_3
+.LBB113_3:
 	mov	r1, 10
-	jne	r2, r1, .LBB111_5
-	jmp	.LBB111_4
-.LBB111_4:
+	jne	r2, r1, .LBB113_5
+	jmp	.LBB113_4
+.LBB113_4:
 	mov	r1, rax
 	rem	r1, 2
 	mul	r1, 255
@@ -17955,23 +17972,23 @@ add	r2, 1
 	sub	r2, r0
 	mov	r1, 1
 	mov	r0, r2
-	jmp	.LBB111_7
-.LBB111_5:
+	jmp	.LBB113_7
+.LBB113_5:
 	mov	r3, 10
 	mov	r1, 0
-	je	r2, r3, .LBB111_7
-	jmp	.LBB111_6
-.LBB111_6:                              // %.preheader8.preheader
+	je	r2, r3, .LBB113_7
+	jmp	.LBB113_6
+.LBB113_6:                              // %.preheader8.preheader
 	mov	r3, r2
 	div	r3, 1073741824
 	div	r3, 2
 add	r3, 1
 	mov	r4, r2
 add	r4, -2147483648
-	mov	r5, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
+	mov	r5, mcasm_static_adf5165c6cc7f6256c6c2031663a1e3c
 	mul	r5, 4
-	jmp	.LBB111_16
-.LBB111_7:
+	jmp	.LBB113_16
+.LBB113_7:
 	mov	r2, rsp
 	mul	r2, 4
 add	r2, 15
@@ -17999,14 +18016,14 @@ add	r4, 1
 add	r4, -2147483648
 	mov	r6, -2147483548
 	mov	[r5], r3
-	jl	r4, r6, .LBB111_10
-	jmp	.LBB111_8
-.LBB111_8:                              // %.preheader.preheader
-	mov	r3, mcasm_static_9e57774e4e313d4e21c467fe7ba2541d
+	jl	r4, r6, .LBB113_10
+	jmp	.LBB113_8
+.LBB113_8:                              // %.preheader.preheader
+	mov	r3, mcasm_static_50c48ff16e394687ffbdcdf7377a60f7
 	mul	r3, 4
 	mov	r4, -2147473649
 	mov	r5, r0
-.LBB111_9:                              // %.preheader
+.LBB113_9:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, r5
 	div	r0, 2
@@ -18105,14 +18122,14 @@ add	t0, 1
 add	r7, -2147483648
 	mov	[t1], r6
 	mov	r5, r0
-	jg	r7, r4, .LBB111_9
-	jmp	.LBB111_10
-.LBB111_10:                             // %.loopexit5
+	jg	r7, r4, .LBB113_9
+	jmp	.LBB113_10
+.LBB113_10:                             // %.loopexit5
 	mov	r3, 9
 	add	r1, rax
-	jg	r0, r3, .LBB111_12
-	jmp	.LBB111_11
-.LBB111_11:
+	jg	r0, r3, .LBB113_12
+	jmp	.LBB113_11
+.LBB113_11:
 	mov	r3, r0
 	div	r3, 16
 	rem	r3, 4
@@ -18144,11 +18161,11 @@ add	r5, 1
 	mov	[r3], r4
 	mov	r4, -1
 	mov	r3, r0
-	jmp	.LBB111_13
-.LBB111_12:
+	jmp	.LBB113_13
+.LBB113_12:
 	mov	r4, r0
 	mul	r4, 2
-	mov	r3, mcasm_static_9e57774e4e313d4e21c467fe7ba2541d
+	mov	r3, mcasm_static_50c48ff16e394687ffbdcdf7377a60f7
 	mul	r3, 4
 	add	r3, r4
 	mov	r4, r2
@@ -18229,13 +18246,13 @@ add	r7, 1
 	mov	r4, -2
 	mov	r6, 100
 	mov	r5, 0
-	je	r0, r6, .LBB111_15
-	jmp	.LBB111_13
-.LBB111_13:
+	je	r0, r6, .LBB113_15
+	jmp	.LBB113_13
+.LBB113_13:
 	add	r4, r2
 add	r4, 1
 	mov	r5, 0
-.LBB111_14:                             // =>This Inner Loop Header: Depth=1
+.LBB113_14:                             // =>This Inner Loop Header: Depth=1
 	mov	r0, r1
 	add	r0, r5
 	mov	r2, r0
@@ -18275,9 +18292,9 @@ add	r6, 1
 	div	r3, r6
 	rem	r3, 256
 add	r5, 1
-	jnz	r3, .LBB111_14
-	jmp	.LBB111_15
-.LBB111_15:                             // %.loopexit
+	jnz	r3, .LBB113_14
+	jmp	.LBB113_15
+.LBB113_15:                             // %.loopexit
 	add	r1, r5
 	mov	r0, r1
 	rem	r0, 2
@@ -18299,8 +18316,8 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[r1], r0
-	jmp	.LBB111_20
-.LBB111_16:                             // %.preheader8
+	jmp	.LBB113_20
+.LBB113_16:                             // %.preheader8
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r0
 	div	r6, 2
@@ -18363,9 +18380,9 @@ add	t2, 1
 	add	r6, t3
 add	t0, -2147483648
 	mov	[r7], r6
-	jle	r4, t0, .LBB111_16
-	jmp	.LBB111_17
-.LBB111_17:
+	jle	r4, t0, .LBB113_16
+	jmp	.LBB113_17
+.LBB113_17:
 	mov	r2, rax
 	add	r2, r1
 	mov	r0, r2
@@ -18390,11 +18407,11 @@ add	r3, 1
 	add	r6, r4
 	mov	r3, 1
 	mov	[r2], r6
-	je	r1, r3, .LBB111_20
-	jmp	.LBB111_18
-.LBB111_18:                             // %.preheader6.preheader
+	je	r1, r3, .LBB113_20
+	jmp	.LBB113_18
+.LBB113_18:                             // %.preheader6.preheader
 add	r1, -1
-.LBB111_19:                             // %.preheader6
+.LBB113_19:                             // %.preheader6
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, rax
 	add	r3, r0
@@ -18448,9 +18465,9 @@ add	r6, 1
 add	r0, 1
 add	r1, -1
 	mov	[r5], r2
-	jl	r0, r1, .LBB111_19
-	jmp	.LBB111_20
-.LBB111_20:                             // %.loopexit7
+	jl	r0, r1, .LBB113_19
+	jmp	.LBB113_20
+.LBB113_20:                             // %.loopexit7
 add	rsp, 4
 	ret
 // -- End function
@@ -18459,13 +18476,13 @@ labs:                                   // @labs
 // %bb.0:
 	mov	r1, -1
 	mov	rax, r0
-	jg	rax, r1, .LBB112_2
-	jmp	.LBB112_1
-.LBB112_1:
+	jg	rax, r1, .LBB114_2
+	jmp	.LBB114_1
+.LBB114_1:
 	mov	r0, 0
 	sub	r0, rax
 	mov	rax, r0
-.LBB112_2:
+.LBB114_2:
 	ret
 // -- End function
 // -- Begin function llabs
@@ -18493,22 +18510,22 @@ malloc:                                 // @malloc
 	mov	r1, 131072
 	mov	r2, [r1]
 	mov	r3, 1296125004
-	je	r2, r3, .LBB114_2
-	jmp	.LBB114_1
-.LBB114_1:
+	je	r2, r3, .LBB116_2
+	jmp	.LBB116_1
+.LBB116_1:
 	mov	[r1], 1296125004
 	mov	r1, 131073
 	mov	[r1], 131075
 	mov	r1, 131074
 	mov	[r1], 0
-.LBB114_2:
+.LBB116_2:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2114453516
 	mov	rax, 0
-	jg	r1, r2, .LBB114_23
-	jmp	.LBB114_3
-.LBB114_3:
+	jg	r1, r2, .LBB116_23
+	jmp	.LBB116_3
+.LBB116_3:
 add	r0, 3
 	div	r0, 4
 	rem	r0, 1073741824
@@ -18516,23 +18533,23 @@ add	r0, 2
 	div	r0, 2
 	rem	r0, 16777216
 	mul	r0, 2
-	jz	r0, .LBB114_23
-	jmp	.LBB114_4
-.LBB114_4:
+	jz	r0, .LBB116_23
+	jmp	.LBB116_4
+.LBB116_4:
 	mov	r1, 131074
 	mov	r5, [r1]
-	jz	r5, .LBB114_6
-	jmp	.LBB114_5
-.LBB114_5:                              // %.preheader.preheader
+	jz	r5, .LBB116_6
+	jmp	.LBB116_5
+.LBB116_5:                              // %.preheader.preheader
 	mov	t0, 0
 	mov	r7, r0
 add	r7, -2147483648
-	jmp	.LBB114_7
-.LBB114_6:                              // %._crit_edge
+	jmp	.LBB116_7
+.LBB116_6:                              // %._crit_edge
 	mov	r1, 131073
 	mov	r5, [r1]
-	jmp	.LBB114_20
-.LBB114_7:                              // %.preheader
+	jmp	.LBB116_20
+.LBB116_7:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r5
 	mov	r1, r2
@@ -18547,29 +18564,29 @@ add	r1, 4
 	mov	t1, r6
 add	t1, -2147483648
 	mov	r3, t0
-	jl	t1, r7, .LBB114_15
-	jmp	.LBB114_8
-.LBB114_8:
+	jl	t1, r7, .LBB116_15
+	jmp	.LBB116_8
+.LBB116_8:
 	mov	r7, r0
 add	r7, -2147483646
-	jge	t1, r7, .LBB114_12
-	jmp	.LBB114_9
-.LBB114_9:
-	jnz	r3, .LBB114_11
-	jmp	.LBB114_10
-.LBB114_10:
+	jge	t1, r7, .LBB116_12
+	jmp	.LBB116_9
+.LBB116_9:
+	jnz	r3, .LBB116_11
+	jmp	.LBB116_10
+.LBB116_10:
 	mov	r0, 131074
 	mov	[r0], r5
 	mov	rax, r1
-	jmp	.LBB114_23
-.LBB114_11:
+	jmp	.LBB116_23
+.LBB116_11:
 	mul	r3, 4
 add	r3, 4
 	div	r3, 4
 	mov	[r3], r5
 	mov	rax, r1
-	jmp	.LBB114_23
-.LBB114_12:
+	jmp	.LBB116_23
+.LBB116_12:
 	add	r2, r0
 	mov	r7, r2
 	mul	r7, 4
@@ -18581,48 +18598,48 @@ add	r7, 4
 	div	r7, 4
 	mov	[r7], r5
 	mov	[r4], r0
-	jnz	r3, .LBB114_14
-	jmp	.LBB114_13
-.LBB114_13:
+	jnz	r3, .LBB116_14
+	jmp	.LBB116_13
+.LBB116_13:
 	mov	r0, 131074
 	mov	[r0], r2
 	mov	rax, r1
-	jmp	.LBB114_23
-.LBB114_14:
+	jmp	.LBB116_23
+.LBB116_14:
 	mul	r3, 4
 add	r3, 4
 	div	r3, 4
 	mov	[r3], r2
 	mov	rax, r1
-	jmp	.LBB114_23
-.LBB114_15:                             //   in Loop: Header=BB114_7 Depth=1
+	jmp	.LBB116_23
+.LBB116_15:                             //   in Loop: Header=BB116_7 Depth=1
 	mov	t0, r2
-	jnz	r5, .LBB114_7
-	jmp	.LBB114_16
-.LBB114_16:
+	jnz	r5, .LBB116_7
+	jmp	.LBB116_16
+.LBB116_16:
 	mov	r5, 131073
 	mov	r5, [r5]
 	mov	r7, r6
 	add	r7, r2
-	jne	r5, r7, .LBB114_20
-	jmp	.LBB114_17
-.LBB114_17:
+	jne	r5, r7, .LBB116_20
+	jmp	.LBB116_17
+.LBB116_17:
 	mov	r7, r5
 add	r7, 2139095039
 	mov	t0, 2139226114
 	mov	rax, 0
-	jl	r7, t0, .LBB114_23
-	jmp	.LBB114_18
-.LBB114_18:
+	jl	r7, t0, .LBB116_23
+	jmp	.LBB116_18
+.LBB116_18:
 	mov	r7, r0
 	sub	r7, r6
 	mov	r6, 8388608
 	sub	r6, r5
 add	r6, -2147483648
 add	r7, -2147483648
-	jg	r7, r6, .LBB114_23
-	jmp	.LBB114_19
-.LBB114_19:
+	jg	r7, r6, .LBB116_23
+	jmp	.LBB116_19
+.LBB116_19:
 	inline execute store success score r5 vm_regs if score r3 vm_regs matches 0
 	mul	r3, 4
 	mov	r6, 524292
@@ -18637,19 +18654,19 @@ add	r3, 4
 	mov	[r3], r2
 	mov	[r4], r0
 	mov	rax, r1
-	jmp	.LBB114_23
-.LBB114_20:
+	jmp	.LBB116_23
+.LBB116_20:
 	mov	r1, r5
 add	r1, 2139095039
 	mov	r2, 2139226114
-	jl	r1, r2, .LBB114_23
-	jmp	.LBB114_21
-.LBB114_21:
+	jl	r1, r2, .LBB116_23
+	jmp	.LBB116_21
+.LBB116_21:
 	mov	r1, 8388608
 	sub	r1, r5
-	jg	r0, r1, .LBB114_23
-	jmp	.LBB114_22
-.LBB114_22:
+	jg	r0, r1, .LBB116_23
+	jmp	.LBB116_22
+.LBB116_22:
 	mov	r1, r5
 	add	r1, r0
 	mov	r2, 131073
@@ -18660,48 +18677,48 @@ add	r1, 2139095039
 add	r5, 4
 	mov	[r1], r0
 	mov	rax, r5
-.LBB114_23:
+.LBB116_23:
 	ret
 // -- End function
 // -- Begin function free
 free:                                   // @free
 // %bb.0:
-	jz	r0, .LBB115_20
-	jmp	.LBB115_1
-.LBB115_1:
+	jz	r0, .LBB117_20
+	jmp	.LBB117_1
+.LBB117_1:
 	mov	r1, 131072
 	mov	r2, [r1]
 	mov	r3, 1296125004
-	jne	r2, r3, .LBB115_3
-	jmp	.LBB115_2
-.LBB115_2:
+	jne	r2, r3, .LBB117_3
+	jmp	.LBB117_2
+.LBB117_2:
 	mov	r1, 131074
 	mov	r1, [r1]
-	jmp	.LBB115_4
-.LBB115_3:
+	jmp	.LBB117_4
+.LBB117_3:
 	mov	[r1], 1296125004
 	mov	r1, 131073
 	mov	[r1], 131075
 	mov	r1, 131074
 	mov	[r1], 0
 	mov	r1, 0
-.LBB115_4:
+.LBB117_4:
 	div	r0, 4
 	mov	r3, r0
 	rem	r3, 1073741824
 add	r3, -1
 	mov	r2, r3
 	mul	r2, 4
-	jz	r1, .LBB115_10
-	jmp	.LBB115_5
-.LBB115_5:
-	jge	r1, r3, .LBB115_10
-	jmp	.LBB115_6
-.LBB115_6:                              // %.preheader.preheader
+	jz	r1, .LBB117_10
+	jmp	.LBB117_5
+.LBB117_5:
+	jge	r1, r3, .LBB117_10
+	jmp	.LBB117_6
+.LBB117_6:                              // %.preheader.preheader
 	mov	r4, r2
 	div	r4, 4
 	mov	r6, [r4]
-.LBB115_7:                              // %.preheader
+.LBB117_7:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	mov	r4, r5
@@ -18710,71 +18727,71 @@ add	r3, -1
 add	r7, 4
 	div	r7, 4
 	mov	r1, [r7]
-	jz	r1, .LBB115_9
-	jmp	.LBB115_8
-.LBB115_8:                              // %.preheader
-                                        //   in Loop: Header=BB115_7 Depth=1
-	jl	r1, r3, .LBB115_7
-	jmp	.LBB115_9
-.LBB115_9:
-	je	r1, r3, .LBB115_12
-	jmp	.LBB115_13
-.LBB115_10:
-	je	r1, r3, .LBB115_12
-	jmp	.LBB115_11
-.LBB115_11:
+	jz	r1, .LBB117_9
+	jmp	.LBB117_8
+.LBB117_8:                              // %.preheader
+                                        //   in Loop: Header=BB117_7 Depth=1
+	jl	r1, r3, .LBB117_7
+	jmp	.LBB117_9
+.LBB117_9:
+	je	r1, r3, .LBB117_12
+	jmp	.LBB117_13
+.LBB117_10:
+	je	r1, r3, .LBB117_12
+	jmp	.LBB117_11
+.LBB117_11:
 	mov	r4, 131074
 	mov	[r4], r3
 	mul	r0, 4
 	div	r0, 4
 	mov	[r0], r1
 	mov	r4, r2
-	jnz	r1, .LBB115_18
-	jmp	.LBB115_20
-.LBB115_12:
+	jnz	r1, .LBB117_18
+	jmp	.LBB117_20
+.LBB117_12:
 	call	abort
-.LBB115_13:
-	jz	r5, .LBB115_17
-	jmp	.LBB115_14
-.LBB115_14:
+.LBB117_13:
+	jz	r5, .LBB117_17
+	jmp	.LBB117_14
+.LBB117_14:
 	mov	t0, r4
 	div	t0, 4
 	mov	t1, [t0]
 	mov	t2, t1
 	add	t2, r5
-	jne	t2, r3, .LBB115_16
-	jmp	.LBB115_15
-.LBB115_15:
+	jne	t2, r3, .LBB117_16
+	jmp	.LBB117_15
+.LBB117_15:
 	add	t1, r6
 	mov	[t0], t1
 	mov	r2, r4
 	mov	r3, r5
-	jnz	r1, .LBB115_18
-	jmp	.LBB115_20
-.LBB115_16:
+	jnz	r1, .LBB117_18
+	jmp	.LBB117_20
+.LBB117_16:
 	mov	[r7], r3
 	mul	r0, 4
 	div	r0, 4
 	mov	[r0], r1
 	mov	r4, r2
-	jnz	r1, .LBB115_18
-	jmp	.LBB115_20
-.LBB115_17:
+	jnz	r1, .LBB117_18
+	jmp	.LBB117_20
+.LBB117_17:
 	mov	r4, 131074
 	mov	[r4], r3
 	mul	r0, 4
 	div	r0, 4
 	mov	[r0], r1
 	mov	r4, r2
-	jz	r1, .LBB115_20
-	jmp	.LBB115_18
-.LBB115_18:
+	jz	r1, .LBB117_20
+	jmp	.LBB117_18
+.LBB117_18:
 	div	r4, 4
 	mov	r0, [r4]
 	add	r3, r0
-	jne	r3, r1, .LBB115_20
-	jmp	.LBB115_19
-.LBB115_19:
+	jne	r3, r1, .LBB117_20
+	jmp	.LBB117_19
+.LBB117_19:
 	mul	r1, 4
 	mov	r3, r1
 	div	r3, 4
@@ -18787,7 +18804,7 @@ add	r1, 4
 add	r2, 4
 	div	r2, 4
 	mov	[r2], r0
-.LBB115_20:
+.LBB117_20:
 	ret
 // -- End function
 // -- Begin function realloc
@@ -18798,39 +18815,39 @@ sub	rsp, 4
 	mov	[rsp+2], x1
 	mov	[rsp+1], x2
 	mov	[rsp], x3
-	jnz	r0, .LBB116_2
-	jmp	.LBB116_1
-.LBB116_1:
+	jnz	r0, .LBB118_2
+	jmp	.LBB118_1
+.LBB118_1:
 	mov	r0, r1
 	call	malloc
-	jmp	.LBB116_45
-.LBB116_2:
-	jnz	r1, .LBB116_4
-	jmp	.LBB116_3
-.LBB116_3:
+	jmp	.LBB118_45
+.LBB118_2:
+	jnz	r1, .LBB118_4
+	jmp	.LBB118_3
+.LBB118_3:
 	call	free
 	mov	rax, 0
-	jmp	.LBB116_45
-.LBB116_4:
+	jmp	.LBB118_45
+.LBB118_4:
 	mov	r2, 131072
 	mov	r3, [r2]
 	mov	r4, 1296125004
-	je	r3, r4, .LBB116_6
-	jmp	.LBB116_5
-.LBB116_5:
+	je	r3, r4, .LBB118_6
+	jmp	.LBB118_5
+.LBB118_5:
 	mov	[r2], 1296125004
 	mov	r2, 131073
 	mov	[r2], 131075
 	mov	r2, 131074
 	mov	[r2], 0
-.LBB116_6:
+.LBB118_6:
 	mov	x2, r1
 add	x2, -2147483648
 	mov	r2, -2114453516
 	mov	rax, 0
-	jg	x2, r2, .LBB116_45
-	jmp	.LBB116_7
-.LBB116_7:
+	jg	x2, r2, .LBB118_45
+	jmp	.LBB118_7
+.LBB118_7:
 	mov	r3, r1
 add	r3, 3
 	div	r3, 4
@@ -18839,9 +18856,9 @@ add	r3, 2
 	div	r3, 2
 	rem	r3, 16777216
 	mul	r3, 2
-	jz	r3, .LBB116_45
-	jmp	.LBB116_8
-.LBB116_8:
+	jz	r3, .LBB118_45
+	jmp	.LBB118_8
+.LBB118_8:
 	mov	r2, r0
 	div	r2, 4
 	rem	r2, 1073741824
@@ -18855,63 +18872,63 @@ add	r4, -1
 add	r6, -2147483648
 	mov	r7, x1
 add	r7, -2147483648
-	jge	r7, r6, .LBB116_43
-	jmp	.LBB116_9
-.LBB116_9:
+	jge	r7, r6, .LBB118_43
+	jmp	.LBB118_9
+.LBB118_9:
 	mov	r2, 131073
 	mov	r2, [r2]
 	mov	r7, x1
 	add	r7, r4
 	mov	r6, r3
 	sub	r6, x1
-	je	r7, r2, .LBB116_13
-	jmp	.LBB116_10
-.LBB116_10:
+	je	r7, r2, .LBB118_13
+	jmp	.LBB118_10
+.LBB118_10:
 	mov	r2, 131074
 	mov	t0, [r2]
 	mov	r2, 0
-	jz	t0, .LBB116_18
-	jmp	.LBB116_11
-.LBB116_11:
-	jge	t0, r7, .LBB116_18
-	jmp	.LBB116_12
-.LBB116_12:                             // %.preheader.preheader
-	jmp	.LBB116_16
-.LBB116_13:
+	jz	t0, .LBB118_18
+	jmp	.LBB118_11
+.LBB118_11:
+	jge	t0, r7, .LBB118_18
+	jmp	.LBB118_12
+.LBB118_12:                             // %.preheader.preheader
+	jmp	.LBB118_16
+.LBB118_13:
 	mov	r2, r7
 add	r2, 2139095039
 	mov	t0, 2139226114
-	jl	r2, t0, .LBB116_25
-	jmp	.LBB116_14
-.LBB116_14:
+	jl	r2, t0, .LBB118_25
+	jmp	.LBB118_14
+.LBB118_14:
 	mov	r2, 8388608
 	sub	r2, r7
-	jg	r6, r2, .LBB116_25
-	jmp	.LBB116_15
-.LBB116_15:
+	jg	r6, r2, .LBB118_25
+	jmp	.LBB118_15
+.LBB118_15:
 	add	r4, r3
 	mov	r1, 131073
 	mov	[r1], r4
 	mov	[r5], r3
 	mov	rax, r0
-	jmp	.LBB116_45
-.LBB116_16:                             // %.preheader
+	jmp	.LBB118_45
+.LBB118_16:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, t0
 	mul	t0, 4
 add	t0, 4
 	div	t0, 4
 	mov	t0, [t0]
-	jz	t0, .LBB116_18
-	jmp	.LBB116_17
-.LBB116_17:                             // %.preheader
-                                        //   in Loop: Header=BB116_16 Depth=1
-	jl	t0, r7, .LBB116_16
-	jmp	.LBB116_18
-.LBB116_18:                             // %.loopexit
-	jne	t0, r7, .LBB116_25
-	jmp	.LBB116_19
-.LBB116_19:
+	jz	t0, .LBB118_18
+	jmp	.LBB118_17
+.LBB118_17:                             // %.preheader
+                                        //   in Loop: Header=BB118_16 Depth=1
+	jl	t0, r7, .LBB118_16
+	jmp	.LBB118_18
+.LBB118_18:                             // %.loopexit
+	jne	t0, r7, .LBB118_25
+	jmp	.LBB118_19
+.LBB118_19:
 	mul	r7, 4
 	mov	t0, r7
 	div	t0, 4
@@ -18920,34 +18937,34 @@ add	t0, 4
 add	t2, -2147483648
 	mov	t1, t0
 add	t1, -2147483648
-	jl	t1, t2, .LBB116_25
-	jmp	.LBB116_20
-.LBB116_20:
+	jl	t1, t2, .LBB118_25
+	jmp	.LBB118_20
+.LBB118_20:
 add	r7, 4
 	div	r7, 4
 	mov	r1, [r7]
 	mov	r7, r6
 add	r7, -2147483646
-	jge	t1, r7, .LBB116_24
-	jmp	.LBB116_21
-.LBB116_21:
+	jge	t1, r7, .LBB118_24
+	jmp	.LBB118_21
+.LBB118_21:
 	add	t0, x1
 	mov	[r5], t0
-	jnz	r2, .LBB116_23
-	jmp	.LBB116_22
-.LBB116_22:
+	jnz	r2, .LBB118_23
+	jmp	.LBB118_22
+.LBB118_22:
 	mov	r2, 131074
 	mov	[r2], r1
 	mov	rax, r0
-	jmp	.LBB116_45
-.LBB116_23:
+	jmp	.LBB118_45
+.LBB118_23:
 	mul	r2, 4
 add	r2, 4
 	div	r2, 4
 	mov	[r2], r1
 	mov	rax, r0
-	jmp	.LBB116_45
-.LBB116_24:
+	jmp	.LBB118_45
+.LBB118_24:
 	add	r4, r3
 	mov	r7, r4
 	mul	r7, 4
@@ -18969,8 +18986,8 @@ add	r2, 4
 	mov	[r6], r4
 	mov	[r5], r3
 	mov	rax, r0
-	jmp	.LBB116_45
-.LBB116_25:
+	jmp	.LBB118_45
+.LBB118_25:
 	mov	x0, r0
 	mov	r0, r1
 	mov	x3, r1
@@ -18979,9 +18996,9 @@ add	r2, 4
 	mov	r0, x0
 	mov	x0, rax
 	mov	rax, 0
-	jz	x0, .LBB116_45
-	jmp	.LBB116_26
-.LBB116_26:
+	jz	x0, .LBB118_45
+	jmp	.LBB118_26
+.LBB118_26:
 	mul	x1, 4
 	mov	r2, x1
 add	r2, 2147483644
@@ -18993,16 +19010,16 @@ add	x1, -4
 	mov	r2, 16
 	mov	r1, r0
 	mov	r3, x0
-	jl	x1, r2, .LBB116_39
-	jmp	.LBB116_27
-.LBB116_27:
+	jl	x1, r2, .LBB118_39
+	jmp	.LBB118_27
+.LBB118_27:
 	mov	r3, x0
 	rem	r3, 4
 	mov	r2, 8
 	sub	r2, r3
 	mov	r1, 0
 	mov	r6, r0
-.LBB116_28:                             // =>This Inner Loop Header: Depth=1
+.LBB118_28:                             // =>This Inner Loop Header: Depth=1
 	mov	r4, x0
 	mov	r5, r0
 	add	r5, r1
@@ -19043,45 +19060,45 @@ add	t0, 1
 	mov	[r4], r5
 add	r1, 1
 add	r6, 1
-	jne	r2, r1, .LBB116_28
-	jmp	.LBB116_29
-.LBB116_29:
+	jne	r2, r1, .LBB118_28
+	jmp	.LBB118_29
+.LBB118_29:
 	mov	r2, r0
 	add	r2, r1
 	add	x1, r3
 	mov	r3, r2
 	rem	r3, 4
 add	x1, -8
-	jnz	r3, .LBB116_36
-	jmp	.LBB116_30
-.LBB116_30:
+	jnz	r3, .LBB118_36
+	jmp	.LBB118_30
+.LBB118_30:
 	mov	r4, x0
 	mov	r3, 16
 	add	r4, r1
-	jl	x1, r3, .LBB116_32
-	jmp	.LBB116_31
-.LBB116_31:                             // %.preheader.i.preheader
+	jl	x1, r3, .LBB118_32
+	jmp	.LBB118_31
+.LBB118_31:                             // %.preheader.i.preheader
 	mov	r4, x0
 	add	r4, r1
 	add	r1, r0
 	mov	r2, 0
 	mov	r3, -2147483633
-	jmp	.LBB116_34
-.LBB116_32:                             // %.preheader83
+	jmp	.LBB118_34
+.LBB118_32:                             // %.preheader83
 	mov	r5, -2147483645
 	mov	r6, x1
 	mov	r1, r2
 	mov	r3, r4
-	jmp	.LBB116_35
-.LBB116_33:
+	jmp	.LBB118_35
+.LBB118_33:
 	add	r4, r2
 	add	r1, r2
 	mov	r5, 3
 	mov	r2, r1
 	mov	r3, r4
-	jg	x1, r5, .LBB116_32
-	jmp	.LBB116_39
-.LBB116_34:                             // %.preheader.i
+	jg	x1, r5, .LBB118_32
+	jmp	.LBB118_39
+.LBB118_34:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	add	r5, r2
@@ -19119,9 +19136,9 @@ add	r6, 12
 add	x1, -16
 add	r7, 2147483632
 add	r2, 16
-	jg	r7, r3, .LBB116_34
-	jmp	.LBB116_33
-.LBB116_35:                             // =>This Inner Loop Header: Depth=1
+	jg	r7, r3, .LBB118_34
+	jmp	.LBB118_33
+.LBB118_35:                             // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r2, 4
 	mov	r2, [r2]
@@ -19134,9 +19151,9 @@ add	r7, 2147483644
 	mov	r6, x1
 	mov	r4, r3
 	mov	r2, r1
-	jg	r7, r5, .LBB116_35
-	jmp	.LBB116_39
-.LBB116_36:
+	jg	r7, r5, .LBB118_35
+	jmp	.LBB118_39
+.LBB118_36:
 	mov	r5, 8
 	sub	r5, r3
 	rem	r6, 4
@@ -19179,7 +19196,7 @@ add	t1, 1
 add	r3, 1
 	div	t2, r3
 add	r5, -2147483648
-.LBB116_37:                             // =>This Inner Loop Header: Depth=1
+.LBB118_37:                             // =>This Inner Loop Header: Depth=1
 	mov	t3, x1
 	mov	t4, x0
 	mov	t5, r1
@@ -19205,9 +19222,9 @@ add	x1, -4
 add	t3, 2147483644
 add	r6, 4
 	mov	t0, t5
-	jge	t3, r5, .LBB116_37
-	jmp	.LBB116_38
-.LBB116_38:
+	jge	t3, r5, .LBB118_37
+	jmp	.LBB118_38
+.LBB118_38:
 	mov	r3, r2
 	div	r3, 4
 	mul	r3, 4
@@ -19219,14 +19236,14 @@ add	r6, 4
 	add	r3, r1
 	add	r3, r6
 	mov	r1, r2
-	jmp	.LBB116_40
-.LBB116_39:                             // %.loopexit8.i
-	jz	x1, .LBB116_42
-	jmp	.LBB116_40
-.LBB116_40:                             // %.preheader80
+	jmp	.LBB118_40
+.LBB118_39:                             // %.loopexit8.i
+	jz	x1, .LBB118_42
+	jmp	.LBB118_40
+.LBB118_40:                             // %.preheader80
 	mov	r2, r1
 	mov	r4, r3
-.LBB116_41:                             // =>This Inner Loop Header: Depth=1
+.LBB118_41:                             // =>This Inner Loop Header: Depth=1
 add	x1, -1
 add	r2, 1
 	mov	r5, r1
@@ -19266,21 +19283,21 @@ add	r6, 1
 	mov	[r3], r1
 	mov	r3, r4
 	mov	r1, r2
-	jnz	x1, .LBB116_41
-	jmp	.LBB116_42
-.LBB116_42:                             // %memcpy.exit
+	jnz	x1, .LBB118_41
+	jmp	.LBB118_42
+.LBB118_42:                             // %memcpy.exit
 	call	free
 	mov	rax, x0
-	jmp	.LBB116_45
-.LBB116_43:
+	jmp	.LBB118_45
+.LBB118_43:
 	sub	x1, r3
 	mov	r1, x1
 add	r1, -2147483648
 	mov	r6, -2147483646
 	mov	rax, r0
-	jl	r1, r6, .LBB116_45
-	jmp	.LBB116_44
-.LBB116_44:
+	jl	r1, r6, .LBB118_45
+	jmp	.LBB118_44
+.LBB118_44:
 	add	r4, r3
 	mov	[r5], r3
 	mul	r4, 4
@@ -19292,7 +19309,7 @@ add	r1, -2147483648
 	mov	r0, r2
 	call	free
 	mov	rax, x0
-.LBB116_45:
+.LBB118_45:
 	mov	x3, [rsp]
 	mov	x2, [rsp+1]
 	mov	x1, [rsp+2]
@@ -19306,9 +19323,9 @@ calloc:                                 // @calloc
 sub	rsp, 1
 	mov	[rsp], x0
 	mov	x0, r1
-	jz	r0, .LBB117_2
-	jmp	.LBB117_1
-.LBB117_1:
+	jz	r0, .LBB119_2
+	jmp	.LBB119_1
+.LBB119_1:
 	mov	r1, x0
 	mov	r2, r0
 	div	r2, 65536
@@ -19338,31 +19355,31 @@ sub	rsp, 1
 	add	r5, r4
 	inline execute store success score r1 vm_regs unless score r5 vm_regs matches 0
 	mov	rax, 0
-	jnz	r1, .LBB117_18
-	jmp	.LBB117_2
-.LBB117_2:
+	jnz	r1, .LBB119_18
+	jmp	.LBB119_2
+.LBB119_2:
 	mul	x0, r0
 	mov	r0, x0
 	call	malloc
 	mov	r0, rax
 	mov	rax, 0
-	jz	r0, .LBB117_18
-	jmp	.LBB117_3
-.LBB117_3:
+	jz	r0, .LBB119_18
+	jmp	.LBB119_3
+.LBB119_3:
 	mov	r1, r0
 	rem	r1, 4
 	mov	rax, r0
-	jz	r1, .LBB117_8
-	jmp	.LBB117_4
-.LBB117_4:                              // %.preheader2.preheader
+	jz	r1, .LBB119_8
+	jmp	.LBB119_4
+.LBB119_4:                              // %.preheader2.preheader
 	mov	r2, r0
 add	r2, 1
 	mov	r1, 0
-.LBB117_5:                              // %.preheader2
+.LBB119_5:                              // %.preheader2
                                         // =>This Inner Loop Header: Depth=1
-	je	x0, r1, .LBB117_18
-	jmp	.LBB117_6
-.LBB117_6:                              //   in Loop: Header=BB117_5 Depth=1
+	je	x0, r1, .LBB119_18
+	jmp	.LBB119_6
+.LBB119_6:                              //   in Loop: Header=BB119_5 Depth=1
 	mov	r3, r0
 	add	r3, r1
 	mov	r4, r3
@@ -19389,34 +19406,34 @@ add	r5, 1
 	add	r3, r1
 	rem	r3, 4
 add	r1, 1
-	jnz	r3, .LBB117_5
-	jmp	.LBB117_7
-.LBB117_7:                              // %.loopexit7.i.loopexit
+	jnz	r3, .LBB119_5
+	jmp	.LBB119_7
+.LBB119_7:                              // %.loopexit7.i.loopexit
 	add	r0, r1
 	sub	x0, r1
-.LBB117_8:                              // %.loopexit7.i
+.LBB119_8:                              // %.loopexit7.i
 	mov	r1, x0
 add	r1, -2147483648
 	mov	r2, -2147483644
-	jl	r1, r2, .LBB117_15
-	jmp	.LBB117_9
-.LBB117_9:
+	jl	r1, r2, .LBB119_15
+	jmp	.LBB119_9
+.LBB119_9:
 	mov	r2, -2147483632
-	jl	r1, r2, .LBB117_11
-	jmp	.LBB117_10
-.LBB117_10:                             // %.preheader.i.preheader
+	jl	r1, r2, .LBB119_11
+	jmp	.LBB119_10
+.LBB119_10:                             // %.preheader.i.preheader
 	mov	r1, -2147483633
-	jmp	.LBB117_13
-.LBB117_11:                             // %.preheader33
+	jmp	.LBB119_13
+.LBB119_11:                             // %.preheader33
 	mov	r1, -2147483645
 	mov	r2, r0
 	mov	r3, x0
-	jmp	.LBB117_14
-.LBB117_12:
+	jmp	.LBB119_14
+.LBB119_12:
 	mov	r1, 3
-	jg	x0, r1, .LBB117_11
-	jmp	.LBB117_15
-.LBB117_13:                             // %.preheader.i
+	jg	x0, r1, .LBB119_11
+	jmp	.LBB119_15
+.LBB119_13:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, x0
 	mov	r3, r0
@@ -19437,9 +19454,9 @@ add	r0, 16
 	mov	[r3], 0
 add	r2, 2147483632
 add	x0, -16
-	jg	r2, r1, .LBB117_13
-	jmp	.LBB117_12
-.LBB117_14:                             // =>This Inner Loop Header: Depth=1
+	jg	r2, r1, .LBB119_13
+	jmp	.LBB119_12
+.LBB119_14:                             // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r2, 4
 add	x0, -4
@@ -19448,14 +19465,14 @@ add	r4, 2147483644
 	mov	[r2], 0
 	mov	r2, r0
 	mov	r3, x0
-	jg	r4, r1, .LBB117_14
-	jmp	.LBB117_15
-.LBB117_15:                             // %.loopexit5.i
-	jz	x0, .LBB117_18
-	jmp	.LBB117_16
-.LBB117_16:                             // %.preheader.preheader
+	jg	r4, r1, .LBB119_14
+	jmp	.LBB119_15
+.LBB119_15:                             // %.loopexit5.i
+	jz	x0, .LBB119_18
+	jmp	.LBB119_16
+.LBB119_16:                             // %.preheader.preheader
 	mov	r1, r0
-.LBB117_17:                             // %.preheader
+.LBB119_17:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	x0, -1
 add	r1, 1
@@ -19480,9 +19497,9 @@ add	r3, 1
 	add	r5, r4
 	mov	[r0], r5
 	mov	r0, r1
-	jnz	x0, .LBB117_17
-	jmp	.LBB117_18
-.LBB117_18:                             // %memset.exit
+	jnz	x0, .LBB119_17
+	jmp	.LBB119_18
+.LBB119_18:                             // %memset.exit
 	mov	x0, [rsp]
 add	rsp, 1
 	ret
@@ -19490,7 +19507,7 @@ add	rsp, 1
 // -- Begin function __mcf_ftoa
 __mcf_ftoa:                             // @__mcf_ftoa
 // %bb.0:
-	mov	r3, mcasm_static_71720d85d3d6c4ae24b78382d3498c8c
+	mov	r3, mcasm_static_ec368ae398e631dc85cc2dab5c582524
 	mul	r3, 4
 	mov	r2, 9
 	jmp	gcvt_fast
@@ -19530,13 +19547,13 @@ add	x14, 3
 	mov	r4, 2047
 	inline execute store success score r5 vm_regs unless score x0 vm_regs matches 0
 	inline execute store success score r3 vm_regs unless score x4 vm_regs matches 0
-	jne	r0, r4, .LBB119_6
-	jmp	.LBB119_1
-.LBB119_1:
+	jne	r0, r4, .LBB121_6
+	jmp	.LBB121_1
+.LBB121_1:
 	add	r5, r3
-	jz	r5, .LBB119_3
-	jmp	.LBB119_2
-.LBB119_2:                              // %memcpy.exit38.loopexit175
+	jz	r5, .LBB121_3
+	jmp	.LBB121_2
+.LBB121_2:                              // %memcpy.exit38.loopexit175
 	mov	r1, x1
 add	r1, 1
 	mov	r0, x1
@@ -19602,13 +19619,13 @@ add	r2, 1
 	add	r0, r3
 	mov	[x1], r0
 	mov	x3, 3
-	jmp	.LBB119_183
-.LBB119_3:
+	jmp	.LBB121_183
+.LBB121_3:
 	mov	r0, -1
 	mov	x3, 8
-	jg	r1, r0, .LBB119_5
-	jmp	.LBB119_4
-.LBB119_4:
+	jg	r1, r0, .LBB121_5
+	jmp	.LBB121_4
+.LBB121_4:
 	mov	r0, x1
 	rem	r0, 2
 	mul	r0, 255
@@ -19631,7 +19648,7 @@ add	r2, 1
 	add	r0, r4
 	mov	[r3], r0
 	mov	x3, 9
-.LBB119_5:                              // %memcpy.exit38.loopexit
+.LBB121_5:                              // %memcpy.exit38.loopexit
 	div	r1, 1073741824
 	div	r1, 2
 	sub	x1, r1
@@ -19809,20 +19826,20 @@ add	r1, 1
 	mul	r0, r1
 	add	r0, r2
 	mov	[x1], r0
-	jmp	.LBB119_183
-.LBB119_6:
+	jmp	.LBB121_183
+.LBB121_6:
 	add	r5, r3
-	jnz	r5, .LBB119_26
-	jmp	.LBB119_7
-.LBB119_7:
-	jnz	r0, .LBB119_26
-	jmp	.LBB119_8
-.LBB119_8:
+	jnz	r5, .LBB121_26
+	jmp	.LBB121_7
+.LBB121_7:
+	jnz	r0, .LBB121_26
+	jmp	.LBB121_8
+.LBB121_8:
 	mov	r3, -1
 	mov	r0, 0
-	jg	r1, r3, .LBB119_10
-	jmp	.LBB119_9
-.LBB119_9:
+	jg	r1, r3, .LBB121_10
+	jmp	.LBB121_9
+.LBB121_9:
 	mov	r0, x1
 	rem	r0, 2
 	mul	r0, 255
@@ -19845,7 +19862,7 @@ add	r1, 1
 	add	r0, r3
 	mov	[r5], r0
 	mov	r0, 1
-.LBB119_10:
+.LBB121_10:
 	mov	x3, r0
 	mov	t0, x1
 	add	t0, r0
@@ -19871,9 +19888,9 @@ add	r3, 1
 	mul	r1, r3
 	add	r1, r5
 	mov	[r4], r1
-	jz	r2, .LBB119_183
-	jmp	.LBB119_11
-.LBB119_11:
+	jz	r2, .LBB121_183
+	jmp	.LBB121_11
+.LBB121_11:
 	add	x3, x1
 add	r0, 2
 	mov	r1, x3
@@ -19900,17 +19917,17 @@ add	r3, 1
 	rem	r3, 4
 	mov	[x3], r1
 	mov	r1, r2
-	jz	r3, .LBB119_15
-	jmp	.LBB119_12
-.LBB119_12:                             // %.preheader78.preheader
+	jz	r3, .LBB121_15
+	jmp	.LBB121_12
+.LBB121_12:                             // %.preheader78.preheader
 add	t0, 3
 	mov	r3, x1
 	mov	r1, r2
-.LBB119_13:                             // %.preheader78
+.LBB121_13:                             // %.preheader78
                                         // =>This Inner Loop Header: Depth=1
-	jz	r1, .LBB119_25
-	jmp	.LBB119_14
-.LBB119_14:                             //   in Loop: Header=BB119_13 Depth=1
+	jz	r1, .LBB121_25
+	jmp	.LBB121_14
+.LBB121_14:                             //   in Loop: Header=BB121_13 Depth=1
 add	r1, -1
 	mov	x1, r3
 add	x1, 1
@@ -19938,31 +19955,31 @@ add	r5, 1
 	rem	r4, 4
 add	t0, 1
 	mov	r3, x1
-	jnz	r4, .LBB119_13
-	jmp	.LBB119_15
-.LBB119_15:                             // %.loopexit7.i
+	jnz	r4, .LBB121_13
+	jmp	.LBB121_15
+.LBB121_15:                             // %.loopexit7.i
 	mov	r4, r1
 add	r4, -2147483648
 	mov	r3, -2147483644
-	jl	r4, r3, .LBB119_22
-	jmp	.LBB119_16
-.LBB119_16:
+	jl	r4, r3, .LBB121_22
+	jmp	.LBB121_16
+.LBB121_16:
 	mov	r3, -2147483632
-	jl	r4, r3, .LBB119_18
-	jmp	.LBB119_17
-.LBB119_17:                             // %.preheader.i.preheader
+	jl	r4, r3, .LBB121_18
+	jmp	.LBB121_17
+.LBB121_17:                             // %.preheader.i.preheader
 	mov	r6, -2147483633
-	jmp	.LBB119_20
-.LBB119_18:                             // %.preheader432
+	jmp	.LBB121_20
+.LBB121_18:                             // %.preheader432
 	mov	r6, -2147483645
 	mov	r3, x1
 	mov	r4, r1
-	jmp	.LBB119_21
-.LBB119_19:
+	jmp	.LBB121_21
+.LBB121_19:
 	mov	r3, 3
-	jg	r1, r3, .LBB119_18
-	jmp	.LBB119_22
-.LBB119_20:                             // %.preheader.i
+	jg	r1, r3, .LBB121_18
+	jmp	.LBB121_22
+.LBB121_20:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	mov	r4, x1
@@ -19983,9 +20000,9 @@ add	x1, 16
 	mov	[r4], 808464432
 add	r3, 2147483632
 add	r1, -16
-	jg	r3, r6, .LBB119_20
-	jmp	.LBB119_19
-.LBB119_21:                             // =>This Inner Loop Header: Depth=1
+	jg	r3, r6, .LBB121_20
+	jmp	.LBB121_19
+.LBB121_21:                             // =>This Inner Loop Header: Depth=1
 add	x1, 4
 	div	r3, 4
 add	r1, -4
@@ -19994,14 +20011,14 @@ add	r5, 2147483644
 	mov	[r3], 808464432
 	mov	r3, x1
 	mov	r4, r1
-	jg	r5, r6, .LBB119_21
-	jmp	.LBB119_22
-.LBB119_22:                             // %.loopexit5.i
-	jz	r1, .LBB119_25
-	jmp	.LBB119_23
-.LBB119_23:                             // %.preheader.preheader
+	jg	r5, r6, .LBB121_21
+	jmp	.LBB121_22
+.LBB121_22:                             // %.loopexit5.i
+	jz	r1, .LBB121_25
+	jmp	.LBB121_23
+.LBB121_23:                             // %.preheader.preheader
 	mov	r7, x1
-.LBB119_24:                             // %.preheader
+.LBB121_24:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r1, -1
 add	r7, 1
@@ -20026,31 +20043,31 @@ add	r4, 1
 	add	r6, r5
 	mov	[x1], r6
 	mov	x1, r7
-	jnz	r1, .LBB119_24
-	jmp	.LBB119_25
-.LBB119_25:                             // %memset.exit
+	jnz	r1, .LBB121_24
+	jmp	.LBB121_25
+.LBB121_25:                             // %memset.exit
 	add	r0, r2
 	mov	x3, r0
-	jmp	.LBB119_183
-.LBB119_26:
-	jz	r0, .LBB119_28
-	jmp	.LBB119_27
-.LBB119_27:
+	jmp	.LBB121_183
+.LBB121_26:
+	jz	r0, .LBB121_28
+	jmp	.LBB121_27
+.LBB121_27:
 add	x4, 1048576
-.LBB119_28:
+.LBB121_28:
 	mov	r5, -1074
-	jz	r0, .LBB119_30
-	jmp	.LBB119_29
-.LBB119_29:
+	jz	r0, .LBB121_30
+	jmp	.LBB121_29
+.LBB121_29:
 add	r0, -1075
 	mov	r5, r0
-.LBB119_30:
+.LBB121_30:
 	mov	[x14+3], r2
 	mov	r0, -1
 	mov	x3, 0
-	jg	r1, r0, .LBB119_32
-	jmp	.LBB119_31
-.LBB119_31:
+	jg	r1, r0, .LBB121_32
+	jmp	.LBB121_31
+.LBB121_31:
 	mov	r0, x1
 	rem	r0, 2
 	mul	r0, 255
@@ -20073,12 +20090,12 @@ add	r1, 1
 	add	r0, r3
 	mov	[r2], r0
 	mov	x3, 1
-.LBB119_32:
+.LBB121_32:
 	mov	r0, -52
 	mov	[x14+4], r5
-	jl	r5, r0, .LBB119_76
-	jmp	.LBB119_33
-.LBB119_33:
+	jl	r5, r0, .LBB121_76
+	jmp	.LBB121_33
+.LBB121_33:
 	mov	r0, [x14+4]
 	inline execute store success score x6 vm_regs unless score r0 vm_regs matches ..0
 	mul	x6, r0
@@ -20097,16 +20114,16 @@ add	r0, -4
 	mov	[x14+7], r0
 	mov	x2, 0
 	mov	x13, -2147483645
-	mov	x5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	x5, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	x5, 4
 	mov	x10, 1
 	mov	x12, 99999999
 	mov	x8, x11
-.LBB119_34:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB119_38 Depth 2
-                                        //     Child Loop BB119_66 Depth 2
-                                        //     Child Loop BB119_47 Depth 2
-                                        //     Child Loop BB119_50 Depth 2
+.LBB121_34:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB121_38 Depth 2
+                                        //     Child Loop BB121_66 Depth 2
+                                        //     Child Loop BB121_47 Depth 2
+                                        //     Child Loop BB121_50 Depth 2
 add	x8, -1
 	mov	x9, x14
 	mul	x9, 4
@@ -20121,19 +20138,19 @@ add	x9, 32
 	mov	r3, x7
 	call	ryu_mul_shift_mod1e9_exact
 	rem	x2, 2
-	jnz	x2, .LBB119_39
-	jmp	.LBB119_35
-.LBB119_35:                             //   in Loop: Header=BB119_34 Depth=1
-	jnz	rax, .LBB119_53
-	jmp	.LBB119_36
-.LBB119_36:                             //   in Loop: Header=BB119_34 Depth=1
+	jnz	x2, .LBB121_39
+	jmp	.LBB121_35
+.LBB121_35:                             //   in Loop: Header=BB121_34 Depth=1
+	jnz	rax, .LBB121_53
+	jmp	.LBB121_36
+.LBB121_36:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 2
-	jl	x11, r0, .LBB119_76
-	jmp	.LBB119_37
-.LBB119_37:                             // %.preheader98.preheader
-                                        //   in Loop: Header=BB119_34 Depth=1
-.LBB119_38:                             // %.preheader98
-                                        //   Parent Loop BB119_34 Depth=1
+	jl	x11, r0, .LBB121_76
+	jmp	.LBB121_37
+.LBB121_37:                             // %.preheader98.preheader
+                                        //   in Loop: Header=BB121_34 Depth=1
+.LBB121_38:                             // %.preheader98
+                                        //   Parent Loop BB121_34 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x8, x11
 add	x8, -2
@@ -20149,17 +20166,17 @@ add	x9, 32
 	mov	r2, x9
 	mov	r3, x7
 	call	ryu_mul_shift_mod1e9_exact
-	jz	rax, .LBB119_75
-	jmp	.LBB119_52
-.LBB119_39:                             //   in Loop: Header=BB119_34 Depth=1
+	jz	rax, .LBB121_75
+	jmp	.LBB121_52
+.LBB121_39:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, x1
 	add	r0, x3
 	mov	r1, r0
 	rem	r1, 4
-	jz	rax, .LBB119_41
-	jmp	.LBB119_40
-.LBB119_40:                             // %memcpy.exit40
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jz	rax, .LBB121_41
+	jmp	.LBB121_40
+.LBB121_40:                             // %memcpy.exit40
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, rax
 	div	r2, 2
 	mov	r3, r2
@@ -20549,14 +20566,14 @@ add	r1, 1
 	mul	r2, r1
 	add	r2, r4
 	mov	[r0], r2
-	jmp	.LBB119_51
-.LBB119_41:                             //   in Loop: Header=BB119_34 Depth=1
+	jmp	.LBB121_51
+.LBB121_41:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r3, 9
 	mov	r2, r0
-	jz	r1, .LBB119_46
-	jmp	.LBB119_42
-.LBB119_42:                             // %.preheader95.preheader
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jz	r1, .LBB121_46
+	jmp	.LBB121_42
+.LBB121_42:                             // %.preheader95.preheader
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r0
@@ -20581,10 +20598,10 @@ add	r1, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 8
-	jz	r1, .LBB119_46
-	jmp	.LBB119_43
-.LBB119_43:                             // %.preheader95.1
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jz	r1, .LBB121_46
+	jmp	.LBB121_43
+.LBB121_43:                             // %.preheader95.1
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 1
@@ -20612,10 +20629,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 7
-	jz	r1, .LBB119_46
-	jmp	.LBB119_44
-.LBB119_44:                             // %.preheader95.2
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jz	r1, .LBB121_46
+	jmp	.LBB121_44
+.LBB121_44:                             // %.preheader95.2
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 2
@@ -20643,10 +20660,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 6
-	jz	r1, .LBB119_46
-	jmp	.LBB119_45
-.LBB119_45:                             // %.preheader95.3
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jz	r1, .LBB121_46
+	jmp	.LBB121_45
+.LBB121_45:                             // %.preheader95.3
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, r0
 add	r0, 3
 add	r2, 4
@@ -20671,10 +20688,10 @@ add	r3, 1
 	add	r5, r4
 	mov	[r0], r5
 	mov	r3, 5
-.LBB119_46:                             // %.thread.preheader
-                                        //   in Loop: Header=BB119_34 Depth=1
-.LBB119_47:                             // %.thread
-                                        //   Parent Loop BB119_34 Depth=1
+.LBB121_46:                             // %.thread.preheader
+                                        //   in Loop: Header=BB121_34 Depth=1
+.LBB121_47:                             // %.thread
+                                        //   Parent Loop BB121_34 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r0, r3
 	mov	r1, r2
@@ -20683,17 +20700,17 @@ add	r2, 4
 	mov	[r1], 808464432
 add	r0, 2147483644
 add	r3, -4
-	jg	r0, x13, .LBB119_47
-	jmp	.LBB119_48
-.LBB119_48:                             // %.loopexit5.i45
-                                        //   in Loop: Header=BB119_34 Depth=1
-	jz	r3, .LBB119_51
-	jmp	.LBB119_49
-.LBB119_49:                             // %.preheader94.preheader
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jg	r0, x13, .LBB121_47
+	jmp	.LBB121_48
+.LBB121_48:                             // %.loopexit5.i45
+                                        //   in Loop: Header=BB121_34 Depth=1
+	jz	r3, .LBB121_51
+	jmp	.LBB121_49
+.LBB121_49:                             // %.preheader94.preheader
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 0
-.LBB119_50:                             // %.preheader94
-                                        //   Parent Loop BB119_34 Depth=1
+.LBB121_50:                             // %.preheader94
+                                        //   Parent Loop BB121_34 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r1, r2
 	add	r1, r0
@@ -20718,75 +20735,75 @@ add	r5, 1
 	add	r7, r6
 add	r0, 1
 	mov	[r1], r7
-	jne	r3, r0, .LBB119_50
-	jmp	.LBB119_51
-.LBB119_51:                             // %memset.exit47
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jne	r3, r0, .LBB121_50
+	jmp	.LBB121_51
+.LBB121_51:                             // %memset.exit47
+                                        //   in Loop: Header=BB121_34 Depth=1
 add	x3, 9
-	jmp	.LBB119_74
-.LBB119_52:                             // %.loopexit99.loopexit
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jmp	.LBB121_74
+.LBB121_52:                             // %.loopexit99.loopexit
+                                        //   in Loop: Header=BB121_34 Depth=1
 add	x11, -1
-.LBB119_53:                             // %.loopexit99
-                                        //   in Loop: Header=BB119_34 Depth=1
+.LBB121_53:                             // %.loopexit99
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, rax
 add	r0, -2147483648
 	mov	r1, -1147483648
-	jl	r0, r1, .LBB119_55
-	jmp	.LBB119_54
-.LBB119_54:
+	jl	r0, r1, .LBB121_55
+	jmp	.LBB121_54
+.LBB121_54:
 	call	abort
-.LBB119_55:                             //   in Loop: Header=BB119_34 Depth=1
+.LBB121_55:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 9
-	jg	rax, x12, .LBB119_65
-	jmp	.LBB119_56
-.LBB119_56:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, x12, .LBB121_65
+	jmp	.LBB121_56
+.LBB121_56:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 8
 	mov	r1, 9999999
-	jg	rax, r1, .LBB119_65
-	jmp	.LBB119_57
-.LBB119_57:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_65
+	jmp	.LBB121_57
+.LBB121_57:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 7
 	mov	r1, 999999
-	jg	rax, r1, .LBB119_65
-	jmp	.LBB119_58
-.LBB119_58:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_65
+	jmp	.LBB121_58
+.LBB121_58:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 6
 	mov	r1, 99999
-	jg	rax, r1, .LBB119_65
-	jmp	.LBB119_59
-.LBB119_59:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_65
+	jmp	.LBB121_59
+.LBB121_59:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 5
 	mov	r1, 9999
-	jg	rax, r1, .LBB119_65
-	jmp	.LBB119_60
-.LBB119_60:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_65
+	jmp	.LBB121_60
+.LBB121_60:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 4
 	mov	r1, 999
-	jg	rax, r1, .LBB119_64
-	jmp	.LBB119_61
-.LBB119_61:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_64
+	jmp	.LBB121_61
+.LBB121_61:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 3
 	mov	r1, 99
-	jg	rax, r1, .LBB119_64
-	jmp	.LBB119_62
-.LBB119_62:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_64
+	jmp	.LBB121_62
+.LBB121_62:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 2
 	mov	r1, 9
-	jg	rax, r1, .LBB119_64
-	jmp	.LBB119_63
-.LBB119_63:                             //   in Loop: Header=BB119_34 Depth=1
+	jg	rax, r1, .LBB121_64
+	jmp	.LBB121_63
+.LBB121_63:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r0, 1
-.LBB119_64:                             //   in Loop: Header=BB119_34 Depth=1
+.LBB121_64:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r3, 0
-	jmp	.LBB119_68
-.LBB119_65:                             //   in Loop: Header=BB119_34 Depth=1
+	jmp	.LBB121_68
+.LBB121_65:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r1, [x14+7]
 	add	r1, x3
 	add	r1, r0
 	mov	r2, 0
-.LBB119_66:                             // %memcpy.exit48
-                                        //   Parent Loop BB119_34 Depth=1
+.LBB121_66:                             // %memcpy.exit48
+                                        //   Parent Loop BB121_34 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, rax
 	mov	r4, r3
@@ -20978,21 +20995,21 @@ add	r7, 1
 	add	r6, t0
 	mov	[r5], r6
 add	r2, -4
-	jg	r3, x12, .LBB119_66
-	jmp	.LBB119_67
-.LBB119_67:                             // %.loopexit97.loopexit
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jg	r3, x12, .LBB121_66
+	jmp	.LBB121_67
+.LBB121_67:                             // %.loopexit97.loopexit
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r3, 0
 	sub	r3, r2
-.LBB119_68:                             // %.loopexit97
-                                        //   in Loop: Header=BB119_34 Depth=1
+.LBB121_68:                             // %.loopexit97
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r1, x1
 	add	r1, x3
 	mov	r2, 100
-	jl	rax, r2, .LBB119_70
-	jmp	.LBB119_69
-.LBB119_69:                             // %memcpy.exit50
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jl	rax, r2, .LBB121_70
+	jmp	.LBB121_69
+.LBB121_69:                             // %memcpy.exit50
+                                        //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, rax
 	div	r2, 4
 	rem	r2, 16384
@@ -21084,12 +21101,12 @@ add	r7, 1
 	mov	[r4], r5
 add	r3, 2
 	mov	rax, r2
-.LBB119_70:                             //   in Loop: Header=BB119_34 Depth=1
+.LBB121_70:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, 10
-	jl	rax, r2, .LBB119_72
-	jmp	.LBB119_71
-.LBB119_71:                             // %memcpy.exit51.loopexit
-                                        //   in Loop: Header=BB119_34 Depth=1
+	jl	rax, r2, .LBB121_72
+	jmp	.LBB121_71
+.LBB121_71:                             // %memcpy.exit51.loopexit
+                                        //   in Loop: Header=BB121_34 Depth=1
 	add	r1, r0
 	sub	r1, r3
 	mul	rax, 2
@@ -21167,8 +21184,8 @@ add	r4, 1
 	mul	r2, r4
 	add	r2, r5
 	mov	[r1], r2
-	jmp	.LBB119_73
-.LBB119_72:                             //   in Loop: Header=BB119_34 Depth=1
+	jmp	.LBB121_73
+.LBB121_72:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	r2, rax
 	div	r2, 16
 	rem	r2, 4
@@ -21195,20 +21212,20 @@ add	r3, 1
 	mul	rax, r3
 	add	rax, r4
 	mov	[r1], rax
-.LBB119_73:                             // %memcpy.exit51
-                                        //   in Loop: Header=BB119_34 Depth=1
+.LBB121_73:                             // %memcpy.exit51
+                                        //   in Loop: Header=BB121_34 Depth=1
 	add	x3, r0
-.LBB119_74:                             //   in Loop: Header=BB119_34 Depth=1
+.LBB121_74:                             //   in Loop: Header=BB121_34 Depth=1
 	mov	x2, 1
 	mov	r0, x11
 	mov	x11, x8
-	jg	r0, x2, .LBB119_34
-	jmp	.LBB119_77
-.LBB119_75:                             //   in Loop: Header=BB119_38 Depth=2
+	jg	r0, x2, .LBB121_34
+	jmp	.LBB121_77
+.LBB121_75:                             //   in Loop: Header=BB121_38 Depth=2
 add	x11, -1
-	jg	x11, x10, .LBB119_38
-	jmp	.LBB119_76
-.LBB119_76:                             // %.loopexit100
+	jg	x11, x10, .LBB121_38
+	jmp	.LBB121_76
+.LBB121_76:                             // %.loopexit100
 	mov	r0, x1
 	add	r0, x3
 add	x3, 1
@@ -21232,11 +21249,11 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[r0], r1
-.LBB119_77:                             // %.loopexit102
+.LBB121_77:                             // %.loopexit102
 	mov	r7, [x14+3]
-	jz	r7, .LBB119_79
-	jmp	.LBB119_78
-.LBB119_78:
+	jz	r7, .LBB121_79
+	jmp	.LBB121_78
+.LBB121_78:
 	mov	r0, x1
 	add	r0, x3
 add	x3, 1
@@ -21260,16 +21277,16 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[r0], r1
-.LBB119_79:
+.LBB121_79:
 	mov	r0, -1
 	mov	x5, [x14+4]
-	jg	x5, r0, .LBB119_168
-	jmp	.LBB119_80
-.LBB119_80:
+	jg	x5, r0, .LBB121_168
+	jmp	.LBB121_80
+.LBB121_80:
 	mov	r0, -52
-	jl	x5, r0, .LBB119_82
-	jmp	.LBB119_81
-.LBB119_81:
+	jl	x5, r0, .LBB121_82
+	jmp	.LBB121_81
+.LBB121_81:
 	mov	r0, r7
 	div	r0, 2
 	mov	r1, r0
@@ -21286,8 +21303,8 @@ add	r2, -2147483648
 	inline execute store success score x12 vm_regs if score r2 vm_regs matches -2147483639..
 	add	x12, r1
 	mov	x6, 0
-	jmp	.LBB119_100
-.LBB119_82:
+	jmp	.LBB121_100
+.LBB121_82:
 	mov	r0, -1
 	sub	r0, x5
 	mul	r0, 78913
@@ -21318,26 +21335,26 @@ add	r0, -2147483648
 add	r1, -2147483648
 	inline execute store success score x12 vm_regs if score r1 vm_regs matches -2147483639..
 	add	x12, r0
-	jge	x12, x2, .LBB119_98
-	jmp	.LBB119_83
-.LBB119_83:
+	jge	x12, x2, .LBB121_98
+	jmp	.LBB121_83
+.LBB121_83:
 	mov	r0, x1
 	add	r0, x3
 	mov	r2, r0
 	rem	r2, 4
 	mov	r1, r7
-	jz	r2, .LBB119_87
-	jmp	.LBB119_84
-.LBB119_84:                             // %.preheader81.preheader
+	jz	r2, .LBB121_87
+	jmp	.LBB121_84
+.LBB121_84:                             // %.preheader81.preheader
 	add	x1, x3
 add	x1, 1
 	mov	r2, r0
 	mov	r1, r7
-.LBB119_85:                             // %.preheader81
+.LBB121_85:                             // %.preheader81
                                         // =>This Inner Loop Header: Depth=1
-	jz	r1, .LBB119_97
-	jmp	.LBB119_86
-.LBB119_86:                             //   in Loop: Header=BB119_85 Depth=1
+	jz	r1, .LBB121_97
+	jmp	.LBB121_86
+.LBB121_86:                             //   in Loop: Header=BB121_85 Depth=1
 add	r1, -1
 	mov	r0, r2
 add	r0, 1
@@ -21365,31 +21382,31 @@ add	r4, 1
 	rem	r3, 4
 add	x1, 1
 	mov	r2, r0
-	jnz	r3, .LBB119_85
-	jmp	.LBB119_87
-.LBB119_87:                             // %.loopexit7.i52
+	jnz	r3, .LBB121_85
+	jmp	.LBB121_87
+.LBB121_87:                             // %.loopexit7.i52
 	mov	r2, r1
 add	r2, -2147483648
 	mov	r3, -2147483644
-	jl	r2, r3, .LBB119_94
-	jmp	.LBB119_88
-.LBB119_88:
+	jl	r2, r3, .LBB121_94
+	jmp	.LBB121_88
+.LBB121_88:
 	mov	r3, -2147483632
-	jl	r2, r3, .LBB119_90
-	jmp	.LBB119_89
-.LBB119_89:                             // %.preheader.i54.preheader
+	jl	r2, r3, .LBB121_90
+	jmp	.LBB121_89
+.LBB121_89:                             // %.preheader.i54.preheader
 	mov	r2, -2147483633
-	jmp	.LBB119_92
-.LBB119_90:                             // %.preheader440
+	jmp	.LBB121_92
+.LBB121_90:                             // %.preheader440
 	mov	r2, -2147483645
 	mov	r3, r0
 	mov	r4, r1
-	jmp	.LBB119_93
-.LBB119_91:
+	jmp	.LBB121_93
+.LBB121_91:
 	mov	r2, 3
-	jg	r1, r2, .LBB119_90
-	jmp	.LBB119_94
-.LBB119_92:                             // %.preheader.i54
+	jg	r1, r2, .LBB121_90
+	jmp	.LBB121_94
+.LBB121_92:                             // %.preheader.i54
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	mov	r4, r0
@@ -21410,9 +21427,9 @@ add	r0, 16
 	mov	[r4], 808464432
 add	r3, 2147483632
 add	r1, -16
-	jg	r3, r2, .LBB119_92
-	jmp	.LBB119_91
-.LBB119_93:                             // =>This Inner Loop Header: Depth=1
+	jg	r3, r2, .LBB121_92
+	jmp	.LBB121_91
+.LBB121_93:                             // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r3, 4
 add	r1, -4
@@ -21421,14 +21438,14 @@ add	r5, 2147483644
 	mov	[r3], 808464432
 	mov	r3, r0
 	mov	r4, r1
-	jg	r5, r2, .LBB119_93
-	jmp	.LBB119_94
-.LBB119_94:                             // %.loopexit5.i53
-	jz	r1, .LBB119_97
-	jmp	.LBB119_95
-.LBB119_95:                             // %.preheader80.preheader
+	jg	r5, r2, .LBB121_93
+	jmp	.LBB121_94
+.LBB121_94:                             // %.loopexit5.i53
+	jz	r1, .LBB121_97
+	jmp	.LBB121_95
+.LBB121_95:                             // %.preheader80.preheader
 	mov	r2, r0
-.LBB119_96:                             // %.preheader80
+.LBB121_96:                             // %.preheader80
                                         // =>This Inner Loop Header: Depth=1
 add	r1, -1
 add	r2, 1
@@ -21453,16 +21470,16 @@ add	r4, 1
 	add	r6, r5
 	mov	[r0], r6
 	mov	r0, r2
-	jnz	r1, .LBB119_96
-	jmp	.LBB119_97
-.LBB119_97:                             // %memset.exit55
+	jnz	r1, .LBB121_96
+	jmp	.LBB121_97
+.LBB121_97:                             // %memset.exit55
 	add	x3, r7
-	jmp	.LBB119_183
-.LBB119_98:
+	jmp	.LBB121_183
+.LBB121_98:
 	mov	x6, 0
-	jz	x2, .LBB119_100
-	jmp	.LBB119_99
-.LBB119_99:
+	jz	x2, .LBB121_100
+	jmp	.LBB121_99
+.LBB121_99:
 	mov	r0, x1
 	add	r0, x3
 	mov	x6, x2
@@ -21472,19 +21489,19 @@ add	r4, 1
 	call	memset
 	add	x3, x6
 	mov	x6, x2
-.LBB119_100:
+.LBB121_100:
 	mov	[x14+7], x3
 	mov	r0, 0
 	sub	r0, x5
-	jge	x6, x12, .LBB119_102
-	jmp	.LBB119_101
-.LBB119_101:
+	jge	x6, x12, .LBB121_102
+	jmp	.LBB121_101
+.LBB121_101:
 	mov	r1, x6
 	mul	r1, 9
 add	r1, 9
-	jg	r1, r0, .LBB119_103
-	jmp	.LBB119_102
-.LBB119_102:
+	jg	r1, r0, .LBB121_103
+	jmp	.LBB121_102
+.LBB121_102:
 	mov	r2, x12
 	mul	r2, 9
 	mov	t0, [x14+7]
@@ -21507,12 +21524,12 @@ add	t0, -1
 	div	x2, 65536
 	rem	x2, 65536
 	mov	x5, -2147483645
-	mov	r1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r1, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r1, 4
 	mov	[x14+1], r1
 	mov	[x14+2], r0
-	jmp	.LBB119_118
-.LBB119_103:                            // %.loopexit90
+	jmp	.LBB121_118
+.LBB121_103:                            // %.loopexit90
 	mul	x6, -9
 	mov	r0, x1
 	mov	x3, [x14+7]
@@ -21522,18 +21539,18 @@ add	t0, -1
 	mov	r2, r0
 	rem	r2, 4
 	mov	r1, x6
-	jz	r2, .LBB119_107
-	jmp	.LBB119_104
-.LBB119_104:                            // %.preheader84.preheader
+	jz	r2, .LBB121_107
+	jmp	.LBB121_104
+.LBB121_104:                            // %.preheader84.preheader
 	add	x1, x3
 add	x1, 1
 	mov	r2, r0
 	mov	r1, x6
-.LBB119_105:                            // %.preheader84
+.LBB121_105:                            // %.preheader84
                                         // =>This Inner Loop Header: Depth=1
-	jz	r1, .LBB119_117
-	jmp	.LBB119_106
-.LBB119_106:                            //   in Loop: Header=BB119_105 Depth=1
+	jz	r1, .LBB121_117
+	jmp	.LBB121_106
+.LBB121_106:                            //   in Loop: Header=BB121_105 Depth=1
 add	r1, -1
 	mov	r0, r2
 add	r0, 1
@@ -21561,31 +21578,31 @@ add	r4, 1
 	rem	r3, 4
 add	x1, 1
 	mov	r2, r0
-	jnz	r3, .LBB119_105
-	jmp	.LBB119_107
-.LBB119_107:                            // %.loopexit7.i56
+	jnz	r3, .LBB121_105
+	jmp	.LBB121_107
+.LBB121_107:                            // %.loopexit7.i56
 	mov	r2, r1
 add	r2, -2147483648
 	mov	r3, -2147483644
-	jl	r2, r3, .LBB119_114
-	jmp	.LBB119_108
-.LBB119_108:
+	jl	r2, r3, .LBB121_114
+	jmp	.LBB121_108
+.LBB121_108:
 	mov	r3, -2147483632
-	jl	r2, r3, .LBB119_110
-	jmp	.LBB119_109
-.LBB119_109:                            // %.preheader.i58.preheader
+	jl	r2, r3, .LBB121_110
+	jmp	.LBB121_109
+.LBB121_109:                            // %.preheader.i58.preheader
 	mov	r2, -2147483633
-	jmp	.LBB119_112
-.LBB119_110:                            // %.preheader450
+	jmp	.LBB121_112
+.LBB121_110:                            // %.preheader450
 	mov	r2, -2147483645
 	mov	r3, r0
 	mov	r4, r1
-	jmp	.LBB119_113
-.LBB119_111:
+	jmp	.LBB121_113
+.LBB121_111:
 	mov	r2, 3
-	jg	r1, r2, .LBB119_110
-	jmp	.LBB119_114
-.LBB119_112:                            // %.preheader.i58
+	jg	r1, r2, .LBB121_110
+	jmp	.LBB121_114
+.LBB121_112:                            // %.preheader.i58
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	mov	r4, r0
@@ -21606,9 +21623,9 @@ add	r0, 16
 	mov	[r4], 808464432
 add	r3, 2147483632
 add	r1, -16
-	jg	r3, r2, .LBB119_112
-	jmp	.LBB119_111
-.LBB119_113:                            // =>This Inner Loop Header: Depth=1
+	jg	r3, r2, .LBB121_112
+	jmp	.LBB121_111
+.LBB121_113:                            // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r3, 4
 add	r1, -4
@@ -21617,14 +21634,14 @@ add	r5, 2147483644
 	mov	[r3], 808464432
 	mov	r3, r0
 	mov	r4, r1
-	jg	r5, r2, .LBB119_113
-	jmp	.LBB119_114
-.LBB119_114:                            // %.loopexit5.i57
-	jz	r1, .LBB119_117
-	jmp	.LBB119_115
-.LBB119_115:                            // %.preheader83.preheader
+	jg	r5, r2, .LBB121_113
+	jmp	.LBB121_114
+.LBB121_114:                            // %.loopexit5.i57
+	jz	r1, .LBB121_117
+	jmp	.LBB121_115
+.LBB121_115:                            // %.preheader83.preheader
 	mov	r2, r0
-.LBB119_116:                            // %.preheader83
+.LBB121_116:                            // %.preheader83
                                         // =>This Inner Loop Header: Depth=1
 add	r1, -1
 add	r2, 1
@@ -21649,14 +21666,14 @@ add	r4, 1
 	add	r6, r5
 	mov	[r0], r6
 	mov	r0, r2
-	jnz	r1, .LBB119_116
-	jmp	.LBB119_117
-.LBB119_117:                            // %memset.exit59
+	jnz	r1, .LBB121_116
+	jmp	.LBB121_117
+.LBB121_117:                            // %memset.exit59
 	add	x3, x6
-	jmp	.LBB119_183
-.LBB119_118:                            // =>This Loop Header: Depth=1
-                                        //     Child Loop BB119_127 Depth 2
-                                        //     Child Loop BB119_130 Depth 2
+	jmp	.LBB121_183
+.LBB121_118:                            // =>This Loop Header: Depth=1
+                                        //     Child Loop BB121_127 Depth 2
+                                        //     Child Loop BB121_130 Depth 2
 	mov	[x14+5], t0
 	mov	[x14+6], x6
 add	x6, 1
@@ -22067,18 +22084,18 @@ add	r1, -2147483648
 	mul	rax, -1000000000
 	add	rax, x11
 	mov	r0, [x14+6]
-	je	r0, x12, .LBB119_131
-	jmp	.LBB119_119
-.LBB119_119:                            //   in Loop: Header=BB119_118 Depth=1
+	je	r0, x12, .LBB121_131
+	jmp	.LBB121_119
+.LBB121_119:                            //   in Loop: Header=BB121_118 Depth=1
 	mov	r0, x1
 	mov	r1, [x14+7]
 	add	r0, r1
 	mov	r1, r0
 	rem	r1, 4
-	jz	rax, .LBB119_121
-	jmp	.LBB119_120
-.LBB119_120:                            // %memcpy.exit60
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jz	rax, .LBB121_121
+	jmp	.LBB121_120
+.LBB121_120:                            // %memcpy.exit60
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r2, rax
 	div	r2, 2
 	mov	r3, r2
@@ -22470,14 +22487,14 @@ add	r1, 1
 	add	r2, r4
 	mov	[r0], r2
 	mov	t0, [x14+5]
-	jmp	.LBB119_149
-.LBB119_121:                            //   in Loop: Header=BB119_118 Depth=1
+	jmp	.LBB121_149
+.LBB121_121:                            //   in Loop: Header=BB121_118 Depth=1
 	mov	r3, 9
 	mov	r2, r0
-	jz	r1, .LBB119_126
-	jmp	.LBB119_122
-.LBB119_122:                            // %.preheader88.preheader
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jz	r1, .LBB121_126
+	jmp	.LBB121_122
+.LBB121_122:                            // %.preheader88.preheader
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r0
@@ -22502,10 +22519,10 @@ add	r1, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 8
-	jz	r1, .LBB119_126
-	jmp	.LBB119_123
-.LBB119_123:                            // %.preheader88.1
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jz	r1, .LBB121_126
+	jmp	.LBB121_123
+.LBB121_123:                            // %.preheader88.1
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 1
@@ -22533,10 +22550,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 7
-	jz	r1, .LBB119_126
-	jmp	.LBB119_124
-.LBB119_124:                            // %.preheader88.2
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jz	r1, .LBB121_126
+	jmp	.LBB121_124
+.LBB121_124:                            // %.preheader88.2
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 2
@@ -22564,10 +22581,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 6
-	jz	r1, .LBB119_126
-	jmp	.LBB119_125
-.LBB119_125:                            // %.preheader88.3
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jz	r1, .LBB121_126
+	jmp	.LBB121_125
+.LBB121_125:                            // %.preheader88.3
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r2, r0
 add	r0, 3
 add	r2, 4
@@ -22592,11 +22609,11 @@ add	r3, 1
 	add	r5, r4
 	mov	[r0], r5
 	mov	r3, 5
-.LBB119_126:                            // %.thread73.preheader
-                                        //   in Loop: Header=BB119_118 Depth=1
+.LBB121_126:                            // %.thread73.preheader
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	t0, [x14+5]
-.LBB119_127:                            // %.thread73
-                                        //   Parent Loop BB119_118 Depth=1
+.LBB121_127:                            // %.thread73
+                                        //   Parent Loop BB121_118 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r0, r3
 	mov	r1, r2
@@ -22605,17 +22622,17 @@ add	r2, 4
 	mov	[r1], 808464432
 add	r0, 2147483644
 add	r3, -4
-	jg	r0, x5, .LBB119_127
-	jmp	.LBB119_128
-.LBB119_128:                            // %.loopexit5.i65
-                                        //   in Loop: Header=BB119_118 Depth=1
-	jz	r3, .LBB119_149
-	jmp	.LBB119_129
-.LBB119_129:                            // %.preheader87.preheader
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jg	r0, x5, .LBB121_127
+	jmp	.LBB121_128
+.LBB121_128:                            // %.loopexit5.i65
+                                        //   in Loop: Header=BB121_118 Depth=1
+	jz	r3, .LBB121_149
+	jmp	.LBB121_129
+.LBB121_129:                            // %.preheader87.preheader
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r0, 0
-.LBB119_130:                            // %.preheader87
-                                        //   Parent Loop BB119_118 Depth=1
+.LBB121_130:                            // %.preheader87
+                                        //   Parent Loop BB121_118 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r1, r2
 	add	r1, r0
@@ -22640,9 +22657,9 @@ add	r5, 1
 	add	r7, r6
 add	r0, 1
 	mov	[r1], r7
-	je	r3, r0, .LBB119_149
-	jmp	.LBB119_130
-.LBB119_131:
+	je	r3, r0, .LBB121_149
+	jmp	.LBB121_130
+.LBB121_131:
 	mul	x12, -9
 	mov	r5, [x14+3]
 	add	x12, r5
@@ -22650,9 +22667,9 @@ add	r0, 1
 	mov	r0, 0
 	mov	x3, [x14+7]
 	mov	x2, [x14+5]
-	je	x12, r1, .LBB119_135
-	jmp	.LBB119_132
-.LBB119_132:
+	je	x12, r1, .LBB121_135
+	jmp	.LBB121_132
+.LBB121_132:
 	mov	r0, [x14]
 	mov	r1, r0
 add	r1, -1
@@ -22660,15 +22677,15 @@ add	r0, -2147483648
 	inline execute store success score r0 vm_regs unless score r0 vm_regs matches ..-2147483647
 	mul	r0, r1
 add	r0, 1
-	jmp	.LBB119_134
-.LBB119_133:
+	jmp	.LBB121_134
+.LBB121_133:
 	mov	r0, rax
 	mul	r0, -10
 	add	r0, r1
 	mov	r1, 5
-	je	r0, r1, .LBB119_136
-	jmp	.LBB119_135
-.LBB119_134:                            // =>This Inner Loop Header: Depth=1
+	je	r0, r1, .LBB121_136
+	jmp	.LBB121_135
+.LBB121_134:                            // =>This Inner Loop Header: Depth=1
 	mov	r1, rax
 	mov	r2, r1
 	div	r2, 2
@@ -22686,35 +22703,35 @@ add	r4, -2147483648
 	inline execute store success score rax vm_regs if score r4 vm_regs matches -2147483638..
 add	r0, -1
 	add	rax, r3
-	jz	r0, .LBB119_133
-	jmp	.LBB119_134
-.LBB119_135:
+	jz	r0, .LBB121_133
+	jmp	.LBB121_134
+.LBB121_135:
 	inline execute store success score r0 vm_regs unless score r0 vm_regs matches ..5
-	jmp	.LBB119_142
-.LBB119_136:
+	jmp	.LBB121_142
+.LBB121_136:
 	mov	r0, [x14+4]
 	add	r5, r0
 	mov	r1, -1
 	sub	r1, r5
 	mov	r2, 1
 	mov	r0, 2
-	jl	r1, r2, .LBB119_142
-	jmp	.LBB119_137
-.LBB119_137:
+	jl	r1, r2, .LBB121_142
+	jmp	.LBB121_137
+.LBB121_137:
 	mov	r2, 59
 	mov	r0, 1
-	jg	r1, r2, .LBB119_142
-	jmp	.LBB119_138
-.LBB119_138:
+	jg	r1, r2, .LBB121_142
+	jmp	.LBB121_138
+.LBB121_138:
 	mov	r2, rax
 	inline execute store success score r0 vm_regs unless score x0 vm_regs matches 0
 	inline execute store success score r3 vm_regs unless score x4 vm_regs matches 0
 	add	r3, r0
-	jnz	r3, .LBB119_140
-	jmp	.LBB119_139
-.LBB119_139:
+	jnz	r3, .LBB121_140
+	jmp	.LBB121_139
+.LBB121_139:
 	call	abort
-.LBB119_140:
+.LBB121_140:
 	mov	r0, r1
 	rem	r0, 2
 	mov	r3, 2
@@ -22774,26 +22791,26 @@ add	r0, -1
 	add	r3, r1
 	mov	r0, 2
 	mov	rax, r2
-	jz	r3, .LBB119_142
-	jmp	.LBB119_141
-.LBB119_141:
+	jz	r3, .LBB121_142
+	jmp	.LBB121_141
+.LBB121_141:
 	mov	r0, 1
-.LBB119_142:
-	jz	x12, .LBB119_151
-	jmp	.LBB119_143
-.LBB119_143:
+.LBB121_142:
+	jz	x12, .LBB121_151
+	jmp	.LBB121_143
+.LBB121_143:
 	mov	r2, x12
 add	r2, -1
 	mov	r1, 0
-	jz	r2, .LBB119_146
-	jmp	.LBB119_144
-.LBB119_144:
+	jz	r2, .LBB121_146
+	jmp	.LBB121_144
+.LBB121_144:
 	mov	r4, 0
-	mov	r3, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r3, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r3, 4
 add	r2, -2147483648
 	mov	r5, rax
-.LBB119_145:                            // %memcpy.exit68
+.LBB121_145:                            // %memcpy.exit68
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r5
 	div	r6, 2
@@ -22894,16 +22911,16 @@ add	r6, -2147483646
 add	x2, -2
 	mov	r5, rax
 	mov	r4, r1
-	jl	r6, r2, .LBB119_145
-	jmp	.LBB119_146
-.LBB119_146:                            // %.loopexit
+	jl	r6, r2, .LBB121_145
+	jmp	.LBB121_146
+.LBB121_146:                            // %.loopexit
 	mov	r2, x12
 add	r2, -2147483648
 	mov	r3, r1
 add	r3, -2147483648
-	jge	r3, r2, .LBB119_148
-	jmp	.LBB119_147
-.LBB119_147:
+	jge	r3, r2, .LBB121_148
+	jmp	.LBB121_147
+.LBB121_147:
 	mov	r3, rax
 	div	r3, 2
 	mov	r2, x1
@@ -22944,32 +22961,32 @@ add	r3, 1
 	mul	rax, r3
 	add	rax, r4
 	mov	[r2], rax
-.LBB119_148:
+.LBB121_148:
 	add	x3, x12
-	jmp	.LBB119_151
-.LBB119_149:                            // %memset.exit67
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jmp	.LBB121_151
+.LBB121_149:                            // %memset.exit67
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r0, [x14+7]
 add	r0, 9
 	mov	[x14+7], r0
 add	t0, 9
 	mov	r0, [x14+2]
-	jge	x6, x12, .LBB119_118
-	jmp	.LBB119_150
-.LBB119_150:                            // %memset.exit67
-                                        //   in Loop: Header=BB119_118 Depth=1
+	jge	x6, x12, .LBB121_118
+	jmp	.LBB121_150
+.LBB121_150:                            // %memset.exit67
+                                        //   in Loop: Header=BB121_118 Depth=1
 	mov	r1, x6
 	mul	r1, 9
 add	r1, 9
-	jg	r1, r0, .LBB119_103
-	jmp	.LBB119_118
-.LBB119_151:
-	jz	r0, .LBB119_183
-	jmp	.LBB119_152
-.LBB119_152:
-	jz	x3, .LBB119_154
-	jmp	.LBB119_153
-.LBB119_153:                            // %.preheader86.preheader
+	jg	r1, r0, .LBB121_103
+	jmp	.LBB121_118
+.LBB121_151:
+	jz	r0, .LBB121_183
+	jmp	.LBB121_152
+.LBB121_152:
+	jz	x3, .LBB121_154
+	jmp	.LBB121_153
+.LBB121_153:                            // %.preheader86.preheader
 	mov	r2, x1
 add	r2, -1
 	mov	r1, 0
@@ -22977,8 +22994,8 @@ add	r2, -1
 	mov	r5, 57
 	mov	t0, x3
 	mov	r6, t0
-	jmp	.LBB119_155
-.LBB119_154:
+	jmp	.LBB121_155
+.LBB121_154:
 	mov	r0, x1
 	rem	r0, 2
 	mul	r0, 255
@@ -23000,8 +23017,8 @@ add	r1, 1
 	mul	r0, r1
 	add	r0, r3
 	mov	[r2], r0
-	jmp	.LBB119_162
-.LBB119_155:                            // %.preheader86
+	jmp	.LBB121_162
+.LBB121_155:                            // %.preheader86
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r2
 	add	r4, t0
@@ -23020,23 +23037,23 @@ add	r7, 1
 	div	t1, r7
 	rem	t1, 256
 add	r6, -1
-	je	t1, r3, .LBB119_158
-	jmp	.LBB119_156
-.LBB119_156:                            // %.preheader86
-                                        //   in Loop: Header=BB119_155 Depth=1
-	je	t1, r5, .LBB119_163
-	jmp	.LBB119_157
-.LBB119_157:                            // %.preheader86
+	je	t1, r3, .LBB121_158
+	jmp	.LBB121_156
+.LBB121_156:                            // %.preheader86
+                                        //   in Loop: Header=BB121_155 Depth=1
+	je	t1, r5, .LBB121_163
+	jmp	.LBB121_157
+.LBB121_157:                            // %.preheader86
 	mov	r2, 45
-	je	t1, r2, .LBB119_159
-	jmp	.LBB119_164
-.LBB119_158:                            // %.preheader86._crit_edge27
-                                        //   in Loop: Header=BB119_155 Depth=1
+	je	t1, r2, .LBB121_159
+	jmp	.LBB121_164
+.LBB121_158:                            // %.preheader86._crit_edge27
+                                        //   in Loop: Header=BB121_155 Depth=1
 	mov	r1, r6
-	jmp	.LBB119_167
-.LBB119_159:                            // %.preheader86._crit_edge
+	jmp	.LBB121_167
+.LBB121_159:                            // %.preheader86._crit_edge
 	mov	r4, t0
-.LBB119_160:
+.LBB121_160:
 	add	r4, x1
 	mov	r0, r4
 	rem	r0, 2
@@ -23059,9 +23076,9 @@ add	r2, 1
 	add	r0, r3
 	mov	r2, 1
 	mov	[r4], r0
-	jl	r1, r2, .LBB119_162
-	jmp	.LBB119_161
-.LBB119_161:
+	jl	r1, r2, .LBB121_162
+	jmp	.LBB121_161
+.LBB121_161:
 	add	r1, x1
 	mov	r0, r1
 	rem	r0, 2
@@ -23105,7 +23122,7 @@ add	r2, 1
 	mul	r0, r2
 	add	r0, r3
 	mov	[r1], r0
-.LBB119_162:
+.LBB121_162:
 	add	x1, x3
 add	x3, 1
 	mov	r0, x1
@@ -23128,8 +23145,8 @@ add	r1, 1
 	mul	r0, r1
 	add	r0, r2
 	mov	[x1], r0
-	jmp	.LBB119_183
-.LBB119_163:                            //   in Loop: Header=BB119_155 Depth=1
+	jmp	.LBB121_183
+.LBB121_163:                            //   in Loop: Header=BB121_155 Depth=1
 	mov	r0, [r4]
 	mov	t0, r0
 	div	t0, r7
@@ -23140,18 +23157,18 @@ add	r1, 1
 	add	t1, r0
 	mov	[r4], t1
 	mov	r0, 1
-	jmp	.LBB119_167
-.LBB119_164:
+	jmp	.LBB121_167
+.LBB121_164:
 	mov	r1, 2
-	jne	r0, r1, .LBB119_166
-	jmp	.LBB119_165
-.LBB119_165:
+	jne	r0, r1, .LBB121_166
+	jmp	.LBB121_165
+.LBB121_165:
 	mov	r0, t1
 	rem	r0, 2
 	rem	r0, 256
-	jz	r0, .LBB119_183
-	jmp	.LBB119_166
-.LBB119_166:
+	jz	r0, .LBB121_183
+	jmp	.LBB121_166
+.LBB121_166:
 	mov	r0, [r4]
 add	t1, 1
 	rem	t1, 256
@@ -23162,30 +23179,30 @@ add	t1, 1
 	mul	t1, r7
 	add	t1, r0
 	mov	[r4], t1
-	jmp	.LBB119_183
-.LBB119_167:                            //   in Loop: Header=BB119_155 Depth=1
+	jmp	.LBB121_183
+.LBB121_167:                            //   in Loop: Header=BB121_155 Depth=1
 	mov	r4, 0
 	mov	t0, r6
-	jz	r6, .LBB119_160
-	jmp	.LBB119_155
-.LBB119_168:
+	jz	r6, .LBB121_160
+	jmp	.LBB121_155
+.LBB121_168:
 	mov	r0, x1
 	add	r0, x3
 	mov	r2, r0
 	rem	r2, 4
 	mov	r1, r7
-	jz	r2, .LBB119_172
-	jmp	.LBB119_169
-.LBB119_169:                            // %.preheader92.preheader
+	jz	r2, .LBB121_172
+	jmp	.LBB121_169
+.LBB121_169:                            // %.preheader92.preheader
 	add	x1, x3
 add	x1, 1
 	mov	r2, r0
 	mov	r1, r7
-.LBB119_170:                            // %.preheader92
+.LBB121_170:                            // %.preheader92
                                         // =>This Inner Loop Header: Depth=1
-	jz	r1, .LBB119_182
-	jmp	.LBB119_171
-.LBB119_171:                            //   in Loop: Header=BB119_170 Depth=1
+	jz	r1, .LBB121_182
+	jmp	.LBB121_171
+.LBB121_171:                            //   in Loop: Header=BB121_170 Depth=1
 add	r1, -1
 	mov	r0, r2
 add	r0, 1
@@ -23213,31 +23230,31 @@ add	r4, 1
 	rem	r3, 4
 add	x1, 1
 	mov	r2, r0
-	jnz	r3, .LBB119_170
-	jmp	.LBB119_172
-.LBB119_172:                            // %.loopexit7.i69
+	jnz	r3, .LBB121_170
+	jmp	.LBB121_172
+.LBB121_172:                            // %.loopexit7.i69
 	mov	r2, r1
 add	r2, -2147483648
 	mov	r3, -2147483644
-	jl	r2, r3, .LBB119_179
-	jmp	.LBB119_173
-.LBB119_173:
+	jl	r2, r3, .LBB121_179
+	jmp	.LBB121_173
+.LBB121_173:
 	mov	r3, -2147483632
-	jl	r2, r3, .LBB119_175
-	jmp	.LBB119_174
-.LBB119_174:                            // %.preheader.i71.preheader
+	jl	r2, r3, .LBB121_175
+	jmp	.LBB121_174
+.LBB121_174:                            // %.preheader.i71.preheader
 	mov	r2, -2147483633
-	jmp	.LBB119_177
-.LBB119_175:                            // %.preheader481
+	jmp	.LBB121_177
+.LBB121_175:                            // %.preheader481
 	mov	r2, -2147483645
 	mov	r3, r0
 	mov	r4, r1
-	jmp	.LBB119_178
-.LBB119_176:
+	jmp	.LBB121_178
+.LBB121_176:
 	mov	r2, 3
-	jg	r1, r2, .LBB119_175
-	jmp	.LBB119_179
-.LBB119_177:                            // %.preheader.i71
+	jg	r1, r2, .LBB121_175
+	jmp	.LBB121_179
+.LBB121_177:                            // %.preheader.i71
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	mov	r4, r0
@@ -23258,9 +23275,9 @@ add	r0, 16
 	mov	[r4], 808464432
 add	r3, 2147483632
 add	r1, -16
-	jg	r3, r2, .LBB119_177
-	jmp	.LBB119_176
-.LBB119_178:                            // =>This Inner Loop Header: Depth=1
+	jg	r3, r2, .LBB121_177
+	jmp	.LBB121_176
+.LBB121_178:                            // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r3, 4
 add	r1, -4
@@ -23269,14 +23286,14 @@ add	r5, 2147483644
 	mov	[r3], 808464432
 	mov	r3, r0
 	mov	r4, r1
-	jg	r5, r2, .LBB119_178
-	jmp	.LBB119_179
-.LBB119_179:                            // %.loopexit5.i70
-	jz	r1, .LBB119_182
-	jmp	.LBB119_180
-.LBB119_180:                            // %.preheader91.preheader
+	jg	r5, r2, .LBB121_178
+	jmp	.LBB121_179
+.LBB121_179:                            // %.loopexit5.i70
+	jz	r1, .LBB121_182
+	jmp	.LBB121_180
+.LBB121_180:                            // %.preheader91.preheader
 	mov	r2, r0
-.LBB119_181:                            // %.preheader91
+.LBB121_181:                            // %.preheader91
                                         // =>This Inner Loop Header: Depth=1
 add	r1, -1
 add	r2, 1
@@ -23301,11 +23318,11 @@ add	r4, 1
 	add	r6, r5
 	mov	[r0], r6
 	mov	r0, r2
-	jnz	r1, .LBB119_181
-	jmp	.LBB119_182
-.LBB119_182:                            // %memset.exit72
+	jnz	r1, .LBB121_181
+	jmp	.LBB121_182
+.LBB121_182:                            // %memset.exit72
 	add	x3, r7
-.LBB119_183:                            // %memcpy.exit38
+.LBB121_183:                            // %memcpy.exit38
 	mov	rax, x3
 	mov	x13, [x14+14]
 	mov	x12, [x14+15]
@@ -23346,9 +23363,9 @@ sub	rsp, 89
 add	x2, 128
 	mov	r0, -1
 	mov	x0, r2
-	jg	x2, r0, .LBB120_2
-	jmp	.LBB120_1
-.LBB120_1:
+	jg	x2, r0, .LBB122_2
+	jmp	.LBB122_1
+.LBB122_1:
 	mov	r0, x0
 	div	r0, 4
 	mov	[r0], 1
@@ -23371,8 +23388,8 @@ add	x0, 20
 	mov	[x0], 0
 	div	r0, 4
 	mov	[r0], 0
-	jmp	.LBB120_19
-.LBB120_2:
+	jmp	.LBB122_19
+.LBB122_2:
 	mov	[rsp+56], 0
 	mov	[rsp+55], 0
 	mov	[rsp+58], 0
@@ -23382,9 +23399,9 @@ add	x0, 20
 	mov	[rsp+62], -2147483648
 	mov	[rsp+61], 0
 	mov	r0, -255
-	jz	x1, .LBB120_9
-	jmp	.LBB120_3
-.LBB120_3:
+	jz	x1, .LBB122_9
+	jmp	.LBB122_3
+.LBB122_3:
 	mov	[rsp+45], -255
 	mov	[rsp+47], 0
 	mov	[rsp+46], 0
@@ -23403,12 +23420,12 @@ add	x0, 20
 	mov	[rsp+77], -124440528
 	mov	[rsp+80], -1989124287
 	mov	[rsp+79], 917808535
-.LBB120_4:                              // =>This Inner Loop Header: Depth=1
+.LBB122_4:                              // =>This Inner Loop Header: Depth=1
 	mov	r0, x1
 	rem	r0, 2
-	jz	r0, .LBB120_6
-	jmp	.LBB120_5
-.LBB120_5:                              //   in Loop: Header=BB120_4 Depth=1
+	jz	r0, .LBB122_6
+	jmp	.LBB122_5
+.LBB122_5:                              //   in Loop: Header=BB122_4 Depth=1
 	mov	r0, [rsp+45]
 	mov	[rsp+36], r0
 	mov	r0, [rsp+46]
@@ -23473,15 +23490,15 @@ add	r2, 108
 	mov	[rsp+47], r1
 	mov	[rsp+46], r2
 	mov	[rsp+45], r3
-.LBB120_6:                              //   in Loop: Header=BB120_4 Depth=1
+.LBB122_6:                              //   in Loop: Header=BB122_4 Depth=1
 	div	x1, 2
 	mov	r0, x1
 	div	r0, 1073741824
 	mul	r0, -2147483648
 	sub	x1, r0
-	jz	x1, .LBB120_8
-	jmp	.LBB120_7
-.LBB120_7:                              //   in Loop: Header=BB120_4 Depth=1
+	jz	x1, .LBB122_8
+	jmp	.LBB122_7
+.LBB122_7:                              //   in Loop: Header=BB122_4 Depth=1
 	mov	r0, [rsp+72]
 	mov	[rsp+18], r0
 	mov	r0, [rsp+73]
@@ -23546,8 +23563,8 @@ add	r2, 36
 	mov	[rsp+74], r1
 	mov	[rsp+73], r2
 	mov	[rsp+72], r3
-	jmp	.LBB120_4
-.LBB120_8:
+	jmp	.LBB122_4
+.LBB122_8:
 	mov	r0, [rsp+45]
 	mov	r1, [rsp+46]
 	mov	[rsp+54], r0
@@ -23567,7 +23584,7 @@ add	r2, 36
 	mov	[rsp+60], r1
 	mov	[rsp+61], r2
 	mov	[rsp+62], r3
-.LBB120_9:
+.LBB122_9:
 	add	r0, x2
 	mov	[rsp+54], r0
 	mov	r1, [rsp+55]
@@ -23604,18 +23621,18 @@ add	x4, 1
 	inline execute store success score r2 vm_regs unless score x3 vm_regs matches 0
 	mov	r1, r0
 	add	r1, r2
-	jnz	r1, .LBB120_13
-	jmp	.LBB120_10
-.LBB120_10:
+	jnz	r1, .LBB122_13
+	jmp	.LBB122_10
+.LBB122_10:
 add	x5, 1
 	inline execute store success score r1 vm_regs if score x5 vm_regs matches 0
 	add	x6, r1
 	inline execute store success score r1 vm_regs unless score x6 vm_regs matches 0
 	inline execute store success score r3 vm_regs unless score x5 vm_regs matches 0
 	add	r3, r1
-	jnz	r3, .LBB120_13
-	jmp	.LBB120_11
-.LBB120_11:
+	jnz	r3, .LBB122_13
+	jmp	.LBB122_11
+.LBB122_11:
 	mov	r1, [rsp+76]
 	mov	r3, [rsp+77]
 add	r1, 1
@@ -23628,9 +23645,9 @@ add	r1, 1
 	mov	[rsp+77], r4
 	mov	x5, 0
 	mov	x6, 0
-	jnz	r5, .LBB120_13
-	jmp	.LBB120_12
-.LBB120_12:
+	jnz	r5, .LBB122_13
+	jmp	.LBB122_12
+.LBB122_12:
 	mov	r1, [rsp+78]
 	mov	r3, [rsp+79]
 add	r1, 1
@@ -23638,7 +23655,7 @@ add	r1, 1
 	add	r4, r3
 	mov	[rsp+78], r1
 	mov	[rsp+79], r4
-.LBB120_13:
+.LBB122_13:
 	mov	r1, [rsp+79]
 	mov	x2, [rsp+78]
 	mov	x1, [rsp+77]
@@ -23646,15 +23663,15 @@ add	r1, 1
 	inline execute store success score r3 vm_regs unless score r1 vm_regs matches 0
 	inline execute store success score r4 vm_regs unless score x2 vm_regs matches 0
 	add	r4, r3
-	jnz	r4, .LBB120_17
-	jmp	.LBB120_14
-.LBB120_14:
+	jnz	r4, .LBB122_17
+	jmp	.LBB122_14
+.LBB122_14:
 	inline execute store success score r3 vm_regs unless score x7 vm_regs matches 1000000000
 	inline execute store success score r4 vm_regs unless score x1 vm_regs matches 0
 	add	r4, r3
-	jnz	r4, .LBB120_16
-	jmp	.LBB120_15
-.LBB120_15:
+	jnz	r4, .LBB122_16
+	jmp	.LBB122_15
+.LBB122_15:
 	inline execute store success score r3 vm_regs unless score x6 vm_regs matches 0
 	add	r3, r2
 	inline execute store success score r2 vm_regs unless score x5 vm_regs matches 0
@@ -23664,17 +23681,17 @@ add	r1, 1
 	add	r2, r0
 	mov	x1, 0
 	mov	x7, 1000000000
-	jz	r2, .LBB120_18
-	jmp	.LBB120_17
-.LBB120_16:
+	jz	r2, .LBB122_18
+	jmp	.LBB122_17
+.LBB122_16:
 	mov	r0, x7
 add	r0, -2147483648
 	inline execute store success score r0 vm_regs unless score r0 vm_regs matches -1147483647..
 	inline execute store success score r2 vm_regs if score x1 vm_regs matches 0
 	mul	r2, r0
-	jnz	r2, .LBB120_18
-	jmp	.LBB120_17
-.LBB120_17:
+	jnz	r2, .LBB122_18
+	jmp	.LBB122_17
+.LBB122_17:
 	mov	r2, 1000000000
 	mov	r3, 0
 	mov	r0, x2
@@ -23698,7 +23715,7 @@ add	r0, -2147483648
 	mul	rax, -1000000000
 	add	x7, rax
 	mov	x1, 0
-.LBB120_18:
+.LBB122_18:
 	mov	r0, x0
 	div	r0, 4
 	mov	[r0], x4
@@ -23721,7 +23738,7 @@ add	x0, 20
 	mov	[x0], x1
 	div	r0, 4
 	mov	[r0], x7
-.LBB120_19:
+.LBB122_19:
 	mov	x7, [rsp+81]
 	mov	x6, [rsp+82]
 	mov	x5, [rsp+83]
@@ -24158,9 +24175,9 @@ add	r1, -2147483648
 	mov	[x14+7], r0
 	mov	x5, r2
 	mov	r1, r0
-	jz	r3, .LBB121_17
-	jmp	.LBB121_1
-.LBB121_1:
+	jz	r3, .LBB123_17
+	jmp	.LBB123_1
+.LBB123_1:
 	mov	x5, 0
 	mov	r4, r3
 add	r4, -2147483648
@@ -24172,9 +24189,9 @@ add	r4, -2147483648
 	mov	x2, 0
 	mov	x7, 0
 	mov	x0, 0
-	jg	r4, r5, .LBB121_17
-	jmp	.LBB121_2
-.LBB121_2:
+	jg	r4, r5, .LBB123_17
+	jmp	.LBB123_2
+.LBB123_2:
 	mov	r4, r3
 	div	r4, 64
 	rem	r4, 67108864
@@ -24192,14 +24209,14 @@ add	r1, 4
 	mov	x0, [r1]
 	mov	r5, r3
 	rem	r5, 64
-	jnz	r5, .LBB121_6
-	jmp	.LBB121_3
-.LBB121_3:
+	jnz	r5, .LBB123_6
+	jmp	.LBB123_3
+.LBB123_3:
 	mov	r0, 191
 	mov	r1, 0
-	jg	r3, r0, .LBB121_17
-	jmp	.LBB121_4
-.LBB121_4:
+	jg	r3, r0, .LBB123_17
+	jmp	.LBB123_4
+.LBB123_4:
 	mov	r0, t1
 add	r0, 8
 	mov	r1, t1
@@ -24210,9 +24227,9 @@ add	r1, 12
 	mov	x1, [r0]
 	mov	r0, 127
 	mov	r1, 0
-	jg	r3, r0, .LBB121_17
-	jmp	.LBB121_5
-.LBB121_5:
+	jg	r3, r0, .LBB123_17
+	jmp	.LBB123_5
+.LBB123_5:
 	mov	r0, t1
 add	r0, 16
 add	t1, 20
@@ -24220,8 +24237,8 @@ add	t1, 20
 	mov	x4, [t1]
 	div	r0, 4
 	mov	x3, [r0]
-	jmp	.LBB121_17
-.LBB121_6:
+	jmp	.LBB123_17
+.LBB123_6:
 	mov	t0, 64
 	sub	t0, r5
 	mov	r1, x0
@@ -24284,9 +24301,9 @@ add	r7, 1
 	mov	t3, 3
 	add	x7, t2
 	mov	x0, r1
-	je	r4, t3, .LBB121_8
-	jmp	.LBB121_7
-.LBB121_7:
+	je	r4, t3, .LBB123_8
+	jmp	.LBB123_7
+.LBB123_7:
 	mov	t2, t1
 add	t2, 8
 	div	t2, 4
@@ -24358,12 +24375,12 @@ add	x0, 1
 	sub	x1, r1
 	sub	x0, t2
 	mov	x7, x1
-.LBB121_8:
+.LBB123_8:
 	mov	r1, 191
 	mov	x1, 0
-	jg	r3, r1, .LBB121_15
-	jmp	.LBB121_9
-.LBB121_9:
+	jg	r3, r1, .LBB123_15
+	jmp	.LBB123_9
+.LBB123_9:
 	mov	r1, r4
 add	r1, 1
 	mov	t3, r1
@@ -24406,9 +24423,9 @@ add	t3, 4
 	mul	x1, r5
 	mov	t4, 3
 	add	x1, t3
-	je	r1, t4, .LBB121_11
-	jmp	.LBB121_10
-.LBB121_10:
+	je	r1, t4, .LBB123_11
+	jmp	.LBB123_10
+.LBB123_10:
 	mov	r1, t2
 add	r1, 8
 	div	r1, 4
@@ -24482,14 +24499,14 @@ add	t4, 1
 	sub	x1, x5
 	mov	t3, 127
 	mov	x3, 0
-	jg	r3, t3, .LBB121_15
-	jmp	.LBB121_13
-.LBB121_11:
+	jg	r3, t3, .LBB123_15
+	jmp	.LBB123_13
+.LBB123_11:
 	mov	t2, 127
 	mov	r1, 0
-	jg	r3, t2, .LBB121_17
-	jmp	.LBB121_12
-.LBB121_12:
+	jg	r3, t2, .LBB123_17
+	jmp	.LBB123_12
+.LBB123_12:
 	mov	r1, t1
 add	r1, 20
 	div	r1, 4
@@ -24526,8 +24543,8 @@ add	r3, 16
 	sub	x3, r3
 	mul	x3, r5
 	add	x3, r3
-	jmp	.LBB121_14
-.LBB121_13:
+	jmp	.LBB123_14
+.LBB123_13:
 	mov	r3, t2
 	div	r3, 1073741824
 	div	r3, 2
@@ -24559,9 +24576,9 @@ add	r3, 16
 	add	x3, r1
 	mov	r3, 1
 	mov	r1, 0
-	je	r4, r3, .LBB121_17
-	jmp	.LBB121_14
-.LBB121_14:
+	je	r4, r3, .LBB123_17
+	jmp	.LBB123_14
+.LBB123_14:
 	mov	r1, t1
 add	r1, 24
 	div	r1, 4
@@ -24633,7 +24650,7 @@ add	t1, 1
 	sub	r3, r1
 	mov	x3, r3
 	mov	x4, t1
-.LBB121_15:
+.LBB123_15:
 	mov	r1, r0
 	div	r1, 1073741824
 	div	r1, 2
@@ -24663,12 +24680,12 @@ add	t1, 1
 	sub	x5, r2
 	mul	x5, r5
 	add	x5, r2
-	jz	r4, .LBB121_17
-	jmp	.LBB121_16
-.LBB121_16:
+	jz	r4, .LBB123_17
+	jmp	.LBB123_16
+.LBB123_16:
 	mov	x5, 0
 	mov	r1, 0
-.LBB121_17:
+.LBB123_17:
 	mov	x6, x5
 	div	x6, 512
 	mov	r2, 0
@@ -24791,12 +24808,12 @@ sub	rsp, 89
 	mov	[rsp+77], 0
 	mov	[rsp+80], -294967296
 	mov	[rsp+79], 0
-.LBB122_1:                              // =>This Inner Loop Header: Depth=1
+.LBB124_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r0, x2
 	rem	r0, 2
-	jz	r0, .LBB122_3
-	jmp	.LBB122_2
-.LBB122_2:                              //   in Loop: Header=BB122_1 Depth=1
+	jz	r0, .LBB124_3
+	jmp	.LBB124_2
+.LBB124_2:                              //   in Loop: Header=BB124_1 Depth=1
 	mov	r0, [rsp+45]
 	mov	[rsp+36], r0
 	mov	r0, [rsp+46]
@@ -24861,15 +24878,15 @@ add	r2, 108
 	mov	[rsp+47], r1
 	mov	[rsp+46], r2
 	mov	[rsp+45], r3
-.LBB122_3:                              //   in Loop: Header=BB122_1 Depth=1
+.LBB124_3:                              //   in Loop: Header=BB124_1 Depth=1
 	div	x2, 2
 	mov	r0, x2
 	div	r0, 1073741824
 	mul	r0, -2147483648
 	sub	x2, r0
-	jz	x2, .LBB122_5
-	jmp	.LBB122_4
-.LBB122_4:                              //   in Loop: Header=BB122_1 Depth=1
+	jz	x2, .LBB124_5
+	jmp	.LBB124_4
+.LBB124_4:                              //   in Loop: Header=BB124_1 Depth=1
 	mov	r0, [rsp+72]
 	mov	[rsp+18], r0
 	mov	r0, [rsp+73]
@@ -24934,8 +24951,8 @@ add	r2, 36
 	mov	[rsp+74], r1
 	mov	[rsp+73], r2
 	mov	[rsp+72], r3
-	jmp	.LBB122_1
-.LBB122_5:
+	jmp	.LBB124_1
+.LBB124_5:
 	mov	r0, [rsp+45]
 	mov	r1, [rsp+46]
 	mov	[rsp+54], r0
@@ -24992,15 +25009,15 @@ add	r0, 288
 	inline execute store success score r0 vm_regs unless score r1 vm_regs matches 0
 	inline execute store success score r2 vm_regs unless score x2 vm_regs matches 0
 	add	r2, r0
-	jnz	r2, .LBB122_9
-	jmp	.LBB122_6
-.LBB122_6:
+	jnz	r2, .LBB124_9
+	jmp	.LBB124_6
+.LBB124_6:
 	inline execute store success score r0 vm_regs unless score x6 vm_regs matches 1000000000
 	inline execute store success score r2 vm_regs unless score x1 vm_regs matches 0
 	add	r2, r0
-	jnz	r2, .LBB122_8
-	jmp	.LBB122_7
-.LBB122_7:
+	jnz	r2, .LBB124_8
+	jmp	.LBB124_7
+.LBB124_7:
 	inline execute store success score r0 vm_regs unless score x5 vm_regs matches 0
 	inline execute store success score r2 vm_regs unless score x4 vm_regs matches 0
 	add	r2, r0
@@ -25012,17 +25029,17 @@ add	r0, 288
 	add	r2, r0
 	mov	x1, 0
 	mov	x6, 1000000000
-	jz	r2, .LBB122_10
-	jmp	.LBB122_9
-.LBB122_8:
+	jz	r2, .LBB124_10
+	jmp	.LBB124_9
+.LBB124_8:
 	mov	r0, x6
 add	r0, -2147483648
 	inline execute store success score r0 vm_regs unless score r0 vm_regs matches -1147483647..
 	inline execute store success score r2 vm_regs if score x1 vm_regs matches 0
 	mul	r2, r0
-	jnz	r2, .LBB122_10
-	jmp	.LBB122_9
-.LBB122_9:
+	jnz	r2, .LBB124_10
+	jmp	.LBB124_9
+.LBB124_9:
 	mov	r2, 1000000000
 	mov	r3, 0
 	mov	r0, x2
@@ -25046,7 +25063,7 @@ add	r0, -2147483648
 	mul	rax, -1000000000
 	add	x6, rax
 	mov	x1, 0
-.LBB122_10:
+.LBB124_10:
 	mov	r0, x0
 	div	r0, 4
 	mov	[r0], x7
@@ -26924,9 +26941,9 @@ add	x3, 32
 	div	x3, 4
 	mov	r2, 0
 	mov	[x3], r6
-	jl	r6, r2, .LBB123_3
-	jmp	.LBB123_1
-.LBB123_1:
+	jl	r6, r2, .LBB125_3
+	jmp	.LBB125_1
+.LBB125_1:
 	mov	t4, x8
 	mov	t5, x11
 	call	__mcasm_and_255
@@ -26968,9 +26985,9 @@ add	x3, 32
 	inline execute store success score r2 vm_regs unless score x2 vm_regs matches 0
 	inline execute store success score r3 vm_regs unless score r3 vm_regs matches 0
 	add	r3, r2
-	jz	r3, .LBB123_3
-	jmp	.LBB123_2
-.LBB123_2:
+	jz	r3, .LBB125_3
+	jmp	.LBB125_2
+.LBB125_2:
 	mov	r2, [rsp+1]
 add	r2, 255
 	mov	r3, [rsp]
@@ -27019,7 +27036,7 @@ add	r2, 255
 	mov	[t2], r3
 	mov	[x3], r6
 	mov	[x1], r2
-.LBB123_3:
+.LBB125_3:
 	mov	x15, [rsp+56]
 	mov	x14, [rsp+57]
 	mov	x13, [rsp+58]
@@ -27106,9 +27123,9 @@ add	r6, 32
 	inline execute store success score r4 vm_regs unless score r6 vm_regs matches 0
 	inline execute store success score r5 vm_regs unless score r5 vm_regs matches 0
 	add	r5, r4
-	jnz	r5, .LBB124_2
-	jmp	.LBB124_1
-.LBB124_1:
+	jnz	r5, .LBB126_2
+	jmp	.LBB126_1
+.LBB126_1:
 	mov	r1, r0
 	div	r1, 4
 	mov	[r1], 0
@@ -27139,14 +27156,14 @@ add	r1, 8
 add	r0, 4
 	div	r0, 4
 	mov	[r0], 0
-	jmp	.LBB124_41
-.LBB124_2:
+	jmp	.LBB126_41
+.LBB126_2:
 	div	r1, 4
 	mov	t1, [r1]
 	mov	r1, 1
-	jl	t1, r1, .LBB124_20
-	jmp	.LBB124_3
-.LBB124_3:
+	jl	t1, r1, .LBB126_20
+	jmp	.LBB126_3
+.LBB126_3:
 	mov	r1, [r3]
 	mov	r3, r2
 add	r3, 28
@@ -27214,9 +27231,9 @@ add	r3, 4
 	div	r0, 4
 	mov	r4, 255
 	mov	[r0], 0
-	jg	t1, r4, .LBB124_19
-	jmp	.LBB124_4
-.LBB124_4:
+	jg	t1, r4, .LBB126_19
+	jmp	.LBB126_4
+.LBB126_4:
 	mov	r4, t1
 	div	r4, 64
 	rem	r4, 67108864
@@ -27236,15 +27253,15 @@ add	r5, 4
 	mov	r5, t1
 	rem	r5, 64
 	mov	t5, 3
-	jnz	r5, .LBB124_8
-	jmp	.LBB124_5
-.LBB124_5:
+	jnz	r5, .LBB126_8
+	jmp	.LBB126_5
+.LBB126_5:
 	mov	[x3], t6
 	mov	r0, 191
 	mov	[x2], t4
-	jg	t1, r0, .LBB124_19
-	jmp	.LBB124_6
-.LBB124_6:
+	jg	t1, r0, .LBB126_19
+	jmp	.LBB126_6
+.LBB126_6:
 	mov	r0, 2
 	sub	r0, r4
 	mul	r0, 8
@@ -27260,9 +27277,9 @@ add	r3, 4
 	mov	[x1], r3
 	mov	r3, 127
 	mov	[x0], r0
-	jg	t1, r3, .LBB124_19
-	jmp	.LBB124_7
-.LBB124_7:
+	jg	t1, r3, .LBB126_19
+	jmp	.LBB126_7
+.LBB126_7:
 	mov	r0, 1
 	sub	r0, r4
 	mul	r0, 8
@@ -27277,8 +27294,8 @@ add	r3, 4
 	mov	r0, [r0]
 	mov	[r1], r3
 	mov	[r2], r0
-	jmp	.LBB124_19
-.LBB124_8:
+	jmp	.LBB126_19
+.LBB126_8:
 	mov	r6, 64
 	mov	t7, t4
 	div	t7, 2
@@ -27334,9 +27351,9 @@ add	t0, 1
 	sub	x4, t4
 	mul	x4, r5
 	add	x4, t4
-	je	r4, t5, .LBB124_10
-	jmp	.LBB124_9
-.LBB124_9:
+	je	r4, t5, .LBB126_10
+	jmp	.LBB126_9
+.LBB126_9:
 	mov	t4, t3
 add	t4, -8
 add	t3, -4
@@ -27415,13 +27432,13 @@ add	rax, 1
 	sub	x7, x5
 	mov	x4, x7
 	mov	x5, x6
-.LBB124_10:
+.LBB126_10:
 	mov	[x3], x5
 	mov	t3, 191
 	mov	[x2], x4
-	jg	t1, t3, .LBB124_17
-	jmp	.LBB124_11
-.LBB124_11:
+	jg	t1, t3, .LBB126_17
+	jmp	.LBB126_11
+.LBB126_11:
 	mov	t3, 2
 	sub	t3, r4
 	mul	t3, 8
@@ -27459,9 +27476,9 @@ add	t3, 4
 	mul	x4, r5
 	add	x4, t6
 	mov	x3, 0
-	je	r4, t5, .LBB124_13
-	jmp	.LBB124_12
-.LBB124_12:
+	je	r4, t5, .LBB126_13
+	jmp	.LBB126_12
+.LBB126_12:
 	mov	t3, t4
 add	t3, -8
 add	t4, -4
@@ -27540,13 +27557,13 @@ add	rax, 1
 	sub	x5, x4
 	mov	x2, x5
 	mov	x4, x3
-.LBB124_13:
+.LBB126_13:
 	mov	[x1], x4
 	mov	t3, 127
 	mov	[x0], x2
-	jg	t1, t3, .LBB124_17
-	jmp	.LBB124_14
-.LBB124_14:
+	jg	t1, t3, .LBB126_17
+	jmp	.LBB126_14
+.LBB126_14:
 	mov	t1, 1
 	sub	t1, r4
 	mul	t1, 8
@@ -27584,9 +27601,9 @@ add	t1, 4
 	mul	x1, r5
 	add	x1, t5
 	mov	x0, 0
-	je	r4, t3, .LBB124_16
-	jmp	.LBB124_15
-.LBB124_15:
+	je	r4, t3, .LBB126_16
+	jmp	.LBB126_15
+.LBB126_15:
 	mov	t3, t4
 add	t3, -8
 add	t4, -4
@@ -27664,13 +27681,13 @@ add	rax, 1
 	sub	x2, r6
 	mov	t1, x2
 	mov	x1, x0
-.LBB124_16:
+.LBB126_16:
 	mov	[r1], x1
 	mov	[r2], t1
-.LBB124_17:
-	jnz	r4, .LBB124_19
-	jmp	.LBB124_18
-.LBB124_18:
+.LBB126_17:
+	jnz	r4, .LBB126_19
+	jmp	.LBB126_18
+.LBB126_18:
 	mov	r1, [rsp]
 	mov	r2, r1
 	div	r2, 2
@@ -27697,9 +27714,9 @@ add	rax, 1
 	add	r1, r4
 	mov	[r0], r2
 	mov	[r3], r1
-.LBB124_19:
-	jmp	.LBB124_41
-.LBB124_20:
+.LBB126_19:
+	jmp	.LBB126_41
+.LBB126_20:
 	mov	x0, 0
 	sub	x0, t1
 	mov	r1, [r3]
@@ -27769,9 +27786,9 @@ add	x3, 4
 	div	r0, 4
 	mov	r5, 255
 	mov	[r0], 0
-	jg	x0, r5, .LBB124_40
-	jmp	.LBB124_21
-.LBB124_21:
+	jg	x0, r5, .LBB126_40
+	jmp	.LBB126_21
+.LBB126_21:
 	mov	r5, x0
 	div	r5, 64
 	rem	r5, 67108864
@@ -27789,15 +27806,15 @@ add	r6, 4
 	mov	t4, [r6]
 	mov	r6, x0
 	rem	r6, 64
-	jnz	r6, .LBB124_27
-	jmp	.LBB124_22
-.LBB124_22:
+	jnz	r6, .LBB126_27
+	jmp	.LBB126_22
+.LBB126_22:
 	mov	[r0], t3
 	mov	r0, 191
 	mov	[x3], t4
-	jg	x0, r0, .LBB124_25
-	jmp	.LBB124_23
-.LBB124_23:
+	jg	x0, r0, .LBB126_25
+	jmp	.LBB126_23
+.LBB126_23:
 	mov	r0, t2
 add	r0, 8
 	mov	r6, t2
@@ -27809,9 +27826,9 @@ add	r6, 12
 	mov	[x1], r6
 	mov	r6, 127
 	mov	[x2], r0
-	jg	x0, r6, .LBB124_25
-	jmp	.LBB124_24
-.LBB124_24:
+	jg	x0, r6, .LBB126_25
+	jmp	.LBB126_24
+.LBB126_24:
 	mov	r0, t2
 add	r0, 16
 	div	r0, 4
@@ -27821,14 +27838,14 @@ add	t2, 20
 	mov	r0, [r0]
 	mov	[r3], r6
 	mov	[r4], r0
-.LBB124_25:
-	jnz	r5, .LBB124_40
-	jmp	.LBB124_26
-.LBB124_26:
+.LBB126_25:
+	jnz	r5, .LBB126_40
+	jmp	.LBB126_26
+.LBB126_26:
 	mov	r0, [rsp+7]
 	mov	r3, [rsp+6]
-	jmp	.LBB124_39
-.LBB124_27:
+	jmp	.LBB126_39
+.LBB126_27:
 	mov	t1, 64
 	sub	t1, r6
 	mov	r7, t4
@@ -27889,9 +27906,9 @@ add	t0, 1
 	mul	x5, r6
 	mov	t4, 3
 	add	x5, t3
-	je	r5, t4, .LBB124_29
-	jmp	.LBB124_28
-.LBB124_28:
+	je	r5, t4, .LBB126_29
+	jmp	.LBB126_28
+.LBB126_28:
 	mov	t3, t2
 add	t3, 8
 	div	t3, 4
@@ -27965,13 +27982,13 @@ add	t6, 1
 	sub	x4, x6
 	mov	x5, x4
 	mov	x6, x7
-.LBB124_29:
+.LBB126_29:
 	mov	[r0], x5
 	mov	r0, 191
 	mov	[x3], x6
-	jg	x0, r0, .LBB124_37
-	jmp	.LBB124_30
-.LBB124_30:
+	jg	x0, r0, .LBB126_37
+	jmp	.LBB126_30
+.LBB126_30:
 	mov	t4, r5
 add	t4, 1
 	mov	r0, t4
@@ -28017,9 +28034,9 @@ add	r0, 4
 	mul	r0, r6
 	mov	t6, 3
 	add	r0, t5
-	je	t4, t6, .LBB124_32
-	jmp	.LBB124_31
-.LBB124_31:
+	je	t4, t6, .LBB126_32
+	jmp	.LBB126_31
+.LBB126_31:
 	mov	t4, t3
 add	t4, 8
 	div	t4, 4
@@ -28094,15 +28111,15 @@ add	t3, 1
 	mov	[x2], x4
 	mov	r0, 127
 	mov	[x1], x7
-	jg	x0, r0, .LBB124_37
-	jmp	.LBB124_34
-.LBB124_32:
+	jg	x0, r0, .LBB126_37
+	jmp	.LBB126_34
+.LBB126_32:
 	mov	[x1], x6
 	mov	t3, 127
 	mov	[x2], r0
-	jg	x0, t3, .LBB124_40
-	jmp	.LBB124_33
-.LBB124_33:
+	jg	x0, t3, .LBB126_40
+	jmp	.LBB126_33
+.LBB126_33:
 	mov	r0, t2
 add	r0, 20
 	div	r0, 4
@@ -28140,8 +28157,8 @@ add	r0, 16
 	sub	x0, t4
 	mul	x0, r6
 	add	x0, t4
-	jmp	.LBB124_35
-.LBB124_34:
+	jmp	.LBB126_35
+.LBB126_34:
 	mov	t3, x5
 	div	t3, 1073741824
 	div	t3, 2
@@ -28172,9 +28189,9 @@ add	r0, 16
 	mul	x0, r6
 	mov	t3, 1
 	add	x0, x3
-	je	r5, t3, .LBB124_36
-	jmp	.LBB124_35
-.LBB124_35:
+	je	r5, t3, .LBB126_36
+	jmp	.LBB126_35
+.LBB126_35:
 	mov	t3, t2
 add	t3, 24
 	div	t3, 4
@@ -28247,13 +28264,13 @@ add	t5, 1
 	sub	x1, r0
 	mov	x0, x1
 	mov	r0, x2
-.LBB124_36:
+.LBB126_36:
 	mov	[r3], r0
 	mov	[r4], x0
-.LBB124_37:
-	jnz	r5, .LBB124_40
-	jmp	.LBB124_38
-.LBB124_38:
+.LBB126_37:
+	jnz	r5, .LBB126_40
+	jmp	.LBB126_38
+.LBB126_38:
 	mov	r4, [rsp+7]
 	mov	r5, [rsp+6]
 	mov	r3, r4
@@ -28285,11 +28302,11 @@ add	t5, 1
 	sub	r3, r5
 	mul	r3, r6
 	add	r3, r5
-.LBB124_39:
+.LBB126_39:
 	mov	[r1], r0
 	mov	[r2], r3
-.LBB124_40:
-.LBB124_41:
+.LBB126_40:
+.LBB126_41:
 	mov	x8, [rsp+8]
 	mov	x7, [rsp+9]
 	mov	x6, [rsp+10]
@@ -28415,15 +28432,15 @@ add	x14, 3
 	rem	r0, 2048
 	mov	r3, 2047
 	rem	x3, 1048576
-	jne	r0, r3, .LBB127_6
-	jmp	.LBB127_1
-.LBB127_1:
+	jne	r0, r3, .LBB129_6
+	jmp	.LBB129_1
+.LBB129_1:
 	inline execute store success score r0 vm_regs unless score x2 vm_regs matches 0
 	inline execute store success score r2 vm_regs unless score x3 vm_regs matches 0
 	add	r2, r0
-	jz	r2, .LBB127_3
-	jmp	.LBB127_2
-.LBB127_2:                              // %memcpy.exit63.loopexit184
+	jz	r2, .LBB129_3
+	jmp	.LBB129_2
+.LBB129_2:                              // %memcpy.exit63.loopexit184
 	mov	r1, x0
 add	r1, 1
 	mov	r0, x0
@@ -28489,13 +28506,13 @@ add	r2, 1
 	add	r0, r3
 	mov	[x0], r0
 	mov	r0, 3
-	jmp	.LBB127_201
-.LBB127_3:
+	jmp	.LBB129_201
+.LBB129_3:
 	mov	r2, -1
 	mov	r0, 8
-	jg	r1, r2, .LBB127_5
-	jmp	.LBB127_4
-.LBB127_4:
+	jg	r1, r2, .LBB129_5
+	jmp	.LBB129_4
+.LBB129_4:
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -28518,7 +28535,7 @@ add	r2, 1
 	add	r0, r4
 	mov	[r3], r0
 	mov	r0, 9
-.LBB127_5:                              // %memcpy.exit63.loopexit
+.LBB129_5:                              // %memcpy.exit63.loopexit
 	div	r1, 1073741824
 	div	r1, 2
 	sub	x0, r1
@@ -28696,22 +28713,22 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[x0], r1
-	jmp	.LBB127_201
-.LBB127_6:
+	jmp	.LBB129_201
+.LBB129_6:
 	inline execute store success score r4 vm_regs unless score x2 vm_regs matches 0
 	inline execute store success score r3 vm_regs unless score x3 vm_regs matches 0
 	add	r3, r4
-	jnz	r3, .LBB127_27
-	jmp	.LBB127_7
-.LBB127_7:
-	jnz	r0, .LBB127_27
-	jmp	.LBB127_8
-.LBB127_8:
+	jnz	r3, .LBB129_27
+	jmp	.LBB129_7
+.LBB129_7:
+	jnz	r0, .LBB129_27
+	jmp	.LBB129_8
+.LBB129_8:
 	mov	r0, -1
 	mov	t2, 0
-	jg	r1, r0, .LBB127_10
-	jmp	.LBB127_9
-.LBB127_9:
+	jg	r1, r0, .LBB129_10
+	jmp	.LBB129_9
+.LBB129_9:
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -28734,7 +28751,7 @@ add	r1, 1
 	add	r0, r3
 	mov	[r5], r0
 	mov	t2, 1
-.LBB127_10:
+.LBB129_10:
 	mov	r0, t2
 	mov	r4, x0
 	add	r4, t2
@@ -28761,9 +28778,9 @@ add	r3, 1
 	mul	t0, r3
 	add	t0, r6
 	mov	[r5], t0
-	jz	r2, .LBB127_26
-	jmp	.LBB127_11
-.LBB127_11:
+	jz	r2, .LBB129_26
+	jmp	.LBB129_11
+.LBB129_11:
 	add	r0, x0
 add	t2, 2
 	mov	r3, r0
@@ -28791,17 +28808,17 @@ add	r5, 1
 	rem	r5, 4
 	mov	[r0], r7
 	mov	r0, r2
-	jz	r5, .LBB127_15
-	jmp	.LBB127_12
-.LBB127_12:                             // %.preheader101.preheader
+	jz	r5, .LBB129_15
+	jmp	.LBB129_12
+.LBB129_12:                             // %.preheader101.preheader
 add	r4, 3
 	mov	r5, r3
 	mov	r0, r2
-.LBB127_13:                             // %.preheader101
+.LBB129_13:                             // %.preheader101
                                         // =>This Inner Loop Header: Depth=1
-	jz	r0, .LBB127_25
-	jmp	.LBB127_14
-.LBB127_14:                             //   in Loop: Header=BB127_13 Depth=1
+	jz	r0, .LBB129_25
+	jmp	.LBB129_14
+.LBB129_14:                             //   in Loop: Header=BB129_13 Depth=1
 add	r0, -1
 	mov	r3, r5
 add	r3, 1
@@ -28829,31 +28846,31 @@ add	r7, 1
 	rem	r6, 4
 add	r4, 1
 	mov	r5, r3
-	jnz	r6, .LBB127_13
-	jmp	.LBB127_15
-.LBB127_15:                             // %.loopexit7.i
+	jnz	r6, .LBB129_13
+	jmp	.LBB129_15
+.LBB129_15:                             // %.loopexit7.i
 	mov	r4, r0
 add	r4, -2147483648
 	mov	r5, -2147483644
-	jl	r4, r5, .LBB127_22
-	jmp	.LBB127_16
-.LBB127_16:
+	jl	r4, r5, .LBB129_22
+	jmp	.LBB129_16
+.LBB129_16:
 	mov	r5, -2147483632
-	jl	r4, r5, .LBB127_18
-	jmp	.LBB127_17
-.LBB127_17:                             // %.preheader.i.preheader
+	jl	r4, r5, .LBB129_18
+	jmp	.LBB129_17
+.LBB129_17:                             // %.preheader.i.preheader
 	mov	r4, -2147483633
-	jmp	.LBB127_20
-.LBB127_18:                             // %.preheader418
+	jmp	.LBB129_20
+.LBB129_18:                             // %.preheader418
 	mov	r4, -2147483645
 	mov	r5, r3
 	mov	r6, r0
-	jmp	.LBB127_21
-.LBB127_19:
+	jmp	.LBB129_21
+.LBB129_19:
 	mov	r4, 3
-	jg	r0, r4, .LBB127_18
-	jmp	.LBB127_22
-.LBB127_20:                             // %.preheader.i
+	jg	r0, r4, .LBB129_18
+	jmp	.LBB129_22
+.LBB129_20:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r0
 	mov	r6, r3
@@ -28874,9 +28891,9 @@ add	r3, 16
 	mov	[r6], 808464432
 add	r5, 2147483632
 add	r0, -16
-	jg	r5, r4, .LBB127_20
-	jmp	.LBB127_19
-.LBB127_21:                             // =>This Inner Loop Header: Depth=1
+	jg	r5, r4, .LBB129_20
+	jmp	.LBB129_19
+.LBB129_21:                             // =>This Inner Loop Header: Depth=1
 add	r3, 4
 	div	r5, 4
 add	r0, -4
@@ -28885,14 +28902,14 @@ add	r7, 2147483644
 	mov	[r5], 808464432
 	mov	r5, r3
 	mov	r6, r0
-	jg	r7, r4, .LBB127_21
-	jmp	.LBB127_22
-.LBB127_22:                             // %.loopexit5.i
-	jz	r0, .LBB127_25
-	jmp	.LBB127_23
-.LBB127_23:                             // %.preheader.preheader
+	jg	r7, r4, .LBB129_21
+	jmp	.LBB129_22
+.LBB129_22:                             // %.loopexit5.i
+	jz	r0, .LBB129_25
+	jmp	.LBB129_23
+.LBB129_23:                             // %.preheader.preheader
 	mov	r4, r3
-.LBB127_24:                             // %.preheader
+.LBB129_24:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r0, -1
 add	r4, 1
@@ -28917,12 +28934,12 @@ add	r6, 1
 	add	t0, r7
 	mov	[r3], t0
 	mov	r3, r4
-	jnz	r0, .LBB127_24
-	jmp	.LBB127_25
-.LBB127_25:                             // %memset.exit
+	jnz	r0, .LBB129_24
+	jmp	.LBB129_25
+.LBB129_25:                             // %memset.exit
 	add	t2, r2
 	mov	r0, t2
-.LBB127_26:                             // %memcpy.exit65
+.LBB129_26:                             // %memcpy.exit65
 	add	x0, r0
 	mov	r2, x0
 add	r2, 1
@@ -29010,28 +29027,28 @@ add	r3, 1
 	add	r1, r4
 	mov	[x0], r1
 add	r0, 4
-	jmp	.LBB127_201
-.LBB127_27:
-	jz	r0, .LBB127_29
-	jmp	.LBB127_28
-.LBB127_28:
+	jmp	.LBB129_201
+.LBB129_27:
+	jz	r0, .LBB129_29
+	jmp	.LBB129_28
+.LBB129_28:
 add	x3, 1048576
-.LBB127_29:
+.LBB129_29:
 	mov	r7, -1074
-	jz	r0, .LBB127_31
-	jmp	.LBB127_30
-.LBB127_30:
+	jz	r0, .LBB129_31
+	jmp	.LBB129_30
+.LBB129_30:
 add	r0, -1075
 	mov	r7, r0
-.LBB127_31:
+.LBB129_31:
 	mov	t5, 0
 	mov	r6, r2
 add	r6, 1
 	mov	r0, -1
 	mov	x10, 0
-	jg	r1, r0, .LBB127_33
-	jmp	.LBB127_32
-.LBB127_32:
+	jg	r1, r0, .LBB129_33
+	jmp	.LBB129_32
+.LBB129_32:
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -29054,16 +29071,16 @@ add	r1, 1
 	add	r0, r3
 	mov	[r5], r0
 	mov	x10, 1
-.LBB127_33:
+.LBB129_33:
 	mov	r0, -52
 	mov	[x14+2], r6
 	mov	x9, r6
 add	x9, -2147483648
 	mov	[x14+4], r2
 	mov	[x14+1], r7
-	jl	r7, r0, .LBB127_79
-	jmp	.LBB127_34
-.LBB127_34:
+	jl	r7, r0, .LBB129_79
+	jmp	.LBB129_34
+.LBB129_34:
 	inline execute store success score x5 vm_regs unless score r7 vm_regs matches ..0
 	mul	x5, r7
 	mov	x6, x5
@@ -29078,15 +29095,15 @@ add	x6, 182050
 add	x7, 128
 	mov	r1, 0
 	mov	x11, 99999999
-	mov	x1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	x1, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	x1, 4
 	mov	x4, -2147483645
 	mov	r0, 0
 	mov	[x14+5], r0
-.LBB127_35:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB127_45 Depth 2
-                                        //     Child Loop BB127_48 Depth 2
-                                        //     Child Loop BB127_66 Depth 2
+.LBB129_35:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB129_45 Depth 2
+                                        //     Child Loop BB129_48 Depth 2
+                                        //     Child Loop BB129_66 Depth 2
 	mov	x13, x6
 add	x6, -1
 	mov	x8, x14
@@ -29102,23 +29119,23 @@ add	x8, 24
 	mov	r2, x8
 	mov	r3, x7
 	call	ryu_mul_shift_mod1e9_exact
-	jz	x12, .LBB127_50
-	jmp	.LBB127_36
-.LBB127_36:                             //   in Loop: Header=BB127_35 Depth=1
+	jz	x12, .LBB129_50
+	jmp	.LBB129_36
+.LBB129_36:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, x12
 add	r0, -2147483639
 	mov	r1, 9
-	jg	r0, x9, .LBB127_76
-	jmp	.LBB127_37
-.LBB127_37:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	r0, x9, .LBB129_76
+	jmp	.LBB129_37
+.LBB129_37:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, x0
 	add	r0, x10
 	mov	r1, r0
 	rem	r1, 4
-	jz	rax, .LBB127_39
-	jmp	.LBB127_38
-.LBB127_38:                             // %memcpy.exit66
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jz	rax, .LBB129_39
+	jmp	.LBB129_38
+.LBB129_38:                             // %memcpy.exit66
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, rax
 	div	r2, 2
 	mov	r3, r2
@@ -29508,14 +29525,14 @@ add	r1, 1
 	mul	r2, r1
 	add	r2, r4
 	mov	[r0], r2
-	jmp	.LBB127_49
-.LBB127_39:                             //   in Loop: Header=BB127_35 Depth=1
+	jmp	.LBB129_49
+.LBB129_39:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r3, 9
 	mov	r2, r0
-	jz	r1, .LBB127_44
-	jmp	.LBB127_40
-.LBB127_40:                             // %.preheader117.preheader
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jz	r1, .LBB129_44
+	jmp	.LBB129_40
+.LBB129_40:                             // %.preheader117.preheader
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r0
@@ -29540,10 +29557,10 @@ add	r1, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 8
-	jz	r1, .LBB127_44
-	jmp	.LBB127_41
-.LBB127_41:                             // %.preheader117.1
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jz	r1, .LBB129_44
+	jmp	.LBB129_41
+.LBB129_41:                             // %.preheader117.1
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 1
@@ -29571,10 +29588,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 7
-	jz	r1, .LBB127_44
-	jmp	.LBB127_42
-.LBB127_42:                             // %.preheader117.2
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jz	r1, .LBB129_44
+	jmp	.LBB129_42
+.LBB129_42:                             // %.preheader117.2
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 	mov	r1, r0
 add	r1, 2
@@ -29602,10 +29619,10 @@ add	r4, 1
 	mov	r1, r2
 	rem	r1, 4
 	mov	r3, 6
-	jz	r1, .LBB127_44
-	jmp	.LBB127_43
-.LBB127_43:                             // %.preheader117.3
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jz	r1, .LBB129_44
+	jmp	.LBB129_43
+.LBB129_43:                             // %.preheader117.3
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 add	r0, 3
 add	r2, 4
@@ -29630,10 +29647,10 @@ add	r3, 1
 	add	r5, r4
 	mov	[r0], r5
 	mov	r3, 5
-.LBB127_44:                             // %.thread.preheader
-                                        //   in Loop: Header=BB127_35 Depth=1
-.LBB127_45:                             // %.thread
-                                        //   Parent Loop BB127_35 Depth=1
+.LBB129_44:                             // %.thread.preheader
+                                        //   in Loop: Header=BB129_35 Depth=1
+.LBB129_45:                             // %.thread
+                                        //   Parent Loop BB129_35 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r0, r3
 	mov	r1, r2
@@ -29642,17 +29659,17 @@ add	r2, 4
 	mov	[r1], 808464432
 add	r0, 2147483644
 add	r3, -4
-	jg	r0, x4, .LBB127_45
-	jmp	.LBB127_46
-.LBB127_46:                             // %.loopexit5.i71
-                                        //   in Loop: Header=BB127_35 Depth=1
-	jz	r3, .LBB127_49
-	jmp	.LBB127_47
-.LBB127_47:                             // %.preheader116.preheader
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jg	r0, x4, .LBB129_45
+	jmp	.LBB129_46
+.LBB129_46:                             // %.loopexit5.i71
+                                        //   in Loop: Header=BB129_35 Depth=1
+	jz	r3, .LBB129_49
+	jmp	.LBB129_47
+.LBB129_47:                             // %.preheader116.preheader
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, 0
-.LBB127_48:                             // %.preheader116
-                                        //   Parent Loop BB127_35 Depth=1
+.LBB129_48:                             // %.preheader116
+                                        //   Parent Loop BB129_35 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r1, r2
 	add	r1, r0
@@ -29677,68 +29694,68 @@ add	r5, 1
 	add	r7, r6
 add	r0, 1
 	mov	[r1], r7
-	jne	r3, r0, .LBB127_48
-	jmp	.LBB127_49
-.LBB127_49:                             // %memset.exit73
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jne	r3, r0, .LBB129_48
+	jmp	.LBB129_49
+.LBB129_49:                             // %memset.exit73
+                                        //   in Loop: Header=BB129_35 Depth=1
 add	x12, 9
 add	x10, 9
 	mov	r1, x12
-	jmp	.LBB127_77
-.LBB127_50:                             //   in Loop: Header=BB127_35 Depth=1
+	jmp	.LBB129_77
+.LBB129_50:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 0
-	jz	rax, .LBB127_77
-	jmp	.LBB127_51
-.LBB127_51:                             //   in Loop: Header=BB127_35 Depth=1
+	jz	rax, .LBB129_77
+	jmp	.LBB129_51
+.LBB129_51:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, rax
 add	r0, -2147483648
 	mov	r1, -1147483648
-	jl	r0, r1, .LBB127_53
-	jmp	.LBB127_52
-.LBB127_52:
+	jl	r0, r1, .LBB129_53
+	jmp	.LBB129_52
+.LBB129_52:
 	call	abort
-.LBB127_53:                             //   in Loop: Header=BB127_35 Depth=1
+.LBB129_53:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 9
-	jg	rax, x11, .LBB127_62
-	jmp	.LBB127_54
-.LBB127_54:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, x11, .LBB129_62
+	jmp	.LBB129_54
+.LBB129_54:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 8
 	mov	r0, 9999999
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_55
-.LBB127_55:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_55
+.LBB129_55:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 7
 	mov	r0, 999999
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_56
-.LBB127_56:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_56
+.LBB129_56:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 6
 	mov	r0, 99999
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_57
-.LBB127_57:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_57
+.LBB129_57:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 5
 	mov	r0, 9999
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_58
-.LBB127_58:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_58
+.LBB129_58:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 4
 	mov	r0, 999
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_59
-.LBB127_59:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_59
+.LBB129_59:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 3
 	mov	r0, 99
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_60
-.LBB127_60:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_60
+.LBB129_60:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 2
 	mov	r0, 9
-	jg	rax, r0, .LBB127_62
-	jmp	.LBB127_61
-.LBB127_61:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	rax, r0, .LBB129_62
+	jmp	.LBB129_61
+.LBB129_61:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r1, 1
-.LBB127_62:                             //   in Loop: Header=BB127_35 Depth=1
+.LBB129_62:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, x6
 	mul	r2, 9
 	add	r2, r1
@@ -29746,25 +29763,25 @@ add	r0, -2147483648
 add	r0, -2147483648
 add	r2, -1
 	mov	[x14+5], r2
-	jg	r0, x9, .LBB127_76
-	jmp	.LBB127_63
-.LBB127_63:                             //   in Loop: Header=BB127_35 Depth=1
+	jg	r0, x9, .LBB129_76
+	jmp	.LBB129_63
+.LBB129_63:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, [x14+4]
-	jz	r0, .LBB127_74
-	jmp	.LBB127_64
-.LBB127_64:                             //   in Loop: Header=BB127_35 Depth=1
+	jz	r0, .LBB129_74
+	jmp	.LBB129_64
+.LBB129_64:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, x0
 	add	r0, x10
 	mov	r4, 0
 	mov	r2, r0
 	add	r2, r1
 	mov	r3, 10000
-	jl	rax, r3, .LBB127_68
-	jmp	.LBB127_65
-.LBB127_65:                             //   in Loop: Header=BB127_35 Depth=1
+	jl	rax, r3, .LBB129_68
+	jmp	.LBB129_65
+.LBB129_65:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r3, 0
-.LBB127_66:                             // %memcpy.exit74
-                                        //   Parent Loop BB127_35 Depth=1
+.LBB129_66:                             // %memcpy.exit74
+                                        //   Parent Loop BB129_35 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r4, rax
 	mov	r5, r4
@@ -29956,19 +29973,19 @@ add	t0, 1
 	add	r7, t1
 	mov	[r5], r7
 add	r3, -4
-	jg	r4, x11, .LBB127_66
-	jmp	.LBB127_67
-.LBB127_67:                             // %.loopexit115.loopexit
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jg	r4, x11, .LBB129_66
+	jmp	.LBB129_67
+.LBB129_67:                             // %.loopexit115.loopexit
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r4, 0
 	sub	r4, r3
-.LBB127_68:                             // %.loopexit115
-                                        //   in Loop: Header=BB127_35 Depth=1
+.LBB129_68:                             // %.loopexit115
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r3, 100
-	jl	rax, r3, .LBB127_70
-	jmp	.LBB127_69
-.LBB127_69:                             // %memcpy.exit76.loopexit
-                                        //   in Loop: Header=BB127_35 Depth=1
+	jl	rax, r3, .LBB129_70
+	jmp	.LBB129_69
+.LBB129_69:                             // %memcpy.exit76.loopexit
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r3, rax
 	div	r3, 4
 	rem	r3, 16384
@@ -30056,14 +30073,14 @@ add	r6, 1
 	add	r4, r7
 	mov	[r2], r4
 	mov	rax, r3
-.LBB127_70:                             // %memcpy.exit76
-                                        //   in Loop: Header=BB127_35 Depth=1
+.LBB129_70:                             // %memcpy.exit76
+                                        //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r3, 10
-	jl	rax, r3, .LBB127_72
-	jmp	.LBB127_71
-.LBB127_71:                             //   in Loop: Header=BB127_35 Depth=1
+	jl	rax, r3, .LBB129_72
+	jmp	.LBB129_71
+.LBB129_71:                             //   in Loop: Header=BB129_35 Depth=1
 	mul	rax, 2
 	add	rax, x1
 	mov	r3, rax
@@ -30138,8 +30155,8 @@ add	r3, 1
 	mul	r3, r2
 	div	rax, r3
 	rem	rax, 256
-	jmp	.LBB127_73
-.LBB127_72:                             //   in Loop: Header=BB127_35 Depth=1
+	jmp	.LBB129_73
+.LBB129_72:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -30166,7 +30183,7 @@ add	r4, 1
 	mul	r2, 16
 	sub	rax, r2
 add	rax, 48
-.LBB127_73:                             //   in Loop: Header=BB127_35 Depth=1
+.LBB129_73:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -30189,8 +30206,8 @@ add	r3, 1
 	mov	[r0], rax
 	mov	r0, r1
 add	r0, 1
-	jmp	.LBB127_75
-.LBB127_74:                             //   in Loop: Header=BB127_35 Depth=1
+	jmp	.LBB129_75
+.LBB129_74:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, x0
 	add	r0, x10
 add	rax, 48
@@ -30215,22 +30232,22 @@ add	r3, 1
 	add	rax, r4
 	mov	[r0], rax
 	mov	r0, 1
-.LBB127_75:                             //   in Loop: Header=BB127_35 Depth=1
+.LBB129_75:                             //   in Loop: Header=BB129_35 Depth=1
 	add	x10, r0
-	jmp	.LBB127_77
-.LBB127_76:
-	jmp	.LBB127_130
-.LBB127_77:                             //   in Loop: Header=BB127_35 Depth=1
+	jmp	.LBB129_77
+.LBB129_76:
+	jmp	.LBB129_130
+.LBB129_77:                             //   in Loop: Header=BB129_35 Depth=1
 	mov	r0, 1
-	jg	x13, r0, .LBB127_35
-	jmp	.LBB127_78
-.LBB127_78:
+	jg	x13, r0, .LBB129_35
+	jmp	.LBB129_78
+.LBB129_78:
 	mov	x5, 0
 	mov	r0, [x14+1]
 	mov	t5, 0
-	jl	r0, x5, .LBB127_80
-	jmp	.LBB127_129
-.LBB127_79:
+	jl	r0, x5, .LBB129_80
+	jmp	.LBB129_129
+.LBB129_79:
 	mov	r0, -1
 	sub	r0, r7
 	mul	r0, 78913
@@ -30249,19 +30266,19 @@ add	r0, -2147483648
 	mov	r0, 0
 	mov	[x14+5], r0
 	mov	r1, 0
-.LBB127_80:
+.LBB129_80:
 	mov	r0, [x14+1]
 	sub	t5, r0
 	mov	t6, 200
 	mov	x1, -2147483645
-	mov	r0, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r0, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r0, 4
 	mov	[x14+3], r0
 	mov	x12, r1
-.LBB127_81:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB127_117 Depth 2
-                                        //     Child Loop BB127_96 Depth 2
-                                        //     Child Loop BB127_99 Depth 2
+.LBB129_81:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB129_117 Depth 2
+                                        //     Child Loop BB129_96 Depth 2
+                                        //     Child Loop BB129_99 Depth 2
 	mov	x4, x5
 	mov	[x14+11], 0
 	mov	[x14+10], 0
@@ -30270,14 +30287,14 @@ add	r0, -2147483648
 	mov	[x14+7], 0
 	mov	[x14+6], 0
 add	x5, 1
-	jz	x4, .LBB127_83
-	jmp	.LBB127_82
-.LBB127_82:                             //   in Loop: Header=BB127_81 Depth=1
+	jz	x4, .LBB129_83
+	jmp	.LBB129_82
+.LBB129_82:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, x4
 	mul	r0, 9
-	jg	r0, t5, .LBB127_84
-	jmp	.LBB127_83
-.LBB127_83:                             //   in Loop: Header=BB127_81 Depth=1
+	jg	r0, t5, .LBB129_84
+	jmp	.LBB129_83
+.LBB129_83:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	x11, x9
 	mov	x9, x0
 	mov	x0, x10
@@ -30696,13 +30713,13 @@ add	r1, -2147483648
 	call	__udivdi3
 	mul	rax, -1000000000
 	add	rax, x13
-	jz	x12, .LBB127_101
-	jmp	.LBB127_85
-.LBB127_84:                             //   in Loop: Header=BB127_81 Depth=1
+	jz	x12, .LBB129_101
+	jmp	.LBB129_85
+.LBB129_84:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 0
-	jz	x12, .LBB127_128
-	jmp	.LBB127_86
-.LBB127_85:                             //   in Loop: Header=BB127_81 Depth=1
+	jz	x12, .LBB129_128
+	jmp	.LBB129_86
+.LBB129_85:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, x12
 add	r0, -2147483639
 	mov	r1, 9
@@ -30711,28 +30728,28 @@ add	r0, -2147483639
 	mov	x0, x9
 	mov	x9, x11
 	mov	t6, 200
-	jg	r0, x9, .LBB127_127
-	jmp	.LBB127_88
-.LBB127_86:                             //   in Loop: Header=BB127_81 Depth=1
+	jg	r0, x9, .LBB129_127
+	jmp	.LBB129_88
+.LBB129_86:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 9
 	mov	r0, x12
 add	r0, -2147483639
 	mov	rax, 0
-	jg	r0, x9, .LBB127_127
-	jmp	.LBB127_87
-.LBB127_87:                             //   in Loop: Header=BB127_81 Depth=1
+	jg	r0, x9, .LBB129_127
+	jmp	.LBB129_87
+.LBB129_87:                             //   in Loop: Header=BB129_81 Depth=1
 add	x12, 9
 	mov	r0, x0
 	add	r0, x10
-	jmp	.LBB127_90
-.LBB127_88:                             //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_90
+.LBB129_88:                             //   in Loop: Header=BB129_81 Depth=1
 add	x12, 9
 	mov	r0, x0
 	add	r0, x10
-	jz	rax, .LBB127_90
-	jmp	.LBB127_89
-.LBB127_89:                             // %memcpy.exit77
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jz	rax, .LBB129_90
+	jmp	.LBB129_89
+.LBB129_89:                             // %memcpy.exit77
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, rax
 	div	r1, 2
 	mov	r2, r1
@@ -31125,15 +31142,15 @@ add	r3, 1
 	mul	r1, r3
 	add	r1, r4
 	mov	[r0], r1
-	jmp	.LBB127_100
-.LBB127_90:                             //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_100
+.LBB129_90:                             //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, r0
 	rem	r1, 4
 	mov	r2, 9
-	jz	r1, .LBB127_95
-	jmp	.LBB127_91
-.LBB127_91:                             // %.preheader111.preheader
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jz	r1, .LBB129_95
+	jmp	.LBB129_91
+.LBB129_91:                             // %.preheader111.preheader
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, x0
 	add	r1, x10
 	mov	r0, r1
@@ -31162,10 +31179,10 @@ add	r3, 1
 	mov	r3, r0
 	rem	r3, 4
 	mov	r2, 8
-	jz	r3, .LBB127_95
-	jmp	.LBB127_92
-.LBB127_92:                             // %.preheader111.1
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jz	r3, .LBB129_95
+	jmp	.LBB129_92
+.LBB129_92:                             // %.preheader111.1
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, r1
 	mov	r2, r1
 add	r2, 1
@@ -31193,10 +31210,10 @@ add	r4, 1
 	mov	r3, r0
 	rem	r3, 4
 	mov	r2, 7
-	jz	r3, .LBB127_95
-	jmp	.LBB127_93
-.LBB127_93:                             // %.preheader111.2
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jz	r3, .LBB129_95
+	jmp	.LBB129_93
+.LBB129_93:                             // %.preheader111.2
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, r1
 	mov	r2, r1
 add	r2, 2
@@ -31224,10 +31241,10 @@ add	r4, 1
 	mov	r3, r0
 	rem	r3, 4
 	mov	r2, 6
-	jz	r3, .LBB127_95
-	jmp	.LBB127_94
-.LBB127_94:                             // %.preheader111.3
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jz	r3, .LBB129_95
+	jmp	.LBB129_94
+.LBB129_94:                             // %.preheader111.3
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, r1
 add	r1, 3
 add	r0, 4
@@ -31252,10 +31269,10 @@ add	r3, 1
 	add	r5, r4
 	mov	[r1], r5
 	mov	r2, 5
-.LBB127_95:                             // %.thread98.preheader
-                                        //   in Loop: Header=BB127_81 Depth=1
-.LBB127_96:                             // %.thread98
-                                        //   Parent Loop BB127_81 Depth=1
+.LBB129_95:                             // %.thread98.preheader
+                                        //   in Loop: Header=BB129_81 Depth=1
+.LBB129_96:                             // %.thread98
+                                        //   Parent Loop BB129_81 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r1, r2
 	mov	r3, r0
@@ -31264,17 +31281,17 @@ add	r0, 4
 	mov	[r3], 808464432
 add	r1, 2147483644
 add	r2, -4
-	jg	r1, x1, .LBB127_96
-	jmp	.LBB127_97
-.LBB127_97:                             // %.loopexit5.i82
-                                        //   in Loop: Header=BB127_81 Depth=1
-	jz	r2, .LBB127_100
-	jmp	.LBB127_98
-.LBB127_98:                             // %.preheader110.preheader
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jg	r1, x1, .LBB129_96
+	jmp	.LBB129_97
+.LBB129_97:                             // %.loopexit5.i82
+                                        //   in Loop: Header=BB129_81 Depth=1
+	jz	r2, .LBB129_100
+	jmp	.LBB129_98
+.LBB129_98:                             // %.preheader110.preheader
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 0
-.LBB127_99:                             // %.preheader110
-                                        //   Parent Loop BB127_81 Depth=1
+.LBB129_99:                             // %.preheader110
+                                        //   Parent Loop BB129_81 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r0
 	add	r3, r1
@@ -31299,73 +31316,73 @@ add	r5, 1
 	add	r7, r6
 add	r1, 1
 	mov	[r3], r7
-	jne	r2, r1, .LBB127_99
-	jmp	.LBB127_100
-.LBB127_100:                            // %memset.exit84
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jne	r2, r1, .LBB129_99
+	jmp	.LBB129_100
+.LBB129_100:                            // %memset.exit84
+                                        //   in Loop: Header=BB129_81 Depth=1
 add	x10, 9
 	mov	r1, x12
-	jmp	.LBB127_128
-.LBB127_101:                            //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_128
+.LBB129_101:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 0
 	mov	t5, x10
 	mov	x10, x0
 	mov	x0, x9
 	mov	x9, x11
 	mov	t6, 200
-	jz	rax, .LBB127_128
-	jmp	.LBB127_102
-.LBB127_102:                            //   in Loop: Header=BB127_81 Depth=1
+	jz	rax, .LBB129_128
+	jmp	.LBB129_102
+.LBB129_102:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, rax
 add	r0, -2147483648
 	mov	r1, -1147483648
-	jl	r0, r1, .LBB127_104
-	jmp	.LBB127_103
-.LBB127_103:
+	jl	r0, r1, .LBB129_104
+	jmp	.LBB129_103
+.LBB129_103:
 	call	abort
-.LBB127_104:                            //   in Loop: Header=BB127_81 Depth=1
+.LBB129_104:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 9
 	mov	r0, 99999999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_105
-.LBB127_105:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_105
+.LBB129_105:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 8
 	mov	r0, 9999999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_106
-.LBB127_106:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_106
+.LBB129_106:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 7
 	mov	r0, 999999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_107
-.LBB127_107:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_107
+.LBB129_107:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 6
 	mov	r0, 99999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_108
-.LBB127_108:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_108
+.LBB129_108:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 5
 	mov	r0, 9999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_109
-.LBB127_109:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_109
+.LBB129_109:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 4
 	mov	r0, 999
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_110
-.LBB127_110:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_110
+.LBB129_110:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 3
 	mov	r0, 99
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_111
-.LBB127_111:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_111
+.LBB129_111:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 2
 	mov	r0, 9
-	jg	rax, r0, .LBB127_113
-	jmp	.LBB127_112
-.LBB127_112:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	rax, r0, .LBB129_113
+	jmp	.LBB129_112
+.LBB129_112:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r1, 1
-.LBB127_113:                            //   in Loop: Header=BB127_81 Depth=1
+.LBB129_113:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, -1
 	sub	r2, x4
 	mul	r2, 9
@@ -31374,27 +31391,27 @@ add	r0, -2147483648
 add	r0, -2147483648
 add	r2, -1
 	mov	[x14+5], r2
-	jg	r0, x9, .LBB127_127
-	jmp	.LBB127_114
-.LBB127_114:                            //   in Loop: Header=BB127_81 Depth=1
+	jg	r0, x9, .LBB129_127
+	jmp	.LBB129_114
+.LBB129_114:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, [x14+4]
-	jz	r0, .LBB127_125
-	jmp	.LBB127_115
-.LBB127_115:                            //   in Loop: Header=BB127_81 Depth=1
+	jz	r0, .LBB129_125
+	jmp	.LBB129_115
+.LBB129_115:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, x0
 	add	r0, x10
 	mov	r4, 0
 	mov	t7, 99999999
 	mov	r2, 10000
 	mov	x4, [x14+3]
-	jl	rax, r2, .LBB127_119
-	jmp	.LBB127_116
-.LBB127_116:                            //   in Loop: Header=BB127_81 Depth=1
+	jl	rax, r2, .LBB129_119
+	jmp	.LBB129_116
+.LBB129_116:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r3, r0
 	add	r3, r1
 	mov	r2, 0
-.LBB127_117:                            // %memcpy.exit85
-                                        //   Parent Loop BB127_81 Depth=1
+.LBB129_117:                            // %memcpy.exit85
+                                        //   Parent Loop BB129_81 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r4, rax
 	mov	r5, r4
@@ -31586,19 +31603,19 @@ add	t0, 1
 	add	r7, t1
 	mov	[r5], r7
 add	r2, -4
-	jg	r4, t7, .LBB127_117
-	jmp	.LBB127_118
-.LBB127_118:                            // %.loopexit113.loopexit
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jg	r4, t7, .LBB129_117
+	jmp	.LBB129_118
+.LBB129_118:                            // %.loopexit113.loopexit
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r4, 0
 	sub	r4, r2
-.LBB127_119:                            // %.loopexit113
-                                        //   in Loop: Header=BB127_81 Depth=1
+.LBB129_119:                            // %.loopexit113
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, 100
-	jl	rax, r2, .LBB127_121
-	jmp	.LBB127_120
-.LBB127_120:                            // %memcpy.exit87.loopexit
-                                        //   in Loop: Header=BB127_81 Depth=1
+	jl	rax, r2, .LBB129_121
+	jmp	.LBB129_120
+.LBB129_120:                            // %memcpy.exit87.loopexit
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, rax
 	div	r2, 4
 	rem	r2, 16384
@@ -31688,12 +31705,12 @@ add	r6, 1
 	add	r4, r7
 	mov	[r3], r4
 	mov	rax, r2
-.LBB127_121:                            // %memcpy.exit87
-                                        //   in Loop: Header=BB127_81 Depth=1
+.LBB129_121:                            // %memcpy.exit87
+                                        //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, 10
-	jl	rax, r2, .LBB127_123
-	jmp	.LBB127_122
-.LBB127_122:                            //   in Loop: Header=BB127_81 Depth=1
+	jl	rax, r2, .LBB129_123
+	jmp	.LBB129_122
+.LBB129_122:                            //   in Loop: Header=BB129_81 Depth=1
 	mul	rax, 2
 	add	rax, x4
 	mov	r2, rax
@@ -31770,8 +31787,8 @@ add	r3, 1
 	mul	r3, r2
 	div	rax, r3
 	rem	rax, 256
-	jmp	.LBB127_124
-.LBB127_123:                            //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_124
+.LBB129_123:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r2
@@ -31800,7 +31817,7 @@ add	r4, 1
 	mul	r2, 16
 	sub	rax, r2
 add	rax, 48
-.LBB127_124:                            //   in Loop: Header=BB127_81 Depth=1
+.LBB129_124:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -31823,8 +31840,8 @@ add	r3, 1
 	mov	[r0], rax
 	mov	r0, r1
 add	r0, 1
-	jmp	.LBB127_126
-.LBB127_125:                            //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_126
+.LBB129_125:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	r0, x0
 	add	r0, x10
 add	x13, 48
@@ -31849,24 +31866,24 @@ add	r3, 1
 	add	x13, r4
 	mov	[r0], x13
 	mov	r0, 1
-.LBB127_126:                            //   in Loop: Header=BB127_81 Depth=1
+.LBB129_126:                            //   in Loop: Header=BB129_81 Depth=1
 	add	x10, r0
-	jmp	.LBB127_128
-.LBB127_127:
-	jmp	.LBB127_130
-.LBB127_128:                            //   in Loop: Header=BB127_81 Depth=1
+	jmp	.LBB129_128
+.LBB129_127:
+	jmp	.LBB129_130
+.LBB129_128:                            //   in Loop: Header=BB129_81 Depth=1
 	mov	x12, r1
-	jne	x5, t6, .LBB127_81
-	jmp	.LBB127_129
-.LBB127_129:                            // %.loopexit114
+	jne	x5, t6, .LBB129_81
+	jmp	.LBB129_129
+.LBB129_129:                            // %.loopexit114
 	mov	r0, [x14+2]
 	sub	r0, r1
 	mov	r2, 0
 	mov	x12, r1
 	mov	rax, 0
 	mov	x1, [x14+5]
-	jmp	.LBB127_134
-.LBB127_130:
+	jmp	.LBB129_134
+.LBB129_130:
 	mov	t0, [x14+2]
 	mov	r0, t0
 	sub	r0, x12
@@ -31876,13 +31893,13 @@ add	r3, -2147483648
 add	r4, -2147483648
 	mov	r2, 0
 	mov	x1, [x14+5]
-	jle	r4, r3, .LBB127_134
-	jmp	.LBB127_131
-.LBB127_131:
+	jle	r4, r3, .LBB129_134
+	jmp	.LBB129_131
+.LBB129_131:
 	mov	r2, [x14+4]
 	sub	r2, r1
 add	r2, 1
-.LBB127_132:                            // =>This Inner Loop Header: Depth=1
+.LBB129_132:                            // =>This Inner Loop Header: Depth=1
 	mov	r1, rax
 	mov	r3, r1
 	div	r3, 2
@@ -31900,42 +31917,42 @@ add	r5, -2147483648
 	inline execute store success score rax vm_regs if score r5 vm_regs matches -2147483638..
 add	r2, 1
 	add	rax, r4
-	jne	x12, r2, .LBB127_132
-	jmp	.LBB127_133
-.LBB127_133:
+	jne	x12, r2, .LBB129_132
+	jmp	.LBB129_133
+.LBB129_133:
 	mov	r2, rax
 	mul	r2, -10
 	add	r2, r1
 	mov	r1, 5
-	je	r2, r1, .LBB127_135
-	jmp	.LBB127_134
-.LBB127_134:
+	je	r2, r1, .LBB129_135
+	jmp	.LBB129_134
+.LBB129_134:
 	inline execute store success score r1 vm_regs unless score r2 vm_regs matches ..5
-	jmp	.LBB127_149
-.LBB127_135:
+	jmp	.LBB129_149
+.LBB129_135:
 	sub	t0, x1
 	mov	r1, [x14+1]
 	add	r1, t0
 	mov	r2, 0
 	sub	r2, r1
 	mov	r3, 1
-	jl	r2, r3, .LBB127_140
-	jmp	.LBB127_136
-.LBB127_136:
+	jl	r2, r3, .LBB129_140
+	jmp	.LBB129_136
+.LBB129_136:
 	mov	r3, 59
 	mov	r1, 1
-	jg	r2, r3, .LBB127_149
-	jmp	.LBB127_137
-.LBB127_137:
+	jg	r2, r3, .LBB129_149
+	jmp	.LBB129_137
+.LBB129_137:
 	mov	r1, rax
 	inline execute store success score r3 vm_regs unless score x2 vm_regs matches 0
 	inline execute store success score r4 vm_regs unless score x3 vm_regs matches 0
 	add	r4, r3
-	jnz	r4, .LBB127_139
-	jmp	.LBB127_138
-.LBB127_138:
+	jnz	r4, .LBB129_139
+	jmp	.LBB129_138
+.LBB129_138:
 	call	abort
-.LBB127_139:
+.LBB129_139:
 	mov	r3, r2
 	rem	r3, 2
 	mov	r4, 2
@@ -31995,29 +32012,29 @@ add	r3, -1
 	add	r3, r2
 	inline execute store success score r3 vm_regs if score r3 vm_regs matches 0
 	mov	rax, r1
-.LBB127_140:
+.LBB129_140:
 	mov	r1, -1
-	jg	t0, r1, .LBB127_147
-	jmp	.LBB127_141
-.LBB127_141:
+	jg	t0, r1, .LBB129_147
+	jmp	.LBB129_141
+.LBB129_141:
 	mov	r1, r3
 	rem	r1, 2
-	jz	r1, .LBB127_147
-	jmp	.LBB127_142
-.LBB127_142:
+	jz	r1, .LBB129_147
+	jmp	.LBB129_142
+.LBB129_142:
 	inline execute store success score r1 vm_regs unless score x2 vm_regs matches 0
 	inline execute store success score r2 vm_regs unless score x3 vm_regs matches 0
 	add	r2, r1
-	jz	r2, .LBB127_144
-	jmp	.LBB127_143
-.LBB127_143:                            // %.preheader109.preheader
+	jz	r2, .LBB129_144
+	jmp	.LBB129_143
+.LBB129_143:                            // %.preheader109.preheader
 	mov	r2, 0
 	sub	r2, t0
 	mov	r3, -1
-	jmp	.LBB127_145
-.LBB127_144:
+	jmp	.LBB129_145
+.LBB129_144:
 	call	abort
-.LBB127_145:                            // %.preheader109
+.LBB129_145:                            // %.preheader109
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, x2
 	div	r1, 65536
@@ -32059,15 +32076,15 @@ add	r4, -2147483648
 	mul	r5, r4
 	add	r5, r1
 add	r3, 1
-	jnz	r5, .LBB127_145
-	jmp	.LBB127_146
-.LBB127_146:
+	jnz	r5, .LBB129_145
+	jmp	.LBB129_146
+.LBB129_146:
 add	r2, -2147483648
 add	r3, -2147483648
 	mov	r1, 1
-	jge	r3, r2, .LBB127_148
-	jmp	.LBB127_149
-.LBB127_147:
+	jge	r3, r2, .LBB129_148
+	jmp	.LBB129_149
+.LBB129_147:
 	inline execute store success score r2 vm_regs unless score t0 vm_regs matches ..-1
 	rem	r3, 16
 	rem	r2, 16
@@ -32079,34 +32096,34 @@ add	r3, -2147483648
 	mov	r2, rax
 	mov	rax, r1
 	mov	r1, 1
-	jne	r2, r1, .LBB127_149
-	jmp	.LBB127_148
-.LBB127_148:
+	jne	r2, r1, .LBB129_149
+	jmp	.LBB129_148
+.LBB129_148:
 	mov	r1, 2
-.LBB127_149:
-	jz	x12, .LBB127_171
-	jmp	.LBB127_150
-.LBB127_150:
+.LBB129_149:
+	jz	x12, .LBB129_171
+	jmp	.LBB129_150
+.LBB129_150:
 	mov	r2, x0
 	add	r2, x10
-	jnz	rax, .LBB127_166
-	jmp	.LBB127_151
-.LBB127_151:
+	jnz	rax, .LBB129_166
+	jmp	.LBB129_151
+.LBB129_151:
 	mov	r4, r2
 	rem	r4, 4
 	mov	r3, r0
-	jz	r4, .LBB127_156
-	jmp	.LBB127_152
-.LBB127_152:                            // %.preheader106.preheader
+	jz	r4, .LBB129_156
+	jmp	.LBB129_152
+.LBB129_152:                            // %.preheader106.preheader
 	mov	r3, x0
 	add	r3, x10
 add	r3, 1
 	mov	r4, 0
-.LBB127_153:                            // %.preheader106
+.LBB129_153:                            // %.preheader106
                                         // =>This Inner Loop Header: Depth=1
-	je	r0, r4, .LBB127_183
-	jmp	.LBB127_154
-.LBB127_154:                            //   in Loop: Header=BB127_153 Depth=1
+	je	r0, r4, .LBB129_183
+	jmp	.LBB129_154
+.LBB129_154:                            //   in Loop: Header=BB129_153 Depth=1
 	mov	r5, r2
 	add	r5, r4
 	mov	r6, r5
@@ -32133,35 +32150,35 @@ add	r7, 1
 	add	r5, r4
 	rem	r5, 4
 add	r4, 1
-	jnz	r5, .LBB127_153
-	jmp	.LBB127_155
-.LBB127_155:                            // %.loopexit7.i88.loopexit
+	jnz	r5, .LBB129_153
+	jmp	.LBB129_155
+.LBB129_155:                            // %.loopexit7.i88.loopexit
 	add	r2, r4
 	mov	r3, r0
 	sub	r3, r4
-.LBB127_156:                            // %.loopexit7.i88
+.LBB129_156:                            // %.loopexit7.i88
 	mov	r4, r3
 add	r4, -2147483648
 	mov	r5, -2147483644
-	jl	r4, r5, .LBB127_163
-	jmp	.LBB127_157
-.LBB127_157:
+	jl	r4, r5, .LBB129_163
+	jmp	.LBB129_157
+.LBB129_157:
 	mov	r5, -2147483632
-	jl	r4, r5, .LBB127_159
-	jmp	.LBB127_158
-.LBB127_158:                            // %.preheader.i90.preheader
+	jl	r4, r5, .LBB129_159
+	jmp	.LBB129_158
+.LBB129_158:                            // %.preheader.i90.preheader
 	mov	r4, -2147483633
-	jmp	.LBB127_161
-.LBB127_159:                            // %.preheader435
+	jmp	.LBB129_161
+.LBB129_159:                            // %.preheader435
 	mov	r4, -2147483645
 	mov	r5, r2
 	mov	r6, r3
-	jmp	.LBB127_162
-.LBB127_160:
+	jmp	.LBB129_162
+.LBB129_160:
 	mov	r4, 3
-	jg	r3, r4, .LBB127_159
-	jmp	.LBB127_163
-.LBB127_161:                            // %.preheader.i90
+	jg	r3, r4, .LBB129_159
+	jmp	.LBB129_163
+.LBB129_161:                            // %.preheader.i90
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r3
 	mov	r6, r2
@@ -32182,9 +32199,9 @@ add	r2, 16
 	mov	[r6], 808464432
 add	r5, 2147483632
 add	r3, -16
-	jg	r5, r4, .LBB127_161
-	jmp	.LBB127_160
-.LBB127_162:                            // =>This Inner Loop Header: Depth=1
+	jg	r5, r4, .LBB129_161
+	jmp	.LBB129_160
+.LBB129_162:                            // =>This Inner Loop Header: Depth=1
 add	r2, 4
 	div	r5, 4
 add	r3, -4
@@ -32193,14 +32210,14 @@ add	r7, 2147483644
 	mov	[r5], 808464432
 	mov	r5, r2
 	mov	r6, r3
-	jg	r7, r4, .LBB127_162
-	jmp	.LBB127_163
-.LBB127_163:                            // %.loopexit5.i89
-	jz	r3, .LBB127_183
-	jmp	.LBB127_164
-.LBB127_164:                            // %.preheader105.preheader
+	jg	r7, r4, .LBB129_162
+	jmp	.LBB129_163
+.LBB129_163:                            // %.loopexit5.i89
+	jz	r3, .LBB129_183
+	jmp	.LBB129_164
+.LBB129_164:                            // %.preheader105.preheader
 	mov	r4, r2
-.LBB127_165:                            // %.preheader105
+.LBB129_165:                            // %.preheader105
                                         // =>This Inner Loop Header: Depth=1
 add	r3, -1
 add	r4, 1
@@ -32225,25 +32242,25 @@ add	r6, 1
 	add	t0, r7
 	mov	[r2], t0
 	mov	r2, r4
-	jz	r3, .LBB127_183
-	jmp	.LBB127_165
-.LBB127_166:
+	jz	r3, .LBB129_183
+	jmp	.LBB129_165
+.LBB129_166:
 	mov	r4, r0
 add	r4, -1
 	mov	r3, 0
-	jz	r4, .LBB127_169
-	jmp	.LBB127_167
-.LBB127_167:
+	jz	r4, .LBB129_169
+	jmp	.LBB129_167
+.LBB129_167:
 	mov	r5, x10
 	add	r5, r0
 	add	r5, x0
 add	r5, -1
 	mov	r7, 0
-	mov	r6, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r6, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r6, 4
 add	r4, -2147483648
 	mov	t0, rax
-.LBB127_168:                            // %memcpy.exit92
+.LBB129_168:                            // %memcpy.exit92
                                         // =>This Inner Loop Header: Depth=1
 	mov	t1, t0
 	div	t1, 2
@@ -32344,16 +32361,16 @@ add	t1, -2147483646
 add	r5, -2
 	mov	t0, rax
 	mov	r7, r3
-	jl	t1, r4, .LBB127_168
-	jmp	.LBB127_169
-.LBB127_169:                            // %.loopexit108
+	jl	t1, r4, .LBB129_168
+	jmp	.LBB129_169
+.LBB129_169:                            // %.loopexit108
 	mov	r4, r0
 add	r4, -2147483648
 	mov	r5, r3
 add	r5, -2147483648
-	jge	r5, r4, .LBB127_183
-	jmp	.LBB127_170
-.LBB127_170:
+	jge	r5, r4, .LBB129_183
+	jmp	.LBB129_170
+.LBB129_170:
 	mov	r4, rax
 	div	r4, 2
 	mov	r5, r4
@@ -32392,12 +32409,12 @@ add	r4, 1
 	mul	rax, r4
 	add	rax, r5
 	mov	[r2], rax
-	jmp	.LBB127_183
-.LBB127_171:
+	jmp	.LBB129_183
+.LBB129_171:
 	mov	r2, [x14+4]
-	jz	r2, .LBB127_182
-	jmp	.LBB127_172
-.LBB127_172:
+	jz	r2, .LBB129_182
+	jmp	.LBB129_172
+.LBB129_172:
 	mov	r2, x0
 	add	r2, x10
 	mov	r5, 0
@@ -32406,14 +32423,14 @@ add	r4, -2147483648
 	mov	r6, -2147473648
 	mov	r3, r2
 	add	r3, r0
-	jl	r4, r6, .LBB127_176
-	jmp	.LBB127_173
-.LBB127_173:
+	jl	r4, r6, .LBB129_176
+	jmp	.LBB129_173
+.LBB129_173:
 	mov	r4, 0
-	mov	r5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r5, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r5, 4
 	mov	r6, -2047483649
-.LBB127_174:                            // %memcpy.exit93
+.LBB129_174:                            // %memcpy.exit93
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, rax
 	mov	t0, r7
@@ -32606,16 +32623,16 @@ add	t3, 1
 	mov	[t0], t2
 add	r7, -2147483648
 add	r4, -4
-	jg	r7, r6, .LBB127_174
-	jmp	.LBB127_175
-.LBB127_175:                            // %.loopexit104.loopexit
+	jg	r7, r6, .LBB129_174
+	jmp	.LBB129_175
+.LBB129_175:                            // %.loopexit104.loopexit
 	mov	r5, 0
 	sub	r5, r4
-.LBB127_176:                            // %.loopexit104
+.LBB129_176:                            // %.loopexit104
 	mov	r4, 100
-	jl	rax, r4, .LBB127_178
-	jmp	.LBB127_177
-.LBB127_177:                            // %memcpy.exit95.loopexit
+	jl	rax, r4, .LBB129_178
+	jmp	.LBB129_177
+.LBB129_177:                            // %memcpy.exit95.loopexit
 	mov	r4, rax
 	div	r4, 4
 	rem	r4, 16384
@@ -32630,7 +32647,7 @@ add	r4, -4
 	sub	r3, r5
 	mul	r7, 2
 	mov	r6, r3
-	mov	t0, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	t0, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	t0, 4
 	add	t0, r7
 add	r6, -1
@@ -32705,13 +32722,13 @@ add	r7, 1
 	add	r5, t0
 	mov	[r3], r5
 	mov	rax, r4
-.LBB127_178:                            // %memcpy.exit95
+.LBB129_178:                            // %memcpy.exit95
 	mov	r3, 10
-	jl	rax, r3, .LBB127_180
-	jmp	.LBB127_179
-.LBB127_179:
+	jl	rax, r3, .LBB129_180
+	jmp	.LBB129_179
+.LBB129_179:
 	mul	rax, 2
-	mov	r3, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r3, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r3, 4
 	add	r3, rax
 	mov	r4, r3
@@ -32788,8 +32805,8 @@ add	r5, 1
 	mul	r5, r4
 	div	rax, r5
 	rem	rax, 256
-	jmp	.LBB127_181
-.LBB127_180:
+	jmp	.LBB129_181
+.LBB129_180:
 	mov	r3, r2
 add	r3, 1
 	mov	r4, r3
@@ -32818,7 +32835,7 @@ add	r5, 1
 	mul	r3, 16
 	sub	rax, r3
 add	rax, 48
-.LBB127_181:
+.LBB129_181:
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -32840,8 +32857,8 @@ add	r4, 1
 	add	rax, r5
 	mov	[r2], rax
 add	r0, 1
-	jmp	.LBB127_183
-.LBB127_182:
+	jmp	.LBB129_183
+.LBB129_182:
 	mov	r0, x0
 	add	r0, x10
 add	rax, 48
@@ -32866,21 +32883,21 @@ add	r3, 1
 	add	rax, r4
 	mov	[r0], rax
 	mov	r0, 1
-.LBB127_183:                            // %memset.exit91
+.LBB129_183:                            // %memset.exit91
 	add	r0, x10
-	jz	r1, .LBB127_196
-	jmp	.LBB127_184
-.LBB127_184:
+	jz	r1, .LBB129_196
+	jmp	.LBB129_184
+.LBB129_184:
 	mov	r2, 0
-	jz	r0, .LBB127_190
-	jmp	.LBB127_185
-.LBB127_185:                            // %.preheader103.preheader
+	jz	r0, .LBB129_190
+	jmp	.LBB129_185
+.LBB129_185:                            // %.preheader103.preheader
 	mov	r5, x0
 add	r5, -1
 	mov	r6, 46
 	mov	t0, 57
 	mov	r4, r0
-.LBB127_186:                            // %.preheader103
+.LBB129_186:                            // %.preheader103
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r5
 	add	r3, r4
@@ -32898,19 +32915,19 @@ add	r7, 1
 	mul	r7, t2
 	div	t1, r7
 	rem	t1, 256
-	je	t1, r6, .LBB127_195
-	jmp	.LBB127_187
-.LBB127_187:                            // %.preheader103
-                                        //   in Loop: Header=BB127_186 Depth=1
-	je	t1, t0, .LBB127_191
-	jmp	.LBB127_188
-.LBB127_188:                            // %.preheader103
+	je	t1, r6, .LBB129_195
+	jmp	.LBB129_187
+.LBB129_187:                            // %.preheader103
+                                        //   in Loop: Header=BB129_186 Depth=1
+	je	t1, t0, .LBB129_191
+	jmp	.LBB129_188
+.LBB129_188:                            // %.preheader103
 	mov	r2, 45
-	jne	t1, r2, .LBB127_192
-	jmp	.LBB127_189
-.LBB127_189:                            // %.preheader103..loopexit.loopexit_crit_edge
+	jne	t1, r2, .LBB129_192
+	jmp	.LBB129_189
+.LBB129_189:                            // %.preheader103..loopexit.loopexit_crit_edge
 	mov	r2, r4
-.LBB127_190:                            // %.loopexit
+.LBB129_190:                            // %.loopexit
 	add	r2, x0
 	mov	r1, r2
 	rem	r1, 2
@@ -32933,8 +32950,8 @@ add	r3, 1
 	add	r1, r4
 	mov	[r2], r1
 add	x1, 1
-	jmp	.LBB127_196
-.LBB127_191:                            //   in Loop: Header=BB127_186 Depth=1
+	jmp	.LBB129_196
+.LBB129_191:                            //   in Loop: Header=BB129_186 Depth=1
 	mov	r1, [r3]
 	mov	t1, r1
 	div	t1, r7
@@ -32945,18 +32962,18 @@ add	x1, 1
 	add	t2, r1
 	mov	[r3], t2
 	mov	r1, 1
-	jmp	.LBB127_195
-.LBB127_192:
+	jmp	.LBB129_195
+.LBB129_192:
 	mov	r2, 2
-	jne	r1, r2, .LBB127_194
-	jmp	.LBB127_193
-.LBB127_193:
+	jne	r1, r2, .LBB129_194
+	jmp	.LBB129_193
+.LBB129_193:
 	mov	r1, t1
 	rem	r1, 2
 	rem	r1, 256
-	jz	r1, .LBB127_196
-	jmp	.LBB127_194
-.LBB127_194:
+	jz	r1, .LBB129_196
+	jmp	.LBB129_194
+.LBB129_194:
 	mov	r1, [r3]
 add	t1, 1
 	rem	t1, 256
@@ -32967,12 +32984,12 @@ add	t1, 1
 	mul	t1, r7
 	add	t1, r1
 	mov	[r3], t1
-	jmp	.LBB127_196
-.LBB127_195:                            //   in Loop: Header=BB127_186 Depth=1
+	jmp	.LBB129_196
+.LBB129_195:                            //   in Loop: Header=BB129_186 Depth=1
 add	r4, -1
-	jz	r4, .LBB127_190
-	jmp	.LBB127_186
-.LBB127_196:
+	jz	r4, .LBB129_190
+	jmp	.LBB129_186
+.LBB129_196:
 	mov	r1, x0
 	add	r1, r0
 	mov	r2, r1
@@ -33000,13 +33017,13 @@ add	r3, 1
 	mul	r2, 2
 	mov	r3, -1
 add	r2, 43
-	jg	x1, r3, .LBB127_198
-	jmp	.LBB127_197
-.LBB127_197:
+	jg	x1, r3, .LBB129_198
+	jmp	.LBB129_197
+.LBB129_197:
 	mov	r3, 0
 	sub	r3, x1
 	mov	x1, r3
-.LBB127_198:
+.LBB129_198:
 	mov	r3, r1
 add	r3, 1
 	mov	r4, r3
@@ -33032,9 +33049,9 @@ add	r5, 1
 	mov	r3, r0
 	mov	r2, 100
 add	r3, 2
-	jl	x1, r2, .LBB127_200
-	jmp	.LBB127_199
-.LBB127_199:                            // %memcpy.exit96
+	jl	x1, r2, .LBB129_200
+	jmp	.LBB129_199
+.LBB129_199:                            // %memcpy.exit96
 	mov	r2, x1
 	div	r2, 2
 	mov	r4, r2
@@ -33052,7 +33069,7 @@ add	r5, -2147483648
 	add	r2, r4
 	mov	r4, r2
 	mul	r4, 2
-	mov	r5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r5, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r5, 4
 	add	r5, r4
 	add	x0, r3
@@ -33158,10 +33175,10 @@ add	r4, 1
 	add	r2, r5
 	mov	[r1], r2
 add	r0, 5
-	jmp	.LBB127_201
-.LBB127_200:                            // %memcpy.exit97
+	jmp	.LBB129_201
+.LBB129_200:                            // %memcpy.exit97
 	mul	x1, 2
-	mov	r1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
+	mov	r1, mcasm_static_50602a1580ab8762fe6e0bf21206ef78
 	mul	r1, 4
 	add	r1, x1
 	add	x0, r3
@@ -33238,7 +33255,7 @@ add	r4, 1
 	add	r2, r5
 	mov	[r1], r2
 add	r0, 4
-.LBB127_201:                            // %memcpy.exit63
+.LBB129_201:                            // %memcpy.exit63
 	mov	rax, r0
 	mov	x13, [x14+12]
 	mov	x12, [x14+13]
@@ -33346,764 +33363,6 @@ strtol:                                 // @strtol
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483612
-	jg	r3, r4, .LBB130_3
-	jmp	.LBB130_1
-.LBB130_1:
-	mov	r3, 1
-	je	r2, r3, .LBB130_3
-	jmp	.LBB130_2
-.LBB130_2:                              // %.preheader6.preheader
-	mov	r5, r0
-add	r5, 1
-	mov	r3, -2147483643
-	mov	r4, 32
-	jmp	.LBB130_5
-.LBB130_3:
-	mov	r2, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r2], 22
-	mov	rax, 0
-	jz	r1, .LBB130_40
-	jmp	.LBB130_4
-.LBB130_4:
-	div	r1, 4
-	mov	[r1], r0
-	jmp	.LBB130_40
-.LBB130_5:                              // %.preheader6
-                                        // =>This Inner Loop Header: Depth=1
-	mov	r6, r5
-add	r6, -1
-	mov	r7, r6
-	rem	r7, 2
-	mul	r7, 255
-add	r7, 1
-	mov	t0, r6
-	rem	t0, 4
-	div	t0, 2
-	div	r6, 4
-	mov	r6, [r6]
-	mul	t0, 65535
-add	t0, 1
-	mul	t0, r7
-	div	r6, t0
-	rem	r6, 256
-	mov	r7, r6
-add	r7, 2147483639
-	jl	r7, r3, .LBB130_9
-	jmp	.LBB130_6
-.LBB130_6:                              // %.preheader6
-                                        //   in Loop: Header=BB130_5 Depth=1
-	je	r6, r4, .LBB130_9
-	jmp	.LBB130_7
-.LBB130_7:                              // %.preheader6
-	mov	r3, 43
-	je	r6, r3, .LBB130_11
-	jmp	.LBB130_8
-.LBB130_8:                              // %.preheader6
-	mov	r3, 45
-	je	r6, r3, .LBB130_10
-	jmp	.LBB130_13
-.LBB130_9:                              // %.preheader6.backedge
-                                        //   in Loop: Header=BB130_5 Depth=1
-add	r5, 1
-	jmp	.LBB130_5
-.LBB130_10:                             // %.loopexit8.loopexit
-	mov	r3, 1
-	jmp	.LBB130_12
-.LBB130_11:                             // %.loopexit8.loopexit1
-	mov	r3, 0
-.LBB130_12:                             // %.loopexit8
-	mov	r4, r5
-add	r4, 1
-	mov	r7, r5
-	rem	r7, 2
-	mul	r7, 255
-add	r7, 1
-	mov	t0, r5
-	rem	t0, 4
-	div	t0, 2
-	div	r5, 4
-	mov	r6, [r5]
-	mul	t0, 65535
-add	t0, 1
-	mul	t0, r7
-	div	r6, t0
-	rem	r6, 256
-	mov	r5, r4
-	jmp	.LBB130_14
-.LBB130_13:                             // %.loopexit7.loopexit
-	mov	r3, 0
-.LBB130_14:                             // %.loopexit7
-	mov	r4, r6
-	rem	r4, 256
-	mov	r7, 48
-	jne	r4, r7, .LBB130_20
-	jmp	.LBB130_15
-.LBB130_15:
-	mov	r4, r2
-	rem	r4, 16
-	mov	r6, r2
-	div	r6, 32
-	rem	r6, 2
-	mul	r6, 32
-	add	r6, r4
-	jnz	r6, .LBB130_18
-	jmp	.LBB130_16
-.LBB130_16:
-	mov	r4, r5
-	rem	r4, 2
-	mul	r4, 255
-add	r4, 1
-	mov	r6, r5
-	rem	r6, 4
-	div	r6, 2
-	mov	r7, r5
-	div	r7, 4
-	mov	r7, [r7]
-	mul	r6, 65535
-add	r6, 1
-	mul	r6, r4
-	div	r7, r6
-	rem	r7, 256
-	mov	r4, r7
-	rem	r4, 32
-	div	r7, 64
-	mul	r7, 64
-	add	r7, r4
-	rem	r7, 256
-	mov	r4, 88
-	jne	r7, r4, .LBB130_18
-	jmp	.LBB130_17
-.LBB130_17:
-	mov	r0, r5
-add	r0, 1
-	mov	r2, r0
-	rem	r2, 2
-	mul	r2, 255
-add	r2, 1
-	mov	r4, r0
-	rem	r4, 4
-	div	r4, 2
-	div	r0, 4
-	mov	r6, [r0]
-	mul	r4, 65535
-add	r4, 1
-	mul	r4, r2
-	div	r6, r4
-	rem	r6, 256
-	mov	t0, r5
-add	t0, 2
-	mov	r4, 16
-	mov	r0, r5
-	jmp	.LBB130_22
-.LBB130_18:
-	mov	r4, 8
-	mov	r6, 48
-	mov	t0, r5
-	jz	r2, .LBB130_22
-	jmp	.LBB130_19
-.LBB130_19:
-	mov	t0, r5
-	mov	r4, r2
-	jmp	.LBB130_22
-.LBB130_20:
-	mov	r4, 10
-	mov	t0, r5
-	jz	r2, .LBB130_22
-	jmp	.LBB130_21
-.LBB130_21:
-	mov	t0, r5
-	mov	r4, r2
-.LBB130_22:
-	rem	r6, 256
-	mov	r5, r4
-	mov	t1, r6
-add	t1, -1
-add	r5, -2147483648
-	mov	r2, t1
-	div	r2, 32
-	rem	r2, 2
-	mul	r2, 32
-	sub	t1, r2
-	mov	r2, r6
-add	r2, -2147483648
-	mov	r7, -2147483591
-add	t1, -6
-	jg	r2, r7, .LBB130_24
-	jmp	.LBB130_23
-.LBB130_23:
-	mov	t1, r6
-.LBB130_24:
-	mov	r2, r3
-add	r2, 2147483647
-	mov	r6, t1
-add	r6, 2147483600
-	mov	rax, 0
-	jge	r6, r5, .LBB130_34
-	jmp	.LBB130_25
-.LBB130_25:                             // %.preheader.preheader
-	mov	r0, r2
-	div	r0, 2
-	mov	r6, r0
-	div	r6, 1073741824
-	mov	r7, r4
-	div	r7, 1073741824
-	mul	r6, -2147483648
-	div	r7, 2
-	sub	r0, r6
-add	r7, 1
-	mul	r7, r0
-	div	r7, r4
-	mul	r7, 2
-	mov	r0, r7
-	mul	r0, r4
-	mov	r6, r2
-	sub	r6, r0
-add	r6, -2147483648
-	inline execute store success score r6 vm_regs if score r6 vm_regs >= r5 vm_regs
-	add	r6, r7
-	mov	r0, r6
-	mul	r0, r4
-	mov	r7, r2
-	sub	r7, r0
-add	t1, -48
-add	t0, -1
-	mov	t2, r6
-add	t2, -2147483648
-	mov	t3, -2147483591
-add	r7, -2147483648
-	mov	r0, t0
-.LBB130_26:                             // %.preheader
-                                        // =>This Inner Loop Header: Depth=1
-	mov	t0, rax
-add	t0, -2147483648
-	jg	t0, t2, .LBB130_29
-	jmp	.LBB130_27
-.LBB130_27:                             //   in Loop: Header=BB130_26 Depth=1
-	mov	t0, t1
-add	t0, -2147483648
-	jle	t0, r7, .LBB130_30
-	jmp	.LBB130_28
-.LBB130_28:                             //   in Loop: Header=BB130_26 Depth=1
-	jne	rax, r6, .LBB130_30
-	jmp	.LBB130_29
-.LBB130_29:                             //   in Loop: Header=BB130_26 Depth=1
-	mov	t0, r3
-	div	t0, 2
-	rem	t0, 2
-	mul	t0, 2
-	sub	r3, t0
-add	r3, 2
-	jmp	.LBB130_31
-.LBB130_30:                             //   in Loop: Header=BB130_26 Depth=1
-	mul	rax, r4
-	add	rax, t1
-.LBB130_31:                             //   in Loop: Header=BB130_26 Depth=1
-add	r0, 1
-	mov	t0, r0
-	rem	t0, 2
-	mul	t0, 255
-add	t0, 1
-	mov	t4, r0
-	rem	t4, 4
-	div	t4, 2
-	mov	t1, r0
-	div	t1, 4
-	mov	t1, [t1]
-	mul	t4, 65535
-add	t4, 1
-	mul	t4, t0
-	div	t1, t4
-	rem	t1, 256
-	mov	t0, t1
-add	t0, -1
-	mov	t4, t0
-	div	t4, 32
-	rem	t4, 2
-	mul	t4, 32
-	sub	t0, t4
-	mov	t4, t1
-add	t4, -2147483648
-add	t0, -6
-	jg	t4, t3, .LBB130_33
-	jmp	.LBB130_32
-.LBB130_32:                             //   in Loop: Header=BB130_26 Depth=1
-	mov	t0, t1
-.LBB130_33:                             //   in Loop: Header=BB130_26 Depth=1
-	mov	t1, t0
-add	t0, 2147483600
-add	t1, -48
-	jl	t0, r5, .LBB130_26
-	jmp	.LBB130_34
-.LBB130_34:                             // %.loopexit
-	jz	r1, .LBB130_36
-	jmp	.LBB130_35
-.LBB130_35:
-	div	r1, 4
-	mov	[r1], r0
-.LBB130_36:
-	mov	r0, r3
-	rem	r3, 2
-	rem	r0, 256
-	jz	r3, .LBB130_38
-	jmp	.LBB130_37
-.LBB130_37:
-	mov	r1, 0
-	sub	r1, rax
-	mov	rax, r1
-.LBB130_38:
-	div	r0, 2
-	rem	r0, 2
-	mul	r0, 2
-	jz	r0, .LBB130_40
-	jmp	.LBB130_39
-.LBB130_39:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r0], 34
-	mov	rax, r2
-.LBB130_40:
-	ret
-// -- End function
-// -- Begin function strtoll
-strtoll:                                // @strtoll
-// %bb.0:
-sub	rsp, 15
-	mov	[rsp+14], x0
-	mov	[rsp+13], x1
-	mov	[rsp+12], x2
-	mov	[rsp+11], x3
-	mov	[rsp+10], x4
-	mov	[rsp+9], x5
-	mov	[rsp+8], x6
-	mov	[rsp+7], x7
-	mov	[rsp+6], x8
-	mov	[rsp+5], x9
-	mov	[rsp+4], x10
-	mov	[rsp+3], x11
-	mov	[rsp+2], x12
-	mov	[rsp+1], x13
-	mov	[rsp], x14
-	mov	r3, r2
-add	r3, -2147483648
-	mov	r4, -2147483612
-	mov	x0, r1
-	mov	x1, r0
-	jg	r3, r4, .LBB131_3
-	jmp	.LBB131_1
-.LBB131_1:
-	mov	r0, 1
-	je	r2, r0, .LBB131_3
-	jmp	.LBB131_2
-.LBB131_2:                              // %.preheader.preheader
-	mov	r1, -2147483643
-	mov	r3, 32
-	mov	r0, x1
-	jmp	.LBB131_5
-.LBB131_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r0], 22
-	mov	x4, 0
-	mov	x3, 0
-	jz	x0, .LBB131_46
-	jmp	.LBB131_4
-.LBB131_4:
-	div	x0, 4
-	mov	[x0], x1
-	jmp	.LBB131_46
-.LBB131_5:                              // %.preheader
-                                        // =>This Inner Loop Header: Depth=1
-	mov	r5, r0
-	rem	r5, 2
-	mul	r5, 255
-add	r5, 1
-	mov	r6, r0
-	rem	r6, 4
-	div	r6, 2
-	mov	r4, r0
-	div	r4, 4
-	mov	r4, [r4]
-	mul	r6, 65535
-add	r6, 1
-	mul	r6, r5
-	div	r4, r6
-	rem	r4, 256
-	mov	r5, r4
-add	r5, 2147483639
-	jl	r5, r1, .LBB131_9
-	jmp	.LBB131_6
-.LBB131_6:                              // %.preheader
-                                        //   in Loop: Header=BB131_5 Depth=1
-	je	r4, r3, .LBB131_9
-	jmp	.LBB131_7
-.LBB131_7:                              // %.preheader
-	mov	r1, 43
-	je	r4, r1, .LBB131_10
-	jmp	.LBB131_8
-.LBB131_8:                              // %.preheader
-	mov	r1, 45
-	je	r4, r1, .LBB131_10
-	jmp	.LBB131_11
-.LBB131_9:                              // %isspace.exit
-                                        //   in Loop: Header=BB131_5 Depth=1
-add	r0, 1
-	jmp	.LBB131_5
-.LBB131_10:
-add	r0, 1
-	rem	r4, 256
-	inline execute store success score x5 vm_regs unless score r4 vm_regs matches 45
-	jmp	.LBB131_12
-.LBB131_11:                             // %.loopexit51.loopexit
-	mov	x5, 1
-.LBB131_12:                             // %.loopexit51
-	mov	r1, r2
-	div	r1, 16
-	rem	r1, 2
-	mul	r1, 16
-	mov	r3, r2
-	sub	r3, r1
-add	r3, 16
-	mov	r1, 16
-	mov	x2, r2
-	je	r3, r1, .LBB131_13
-	jmp	.LBB131_18
-.LBB131_13:
-	mov	r1, r0
-	rem	r1, 2
-	mul	r1, 255
-add	r1, 1
-	mov	r3, r0
-	rem	r3, 4
-	div	r3, 2
-	mov	r4, r0
-	div	r4, 4
-	mov	r4, [r4]
-	mul	r3, 65535
-add	r3, 1
-	mul	r3, r1
-	div	r4, r3
-	rem	r4, 256
-	mov	r1, 48
-	mov	x2, 10
-	jne	r4, r1, .LBB131_16
-	jmp	.LBB131_14
-.LBB131_14:
-	mov	r1, r0
-add	r1, 1
-	mov	r3, r1
-	rem	r3, 2
-	mul	r3, 255
-add	r3, 1
-	mov	r4, r1
-	rem	r4, 4
-	div	r4, 2
-	div	r1, 4
-	mov	r1, [r1]
-	mul	r4, 65535
-add	r4, 1
-	mul	r4, r3
-	div	r1, r4
-	rem	r1, 256
-	mov	r3, r1
-	div	r3, 32
-	rem	r3, 2
-	mul	r3, 32
-	sub	r1, r3
-add	r1, 32
-	mov	r3, 120
-	mov	x2, 8
-	je	r1, r3, .LBB131_15
-	jmp	.LBB131_16
-.LBB131_15:
-add	r0, 2
-	mov	x2, 16
-	jmp	.LBB131_18
-.LBB131_16:
-	jz	r2, .LBB131_18
-	jmp	.LBB131_17
-.LBB131_17:
-	mov	x2, r2
-.LBB131_18:
-	mov	x6, 2147483647
-	rem	x5, 2
-	mov	x7, -1
-	jnz	x5, .LBB131_20
-	jmp	.LBB131_19
-.LBB131_19:
-	mov	x6, -2147483648
-	mov	x7, 0
-.LBB131_20:
-	mov	r1, r0
-	rem	r1, 2
-	mul	r1, 255
-add	r1, 1
-	mov	r3, r0
-	rem	r3, 4
-	div	r3, 2
-	mov	r2, r0
-	div	r2, 4
-	mov	r2, [r2]
-	mul	r3, 65535
-add	r3, 1
-	mul	r3, r1
-	div	r2, r3
-	rem	r2, 256
-	mov	r1, r2
-	mov	r3, r2
-add	r3, 2147483600
-	mov	r4, -2147483638
-add	r1, -48
-	jl	r3, r4, .LBB131_25
-	jmp	.LBB131_21
-.LBB131_21:
-	mov	r1, r2
-add	r1, -65
-	rem	r1, 256
-add	r1, -2147483648
-	mov	r3, -2147483622
-	jl	r1, r3, .LBB131_24
-	jmp	.LBB131_22
-.LBB131_22:
-	mov	r4, r2
-add	r4, -97
-	rem	r4, 256
-add	r2, -87
-add	r4, -2147483648
-	mov	r1, r2
-	jl	r4, r3, .LBB131_25
-	jmp	.LBB131_23
-.LBB131_23:
-	mov	r1, 36
-	jmp	.LBB131_25
-.LBB131_24:
-add	r2, -55
-	mov	r1, r2
-.LBB131_25:
-	mov	x4, 0
-	mov	x3, 0
-	jge	r1, x2, .LBB131_42
-	jmp	.LBB131_26
-.LBB131_26:
-add	r0, 1
-	mov	x8, -2147483638
-	mov	x9, x7
-add	x9, -2147483648
-	mov	x10, x2
-	rem	x10, 65536
-	mov	x11, x2
-	div	x11, 65536
-	rem	x11, 65536
-	mov	x12, -2147483623
-	mov	x13, -2147483622
-	mov	x1, r0
-	mov	x4, r1
-.LBB131_27:                             // =>This Inner Loop Header: Depth=1
-	mov	r1, x1
-	rem	r1, 2
-	mul	r1, 255
-add	r1, 1
-	mov	r2, x1
-	rem	r2, 4
-	div	r2, 2
-	mov	r0, x1
-	div	r0, 4
-	mov	r0, [r0]
-	mul	r2, 65535
-add	r2, 1
-	mul	r2, r1
-	div	r0, r2
-	rem	r0, 256
-	mov	x14, r0
-	mov	r1, r0
-add	r1, 2147483600
-add	x14, -48
-	jl	r1, x8, .LBB131_32
-	jmp	.LBB131_28
-.LBB131_28:                             //   in Loop: Header=BB131_27 Depth=1
-	mov	r1, r0
-add	r1, -65
-	rem	r1, 256
-add	r1, -2147483648
-	jg	r1, x12, .LBB131_30
-	jmp	.LBB131_29
-.LBB131_29:                             //   in Loop: Header=BB131_27 Depth=1
-add	r0, -55
-	mov	x14, r0
-	jmp	.LBB131_32
-.LBB131_30:                             //   in Loop: Header=BB131_27 Depth=1
-	mov	r1, r0
-add	r1, -97
-	rem	r1, 256
-add	r0, -87
-add	r1, -2147483648
-	mov	x14, r0
-	jl	r1, x13, .LBB131_32
-	jmp	.LBB131_31
-.LBB131_31:                             //   in Loop: Header=BB131_27 Depth=1
-	mov	x14, 36
-.LBB131_32:                             //   in Loop: Header=BB131_27 Depth=1
-	jge	x14, x2, .LBB131_42
-	jmp	.LBB131_33
-.LBB131_33:                             //   in Loop: Header=BB131_27 Depth=1
-	mov	r0, x7
-	sub	r0, x14
-	mov	r1, x14
-add	r1, -2147483648
-	inline execute store success score r2 vm_regs if score x9 vm_regs < r1 vm_regs
-	mov	r1, x6
-	sub	r1, r2
-	mov	r3, 0
-	mov	r2, x2
-	call	__udivdi3
-	inline execute store success score r0 vm_regs if score x3 vm_regs = t0 vm_regs
-add	t0, -2147483648
-	mov	r1, x3
-add	r1, -2147483648
-	inline execute store success score r1 vm_regs if score r1 vm_regs <= t0 vm_regs
-add	rax, -2147483648
-	mov	r2, x4
-add	r2, -2147483648
-	inline execute store success score r2 vm_regs if score r2 vm_regs <= rax vm_regs
-	sub	r2, r1
-	mul	r2, r0
-	add	r2, r1
-	jnz	r2, .LBB131_41
-	jmp	.LBB131_34
-.LBB131_34:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r0], 34
-	mov	r0, -2147483638
-	mov	r1, -2147483623
-	mov	r2, -2147483622
-.LBB131_35:                             // =>This Inner Loop Header: Depth=1
-add	x1, 1
-	mov	r4, x1
-	rem	r4, 2
-	mul	r4, 255
-add	r4, 1
-	mov	r5, x1
-	rem	r5, 4
-	div	r5, 2
-	mov	r3, x1
-	div	r3, 4
-	mov	r3, [r3]
-	mul	r5, 65535
-add	r5, 1
-	mul	r5, r4
-	div	r3, r5
-	rem	r3, 256
-	mov	r4, r3
-	mov	r5, r3
-add	r5, 2147483600
-add	r4, -48
-	jl	r5, r0, .LBB131_40
-	jmp	.LBB131_36
-.LBB131_36:                             //   in Loop: Header=BB131_35 Depth=1
-	mov	r4, r3
-add	r4, -65
-	rem	r4, 256
-add	r4, -2147483648
-	jg	r4, r1, .LBB131_38
-	jmp	.LBB131_37
-.LBB131_37:                             //   in Loop: Header=BB131_35 Depth=1
-add	r3, -55
-	mov	r4, r3
-	jmp	.LBB131_40
-.LBB131_38:                             //   in Loop: Header=BB131_35 Depth=1
-	mov	r5, r3
-add	r5, -97
-	rem	r5, 256
-add	r3, -87
-add	r5, -2147483648
-	mov	r4, r3
-	jl	r5, r2, .LBB131_40
-	jmp	.LBB131_39
-.LBB131_39:                             //   in Loop: Header=BB131_35 Depth=1
-	mov	r4, 36
-.LBB131_40:                             //   in Loop: Header=BB131_35 Depth=1
-	mov	x4, x7
-	mov	x3, x6
-	jl	r4, x2, .LBB131_35
-	jmp	.LBB131_42
-.LBB131_41:                             //   in Loop: Header=BB131_27 Depth=1
-	mov	r0, x4
-	div	r0, 65536
-	rem	r0, 65536
-	mov	r1, r0
-	mov	r2, x4
-	rem	r2, 65536
-	mul	r1, x10
-	mov	r3, r2
-	mul	r3, x10
-	div	r3, 65536
-	rem	r3, 65536
-	add	r3, r1
-	mov	r1, r3
-	div	r1, 65536
-	rem	r1, 65536
-	rem	r3, 65536
-	mul	r2, x11
-	add	r2, r3
-	div	r2, 65536
-	rem	r2, 65536
-	add	r2, r1
-	mul	r0, x11
-	add	r0, r2
-	mul	x3, x2
-	mul	x4, x2
-	add	x3, r0
-	mov	r0, x4
-	add	x4, x14
-add	r0, -2147483648
-	mov	r1, x4
-add	r1, -2147483648
-	inline execute store success score r0 vm_regs if score r1 vm_regs < r0 vm_regs
-	add	x3, r0
-add	x1, 1
-	jmp	.LBB131_27
-.LBB131_42:                             // %.loopexit
-	jz	x0, .LBB131_44
-	jmp	.LBB131_43
-.LBB131_43:
-	div	x0, 4
-	mov	[x0], x1
-.LBB131_44:
-	jnz	x5, .LBB131_46
-	jmp	.LBB131_45
-.LBB131_45:
-	mov	r0, 0
-	mov	r1, 0
-	sub	r1, x4
-	inline execute store success score r2 vm_regs unless score x4 vm_regs matches 0
-	add	x3, r2
-	sub	r0, x3
-	mov	x4, r1
-	mov	x3, r0
-.LBB131_46:
-	mov	rax, x4
-	mov	t0, x3
-	mov	x14, [rsp]
-	mov	x13, [rsp+1]
-	mov	x12, [rsp+2]
-	mov	x11, [rsp+3]
-	mov	x10, [rsp+4]
-	mov	x9, [rsp+5]
-	mov	x8, [rsp+6]
-	mov	x7, [rsp+7]
-	mov	x6, [rsp+8]
-	mov	x5, [rsp+9]
-	mov	x4, [rsp+10]
-	mov	x3, [rsp+11]
-	mov	x2, [rsp+12]
-	mov	x1, [rsp+13]
-	mov	x0, [rsp+14]
-add	rsp, 15
-	ret
-// -- End function
-// -- Begin function strtoul
-strtoul:                                // @strtoul
-// %bb.0:
-	mov	r3, r2
-add	r3, -2147483648
-	mov	r4, -2147483612
 	jg	r3, r4, .LBB132_3
 	jmp	.LBB132_1
 .LBB132_1:
@@ -34117,7 +33376,7 @@ add	r5, 1
 	mov	r4, 32
 	jmp	.LBB132_5
 .LBB132_3:
-	mov	r2, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	r2, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r2], 22
 	mov	rax, 0
 	jz	r1, .LBB132_40
@@ -34248,145 +33507,149 @@ add	r4, 1
 	mul	r4, r2
 	div	r6, r4
 	rem	r6, 256
-	mov	t1, r5
-add	t1, 2
+	mov	t0, r5
+add	t0, 2
 	mov	r4, 16
 	mov	r0, r5
 	jmp	.LBB132_22
 .LBB132_18:
-	mov	r6, 48
 	mov	r4, 8
-	mov	t1, r5
+	mov	r6, 48
+	mov	t0, r5
 	jz	r2, .LBB132_22
 	jmp	.LBB132_19
 .LBB132_19:
+	mov	t0, r5
 	mov	r4, r2
-	mov	t1, r5
 	jmp	.LBB132_22
 .LBB132_20:
 	mov	r4, 10
-	mov	t1, r5
+	mov	t0, r5
 	jz	r2, .LBB132_22
 	jmp	.LBB132_21
 .LBB132_21:
+	mov	t0, r5
 	mov	r4, r2
-	mov	t1, r5
 .LBB132_22:
 	rem	r6, 256
-	mov	r2, r4
-	mov	r7, r6
-add	r7, -1
-add	r2, -2147483648
-	mov	r5, r7
-	div	r5, 32
-	rem	r5, 2
-	mul	r5, 32
-	sub	r7, r5
-	mov	r5, r6
+	mov	r5, r4
+	mov	t1, r6
+add	t1, -1
 add	r5, -2147483648
-	mov	t0, -2147483591
-add	r7, -6
-	jg	r5, t0, .LBB132_24
+	mov	r2, t1
+	div	r2, 32
+	rem	r2, 2
+	mul	r2, 32
+	sub	t1, r2
+	mov	r2, r6
+add	r2, -2147483648
+	mov	r7, -2147483591
+add	t1, -6
+	jg	r2, r7, .LBB132_24
 	jmp	.LBB132_23
 .LBB132_23:
-	mov	r7, r6
+	mov	t1, r6
 .LBB132_24:
-	mov	r5, r7
-add	r5, 2147483600
+	mov	r2, r3
+add	r2, 2147483647
+	mov	r6, t1
+add	r6, 2147483600
 	mov	rax, 0
-	jge	r5, r2, .LBB132_34
+	jge	r6, r5, .LBB132_34
 	jmp	.LBB132_25
 .LBB132_25:                             // %.preheader.preheader
-	mov	r0, r4
-	div	r0, 1073741824
+	mov	r0, r2
 	div	r0, 2
-	mul	r0, 2147483647
-add	r0, 2147483647
-	div	r0, r4
-	mul	r0, 2
-	mov	r5, r0
-	mul	r5, r4
-	mov	r6, r5
-	div	r6, 2
-	rem	r6, 1073741824
-	mul	r6, 2
-	add	r6, r6
-	sub	r5, r6
-add	r5, 2147483647
-	inline execute store success score r5 vm_regs if score r5 vm_regs >= r2 vm_regs
-	add	r5, r0
-	mov	r0, r5
+	mov	r6, r0
+	div	r6, 1073741824
+	mov	r7, r4
+	div	r7, 1073741824
+	mul	r6, -2147483648
+	div	r7, 2
+	sub	r0, r6
+add	r7, 1
+	mul	r7, r0
+	div	r7, r4
+	mul	r7, 2
+	mov	r0, r7
 	mul	r0, r4
-	mov	r6, -1
+	mov	r6, r2
 	sub	r6, r0
-add	r7, -48
-add	t1, -1
-	mov	t0, r5
-add	t0, -2147483648
-	mov	t2, -2147483591
 add	r6, -2147483648
-	mov	r0, t1
+	inline execute store success score r6 vm_regs if score r6 vm_regs >= r5 vm_regs
+	add	r6, r7
+	mov	r0, r6
+	mul	r0, r4
+	mov	r7, r2
+	sub	r7, r0
+add	t1, -48
+add	t0, -1
+	mov	t2, r6
+add	t2, -2147483648
+	mov	t3, -2147483591
+add	r7, -2147483648
+	mov	r0, t0
 .LBB132_26:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
-	mov	t1, rax
-add	t1, -2147483648
-	jg	t1, t0, .LBB132_29
+	mov	t0, rax
+add	t0, -2147483648
+	jg	t0, t2, .LBB132_29
 	jmp	.LBB132_27
 .LBB132_27:                             //   in Loop: Header=BB132_26 Depth=1
-	mov	t1, r7
-add	t1, -2147483648
-	jle	t1, r6, .LBB132_30
+	mov	t0, t1
+add	t0, -2147483648
+	jle	t0, r7, .LBB132_30
 	jmp	.LBB132_28
 .LBB132_28:                             //   in Loop: Header=BB132_26 Depth=1
-	jne	rax, r5, .LBB132_30
+	jne	rax, r6, .LBB132_30
 	jmp	.LBB132_29
 .LBB132_29:                             //   in Loop: Header=BB132_26 Depth=1
-	mov	r7, r3
-	div	r7, 2
-	rem	r7, 2
-	mul	r7, 2
-	sub	r3, r7
+	mov	t0, r3
+	div	t0, 2
+	rem	t0, 2
+	mul	t0, 2
+	sub	r3, t0
 add	r3, 2
 	jmp	.LBB132_31
 .LBB132_30:                             //   in Loop: Header=BB132_26 Depth=1
 	mul	rax, r4
-	add	rax, r7
+	add	rax, t1
 .LBB132_31:                             //   in Loop: Header=BB132_26 Depth=1
 add	r0, 1
+	mov	t0, r0
+	rem	t0, 2
+	mul	t0, 255
+add	t0, 1
+	mov	t4, r0
+	rem	t4, 4
+	div	t4, 2
 	mov	t1, r0
-	rem	t1, 2
-	mul	t1, 255
-add	t1, 1
-	mov	t3, r0
-	rem	t3, 4
-	div	t3, 2
-	mov	r7, r0
-	div	r7, 4
-	mov	r7, [r7]
-	mul	t3, 65535
-add	t3, 1
-	mul	t3, t1
-	div	r7, t3
-	rem	r7, 256
-	mov	t1, r7
-add	t1, -1
-	mov	t3, t1
-	div	t3, 32
-	rem	t3, 2
-	mul	t3, 32
-	sub	t1, t3
-	mov	t3, r7
-add	t3, -2147483648
-add	t1, -6
-	jg	t3, t2, .LBB132_33
+	div	t1, 4
+	mov	t1, [t1]
+	mul	t4, 65535
+add	t4, 1
+	mul	t4, t0
+	div	t1, t4
+	rem	t1, 256
+	mov	t0, t1
+add	t0, -1
+	mov	t4, t0
+	div	t4, 32
+	rem	t4, 2
+	mul	t4, 32
+	sub	t0, t4
+	mov	t4, t1
+add	t4, -2147483648
+add	t0, -6
+	jg	t4, t3, .LBB132_33
 	jmp	.LBB132_32
 .LBB132_32:                             //   in Loop: Header=BB132_26 Depth=1
-	mov	t1, r7
+	mov	t0, t1
 .LBB132_33:                             //   in Loop: Header=BB132_26 Depth=1
-	mov	r7, t1
-add	t1, 2147483600
-add	r7, -48
-	jl	t1, r2, .LBB132_26
+	mov	t1, t0
+add	t0, 2147483600
+add	t1, -48
+	jl	t0, r5, .LBB132_26
 	jmp	.LBB132_34
 .LBB132_34:                             // %.loopexit
 	jz	r1, .LBB132_36
@@ -34411,28 +33674,31 @@ add	r7, -48
 	jz	r0, .LBB132_40
 	jmp	.LBB132_39
 .LBB132_39:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
-	mov	rax, -1
+	mov	rax, r2
 .LBB132_40:
 	ret
 // -- End function
-// -- Begin function strtoull
-strtoull:                               // @strtoull
+// -- Begin function strtoll
+strtoll:                                // @strtoll
 // %bb.0:
-sub	rsp, 12
-	mov	[rsp+11], x0
-	mov	[rsp+10], x1
-	mov	[rsp+9], x2
-	mov	[rsp+8], x3
-	mov	[rsp+7], x4
-	mov	[rsp+6], x5
-	mov	[rsp+5], x6
-	mov	[rsp+4], x7
-	mov	[rsp+3], x8
-	mov	[rsp+2], x9
-	mov	[rsp+1], x10
-	mov	[rsp], x11
+sub	rsp, 15
+	mov	[rsp+14], x0
+	mov	[rsp+13], x1
+	mov	[rsp+12], x2
+	mov	[rsp+11], x3
+	mov	[rsp+10], x4
+	mov	[rsp+9], x5
+	mov	[rsp+8], x6
+	mov	[rsp+7], x7
+	mov	[rsp+6], x8
+	mov	[rsp+5], x9
+	mov	[rsp+4], x10
+	mov	[rsp+3], x11
+	mov	[rsp+2], x12
+	mov	[rsp+1], x13
+	mov	[rsp], x14
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483612
@@ -34450,16 +33716,16 @@ add	r3, -2147483648
 	mov	r0, x1
 	jmp	.LBB133_5
 .LBB133_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 22
 	mov	x4, 0
 	mov	x3, 0
-	jz	x0, .LBB133_44
+	jz	x0, .LBB133_46
 	jmp	.LBB133_4
 .LBB133_4:
 	div	x0, 4
 	mov	[x0], x1
-	jmp	.LBB133_44
+	jmp	.LBB133_46
 .LBB133_5:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r0
@@ -34573,6 +33839,15 @@ add	r0, 2
 .LBB133_17:
 	mov	x2, r2
 .LBB133_18:
+	mov	x6, 2147483647
+	rem	x5, 2
+	mov	x7, -1
+	jnz	x5, .LBB133_20
+	jmp	.LBB133_19
+.LBB133_19:
+	mov	x6, -2147483648
+	mov	x7, 0
+.LBB133_20:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -34593,49 +33868,51 @@ add	r3, 1
 add	r3, 2147483600
 	mov	r4, -2147483638
 add	r1, -48
-	jl	r3, r4, .LBB133_23
-	jmp	.LBB133_19
-.LBB133_19:
+	jl	r3, r4, .LBB133_25
+	jmp	.LBB133_21
+.LBB133_21:
 	mov	r1, r2
 add	r1, -65
 	rem	r1, 256
 add	r1, -2147483648
 	mov	r3, -2147483622
-	jl	r1, r3, .LBB133_22
-	jmp	.LBB133_20
-.LBB133_20:
+	jl	r1, r3, .LBB133_24
+	jmp	.LBB133_22
+.LBB133_22:
 	mov	r4, r2
 add	r4, -97
 	rem	r4, 256
 add	r2, -87
 add	r4, -2147483648
 	mov	r1, r2
-	jl	r4, r3, .LBB133_23
-	jmp	.LBB133_21
-.LBB133_21:
-	mov	r1, 36
+	jl	r4, r3, .LBB133_25
 	jmp	.LBB133_23
-.LBB133_22:
+.LBB133_23:
+	mov	r1, 36
+	jmp	.LBB133_25
+.LBB133_24:
 add	r2, -55
 	mov	r1, r2
-.LBB133_23:
+.LBB133_25:
 	mov	x4, 0
 	mov	x3, 0
-	jge	r1, x2, .LBB133_40
-	jmp	.LBB133_24
-.LBB133_24:
+	jge	r1, x2, .LBB133_42
+	jmp	.LBB133_26
+.LBB133_26:
 add	r0, 1
-	mov	x6, -2147483638
-	mov	x7, x2
-	rem	x7, 65536
-	mov	x8, x2
-	div	x8, 65536
-	rem	x8, 65536
-	mov	x9, -2147483623
-	mov	x10, -2147483622
+	mov	x8, -2147483638
+	mov	x9, x7
+add	x9, -2147483648
+	mov	x10, x2
+	rem	x10, 65536
+	mov	x11, x2
+	div	x11, 65536
+	rem	x11, 65536
+	mov	x12, -2147483623
+	mov	x13, -2147483622
 	mov	x1, r0
 	mov	x4, r1
-.LBB133_25:                             // =>This Inner Loop Header: Depth=1
+.LBB133_27:                             // =>This Inner Loop Header: Depth=1
 	mov	r1, x1
 	rem	r1, 2
 	mul	r1, 255
@@ -34651,41 +33928,45 @@ add	r2, 1
 	mul	r2, r1
 	div	r0, r2
 	rem	r0, 256
-	mov	x11, r0
+	mov	x14, r0
 	mov	r1, r0
 add	r1, 2147483600
-add	x11, -48
-	jl	r1, x6, .LBB133_30
-	jmp	.LBB133_26
-.LBB133_26:                             //   in Loop: Header=BB133_25 Depth=1
+add	x14, -48
+	jl	r1, x8, .LBB133_32
+	jmp	.LBB133_28
+.LBB133_28:                             //   in Loop: Header=BB133_27 Depth=1
 	mov	r1, r0
 add	r1, -65
 	rem	r1, 256
 add	r1, -2147483648
-	jg	r1, x9, .LBB133_28
-	jmp	.LBB133_27
-.LBB133_27:                             //   in Loop: Header=BB133_25 Depth=1
+	jg	r1, x12, .LBB133_30
+	jmp	.LBB133_29
+.LBB133_29:                             //   in Loop: Header=BB133_27 Depth=1
 add	r0, -55
-	mov	x11, r0
-	jmp	.LBB133_30
-.LBB133_28:                             //   in Loop: Header=BB133_25 Depth=1
+	mov	x14, r0
+	jmp	.LBB133_32
+.LBB133_30:                             //   in Loop: Header=BB133_27 Depth=1
 	mov	r1, r0
 add	r1, -97
 	rem	r1, 256
 add	r0, -87
 add	r1, -2147483648
-	mov	x11, r0
-	jl	r1, x10, .LBB133_30
-	jmp	.LBB133_29
-.LBB133_29:                             //   in Loop: Header=BB133_25 Depth=1
-	mov	x11, 36
-.LBB133_30:                             //   in Loop: Header=BB133_25 Depth=1
-	jge	x11, x2, .LBB133_40
+	mov	x14, r0
+	jl	r1, x13, .LBB133_32
 	jmp	.LBB133_31
-.LBB133_31:                             //   in Loop: Header=BB133_25 Depth=1
-	mov	r0, -1
-	sub	r0, x11
-	mov	r1, -1
+.LBB133_31:                             //   in Loop: Header=BB133_27 Depth=1
+	mov	x14, 36
+.LBB133_32:                             //   in Loop: Header=BB133_27 Depth=1
+	jge	x14, x2, .LBB133_42
+	jmp	.LBB133_33
+.LBB133_33:                             //   in Loop: Header=BB133_27 Depth=1
+	mov	r0, x7
+	sub	r0, x14
+	mov	r1, x14
+add	r1, -2147483648
+	inline execute store success score r2 vm_regs if score x9 vm_regs < r1 vm_regs
+	mov	r1, x6
+	sub	r1, r2
 	mov	r3, 0
 	mov	r2, x2
 	call	__udivdi3
@@ -34701,17 +33982,15 @@ add	r2, -2147483648
 	sub	r2, r1
 	mul	r2, r0
 	add	r2, r1
-	jnz	r2, .LBB133_39
-	jmp	.LBB133_32
-.LBB133_32:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jnz	r2, .LBB133_41
+	jmp	.LBB133_34
+.LBB133_34:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 34
 	mov	r0, -2147483638
 	mov	r1, -2147483623
 	mov	r2, -2147483622
-	mov	x4, -1
-	mov	x3, -1
-.LBB133_33:                             // =>This Inner Loop Header: Depth=1
+.LBB133_35:                             // =>This Inner Loop Header: Depth=1
 add	x1, 1
 	mov	r4, x1
 	rem	r4, 2
@@ -34732,34 +34011,772 @@ add	r5, 1
 	mov	r5, r3
 add	r5, 2147483600
 add	r4, -48
-	jl	r5, r0, .LBB133_38
-	jmp	.LBB133_34
-.LBB133_34:                             //   in Loop: Header=BB133_33 Depth=1
+	jl	r5, r0, .LBB133_40
+	jmp	.LBB133_36
+.LBB133_36:                             //   in Loop: Header=BB133_35 Depth=1
 	mov	r4, r3
 add	r4, -65
 	rem	r4, 256
 add	r4, -2147483648
-	jg	r4, r1, .LBB133_36
-	jmp	.LBB133_35
-.LBB133_35:                             //   in Loop: Header=BB133_33 Depth=1
+	jg	r4, r1, .LBB133_38
+	jmp	.LBB133_37
+.LBB133_37:                             //   in Loop: Header=BB133_35 Depth=1
 add	r3, -55
 	mov	r4, r3
-	jmp	.LBB133_38
-.LBB133_36:                             //   in Loop: Header=BB133_33 Depth=1
+	jmp	.LBB133_40
+.LBB133_38:                             //   in Loop: Header=BB133_35 Depth=1
 	mov	r5, r3
 add	r5, -97
 	rem	r5, 256
 add	r3, -87
 add	r5, -2147483648
 	mov	r4, r3
-	jl	r5, r2, .LBB133_38
-	jmp	.LBB133_37
-.LBB133_37:                             //   in Loop: Header=BB133_33 Depth=1
+	jl	r5, r2, .LBB133_40
+	jmp	.LBB133_39
+.LBB133_39:                             //   in Loop: Header=BB133_35 Depth=1
 	mov	r4, 36
-.LBB133_38:                             //   in Loop: Header=BB133_33 Depth=1
-	jl	r4, x2, .LBB133_33
-	jmp	.LBB133_40
-.LBB133_39:                             //   in Loop: Header=BB133_25 Depth=1
+.LBB133_40:                             //   in Loop: Header=BB133_35 Depth=1
+	mov	x4, x7
+	mov	x3, x6
+	jl	r4, x2, .LBB133_35
+	jmp	.LBB133_42
+.LBB133_41:                             //   in Loop: Header=BB133_27 Depth=1
+	mov	r0, x4
+	div	r0, 65536
+	rem	r0, 65536
+	mov	r1, r0
+	mov	r2, x4
+	rem	r2, 65536
+	mul	r1, x10
+	mov	r3, r2
+	mul	r3, x10
+	div	r3, 65536
+	rem	r3, 65536
+	add	r3, r1
+	mov	r1, r3
+	div	r1, 65536
+	rem	r1, 65536
+	rem	r3, 65536
+	mul	r2, x11
+	add	r2, r3
+	div	r2, 65536
+	rem	r2, 65536
+	add	r2, r1
+	mul	r0, x11
+	add	r0, r2
+	mul	x3, x2
+	mul	x4, x2
+	add	x3, r0
+	mov	r0, x4
+	add	x4, x14
+add	r0, -2147483648
+	mov	r1, x4
+add	r1, -2147483648
+	inline execute store success score r0 vm_regs if score r1 vm_regs < r0 vm_regs
+	add	x3, r0
+add	x1, 1
+	jmp	.LBB133_27
+.LBB133_42:                             // %.loopexit
+	jz	x0, .LBB133_44
+	jmp	.LBB133_43
+.LBB133_43:
+	div	x0, 4
+	mov	[x0], x1
+.LBB133_44:
+	jnz	x5, .LBB133_46
+	jmp	.LBB133_45
+.LBB133_45:
+	mov	r0, 0
+	mov	r1, 0
+	sub	r1, x4
+	inline execute store success score r2 vm_regs unless score x4 vm_regs matches 0
+	add	x3, r2
+	sub	r0, x3
+	mov	x4, r1
+	mov	x3, r0
+.LBB133_46:
+	mov	rax, x4
+	mov	t0, x3
+	mov	x14, [rsp]
+	mov	x13, [rsp+1]
+	mov	x12, [rsp+2]
+	mov	x11, [rsp+3]
+	mov	x10, [rsp+4]
+	mov	x9, [rsp+5]
+	mov	x8, [rsp+6]
+	mov	x7, [rsp+7]
+	mov	x6, [rsp+8]
+	mov	x5, [rsp+9]
+	mov	x4, [rsp+10]
+	mov	x3, [rsp+11]
+	mov	x2, [rsp+12]
+	mov	x1, [rsp+13]
+	mov	x0, [rsp+14]
+add	rsp, 15
+	ret
+// -- End function
+// -- Begin function strtoul
+strtoul:                                // @strtoul
+// %bb.0:
+	mov	r3, r2
+add	r3, -2147483648
+	mov	r4, -2147483612
+	jg	r3, r4, .LBB134_3
+	jmp	.LBB134_1
+.LBB134_1:
+	mov	r3, 1
+	je	r2, r3, .LBB134_3
+	jmp	.LBB134_2
+.LBB134_2:                              // %.preheader6.preheader
+	mov	r5, r0
+add	r5, 1
+	mov	r3, -2147483643
+	mov	r4, 32
+	jmp	.LBB134_5
+.LBB134_3:
+	mov	r2, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r2], 22
+	mov	rax, 0
+	jz	r1, .LBB134_40
+	jmp	.LBB134_4
+.LBB134_4:
+	div	r1, 4
+	mov	[r1], r0
+	jmp	.LBB134_40
+.LBB134_5:                              // %.preheader6
+                                        // =>This Inner Loop Header: Depth=1
+	mov	r6, r5
+add	r6, -1
+	mov	r7, r6
+	rem	r7, 2
+	mul	r7, 255
+add	r7, 1
+	mov	t0, r6
+	rem	t0, 4
+	div	t0, 2
+	div	r6, 4
+	mov	r6, [r6]
+	mul	t0, 65535
+add	t0, 1
+	mul	t0, r7
+	div	r6, t0
+	rem	r6, 256
+	mov	r7, r6
+add	r7, 2147483639
+	jl	r7, r3, .LBB134_9
+	jmp	.LBB134_6
+.LBB134_6:                              // %.preheader6
+                                        //   in Loop: Header=BB134_5 Depth=1
+	je	r6, r4, .LBB134_9
+	jmp	.LBB134_7
+.LBB134_7:                              // %.preheader6
+	mov	r3, 43
+	je	r6, r3, .LBB134_11
+	jmp	.LBB134_8
+.LBB134_8:                              // %.preheader6
+	mov	r3, 45
+	je	r6, r3, .LBB134_10
+	jmp	.LBB134_13
+.LBB134_9:                              // %.preheader6.backedge
+                                        //   in Loop: Header=BB134_5 Depth=1
+add	r5, 1
+	jmp	.LBB134_5
+.LBB134_10:                             // %.loopexit8.loopexit
+	mov	r3, 1
+	jmp	.LBB134_12
+.LBB134_11:                             // %.loopexit8.loopexit1
+	mov	r3, 0
+.LBB134_12:                             // %.loopexit8
+	mov	r4, r5
+add	r4, 1
+	mov	r7, r5
+	rem	r7, 2
+	mul	r7, 255
+add	r7, 1
+	mov	t0, r5
+	rem	t0, 4
+	div	t0, 2
+	div	r5, 4
+	mov	r6, [r5]
+	mul	t0, 65535
+add	t0, 1
+	mul	t0, r7
+	div	r6, t0
+	rem	r6, 256
+	mov	r5, r4
+	jmp	.LBB134_14
+.LBB134_13:                             // %.loopexit7.loopexit
+	mov	r3, 0
+.LBB134_14:                             // %.loopexit7
+	mov	r4, r6
+	rem	r4, 256
+	mov	r7, 48
+	jne	r4, r7, .LBB134_20
+	jmp	.LBB134_15
+.LBB134_15:
+	mov	r4, r2
+	rem	r4, 16
+	mov	r6, r2
+	div	r6, 32
+	rem	r6, 2
+	mul	r6, 32
+	add	r6, r4
+	jnz	r6, .LBB134_18
+	jmp	.LBB134_16
+.LBB134_16:
+	mov	r4, r5
+	rem	r4, 2
+	mul	r4, 255
+add	r4, 1
+	mov	r6, r5
+	rem	r6, 4
+	div	r6, 2
+	mov	r7, r5
+	div	r7, 4
+	mov	r7, [r7]
+	mul	r6, 65535
+add	r6, 1
+	mul	r6, r4
+	div	r7, r6
+	rem	r7, 256
+	mov	r4, r7
+	rem	r4, 32
+	div	r7, 64
+	mul	r7, 64
+	add	r7, r4
+	rem	r7, 256
+	mov	r4, 88
+	jne	r7, r4, .LBB134_18
+	jmp	.LBB134_17
+.LBB134_17:
+	mov	r0, r5
+add	r0, 1
+	mov	r2, r0
+	rem	r2, 2
+	mul	r2, 255
+add	r2, 1
+	mov	r4, r0
+	rem	r4, 4
+	div	r4, 2
+	div	r0, 4
+	mov	r6, [r0]
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r2
+	div	r6, r4
+	rem	r6, 256
+	mov	t1, r5
+add	t1, 2
+	mov	r4, 16
+	mov	r0, r5
+	jmp	.LBB134_22
+.LBB134_18:
+	mov	r6, 48
+	mov	r4, 8
+	mov	t1, r5
+	jz	r2, .LBB134_22
+	jmp	.LBB134_19
+.LBB134_19:
+	mov	r4, r2
+	mov	t1, r5
+	jmp	.LBB134_22
+.LBB134_20:
+	mov	r4, 10
+	mov	t1, r5
+	jz	r2, .LBB134_22
+	jmp	.LBB134_21
+.LBB134_21:
+	mov	r4, r2
+	mov	t1, r5
+.LBB134_22:
+	rem	r6, 256
+	mov	r2, r4
+	mov	r7, r6
+add	r7, -1
+add	r2, -2147483648
+	mov	r5, r7
+	div	r5, 32
+	rem	r5, 2
+	mul	r5, 32
+	sub	r7, r5
+	mov	r5, r6
+add	r5, -2147483648
+	mov	t0, -2147483591
+add	r7, -6
+	jg	r5, t0, .LBB134_24
+	jmp	.LBB134_23
+.LBB134_23:
+	mov	r7, r6
+.LBB134_24:
+	mov	r5, r7
+add	r5, 2147483600
+	mov	rax, 0
+	jge	r5, r2, .LBB134_34
+	jmp	.LBB134_25
+.LBB134_25:                             // %.preheader.preheader
+	mov	r0, r4
+	div	r0, 1073741824
+	div	r0, 2
+	mul	r0, 2147483647
+add	r0, 2147483647
+	div	r0, r4
+	mul	r0, 2
+	mov	r5, r0
+	mul	r5, r4
+	mov	r6, r5
+	div	r6, 2
+	rem	r6, 1073741824
+	mul	r6, 2
+	add	r6, r6
+	sub	r5, r6
+add	r5, 2147483647
+	inline execute store success score r5 vm_regs if score r5 vm_regs >= r2 vm_regs
+	add	r5, r0
+	mov	r0, r5
+	mul	r0, r4
+	mov	r6, -1
+	sub	r6, r0
+add	r7, -48
+add	t1, -1
+	mov	t0, r5
+add	t0, -2147483648
+	mov	t2, -2147483591
+add	r6, -2147483648
+	mov	r0, t1
+.LBB134_26:                             // %.preheader
+                                        // =>This Inner Loop Header: Depth=1
+	mov	t1, rax
+add	t1, -2147483648
+	jg	t1, t0, .LBB134_29
+	jmp	.LBB134_27
+.LBB134_27:                             //   in Loop: Header=BB134_26 Depth=1
+	mov	t1, r7
+add	t1, -2147483648
+	jle	t1, r6, .LBB134_30
+	jmp	.LBB134_28
+.LBB134_28:                             //   in Loop: Header=BB134_26 Depth=1
+	jne	rax, r5, .LBB134_30
+	jmp	.LBB134_29
+.LBB134_29:                             //   in Loop: Header=BB134_26 Depth=1
+	mov	r7, r3
+	div	r7, 2
+	rem	r7, 2
+	mul	r7, 2
+	sub	r3, r7
+add	r3, 2
+	jmp	.LBB134_31
+.LBB134_30:                             //   in Loop: Header=BB134_26 Depth=1
+	mul	rax, r4
+	add	rax, r7
+.LBB134_31:                             //   in Loop: Header=BB134_26 Depth=1
+add	r0, 1
+	mov	t1, r0
+	rem	t1, 2
+	mul	t1, 255
+add	t1, 1
+	mov	t3, r0
+	rem	t3, 4
+	div	t3, 2
+	mov	r7, r0
+	div	r7, 4
+	mov	r7, [r7]
+	mul	t3, 65535
+add	t3, 1
+	mul	t3, t1
+	div	r7, t3
+	rem	r7, 256
+	mov	t1, r7
+add	t1, -1
+	mov	t3, t1
+	div	t3, 32
+	rem	t3, 2
+	mul	t3, 32
+	sub	t1, t3
+	mov	t3, r7
+add	t3, -2147483648
+add	t1, -6
+	jg	t3, t2, .LBB134_33
+	jmp	.LBB134_32
+.LBB134_32:                             //   in Loop: Header=BB134_26 Depth=1
+	mov	t1, r7
+.LBB134_33:                             //   in Loop: Header=BB134_26 Depth=1
+	mov	r7, t1
+add	t1, 2147483600
+add	r7, -48
+	jl	t1, r2, .LBB134_26
+	jmp	.LBB134_34
+.LBB134_34:                             // %.loopexit
+	jz	r1, .LBB134_36
+	jmp	.LBB134_35
+.LBB134_35:
+	div	r1, 4
+	mov	[r1], r0
+.LBB134_36:
+	mov	r0, r3
+	rem	r3, 2
+	rem	r0, 256
+	jz	r3, .LBB134_38
+	jmp	.LBB134_37
+.LBB134_37:
+	mov	r1, 0
+	sub	r1, rax
+	mov	rax, r1
+.LBB134_38:
+	div	r0, 2
+	rem	r0, 2
+	mul	r0, 2
+	jz	r0, .LBB134_40
+	jmp	.LBB134_39
+.LBB134_39:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r0], 34
+	mov	rax, -1
+.LBB134_40:
+	ret
+// -- End function
+// -- Begin function strtoull
+strtoull:                               // @strtoull
+// %bb.0:
+sub	rsp, 12
+	mov	[rsp+11], x0
+	mov	[rsp+10], x1
+	mov	[rsp+9], x2
+	mov	[rsp+8], x3
+	mov	[rsp+7], x4
+	mov	[rsp+6], x5
+	mov	[rsp+5], x6
+	mov	[rsp+4], x7
+	mov	[rsp+3], x8
+	mov	[rsp+2], x9
+	mov	[rsp+1], x10
+	mov	[rsp], x11
+	mov	r3, r2
+add	r3, -2147483648
+	mov	r4, -2147483612
+	mov	x0, r1
+	mov	x1, r0
+	jg	r3, r4, .LBB135_3
+	jmp	.LBB135_1
+.LBB135_1:
+	mov	r0, 1
+	je	r2, r0, .LBB135_3
+	jmp	.LBB135_2
+.LBB135_2:                              // %.preheader.preheader
+	mov	r1, -2147483643
+	mov	r3, 32
+	mov	r0, x1
+	jmp	.LBB135_5
+.LBB135_3:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r0], 22
+	mov	x4, 0
+	mov	x3, 0
+	jz	x0, .LBB135_44
+	jmp	.LBB135_4
+.LBB135_4:
+	div	x0, 4
+	mov	[x0], x1
+	jmp	.LBB135_44
+.LBB135_5:                              // %.preheader
+                                        // =>This Inner Loop Header: Depth=1
+	mov	r5, r0
+	rem	r5, 2
+	mul	r5, 255
+add	r5, 1
+	mov	r6, r0
+	rem	r6, 4
+	div	r6, 2
+	mov	r4, r0
+	div	r4, 4
+	mov	r4, [r4]
+	mul	r6, 65535
+add	r6, 1
+	mul	r6, r5
+	div	r4, r6
+	rem	r4, 256
+	mov	r5, r4
+add	r5, 2147483639
+	jl	r5, r1, .LBB135_9
+	jmp	.LBB135_6
+.LBB135_6:                              // %.preheader
+                                        //   in Loop: Header=BB135_5 Depth=1
+	je	r4, r3, .LBB135_9
+	jmp	.LBB135_7
+.LBB135_7:                              // %.preheader
+	mov	r1, 43
+	je	r4, r1, .LBB135_10
+	jmp	.LBB135_8
+.LBB135_8:                              // %.preheader
+	mov	r1, 45
+	je	r4, r1, .LBB135_10
+	jmp	.LBB135_11
+.LBB135_9:                              // %isspace.exit
+                                        //   in Loop: Header=BB135_5 Depth=1
+add	r0, 1
+	jmp	.LBB135_5
+.LBB135_10:
+add	r0, 1
+	rem	r4, 256
+	inline execute store success score x5 vm_regs unless score r4 vm_regs matches 45
+	jmp	.LBB135_12
+.LBB135_11:                             // %.loopexit51.loopexit
+	mov	x5, 1
+.LBB135_12:                             // %.loopexit51
+	mov	r1, r2
+	div	r1, 16
+	rem	r1, 2
+	mul	r1, 16
+	mov	r3, r2
+	sub	r3, r1
+add	r3, 16
+	mov	r1, 16
+	mov	x2, r2
+	je	r3, r1, .LBB135_13
+	jmp	.LBB135_18
+.LBB135_13:
+	mov	r1, r0
+	rem	r1, 2
+	mul	r1, 255
+add	r1, 1
+	mov	r3, r0
+	rem	r3, 4
+	div	r3, 2
+	mov	r4, r0
+	div	r4, 4
+	mov	r4, [r4]
+	mul	r3, 65535
+add	r3, 1
+	mul	r3, r1
+	div	r4, r3
+	rem	r4, 256
+	mov	r1, 48
+	mov	x2, 10
+	jne	r4, r1, .LBB135_16
+	jmp	.LBB135_14
+.LBB135_14:
+	mov	r1, r0
+add	r1, 1
+	mov	r3, r1
+	rem	r3, 2
+	mul	r3, 255
+add	r3, 1
+	mov	r4, r1
+	rem	r4, 4
+	div	r4, 2
+	div	r1, 4
+	mov	r1, [r1]
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r3
+	div	r1, r4
+	rem	r1, 256
+	mov	r3, r1
+	div	r3, 32
+	rem	r3, 2
+	mul	r3, 32
+	sub	r1, r3
+add	r1, 32
+	mov	r3, 120
+	mov	x2, 8
+	je	r1, r3, .LBB135_15
+	jmp	.LBB135_16
+.LBB135_15:
+add	r0, 2
+	mov	x2, 16
+	jmp	.LBB135_18
+.LBB135_16:
+	jz	r2, .LBB135_18
+	jmp	.LBB135_17
+.LBB135_17:
+	mov	x2, r2
+.LBB135_18:
+	mov	r1, r0
+	rem	r1, 2
+	mul	r1, 255
+add	r1, 1
+	mov	r3, r0
+	rem	r3, 4
+	div	r3, 2
+	mov	r2, r0
+	div	r2, 4
+	mov	r2, [r2]
+	mul	r3, 65535
+add	r3, 1
+	mul	r3, r1
+	div	r2, r3
+	rem	r2, 256
+	mov	r1, r2
+	mov	r3, r2
+add	r3, 2147483600
+	mov	r4, -2147483638
+add	r1, -48
+	jl	r3, r4, .LBB135_23
+	jmp	.LBB135_19
+.LBB135_19:
+	mov	r1, r2
+add	r1, -65
+	rem	r1, 256
+add	r1, -2147483648
+	mov	r3, -2147483622
+	jl	r1, r3, .LBB135_22
+	jmp	.LBB135_20
+.LBB135_20:
+	mov	r4, r2
+add	r4, -97
+	rem	r4, 256
+add	r2, -87
+add	r4, -2147483648
+	mov	r1, r2
+	jl	r4, r3, .LBB135_23
+	jmp	.LBB135_21
+.LBB135_21:
+	mov	r1, 36
+	jmp	.LBB135_23
+.LBB135_22:
+add	r2, -55
+	mov	r1, r2
+.LBB135_23:
+	mov	x4, 0
+	mov	x3, 0
+	jge	r1, x2, .LBB135_40
+	jmp	.LBB135_24
+.LBB135_24:
+add	r0, 1
+	mov	x6, -2147483638
+	mov	x7, x2
+	rem	x7, 65536
+	mov	x8, x2
+	div	x8, 65536
+	rem	x8, 65536
+	mov	x9, -2147483623
+	mov	x10, -2147483622
+	mov	x1, r0
+	mov	x4, r1
+.LBB135_25:                             // =>This Inner Loop Header: Depth=1
+	mov	r1, x1
+	rem	r1, 2
+	mul	r1, 255
+add	r1, 1
+	mov	r2, x1
+	rem	r2, 4
+	div	r2, 2
+	mov	r0, x1
+	div	r0, 4
+	mov	r0, [r0]
+	mul	r2, 65535
+add	r2, 1
+	mul	r2, r1
+	div	r0, r2
+	rem	r0, 256
+	mov	x11, r0
+	mov	r1, r0
+add	r1, 2147483600
+add	x11, -48
+	jl	r1, x6, .LBB135_30
+	jmp	.LBB135_26
+.LBB135_26:                             //   in Loop: Header=BB135_25 Depth=1
+	mov	r1, r0
+add	r1, -65
+	rem	r1, 256
+add	r1, -2147483648
+	jg	r1, x9, .LBB135_28
+	jmp	.LBB135_27
+.LBB135_27:                             //   in Loop: Header=BB135_25 Depth=1
+add	r0, -55
+	mov	x11, r0
+	jmp	.LBB135_30
+.LBB135_28:                             //   in Loop: Header=BB135_25 Depth=1
+	mov	r1, r0
+add	r1, -97
+	rem	r1, 256
+add	r0, -87
+add	r1, -2147483648
+	mov	x11, r0
+	jl	r1, x10, .LBB135_30
+	jmp	.LBB135_29
+.LBB135_29:                             //   in Loop: Header=BB135_25 Depth=1
+	mov	x11, 36
+.LBB135_30:                             //   in Loop: Header=BB135_25 Depth=1
+	jge	x11, x2, .LBB135_40
+	jmp	.LBB135_31
+.LBB135_31:                             //   in Loop: Header=BB135_25 Depth=1
+	mov	r0, -1
+	sub	r0, x11
+	mov	r1, -1
+	mov	r3, 0
+	mov	r2, x2
+	call	__udivdi3
+	inline execute store success score r0 vm_regs if score x3 vm_regs = t0 vm_regs
+add	t0, -2147483648
+	mov	r1, x3
+add	r1, -2147483648
+	inline execute store success score r1 vm_regs if score r1 vm_regs <= t0 vm_regs
+add	rax, -2147483648
+	mov	r2, x4
+add	r2, -2147483648
+	inline execute store success score r2 vm_regs if score r2 vm_regs <= rax vm_regs
+	sub	r2, r1
+	mul	r2, r0
+	add	r2, r1
+	jnz	r2, .LBB135_39
+	jmp	.LBB135_32
+.LBB135_32:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r0], 34
+	mov	r0, -2147483638
+	mov	r1, -2147483623
+	mov	r2, -2147483622
+	mov	x4, -1
+	mov	x3, -1
+.LBB135_33:                             // =>This Inner Loop Header: Depth=1
+add	x1, 1
+	mov	r4, x1
+	rem	r4, 2
+	mul	r4, 255
+add	r4, 1
+	mov	r5, x1
+	rem	r5, 4
+	div	r5, 2
+	mov	r3, x1
+	div	r3, 4
+	mov	r3, [r3]
+	mul	r5, 65535
+add	r5, 1
+	mul	r5, r4
+	div	r3, r5
+	rem	r3, 256
+	mov	r4, r3
+	mov	r5, r3
+add	r5, 2147483600
+add	r4, -48
+	jl	r5, r0, .LBB135_38
+	jmp	.LBB135_34
+.LBB135_34:                             //   in Loop: Header=BB135_33 Depth=1
+	mov	r4, r3
+add	r4, -65
+	rem	r4, 256
+add	r4, -2147483648
+	jg	r4, r1, .LBB135_36
+	jmp	.LBB135_35
+.LBB135_35:                             //   in Loop: Header=BB135_33 Depth=1
+add	r3, -55
+	mov	r4, r3
+	jmp	.LBB135_38
+.LBB135_36:                             //   in Loop: Header=BB135_33 Depth=1
+	mov	r5, r3
+add	r5, -97
+	rem	r5, 256
+add	r3, -87
+add	r5, -2147483648
+	mov	r4, r3
+	jl	r5, r2, .LBB135_38
+	jmp	.LBB135_37
+.LBB135_37:                             //   in Loop: Header=BB135_33 Depth=1
+	mov	r4, 36
+.LBB135_38:                             //   in Loop: Header=BB135_33 Depth=1
+	jl	r4, x2, .LBB135_33
+	jmp	.LBB135_40
+.LBB135_39:                             //   in Loop: Header=BB135_25 Depth=1
 	mov	r0, x4
 	div	r0, 65536
 	rem	r0, 65536
@@ -34794,18 +34811,18 @@ add	r1, -2147483648
 	inline execute store success score r0 vm_regs if score r1 vm_regs < r0 vm_regs
 	add	x3, r0
 add	x1, 1
-	jmp	.LBB133_25
-.LBB133_40:                             // %.loopexit
-	jz	x0, .LBB133_42
-	jmp	.LBB133_41
-.LBB133_41:
+	jmp	.LBB135_25
+.LBB135_40:                             // %.loopexit
+	jz	x0, .LBB135_42
+	jmp	.LBB135_41
+.LBB135_41:
 	div	x0, 4
 	mov	[x0], x1
-.LBB133_42:
+.LBB135_42:
 	rem	x5, 2
-	jnz	x5, .LBB133_44
-	jmp	.LBB133_43
-.LBB133_43:
+	jnz	x5, .LBB135_44
+	jmp	.LBB135_43
+.LBB135_43:
 	mov	r0, 0
 	mov	r1, 0
 	sub	r1, x4
@@ -34814,7 +34831,7 @@ add	x1, 1
 	sub	r0, x3
 	mov	x4, r1
 	mov	x3, r0
-.LBB133_44:
+.LBB135_44:
 	mov	rax, x4
 	mov	t0, x3
 	mov	x11, [rsp]
@@ -34839,9 +34856,9 @@ bcmp:                                   // @bcmp
 add	r3, -2147483648
 	mov	r5, -2147483644
 	mov	r4, r2
-	jl	r3, r5, .LBB134_5
-	jmp	.LBB134_1
-.LBB134_1:
+	jl	r3, r5, .LBB136_5
+	jmp	.LBB136_1
+.LBB136_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -34850,11 +34867,11 @@ add	r3, -2147483648
 	add	r4, r0
 	sub	r4, r3
 	rem	r4, 4
-	jnz	r4, .LBB134_6
-	jmp	.LBB134_2
-.LBB134_2:                              // %.preheader.i.preheader
+	jnz	r4, .LBB136_6
+	jmp	.LBB136_2
+.LBB136_2:                              // %.preheader.i.preheader
 	mov	r3, -2147483645
-.LBB134_3:                              // %.preheader.i
+.LBB136_3:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r0
 	div	r4, 4
@@ -34862,9 +34879,9 @@ add	r3, -2147483648
 	mov	r5, r1
 	div	r5, 4
 	mov	r5, [r5]
-	jne	r4, r5, .LBB134_6
-	jmp	.LBB134_4
-.LBB134_4:                              //   in Loop: Header=BB134_3 Depth=1
+	jne	r4, r5, .LBB136_6
+	jmp	.LBB136_4
+.LBB136_4:                              //   in Loop: Header=BB136_3 Depth=1
 add	r0, 4
 	mov	r4, r2
 add	r4, -4
@@ -34872,15 +34889,15 @@ add	r4, -4
 add	r5, 2147483644
 add	r1, 4
 	mov	r2, r4
-	jg	r5, r3, .LBB134_3
-	jmp	.LBB134_5
-.LBB134_5:                              // %.loopexit8.i
+	jg	r5, r3, .LBB136_3
+	jmp	.LBB136_5
+.LBB136_5:                              // %.loopexit8.i
 	mov	rax, 0
 	mov	r2, r4
-	jz	r4, .LBB134_10
-	jmp	.LBB134_6
-.LBB134_6:                              // %.loopexit7.i.preheader
-.LBB134_7:                              // %.loopexit7.i
+	jz	r4, .LBB136_10
+	jmp	.LBB136_6
+.LBB136_6:                              // %.loopexit7.i.preheader
+.LBB136_7:                              // %.loopexit7.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	rem	r3, 2
@@ -34912,21 +34929,21 @@ add	r5, 1
 	rem	rax, 256
 	div	r3, r5
 	rem	r3, 256
-	je	rax, r3, .LBB134_9
-	jmp	.LBB134_8
-.LBB134_8:
+	je	rax, r3, .LBB136_9
+	jmp	.LBB136_8
+.LBB136_8:
 	rem	r3, 256
 	rem	rax, 256
 	sub	rax, r3
-	jmp	.LBB134_10
-.LBB134_9:                              //   in Loop: Header=BB134_7 Depth=1
+	jmp	.LBB136_10
+.LBB136_9:                              //   in Loop: Header=BB136_7 Depth=1
 add	r2, -1
 add	r0, 1
 add	r1, 1
 	mov	rax, 0
-	jnz	r2, .LBB134_7
-	jmp	.LBB134_10
-.LBB134_10:                             // %memcmp.exit
+	jnz	r2, .LBB136_7
+	jmp	.LBB136_10
+.LBB136_10:                             // %memcmp.exit
 	ret
 // -- End function
 // -- Begin function bcopy
@@ -34936,24 +34953,24 @@ bcopy:                                  // @bcopy
 add	r4, -2147483648
 	mov	r3, r0
 add	r3, -2147483648
-	jge	r3, r4, .LBB135_10
-	jmp	.LBB135_1
-.LBB135_1:
+	jge	r3, r4, .LBB137_10
+	jmp	.LBB137_1
+.LBB137_1:
 	mov	r3, r0
 	add	r3, r2
 	mov	r5, r3
 add	r5, -2147483648
-	jge	r4, r5, .LBB135_10
-	jmp	.LBB135_2
-.LBB135_2:
+	jge	r4, r5, .LBB137_10
+	jmp	.LBB137_2
+.LBB137_2:
 	mov	r4, r1
 	mov	r5, r2
 add	r5, -2147483648
 	mov	r6, -2147483644
 	add	r4, r2
-	jl	r5, r6, .LBB135_7
-	jmp	.LBB135_3
-.LBB135_3:
+	jl	r5, r6, .LBB137_7
+	jmp	.LBB137_3
+.LBB137_3:
 	mov	t4, r3
 	mov	t5, r4
 	call	__mcasm_and_255
@@ -34962,11 +34979,11 @@ add	r5, -2147483648
 	add	r6, r4
 	sub	r6, r5
 	rem	r6, 4
-	jnz	r6, .LBB135_8
-	jmp	.LBB135_4
-.LBB135_4:                              // %.preheader.i.preheader
+	jnz	r6, .LBB137_8
+	jmp	.LBB137_4
+.LBB137_4:                              // %.preheader.i.preheader
 	mov	r5, -2147483645
-.LBB135_5:                              // %.preheader.i
+.LBB137_5:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r2
 add	r2, -4
@@ -34981,16 +34998,16 @@ add	r2, -4
 	div	t0, 4
 add	r6, 2147483644
 	mov	[t0], r7
-	jg	r6, r5, .LBB135_5
-	jmp	.LBB135_6
-.LBB135_6:                              // %.loopexit9.i.loopexit
-.LBB135_7:                              // %.loopexit9.i
-	jz	r2, .LBB135_21
-	jmp	.LBB135_8
-.LBB135_8:                              // %.preheader
+	jg	r6, r5, .LBB137_5
+	jmp	.LBB137_6
+.LBB137_6:                              // %.loopexit9.i.loopexit
+.LBB137_7:                              // %.loopexit9.i
+	jz	r2, .LBB137_21
+	jmp	.LBB137_8
+.LBB137_8:                              // %.preheader
 add	r3, -1
 add	r4, -1
-.LBB135_9:                              // =>This Inner Loop Header: Depth=1
+.LBB137_9:                              // =>This Inner Loop Header: Depth=1
 add	r2, -1
 	mov	r0, r3
 	rem	r0, 2
@@ -35030,15 +35047,15 @@ add	r1, 1
 	mov	[r6], r5
 add	r3, -1
 add	r4, -1
-	jz	r2, .LBB135_21
-	jmp	.LBB135_9
-.LBB135_10:
+	jz	r2, .LBB137_21
+	jmp	.LBB137_9
+.LBB137_10:
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483644
-	jl	r3, r4, .LBB135_18
-	jmp	.LBB135_11
-.LBB135_11:
+	jl	r3, r4, .LBB137_18
+	jmp	.LBB137_11
+.LBB137_11:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -35047,26 +35064,26 @@ add	r3, -2147483648
 	add	r5, r0
 	sub	r5, r4
 	rem	r5, 4
-	jnz	r5, .LBB135_19
-	jmp	.LBB135_12
-.LBB135_12:
+	jnz	r5, .LBB137_19
+	jmp	.LBB137_12
+.LBB137_12:
 	mov	r4, -2147483632
-	jl	r3, r4, .LBB135_14
-	jmp	.LBB135_13
-.LBB135_13:                             // %.preheader12.i.preheader
+	jl	r3, r4, .LBB137_14
+	jmp	.LBB137_13
+.LBB137_13:                             // %.preheader12.i.preheader
 	mov	r3, -2147483633
-	jmp	.LBB135_16
-.LBB135_14:                             // %.preheader54
+	jmp	.LBB137_16
+.LBB137_14:                             // %.preheader54
 	mov	r3, -2147483645
 	mov	r6, r0
 	mov	r4, r1
 	mov	r5, r2
-	jmp	.LBB135_17
-.LBB135_15:
+	jmp	.LBB137_17
+.LBB137_15:
 	mov	r3, 3
-	jg	r2, r3, .LBB135_14
-	jmp	.LBB135_18
-.LBB135_16:                             // %.preheader12.i
+	jg	r2, r3, .LBB137_14
+	jmp	.LBB137_18
+.LBB137_16:                             // %.preheader12.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r2
 	mov	r5, r0
@@ -35103,9 +35120,9 @@ add	r1, 16
 	mov	[r7], r5
 add	r4, 2147483632
 add	r2, -16
-	jg	r4, r3, .LBB135_16
-	jmp	.LBB135_15
-.LBB135_17:                             // =>This Inner Loop Header: Depth=1
+	jg	r4, r3, .LBB137_16
+	jmp	.LBB137_15
+.LBB137_17:                             // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r6, 4
 	mov	r6, [r6]
@@ -35118,15 +35135,15 @@ add	r7, 2147483644
 	mov	r6, r0
 	mov	r4, r1
 	mov	r5, r2
-	jg	r7, r3, .LBB135_17
-	jmp	.LBB135_18
-.LBB135_18:                             // %.loopexit11.i
-	jz	r2, .LBB135_21
-	jmp	.LBB135_19
-.LBB135_19:                             // %.preheader49
+	jg	r7, r3, .LBB137_17
+	jmp	.LBB137_18
+.LBB137_18:                             // %.loopexit11.i
+	jz	r2, .LBB137_21
+	jmp	.LBB137_19
+.LBB137_19:                             // %.preheader49
 	mov	r3, r0
 	mov	r4, r1
-.LBB135_20:                             // =>This Inner Loop Header: Depth=1
+.LBB137_20:                             // =>This Inner Loop Header: Depth=1
 add	r2, -1
 add	r3, 1
 	mov	r5, r0
@@ -35166,9 +35183,9 @@ add	r6, 1
 	mov	[r1], r0
 	mov	r0, r3
 	mov	r1, r4
-	jnz	r2, .LBB135_20
-	jmp	.LBB135_21
-.LBB135_21:                             // %memmove.exit
+	jnz	r2, .LBB137_20
+	jmp	.LBB137_21
+.LBB137_21:                             // %memmove.exit
 	ret
 // -- End function
 // -- Begin function bzero
@@ -35176,17 +35193,17 @@ bzero:                                  // @bzero
 // %bb.0:
 	mov	r2, r0
 	rem	r2, 4
-	jz	r2, .LBB136_4
-	jmp	.LBB136_1
-.LBB136_1:                              // %.preheader1.preheader
+	jz	r2, .LBB138_4
+	jmp	.LBB138_1
+.LBB138_1:                              // %.preheader1.preheader
 	mov	r2, r0
 add	r2, 1
 	mov	r3, r0
-.LBB136_2:                              // %.preheader1
+.LBB138_2:                              // %.preheader1
                                         // =>This Inner Loop Header: Depth=1
-	jz	r1, .LBB136_14
-	jmp	.LBB136_3
-.LBB136_3:                              //   in Loop: Header=BB136_2 Depth=1
+	jz	r1, .LBB138_14
+	jmp	.LBB138_3
+.LBB138_3:                              //   in Loop: Header=BB138_2 Depth=1
 add	r1, -1
 	mov	r0, r3
 add	r0, 1
@@ -35214,31 +35231,31 @@ add	r5, 1
 	rem	r4, 4
 add	r2, 1
 	mov	r3, r0
-	jnz	r4, .LBB136_2
-	jmp	.LBB136_4
-.LBB136_4:                              // %.loopexit7.i
+	jnz	r4, .LBB138_2
+	jmp	.LBB138_4
+.LBB138_4:                              // %.loopexit7.i
 	mov	r2, r1
 add	r2, -2147483648
 	mov	r3, -2147483644
-	jl	r2, r3, .LBB136_11
-	jmp	.LBB136_5
-.LBB136_5:
+	jl	r2, r3, .LBB138_11
+	jmp	.LBB138_5
+.LBB138_5:
 	mov	r3, -2147483632
-	jl	r2, r3, .LBB136_7
-	jmp	.LBB136_6
-.LBB136_6:                              // %.preheader.i.preheader
+	jl	r2, r3, .LBB138_7
+	jmp	.LBB138_6
+.LBB138_6:                              // %.preheader.i.preheader
 	mov	r2, -2147483633
-	jmp	.LBB136_9
-.LBB136_7:                              // %.preheader30
+	jmp	.LBB138_9
+.LBB138_7:                              // %.preheader30
 	mov	r2, -2147483645
 	mov	r3, r0
 	mov	r4, r1
-	jmp	.LBB136_10
-.LBB136_8:
+	jmp	.LBB138_10
+.LBB138_8:
 	mov	r2, 3
-	jg	r1, r2, .LBB136_7
-	jmp	.LBB136_11
-.LBB136_9:                              // %.preheader.i
+	jg	r1, r2, .LBB138_7
+	jmp	.LBB138_11
+.LBB138_9:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	mov	r4, r0
@@ -35259,9 +35276,9 @@ add	r0, 16
 	mov	[r4], 0
 add	r3, 2147483632
 add	r1, -16
-	jg	r3, r2, .LBB136_9
-	jmp	.LBB136_8
-.LBB136_10:                             // =>This Inner Loop Header: Depth=1
+	jg	r3, r2, .LBB138_9
+	jmp	.LBB138_8
+.LBB138_10:                             // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r3, 4
 add	r1, -4
@@ -35270,14 +35287,14 @@ add	r5, 2147483644
 	mov	[r3], 0
 	mov	r3, r0
 	mov	r4, r1
-	jg	r5, r2, .LBB136_10
-	jmp	.LBB136_11
-.LBB136_11:                             // %.loopexit5.i
-	jz	r1, .LBB136_14
-	jmp	.LBB136_12
-.LBB136_12:                             // %.preheader.preheader
+	jg	r5, r2, .LBB138_10
+	jmp	.LBB138_11
+.LBB138_11:                             // %.loopexit5.i
+	jz	r1, .LBB138_14
+	jmp	.LBB138_12
+.LBB138_12:                             // %.preheader.preheader
 	mov	r2, r0
-.LBB136_13:                             // %.preheader
+.LBB138_13:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r1, -1
 add	r2, 1
@@ -35302,9 +35319,9 @@ add	r4, 1
 	add	r6, r5
 	mov	[r0], r6
 	mov	r0, r2
-	jnz	r1, .LBB136_13
-	jmp	.LBB136_14
-.LBB136_14:                             // %memset.exit
+	jnz	r1, .LBB138_13
+	jmp	.LBB138_14
+.LBB138_14:                             // %memset.exit
 	ret
 // -- End function
 // -- Begin function index
@@ -35319,9 +35336,9 @@ memccpy:                                // @memccpy
 add	r4, -2147483648
 	mov	r5, -2147483644
 	rem	r2, 256
-	jl	r4, r5, .LBB138_5
-	jmp	.LBB138_1
-.LBB138_1:
+	jl	r4, r5, .LBB140_5
+	jmp	.LBB140_1
+.LBB140_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -35330,13 +35347,13 @@ add	r4, -2147483648
 	add	r5, r0
 	sub	r5, r4
 	rem	r5, 4
-	jnz	r5, .LBB138_5
-	jmp	.LBB138_2
-.LBB138_2:
+	jnz	r5, .LBB140_5
+	jmp	.LBB140_2
+.LBB140_2:
 	mov	r4, r2
 	mul	r4, 16843009
 	mov	r5, -2147483645
-.LBB138_3:                              // =>This Inner Loop Header: Depth=1
+.LBB140_3:                              // =>This Inner Loop Header: Depth=1
 	mov	r6, r1
 	div	r6, 4
 	mov	r6, [r6]
@@ -35361,9 +35378,9 @@ add	r4, -2147483648
 	mul	r7, t0
 	mul	r7, t1
 	mul	r7, t2
-	jz	r7, .LBB138_5
-	jmp	.LBB138_4
-.LBB138_4:                              //   in Loop: Header=BB138_3 Depth=1
+	jz	r7, .LBB140_5
+	jmp	.LBB140_4
+.LBB140_4:                              //   in Loop: Header=BB140_3 Depth=1
 add	r1, 4
 	mov	r7, r0
 add	r7, 4
@@ -35373,14 +35390,14 @@ add	r3, -4
 add	t0, 2147483644
 	mov	[r0], r6
 	mov	r0, r7
-	jg	t0, r5, .LBB138_3
-	jmp	.LBB138_5
-.LBB138_5:                              // %.loopexit
-.LBB138_6:                              // =>This Inner Loop Header: Depth=1
+	jg	t0, r5, .LBB140_3
+	jmp	.LBB140_5
+.LBB140_5:                              // %.loopexit
+.LBB140_6:                              // =>This Inner Loop Header: Depth=1
 	mov	rax, 0
-	jz	r3, .LBB138_8
-	jmp	.LBB138_7
-.LBB138_7:                              //   in Loop: Header=BB138_6 Depth=1
+	jz	r3, .LBB140_8
+	jmp	.LBB140_7
+.LBB140_7:                              //   in Loop: Header=BB140_6 Depth=1
 add	r3, -1
 	mov	r4, r1
 add	r4, 1
@@ -35423,9 +35440,9 @@ add	r5, 1
 	mov	[r0], r1
 	mov	r0, rax
 	mov	r1, r4
-	jne	r7, r2, .LBB138_6
-	jmp	.LBB138_8
-.LBB138_8:
+	jne	r7, r2, .LBB140_6
+	jmp	.LBB140_8
+.LBB140_8:
 	ret
 // -- End function
 // -- Begin function memchr
@@ -35434,16 +35451,16 @@ memchr:                                 // @memchr
 	mov	r3, r0
 	rem	r3, 4
 	rem	r1, 256
-	jz	r3, .LBB139_5
-	jmp	.LBB139_1
-.LBB139_1:
+	jz	r3, .LBB141_5
+	jmp	.LBB141_1
+.LBB141_1:
 	mov	r3, r0
 add	r3, 1
-.LBB139_2:                              // =>This Inner Loop Header: Depth=1
+.LBB141_2:                              // =>This Inner Loop Header: Depth=1
 	mov	rax, 0
-	jz	r2, .LBB139_13
-	jmp	.LBB139_3
-.LBB139_3:                              //   in Loop: Header=BB139_2 Depth=1
+	jz	r2, .LBB141_13
+	jmp	.LBB141_3
+.LBB141_3:                              //   in Loop: Header=BB141_2 Depth=1
 	mov	r4, r0
 	rem	r4, 2
 	mul	r4, 255
@@ -35460,28 +35477,28 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 	mov	rax, r0
-	je	r6, r1, .LBB139_13
-	jmp	.LBB139_4
-.LBB139_4:                              //   in Loop: Header=BB139_2 Depth=1
+	je	r6, r1, .LBB141_13
+	jmp	.LBB141_4
+.LBB141_4:                              //   in Loop: Header=BB141_2 Depth=1
 add	r0, 1
 	mov	r4, r3
 	rem	r4, 4
 add	r3, 1
 add	r2, -1
-	jnz	r4, .LBB139_2
-	jmp	.LBB139_5
-.LBB139_5:                              // %.loopexit9
+	jnz	r4, .LBB141_2
+	jmp	.LBB141_5
+.LBB141_5:                              // %.loopexit9
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483644
-	jl	r3, r4, .LBB139_9
-	jmp	.LBB139_6
-.LBB139_6:
+	jl	r3, r4, .LBB141_9
+	jmp	.LBB141_6
+.LBB141_6:
 	mov	r4, r1
 	mul	r4, 16843009
 	mov	r5, -2147483645
 	mov	r3, r2
-.LBB139_7:                              // =>This Inner Loop Header: Depth=1
+.LBB141_7:                              // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
@@ -35505,24 +35522,24 @@ add	r3, -2147483648
 	mul	r2, r6
 	mul	r2, r7
 	mul	r2, t0
-	jz	r2, .LBB139_10
-	jmp	.LBB139_8
-.LBB139_8:                              //   in Loop: Header=BB139_7 Depth=1
+	jz	r2, .LBB141_10
+	jmp	.LBB141_8
+.LBB141_8:                              //   in Loop: Header=BB141_7 Depth=1
 	mov	r2, r3
 add	r2, -4
 	mov	r6, r3
 add	r6, 2147483644
 add	r0, 4
 	mov	r3, r2
-	jg	r6, r5, .LBB139_7
-	jmp	.LBB139_9
-.LBB139_9:                              // %.loopexit6
+	jg	r6, r5, .LBB141_7
+	jmp	.LBB141_9
+.LBB141_9:                              // %.loopexit6
 	mov	rax, 0
 	mov	r3, r2
-	jz	r2, .LBB139_13
-	jmp	.LBB139_10
-.LBB139_10:                             // %.loopexit5
-.LBB139_11:                             // =>This Inner Loop Header: Depth=1
+	jz	r2, .LBB141_13
+	jmp	.LBB141_10
+.LBB141_10:                             // %.loopexit5
+.LBB141_11:                             // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -35539,15 +35556,15 @@ add	r4, 1
 	div	r5, r4
 	rem	r5, 256
 	mov	rax, r0
-	je	r5, r1, .LBB139_13
-	jmp	.LBB139_12
-.LBB139_12:                             //   in Loop: Header=BB139_11 Depth=1
+	je	r5, r1, .LBB141_13
+	jmp	.LBB141_12
+.LBB141_12:                             //   in Loop: Header=BB141_11 Depth=1
 add	r3, -1
 add	r0, 1
 	mov	rax, 0
-	jnz	r3, .LBB139_11
-	jmp	.LBB139_13
-.LBB139_13:                             // %.loopexit
+	jnz	r3, .LBB141_11
+	jmp	.LBB141_13
+.LBB141_13:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function memcmp
@@ -35557,9 +35574,9 @@ memcmp:                                 // @memcmp
 add	r3, -2147483648
 	mov	r5, -2147483644
 	mov	r4, r2
-	jl	r3, r5, .LBB140_5
-	jmp	.LBB140_1
-.LBB140_1:
+	jl	r3, r5, .LBB142_5
+	jmp	.LBB142_1
+.LBB142_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -35568,11 +35585,11 @@ add	r3, -2147483648
 	add	r4, r0
 	sub	r4, r3
 	rem	r4, 4
-	jnz	r4, .LBB140_6
-	jmp	.LBB140_2
-.LBB140_2:                              // %.preheader.preheader
+	jnz	r4, .LBB142_6
+	jmp	.LBB142_2
+.LBB142_2:                              // %.preheader.preheader
 	mov	r3, -2147483645
-.LBB140_3:                              // %.preheader
+.LBB142_3:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r0
 	div	r4, 4
@@ -35580,9 +35597,9 @@ add	r3, -2147483648
 	mov	r5, r1
 	div	r5, 4
 	mov	r5, [r5]
-	jne	r4, r5, .LBB140_6
-	jmp	.LBB140_4
-.LBB140_4:                              //   in Loop: Header=BB140_3 Depth=1
+	jne	r4, r5, .LBB142_6
+	jmp	.LBB142_4
+.LBB142_4:                              //   in Loop: Header=BB142_3 Depth=1
 add	r0, 4
 	mov	r4, r2
 add	r4, -4
@@ -35590,15 +35607,15 @@ add	r4, -4
 add	r5, 2147483644
 add	r1, 4
 	mov	r2, r4
-	jg	r5, r3, .LBB140_3
-	jmp	.LBB140_5
-.LBB140_5:                              // %.loopexit8
+	jg	r5, r3, .LBB142_3
+	jmp	.LBB142_5
+.LBB142_5:                              // %.loopexit8
 	mov	rax, 0
 	mov	r2, r4
-	jz	r4, .LBB140_10
-	jmp	.LBB140_6
-.LBB140_6:                              // %.loopexit7.preheader
-.LBB140_7:                              // %.loopexit7
+	jz	r4, .LBB142_10
+	jmp	.LBB142_6
+.LBB142_6:                              // %.loopexit7.preheader
+.LBB142_7:                              // %.loopexit7
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	rem	r3, 2
@@ -35630,21 +35647,21 @@ add	r5, 1
 	rem	rax, 256
 	div	r3, r5
 	rem	r3, 256
-	je	rax, r3, .LBB140_9
-	jmp	.LBB140_8
-.LBB140_8:
+	je	rax, r3, .LBB142_9
+	jmp	.LBB142_8
+.LBB142_8:
 	rem	r3, 256
 	rem	rax, 256
 	sub	rax, r3
-	jmp	.LBB140_10
-.LBB140_9:                              //   in Loop: Header=BB140_7 Depth=1
+	jmp	.LBB142_10
+.LBB142_9:                              //   in Loop: Header=BB142_7 Depth=1
 add	r2, -1
 add	r0, 1
 add	r1, 1
 	mov	rax, 0
-	jnz	r2, .LBB140_7
-	jmp	.LBB140_10
-.LBB140_10:                             // %.loopexit
+	jnz	r2, .LBB142_7
+	jmp	.LBB142_10
+.LBB142_10:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function memcpy
@@ -35655,16 +35672,16 @@ add	r4, -2147483648
 	mov	r5, -2147483632
 	mov	rax, r0
 	mov	r3, rax
-	jl	r4, r5, .LBB141_13
-	jmp	.LBB141_1
-.LBB141_1:
+	jl	r4, r5, .LBB143_13
+	jmp	.LBB143_1
+.LBB143_1:
 	mov	r3, rax
 	rem	r3, 4
 	mov	r4, 8
 	sub	r4, r3
 	mov	r0, 0
 	mov	r6, r1
-.LBB141_2:                              // =>This Inner Loop Header: Depth=1
+.LBB143_2:                              // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	add	r5, r0
 	mov	r7, rax
@@ -35705,46 +35722,46 @@ add	t1, 1
 	mov	[r7], r5
 add	r0, 1
 add	r6, 1
-	jne	r4, r0, .LBB141_2
-	jmp	.LBB141_3
-.LBB141_3:
+	jne	r4, r0, .LBB143_2
+	jmp	.LBB143_3
+.LBB143_3:
 	mov	r4, r1
 	add	r4, r0
 	add	r2, r3
 	mov	r3, r4
 	rem	r3, 4
 add	r2, -8
-	jnz	r3, .LBB141_10
-	jmp	.LBB141_4
-.LBB141_4:
+	jnz	r3, .LBB143_10
+	jmp	.LBB143_4
+.LBB143_4:
 	mov	r3, rax
 	mov	r5, r2
 add	r5, -2147483648
 	mov	r6, -2147483632
 	add	r3, r0
-	jl	r5, r6, .LBB141_7
-	jmp	.LBB141_5
-.LBB141_5:                              // %.preheader.preheader
+	jl	r5, r6, .LBB143_7
+	jmp	.LBB143_5
+.LBB143_5:                              // %.preheader.preheader
 	mov	r3, rax
 	add	r3, r0
 	add	r1, r0
 	mov	r0, 0
 	mov	r4, -2147483633
-	jmp	.LBB141_8
-.LBB141_6:
+	jmp	.LBB143_8
+.LBB143_6:
 	add	r1, r0
 	mov	r5, 4
 	add	r3, r0
 	mov	r4, r1
-	jl	r2, r5, .LBB141_13
-	jmp	.LBB141_7
-.LBB141_7:                              // %.preheader59
+	jl	r2, r5, .LBB143_13
+	jmp	.LBB143_7
+.LBB143_7:                              // %.preheader59
 	mov	r0, -2147483645
 	mov	r5, r2
 	mov	r6, r3
 	mov	r1, r4
-	jmp	.LBB141_9
-.LBB141_8:                              // %.preheader
+	jmp	.LBB143_9
+.LBB143_8:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	add	r5, r0
@@ -35782,9 +35799,9 @@ add	r6, 12
 add	r2, -16
 add	r7, 2147483632
 add	r0, 16
-	jg	r7, r4, .LBB141_8
-	jmp	.LBB141_6
-.LBB141_9:                              // =>This Inner Loop Header: Depth=1
+	jg	r7, r4, .LBB143_8
+	jmp	.LBB143_6
+.LBB143_9:                              // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r4, 4
 	mov	r4, [r4]
@@ -35797,9 +35814,9 @@ add	r7, 2147483644
 	mov	r5, r2
 	mov	r6, r3
 	mov	r4, r1
-	jg	r7, r0, .LBB141_9
-	jmp	.LBB141_13
-.LBB141_10:
+	jg	r7, r0, .LBB143_9
+	jmp	.LBB143_13
+.LBB143_10:
 	mov	r5, 8
 	sub	r5, r3
 	rem	r6, 4
@@ -35841,7 +35858,7 @@ add	t1, 1
 add	r3, 1
 	div	t2, r3
 add	r5, -2147483648
-.LBB141_11:                             // =>This Inner Loop Header: Depth=1
+.LBB143_11:                             // =>This Inner Loop Header: Depth=1
 	mov	t3, r2
 	mov	t4, rax
 	mov	t5, r0
@@ -35867,9 +35884,9 @@ add	r2, -4
 add	t3, 2147483644
 add	r6, 4
 	mov	t0, t5
-	jge	t3, r5, .LBB141_11
-	jmp	.LBB141_12
-.LBB141_12:
+	jge	t3, r5, .LBB143_11
+	jmp	.LBB143_12
+.LBB143_12:
 	mov	r3, r4
 	div	r3, 4
 	mul	r3, 4
@@ -35881,14 +35898,14 @@ add	r6, 4
 	add	r0, r6
 	mov	r3, r0
 	mov	r1, r4
-	jmp	.LBB141_14
-.LBB141_13:                             // %.loopexit8
-	jz	r2, .LBB141_16
-	jmp	.LBB141_14
-.LBB141_14:                             // %.preheader56
+	jmp	.LBB143_14
+.LBB143_13:                             // %.loopexit8
+	jz	r2, .LBB143_16
+	jmp	.LBB143_14
+.LBB143_14:                             // %.preheader56
 	mov	r0, r1
 	mov	r4, r3
-.LBB141_15:                             // =>This Inner Loop Header: Depth=1
+.LBB143_15:                             // =>This Inner Loop Header: Depth=1
 add	r2, -1
 add	r0, 1
 	mov	r5, r1
@@ -35928,9 +35945,9 @@ add	r6, 1
 	mov	[r3], r1
 	mov	r3, r4
 	mov	r1, r0
-	jnz	r2, .LBB141_15
-	jmp	.LBB141_16
-.LBB141_16:                             // %.loopexit
+	jnz	r2, .LBB143_15
+	jmp	.LBB143_16
+.LBB143_16:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function two_way_long_needle
@@ -35951,14 +35968,14 @@ sub	rsp, 264
 add	r7, -2147483648
 	mov	t0, -2147483646
 	mov	r5, 0
-	jl	r7, t0, .LBB142_22
-	jmp	.LBB142_1
-.LBB142_1:                              // %.preheader30.preheader
+	jl	r7, t0, .LBB144_22
+	jmp	.LBB144_1
+.LBB144_1:                              // %.preheader30.preheader
 	mov	r5, -1
 	mov	t2, 0
 	mov	t1, 1
 	mov	t0, 1
-.LBB142_2:                              // %.preheader30
+.LBB144_2:                              // %.preheader30
                                         // =>This Inner Loop Header: Depth=1
 	mov	t3, r2
 	add	t3, t1
@@ -35997,51 +36014,51 @@ add	t6, 1
 add	t5, -2147483648
 	mov	t6, t4
 add	t6, -2147483648
-	jge	t5, t6, .LBB142_4
-	jmp	.LBB142_3
-.LBB142_3:                              //   in Loop: Header=BB142_2 Depth=1
+	jge	t5, t6, .LBB144_4
+	jmp	.LBB144_3
+.LBB144_3:                              //   in Loop: Header=BB144_2 Depth=1
 	mov	r4, t1
 	sub	r4, r5
 	mov	t0, 1
-	jmp	.LBB142_9
-.LBB142_4:                              //   in Loop: Header=BB142_2 Depth=1
+	jmp	.LBB144_9
+.LBB144_4:                              //   in Loop: Header=BB144_2 Depth=1
 	rem	t4, 256
 	rem	t3, 256
-	jne	t3, t4, .LBB142_8
-	jmp	.LBB142_5
-.LBB142_5:                              //   in Loop: Header=BB142_2 Depth=1
-	je	t0, r4, .LBB142_7
-	jmp	.LBB142_6
-.LBB142_6:                              //   in Loop: Header=BB142_2 Depth=1
+	jne	t3, t4, .LBB144_8
+	jmp	.LBB144_5
+.LBB144_5:                              //   in Loop: Header=BB144_2 Depth=1
+	je	t0, r4, .LBB144_7
+	jmp	.LBB144_6
+.LBB144_6:                              //   in Loop: Header=BB144_2 Depth=1
 add	t0, 1
 	mov	t1, t2
-	jmp	.LBB142_9
-.LBB142_7:                              //   in Loop: Header=BB142_2 Depth=1
+	jmp	.LBB144_9
+.LBB144_7:                              //   in Loop: Header=BB144_2 Depth=1
 	add	t2, r4
 	mov	t0, 1
 	mov	t1, t2
-	jmp	.LBB142_9
-.LBB142_8:                              //   in Loop: Header=BB142_2 Depth=1
+	jmp	.LBB144_9
+.LBB144_8:                              //   in Loop: Header=BB144_2 Depth=1
 	mov	t1, t2
 add	t1, 1
 	mov	t0, 1
 	mov	r5, t2
 	mov	r4, 1
-.LBB142_9:                              //   in Loop: Header=BB142_2 Depth=1
+.LBB144_9:                              //   in Loop: Header=BB144_2 Depth=1
 	mov	t2, t1
 	mov	t1, t0
 	add	t1, t2
 	mov	t3, t1
 add	t3, -2147483648
-	jl	t3, r7, .LBB142_2
-	jmp	.LBB142_10
-.LBB142_10:                             // %.preheader29.preheader
+	jl	t3, r7, .LBB144_2
+	jmp	.LBB144_10
+.LBB144_10:                             // %.preheader29.preheader
 	mov	t0, -1
 	mov	t4, 0
 	mov	t3, 1
 	mov	t1, 1
 	mov	t2, 1
-.LBB142_11:                             // %.preheader29
+.LBB144_11:                             // %.preheader29
                                         // =>This Inner Loop Header: Depth=1
 	mov	t5, r2
 	add	t5, t3
@@ -36080,56 +36097,56 @@ add	rax, 1
 add	t7, -2147483648
 	mov	rax, t6
 add	rax, -2147483648
-	jge	rax, t7, .LBB142_13
-	jmp	.LBB142_12
-.LBB142_12:                             //   in Loop: Header=BB142_11 Depth=1
+	jge	rax, t7, .LBB144_13
+	jmp	.LBB144_12
+.LBB144_12:                             //   in Loop: Header=BB144_11 Depth=1
 	mov	t1, t3
 	sub	t1, t0
 	mov	t2, 1
-	jmp	.LBB142_18
-.LBB142_13:                             //   in Loop: Header=BB142_11 Depth=1
+	jmp	.LBB144_18
+.LBB144_13:                             //   in Loop: Header=BB144_11 Depth=1
 	rem	t6, 256
 	rem	t5, 256
-	jne	t5, t6, .LBB142_17
-	jmp	.LBB142_14
-.LBB142_14:                             //   in Loop: Header=BB142_11 Depth=1
-	je	t2, t1, .LBB142_16
-	jmp	.LBB142_15
-.LBB142_15:                             //   in Loop: Header=BB142_11 Depth=1
+	jne	t5, t6, .LBB144_17
+	jmp	.LBB144_14
+.LBB144_14:                             //   in Loop: Header=BB144_11 Depth=1
+	je	t2, t1, .LBB144_16
+	jmp	.LBB144_15
+.LBB144_15:                             //   in Loop: Header=BB144_11 Depth=1
 add	t2, 1
 	mov	t3, t4
-	jmp	.LBB142_18
-.LBB142_16:                             //   in Loop: Header=BB142_11 Depth=1
+	jmp	.LBB144_18
+.LBB144_16:                             //   in Loop: Header=BB144_11 Depth=1
 	add	t4, t1
 	mov	t2, 1
 	mov	t3, t4
-	jmp	.LBB142_18
-.LBB142_17:                             //   in Loop: Header=BB142_11 Depth=1
+	jmp	.LBB144_18
+.LBB144_17:                             //   in Loop: Header=BB144_11 Depth=1
 	mov	t3, t4
 add	t3, 1
 	mov	t2, 1
 	mov	t0, t4
 	mov	t1, 1
-.LBB142_18:                             //   in Loop: Header=BB142_11 Depth=1
+.LBB144_18:                             //   in Loop: Header=BB144_11 Depth=1
 	mov	t4, t3
 	mov	t3, t2
 	add	t3, t4
 	mov	t5, t3
 add	t5, -2147483648
-	jl	t5, r7, .LBB142_11
-	jmp	.LBB142_19
-.LBB142_19:
+	jl	t5, r7, .LBB144_11
+	jmp	.LBB144_19
+.LBB144_19:
 	mov	r7, r5
 add	r7, 1
 	mov	t2, t0
 add	r5, -2147483647
 add	t0, -2147483647
 add	t2, 1
-	jl	t0, r5, .LBB142_21
-	jmp	.LBB142_20
-.LBB142_20:
+	jl	t0, r5, .LBB144_21
+	jmp	.LBB144_20
+.LBB144_20:
 	mov	r4, t1
-.LBB142_21:
+.LBB144_21:
 	mov	t0, t2
 	sub	t0, r7
 	mov	r5, r7
@@ -36138,28 +36155,28 @@ add	t2, -2147483648
 	inline execute store success score r5 vm_regs if score t2 vm_regs > r5 vm_regs
 	mul	r5, t0
 	add	r5, r7
-.LBB142_22:
+.LBB144_22:
 	mov	r7, 1024
-	jmp	.LBB142_25
-.LBB142_23:
-	jz	r3, .LBB142_27
-	jmp	.LBB142_24
-.LBB142_24:                             // %.preheader27.preheader
+	jmp	.LBB144_25
+.LBB144_23:
+	jz	r3, .LBB144_27
+	jmp	.LBB144_24
+.LBB144_24:                             // %.preheader27.preheader
 	mov	r6, r3
 add	r6, -1
 	mov	r7, -1
 	mov	t0, r2
-	jmp	.LBB142_26
-.LBB142_25:                             // =>This Inner Loop Header: Depth=1
+	jmp	.LBB144_26
+.LBB144_25:                             // =>This Inner Loop Header: Depth=1
 	mov	t0, rsp
 	mul	t0, 4
 	add	t0, r6
 	div	t0, 4
 add	r6, 4
 	mov	[t0], r3
-	je	r6, r7, .LBB142_23
-	jmp	.LBB142_25
-.LBB142_26:                             // %.preheader27
+	je	r6, r7, .LBB144_23
+	jmp	.LBB144_25
+.LBB144_26:                             // %.preheader27
                                         // =>This Inner Loop Header: Depth=1
 	mov	t1, t0
 	rem	t1, 2
@@ -36184,9 +36201,9 @@ add	t2, 1
 	mov	[t1], r6
 add	r6, -1
 add	t0, 1
-	jne	r6, r7, .LBB142_26
-	jmp	.LBB142_27
-.LBB142_27:                             // %.loopexit28
+	jne	r6, r7, .LBB144_26
+	jmp	.LBB144_27
+.LBB144_27:                             // %.loopexit28
 	mov	t0, r2
 	mov	r6, r5
 add	r6, -2147483648
@@ -36194,9 +36211,9 @@ add	r6, -2147483648
 	add	t0, r4
 	mov	t3, r5
 	mov	r7, r2
-	jl	r6, t1, .LBB142_33
-	jmp	.LBB142_28
-.LBB142_28:
+	jl	r6, t1, .LBB144_33
+	jmp	.LBB144_28
+.LBB144_28:
 	mov	t4, t0
 	mov	t5, r2
 	call	__mcasm_and_255
@@ -36207,13 +36224,13 @@ add	r6, -2147483648
 	rem	t2, 4
 	mov	t1, r5
 	mov	r7, r2
-	jnz	t2, .LBB142_35
-	jmp	.LBB142_29
-.LBB142_29:                             // %.preheader.i.preheader
+	jnz	t2, .LBB144_35
+	jmp	.LBB144_29
+.LBB144_29:                             // %.preheader.i.preheader
 	mov	t2, -2147483645
 	mov	r7, r2
 	mov	t1, r5
-.LBB142_30:                             // %.preheader.i
+.LBB144_30:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t0, r7
 	add	t0, r4
@@ -36223,27 +36240,27 @@ add	r6, -2147483648
 	mov	t4, t0
 	div	t4, 4
 	mov	t4, [t4]
-	jne	t3, t4, .LBB142_34
-	jmp	.LBB142_31
-.LBB142_31:                             //   in Loop: Header=BB142_30 Depth=1
+	jne	t3, t4, .LBB144_34
+	jmp	.LBB144_31
+.LBB144_31:                             //   in Loop: Header=BB144_30 Depth=1
 	mov	t3, t1
 add	t3, -4
 	mov	t0, t1
 add	t0, 2147483644
 add	r7, 4
 	mov	t1, t3
-	jg	t0, t2, .LBB142_30
-	jmp	.LBB142_32
-.LBB142_32:                             // %.loopexit8.i.loopexit
+	jg	t0, t2, .LBB144_30
+	jmp	.LBB144_32
+.LBB144_32:                             // %.loopexit8.i.loopexit
 	mov	t0, r7
 	add	t0, r4
-.LBB142_33:                             // %.loopexit8.i
+.LBB144_33:                             // %.loopexit8.i
 	mov	t1, t3
-	jz	t3, .LBB142_38
-	jmp	.LBB142_35
-.LBB142_34:                             // %.loopexit7.i.preheader.loopexit
-.LBB142_35:                             // %.loopexit7.i.preheader
-.LBB142_36:                             // %.loopexit7.i
+	jz	t3, .LBB144_38
+	jmp	.LBB144_35
+.LBB144_34:                             // %.loopexit7.i.preheader.loopexit
+.LBB144_35:                             // %.loopexit7.i.preheader
+.LBB144_36:                             // %.loopexit7.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t2, r7
 	rem	t2, 2
@@ -36275,15 +36292,15 @@ add	t3, 1
 	rem	t4, 256
 	div	t5, t3
 	rem	t5, 256
-	jne	t4, t5, .LBB142_53
-	jmp	.LBB142_37
-.LBB142_37:                             //   in Loop: Header=BB142_36 Depth=1
+	jne	t4, t5, .LBB144_53
+	jmp	.LBB144_37
+.LBB144_37:                             //   in Loop: Header=BB144_36 Depth=1
 add	t1, -1
 add	r7, 1
 add	t0, 1
-	jnz	t1, .LBB142_36
-	jmp	.LBB142_38
-.LBB142_38:                             // %memcmp.exit.thread
+	jnz	t1, .LBB144_36
+	jmp	.LBB144_38
+.LBB144_38:                             // %memcmp.exit.thread
 	sub	r1, r3
 	mov	r7, r3
 	sub	r7, r4
@@ -36300,9 +36317,9 @@ add	t3, -1
 add	t4, -2147483648
 add	r1, -2147483648
 	mov	t5, 0
-.LBB142_39:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB142_47 Depth 2
-                                        //     Child Loop BB142_49 Depth 2
+.LBB144_39:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB144_47 Depth 2
+                                        //     Child Loop BB144_49 Depth 2
 	mov	rax, r0
 	add	rax, t5
 	mov	t7, rax
@@ -36328,30 +36345,30 @@ add	x1, 1
 	add	x0, t7
 	div	x0, 4
 	mov	x0, [x0]
-	jz	x0, .LBB142_44
-	jmp	.LBB142_40
-.LBB142_40:                             //   in Loop: Header=BB142_39 Depth=1
+	jz	x0, .LBB144_44
+	jmp	.LBB144_40
+.LBB144_40:                             //   in Loop: Header=BB144_39 Depth=1
 	mov	x4, 0
-	jz	t6, .LBB142_43
-	jmp	.LBB142_41
-.LBB142_41:                             //   in Loop: Header=BB142_39 Depth=1
+	jz	t6, .LBB144_43
+	jmp	.LBB144_41
+.LBB144_41:                             //   in Loop: Header=BB144_39 Depth=1
 	mov	t6, r4
 add	t6, -2147483648
 	mov	t7, x0
 add	t7, -2147483648
-	jge	t7, t6, .LBB142_43
-	jmp	.LBB142_42
-.LBB142_42:                             //   in Loop: Header=BB142_39 Depth=1
+	jge	t7, t6, .LBB144_43
+	jmp	.LBB144_42
+.LBB144_42:                             //   in Loop: Header=BB144_39 Depth=1
 	mov	x0, r7
-.LBB142_43:                             //   in Loop: Header=BB142_39 Depth=1
+.LBB144_43:                             //   in Loop: Header=BB144_39 Depth=1
 	add	t5, x0
 	mov	t7, t5
 add	t7, -2147483648
 	mov	rax, 0
 	mov	t6, x4
-	jg	t7, r1, .LBB142_65
-	jmp	.LBB142_39
-.LBB142_44:                             //   in Loop: Header=BB142_39 Depth=1
+	jg	t7, r1, .LBB144_65
+	jmp	.LBB144_39
+.LBB144_44:                             //   in Loop: Header=BB144_39 Depth=1
 	mov	x0, r5
 	sub	x0, t6
 	mov	t7, t6
@@ -36361,10 +36378,10 @@ add	t7, -2147483648
 	add	x1, t6
 	mov	x0, x1
 add	x0, -2147483648
-	jge	x0, t4, .LBB142_46
-	jmp	.LBB142_45
-.LBB142_45:                             // %.preheader.preheader
-                                        //   in Loop: Header=BB142_39 Depth=1
+	jge	x0, t4, .LBB144_46
+	jmp	.LBB144_45
+.LBB144_45:                             // %.preheader.preheader
+                                        //   in Loop: Header=BB144_39 Depth=1
 	mov	x0, t1
 	add	x0, x1
 	mov	x2, t0
@@ -36373,9 +36390,9 @@ add	x0, -2147483648
 	add	x3, x1
 	add	x1, t5
 	add	x1, r0
-	jmp	.LBB142_47
-.LBB142_46:                             // %.loopexit
-                                        //   in Loop: Header=BB142_39 Depth=1
+	jmp	.LBB144_47
+.LBB144_46:                             // %.loopexit
+                                        //   in Loop: Header=BB144_39 Depth=1
 	mov	x0, t6
 	sub	x0, r5
 	inline execute store success score x1 vm_regs if score t7 vm_regs < r6 vm_regs
@@ -36384,9 +36401,9 @@ add	x0, -2147483648
 	mov	x0, t2
 	add	x0, t5
 	mov	x3, r5
-	jmp	.LBB142_49
-.LBB142_47:                             // %.preheader
-                                        //   Parent Loop BB142_39 Depth=1
+	jmp	.LBB144_49
+.LBB144_47:                             // %.preheader
+                                        //   Parent Loop BB144_39 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x4, x3
 	rem	x4, 2
@@ -36419,22 +36436,22 @@ add	x5, 1
 	div	x7, x5
 	rem	x7, 256
 	mov	x4, 0
-	jne	x6, x7, .LBB142_43
-	jmp	.LBB142_48
-.LBB142_48:                             //   in Loop: Header=BB142_47 Depth=2
+	jne	x6, x7, .LBB144_43
+	jmp	.LBB144_48
+.LBB144_48:                             //   in Loop: Header=BB144_47 Depth=2
 add	x0, 1
 add	x2, -1
 add	x3, 1
 add	x1, 1
-	jz	x2, .LBB142_46
-	jmp	.LBB142_47
-.LBB142_49:                             //   Parent Loop BB142_39 Depth=1
+	jz	x2, .LBB144_46
+	jmp	.LBB144_47
+.LBB144_49:                             //   Parent Loop BB144_39 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x2, x3
 add	x2, -2147483648
-	jge	t7, x2, .LBB142_52
-	jmp	.LBB142_50
-.LBB142_50:                             //   in Loop: Header=BB142_49 Depth=2
+	jge	t7, x2, .LBB144_52
+	jmp	.LBB144_50
+.LBB144_50:                             //   in Loop: Header=BB144_49 Depth=2
 	mov	x2, x3
 	mov	x4, t3
 	add	x4, x3
@@ -36469,20 +36486,20 @@ add	x6, 1
 	div	x7, x6
 	rem	x7, 256
 	mov	x3, x2
-	je	x4, x7, .LBB142_49
-	jmp	.LBB142_51
-.LBB142_51:                             // %._crit_edge
-                                        //   in Loop: Header=BB142_39 Depth=1
+	je	x4, x7, .LBB144_49
+	jmp	.LBB144_51
+.LBB144_51:                             // %._crit_edge
+                                        //   in Loop: Header=BB144_39 Depth=1
 add	x2, 1
 	mov	x1, x2
-.LBB142_52:                             //   in Loop: Header=BB142_39 Depth=1
+.LBB144_52:                             //   in Loop: Header=BB144_39 Depth=1
 add	t6, -2147483647
 add	x1, -2147483648
 	mov	x0, r4
 	mov	x4, r7
-	jl	x1, t6, .LBB142_65
-	jmp	.LBB142_43
-.LBB142_53:                             // %memcmp.exit
+	jl	x1, t6, .LBB144_65
+	jmp	.LBB144_43
+.LBB144_53:                             // %memcmp.exit
 	mov	r7, r3
 	sub	r7, r5
 	mov	t0, r5
@@ -36507,9 +36524,9 @@ add	r2, -1
 	mov	t4, 0
 add	r7, -2147483648
 add	r1, -2147483648
-.LBB142_54:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB142_59 Depth 2
-                                        //     Child Loop BB142_62 Depth 2
+.LBB144_54:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB144_59 Depth 2
+                                        //     Child Loop BB144_62 Depth 2
 	mov	rax, r0
 	add	rax, t4
 	mov	t5, rax
@@ -36535,27 +36552,27 @@ add	t7, 1
 	add	t6, t5
 	div	t6, 4
 	mov	t5, [t6]
-	jnz	t5, .LBB142_57
-	jmp	.LBB142_55
-.LBB142_55:                             //   in Loop: Header=BB142_54 Depth=1
-	jle	r7, r6, .LBB142_61
-	jmp	.LBB142_56
-.LBB142_56:                             // %.preheader24.preheader
-                                        //   in Loop: Header=BB142_54 Depth=1
+	jnz	t5, .LBB144_57
+	jmp	.LBB144_55
+.LBB144_55:                             //   in Loop: Header=BB144_54 Depth=1
+	jle	r7, r6, .LBB144_61
+	jmp	.LBB144_56
+.LBB144_56:                             // %.preheader24.preheader
+                                        //   in Loop: Header=BB144_54 Depth=1
 	mov	t6, t2
 	add	t6, t4
 	mov	t5, 0
-	jmp	.LBB142_59
-.LBB142_57:                             //   in Loop: Header=BB142_54 Depth=1
+	jmp	.LBB144_59
+.LBB144_57:                             //   in Loop: Header=BB144_54 Depth=1
 	add	t4, t5
-.LBB142_58:                             //   in Loop: Header=BB142_54 Depth=1
+.LBB144_58:                             //   in Loop: Header=BB144_54 Depth=1
 	mov	t5, t4
 add	t5, -2147483648
 	mov	rax, 0
-	jg	t5, r1, .LBB142_65
-	jmp	.LBB142_54
-.LBB142_59:                             // %.preheader24
-                                        //   Parent Loop BB142_54 Depth=1
+	jg	t5, r1, .LBB144_65
+	jmp	.LBB144_54
+.LBB144_59:                             // %.preheader24
+                                        //   Parent Loop BB144_54 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t7, t1
 	add	t7, t5
@@ -36589,23 +36606,23 @@ add	x2, 1
 	mul	x2, x1
 	div	x0, x2
 	rem	x0, 256
-	jne	t7, x0, .LBB142_64
-	jmp	.LBB142_60
-.LBB142_60:                             //   in Loop: Header=BB142_59 Depth=2
+	jne	t7, x0, .LBB144_64
+	jmp	.LBB144_60
+.LBB144_60:                             //   in Loop: Header=BB144_59 Depth=2
 add	t5, 1
-	jne	t0, t5, .LBB142_59
-	jmp	.LBB142_61
-.LBB142_61:                             // %.loopexit25.preheader
-                                        //   in Loop: Header=BB142_54 Depth=1
+	jne	t0, t5, .LBB144_59
+	jmp	.LBB144_61
+.LBB144_61:                             // %.loopexit25.preheader
+                                        //   in Loop: Header=BB144_54 Depth=1
 	mov	t6, t3
 	add	t6, t4
 	mov	t7, r5
-.LBB142_62:                             // %.loopexit25
-                                        //   Parent Loop BB142_54 Depth=1
+.LBB144_62:                             // %.loopexit25
+                                        //   Parent Loop BB144_54 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
-	jz	t7, .LBB142_65
-	jmp	.LBB142_63
-.LBB142_63:                             //   in Loop: Header=BB142_62 Depth=2
+	jz	t7, .LBB144_65
+	jmp	.LBB144_63
+.LBB144_63:                             //   in Loop: Header=BB144_62 Depth=2
 	mov	t5, t7
 	mov	x0, r2
 	add	x0, t7
@@ -36641,14 +36658,14 @@ add	x2, 1
 	rem	x3, 256
 	mov	t7, t5
 	mov	t5, r4
-	je	x0, x3, .LBB142_62
-	jmp	.LBB142_64
-.LBB142_64:                             // %.loopexit23
-                                        //   in Loop: Header=BB142_54 Depth=1
+	je	x0, x3, .LBB144_62
+	jmp	.LBB144_64
+.LBB144_64:                             // %.loopexit23
+                                        //   in Loop: Header=BB144_54 Depth=1
 	add	t4, t5
 add	t4, 1
-	jmp	.LBB142_58
-.LBB142_65:                             // %.loopexit21
+	jmp	.LBB144_58
+.LBB144_65:                             // %.loopexit21
 	mov	x7, [rsp+256]
 	mov	x6, [rsp+257]
 	mov	x5, [rsp+258]
@@ -36677,13 +36694,13 @@ sub	rsp, 76
 	mov	[rsp+65], x10
 	mov	[rsp+64], x11
 	mov	rax, r0
-	jz	r3, .LBB143_78
-	jmp	.LBB143_1
-.LBB143_1:
+	jz	r3, .LBB145_78
+	jmp	.LBB145_1
+.LBB145_1:
 	mov	r4, 1
-	jne	r3, r4, .LBB143_15
-	jmp	.LBB143_2
-.LBB143_2:
+	jne	r3, r4, .LBB145_15
+	jmp	.LBB145_2
+.LBB145_2:
 	mov	r4, r2
 	rem	r4, 2
 	mul	r4, 255
@@ -36702,17 +36719,17 @@ add	r5, 1
 	rem	r4, 4
 	mov	r2, r3
 	rem	r2, 256
-	jz	r4, .LBB143_7
-	jmp	.LBB143_3
-.LBB143_3:                              // %.preheader25.preheader
+	jz	r4, .LBB145_7
+	jmp	.LBB145_3
+.LBB145_3:                              // %.preheader25.preheader
 	mov	r4, r0
 add	r4, 1
-.LBB143_4:                              // %.preheader25
+.LBB145_4:                              // %.preheader25
                                         // =>This Inner Loop Header: Depth=1
 	mov	rax, 0
-	jz	r1, .LBB143_78
-	jmp	.LBB143_5
-.LBB143_5:                              //   in Loop: Header=BB143_4 Depth=1
+	jz	r1, .LBB145_78
+	jmp	.LBB145_5
+.LBB145_5:                              //   in Loop: Header=BB145_4 Depth=1
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -36729,27 +36746,27 @@ add	r6, 1
 	div	r7, r6
 	rem	r7, 256
 	mov	rax, r0
-	je	r7, r2, .LBB143_78
-	jmp	.LBB143_6
-.LBB143_6:                              //   in Loop: Header=BB143_4 Depth=1
+	je	r7, r2, .LBB145_78
+	jmp	.LBB145_6
+.LBB145_6:                              //   in Loop: Header=BB145_4 Depth=1
 add	r0, 1
 	mov	r5, r4
 	rem	r5, 4
 add	r4, 1
 add	r1, -1
-	jnz	r5, .LBB143_4
-	jmp	.LBB143_7
-.LBB143_7:                              // %.loopexit9.i
+	jnz	r5, .LBB145_4
+	jmp	.LBB145_7
+.LBB145_7:                              // %.loopexit9.i
 	mov	r4, r1
 add	r4, -2147483648
 	mov	r5, -2147483644
-	jl	r4, r5, .LBB143_11
-	jmp	.LBB143_8
-.LBB143_8:
+	jl	r4, r5, .LBB145_11
+	jmp	.LBB145_8
+.LBB145_8:
 	mul	r3, 16843009
 	mov	r5, -2147483645
 	mov	r4, r1
-.LBB143_9:                              // =>This Inner Loop Header: Depth=1
+.LBB145_9:                              // =>This Inner Loop Header: Depth=1
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
@@ -36773,24 +36790,24 @@ add	r4, -2147483648
 	mul	r1, r6
 	mul	r1, r7
 	mul	r1, t0
-	jz	r1, .LBB143_12
-	jmp	.LBB143_10
-.LBB143_10:                             //   in Loop: Header=BB143_9 Depth=1
+	jz	r1, .LBB145_12
+	jmp	.LBB145_10
+.LBB145_10:                             //   in Loop: Header=BB145_9 Depth=1
 	mov	r1, r4
 add	r1, -4
 	mov	r6, r4
 add	r6, 2147483644
 add	r0, 4
 	mov	r4, r1
-	jg	r6, r5, .LBB143_9
-	jmp	.LBB143_11
-.LBB143_11:                             // %.loopexit6.i
+	jg	r6, r5, .LBB145_9
+	jmp	.LBB145_11
+.LBB145_11:                             // %.loopexit6.i
 	mov	rax, 0
 	mov	r4, r1
-	jz	r1, .LBB143_78
-	jmp	.LBB143_12
-.LBB143_12:                             // %.loopexit5.i.preheader
-.LBB143_13:                             // %.loopexit5.i
+	jz	r1, .LBB145_78
+	jmp	.LBB145_12
+.LBB145_12:                             // %.loopexit5.i.preheader
+.LBB145_13:                             // %.loopexit5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r0
 	rem	r1, 2
@@ -36808,31 +36825,31 @@ add	r3, 1
 	div	r5, r3
 	rem	r5, 256
 	mov	rax, r0
-	je	r5, r2, .LBB143_78
-	jmp	.LBB143_14
-.LBB143_14:                             //   in Loop: Header=BB143_13 Depth=1
+	je	r5, r2, .LBB145_78
+	jmp	.LBB145_14
+.LBB145_14:                             //   in Loop: Header=BB145_13 Depth=1
 add	r4, -1
 add	r0, 1
 	mov	rax, 0
-	jz	r4, .LBB143_78
-	jmp	.LBB143_13
-.LBB143_15:
+	jz	r4, .LBB145_78
+	jmp	.LBB145_13
+.LBB145_15:
 	mov	r4, r3
 add	r4, -2147483648
 	mov	r5, r1
 add	r5, -2147483648
 	mov	rax, 0
-	jl	r5, r4, .LBB143_78
-	jmp	.LBB143_16
-.LBB143_16:
+	jl	r5, r4, .LBB145_78
+	jmp	.LBB145_16
+.LBB145_16:
 	mov	r5, r1
 	sub	r5, r3
 	mov	x1, r0
 	mov	r6, 2
 	add	x1, r5
-	jne	r3, r6, .LBB143_24
-	jmp	.LBB143_17
-.LBB143_17:
+	jne	r3, r6, .LBB145_24
+	jmp	.LBB145_17
+.LBB145_17:
 	mov	r1, r2
 	rem	r1, 2
 	mul	r1, 255
@@ -36899,15 +36916,15 @@ add	r6, 1
 	rem	r2, 256
 	mov	r3, 1
 	add	r2, r4
-	jl	r5, r3, .LBB143_23
-	jmp	.LBB143_18
-.LBB143_18:
-	je	r2, r1, .LBB143_23
-	jmp	.LBB143_19
-.LBB143_19:                             // %.preheader.preheader
+	jl	r5, r3, .LBB145_23
+	jmp	.LBB145_18
+.LBB145_18:
+	je	r2, r1, .LBB145_23
+	jmp	.LBB145_19
+.LBB145_19:                             // %.preheader.preheader
 add	r0, 2
 add	x1, -2147483648
-.LBB143_20:                             // %.preheader
+.LBB145_20:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	mov	r4, r2
@@ -36930,34 +36947,34 @@ add	r6, 1
 	add	r2, r4
 add	r3, -2147483648
 add	r0, 1
-	jg	r3, x1, .LBB143_22
-	jmp	.LBB143_21
-.LBB143_21:                             // %.preheader
-                                        //   in Loop: Header=BB143_20 Depth=1
-	jne	r2, r1, .LBB143_20
-	jmp	.LBB143_22
-.LBB143_22:                             // %.loopexit.loopexit
+	jg	r3, x1, .LBB145_22
+	jmp	.LBB145_21
+.LBB145_21:                             // %.preheader
+                                        //   in Loop: Header=BB145_20 Depth=1
+	jne	r2, r1, .LBB145_20
+	jmp	.LBB145_22
+.LBB145_22:                             // %.loopexit.loopexit
 add	r0, -2
-.LBB143_23:                             // %.loopexit
+.LBB145_23:                             // %.loopexit
 	inline execute store success score rax vm_regs if score r2 vm_regs = r1 vm_regs
 	mul	rax, r0
-	jmp	.LBB143_78
-.LBB143_24:
+	jmp	.LBB145_78
+.LBB145_24:
 	mov	r6, -2147483391
-	jl	r4, r6, .LBB143_26
-	jmp	.LBB143_25
-.LBB143_25:
+	jl	r4, r6, .LBB145_26
+	jmp	.LBB145_25
+.LBB145_25:
 	call	two_way_long_needle
-	jmp	.LBB143_78
-.LBB143_26:
+	jmp	.LBB145_78
+.LBB145_26:
 	mov	r1, rsp
 	mul	r1, 4
 	mov	r7, r1
 	rem	r7, 4
 	mov	r6, 256
-	jz	r7, .LBB143_31
-	jmp	.LBB143_27
-.LBB143_27:                             // %.preheader22.preheader
+	jz	r7, .LBB145_31
+	jmp	.LBB145_27
+.LBB145_27:                             // %.preheader22.preheader
 	mov	r6, rsp
 	mul	r6, 4
 	mov	r1, -1
@@ -36965,7 +36982,7 @@ add	r0, -2
 	rem	r1, 4
 add	r1, 1
 	mov	r7, 0
-.LBB143_28:                             // =>This Inner Loop Header: Depth=1
+.LBB145_28:                             // =>This Inner Loop Header: Depth=1
 	mov	r6, rsp
 	mul	r6, 4
 	add	r6, r7
@@ -36990,9 +37007,9 @@ add	t1, 1
 	add	t3, t2
 add	r7, 1
 	mov	[r6], t3
-	jne	r1, r7, .LBB143_28
-	jmp	.LBB143_29
-.LBB143_29:                             // %.loopexit7.i
+	jne	r1, r7, .LBB145_28
+	jmp	.LBB145_29
+.LBB145_29:                             // %.loopexit7.i
 	mov	r1, rsp
 	mul	r1, 4
 	add	r1, r7
@@ -37001,29 +37018,29 @@ add	r7, 1
 	sub	t0, r7
 	mov	t1, -2147483643
 	sub	r6, r7
-	jl	t0, t1, .LBB143_36
-	jmp	.LBB143_30
-.LBB143_30:                             // %.loopexit7.i.thread
+	jl	t0, t1, .LBB145_36
+	jmp	.LBB145_30
+.LBB145_30:                             // %.loopexit7.i.thread
 	mov	r7, r6
 add	r7, -2147483648
 	mov	t0, -2147483632
-	jl	r7, t0, .LBB143_32
-	jmp	.LBB143_31
-.LBB143_31:                             // %.preheader.i.preheader
+	jl	r7, t0, .LBB145_32
+	jmp	.LBB145_31
+.LBB145_31:                             // %.preheader.i.preheader
 	mov	r7, -2147483633
-	jmp	.LBB143_34
-.LBB143_32:                             // %.preheader239
+	jmp	.LBB145_34
+.LBB145_32:                             // %.preheader239
 	mov	r7, -2147483645
 	mov	t0, r1
 	mov	t1, r6
-	jmp	.LBB143_35
-.LBB143_33:
+	jmp	.LBB145_35
+.LBB145_33:
 	mov	r7, r6
 add	r7, 16
 	mov	t0, 19
-	jg	r7, t0, .LBB143_32
-	jmp	.LBB143_36
-.LBB143_34:                             // %.preheader.i
+	jg	r7, t0, .LBB145_32
+	jmp	.LBB145_36
+.LBB145_34:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t0, r6
 	mov	t1, r1
@@ -37044,9 +37061,9 @@ add	r1, 16
 	mov	[t1], 0
 add	t0, 2147483632
 add	r6, -16
-	jg	t0, r7, .LBB143_34
-	jmp	.LBB143_33
-.LBB143_35:                             // =>This Inner Loop Header: Depth=1
+	jg	t0, r7, .LBB145_34
+	jmp	.LBB145_33
+.LBB145_35:                             // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	t0, 4
 add	r6, -4
@@ -37055,14 +37072,14 @@ add	t2, 2147483644
 	mov	[t0], 0
 	mov	t0, r1
 	mov	t1, r6
-	jg	t2, r7, .LBB143_35
-	jmp	.LBB143_36
-.LBB143_36:                             // %.loopexit5.i6
-	jz	r6, .LBB143_39
-	jmp	.LBB143_37
-.LBB143_37:                             // %.preheader21.preheader
+	jg	t2, r7, .LBB145_35
+	jmp	.LBB145_36
+.LBB145_36:                             // %.loopexit5.i6
+	jz	r6, .LBB145_39
+	jmp	.LBB145_37
+.LBB145_37:                             // %.preheader21.preheader
 	mov	r7, r1
-.LBB143_38:                             // %.preheader21
+.LBB145_38:                             // %.preheader21
                                         // =>This Inner Loop Header: Depth=1
 add	r6, -1
 add	r7, 1
@@ -37087,15 +37104,15 @@ add	t1, 1
 	add	t3, t2
 	mov	[r1], t3
 	mov	r1, r7
-	jnz	r6, .LBB143_38
-	jmp	.LBB143_39
-.LBB143_39:                             // %memset.exit.preheader
+	jnz	r6, .LBB145_38
+	jmp	.LBB145_39
+.LBB145_39:                             // %memset.exit.preheader
 	mov	x0, r3
 add	x0, -1
 	mov	r1, r3
 add	r1, -2
 	mov	r6, 0
-.LBB143_40:                             // %memset.exit
+.LBB145_40:                             // %memset.exit
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r2
 	add	r7, r6
@@ -37157,9 +37174,9 @@ add	t1, 1
 	mul	t0, t1
 	add	t0, t2
 	mov	[r7], t0
-	jne	r1, r6, .LBB143_40
-	jmp	.LBB143_41
-.LBB143_41:
+	jne	r1, r6, .LBB145_40
+	jmp	.LBB145_41
+.LBB145_41:
 	mov	r1, r2
 	add	r1, x0
 	mov	r6, r1
@@ -37225,29 +37242,29 @@ add	r1, 1
 	add	r7, t0
 	mov	r1, 17
 	mov	[r6], r7
-	jl	r3, r1, .LBB143_43
-	jmp	.LBB143_42
-.LBB143_42:                             // %.preheader19.preheader
+	jl	r3, r1, .LBB145_43
+	jmp	.LBB145_42
+.LBB145_42:                             // %.preheader19.preheader
 	mov	x3, 0
 add	x1, -2147483648
 	mov	x4, x0
 add	x4, -2147483648
 	mov	x5, -2147483645
-	jmp	.LBB143_59
-.LBB143_43:                             // %.preheader14
+	jmp	.LBB145_59
+.LBB145_43:                             // %.preheader14
 	mov	rax, 0
-	jl	r5, rax, .LBB143_77
-	jmp	.LBB143_44
-.LBB143_44:                             // %.preheader13.lr.ph
+	jl	r5, rax, .LBB145_77
+	jmp	.LBB145_44
+.LBB145_44:                             // %.preheader13.lr.ph
 add	x1, -2147483648
 	mov	r1, x0
 add	r1, -2147483648
 	mov	r3, -2147483643
 	mov	r5, -2147483645
-.LBB143_45:                             // %.preheader13
+.LBB145_45:                             // %.preheader13
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB143_52 Depth 2
-                                        //     Child Loop BB143_56 Depth 2
+                                        //     Child Loop BB145_52 Depth 2
+                                        //     Child Loop BB145_56 Depth 2
 	mov	rax, r0
 	add	rax, x0
 	mov	r0, rax
@@ -37304,32 +37321,32 @@ add	t0, 1
 	mov	r0, rax
 add	r0, -2147483648
 	rem	r6, 256
-	jg	r0, x1, .LBB143_47
-	jmp	.LBB143_46
-.LBB143_46:                             // %.preheader13
-                                        //   in Loop: Header=BB143_45 Depth=1
+	jg	r0, x1, .LBB145_47
+	jmp	.LBB145_46
+.LBB145_46:                             // %.preheader13
+                                        //   in Loop: Header=BB145_45 Depth=1
 	mov	r0, rax
-	jz	r6, .LBB143_45
-	jmp	.LBB143_47
-.LBB143_47:                             //   in Loop: Header=BB143_45 Depth=1
+	jz	r6, .LBB145_45
+	jmp	.LBB145_47
+.LBB145_47:                             //   in Loop: Header=BB145_45 Depth=1
 	sub	rax, r6
 add	r6, -2147483648
-	jle	r1, r6, .LBB143_49
-	jmp	.LBB143_48
-.LBB143_48:                             //   in Loop: Header=BB143_45 Depth=1
+	jle	r1, r6, .LBB145_49
+	jmp	.LBB145_48
+.LBB145_48:                             //   in Loop: Header=BB145_45 Depth=1
 	mov	r6, rax
 add	r6, -2147483648
 	mov	r0, rax
 	mov	rax, 0
-	jg	r6, x1, .LBB143_77
-	jmp	.LBB143_45
-.LBB143_49:                             //   in Loop: Header=BB143_45 Depth=1
+	jg	r6, x1, .LBB145_77
+	jmp	.LBB145_45
+.LBB145_49:                             //   in Loop: Header=BB145_45 Depth=1
 	mov	t0, x0
 	mov	r6, rax
 	mov	r0, r2
-	jl	r4, r3, .LBB143_54
-	jmp	.LBB143_50
-.LBB143_50:                             //   in Loop: Header=BB143_45 Depth=1
+	jl	r4, r3, .LBB145_54
+	jmp	.LBB145_50
+.LBB145_50:                             //   in Loop: Header=BB145_45 Depth=1
 	mov	r0, rax
 	mov	t4, r0
 	mov	t5, r2
@@ -37343,15 +37360,15 @@ add	r6, -2147483648
 	mov	r7, x0
 	mov	r0, r2
 	mov	r6, rax
-	jnz	t0, .LBB143_55
-	jmp	.LBB143_51
-.LBB143_51:                             // %.preheader.i8.preheader
-                                        //   in Loop: Header=BB143_45 Depth=1
+	jnz	t0, .LBB145_55
+	jmp	.LBB145_51
+.LBB145_51:                             // %.preheader.i8.preheader
+                                        //   in Loop: Header=BB145_45 Depth=1
 	mov	r0, r2
 	mov	r6, rax
 	mov	r7, x0
-.LBB143_52:                             // %.preheader.i8
-                                        //   Parent Loop BB143_45 Depth=1
+.LBB145_52:                             // %.preheader.i8
+                                        //   Parent Loop BB145_45 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t0, r6
 	div	t0, 4
@@ -37359,9 +37376,9 @@ add	r6, -2147483648
 	mov	t1, r0
 	div	t1, 4
 	mov	t1, [t1]
-	jne	t0, t1, .LBB143_55
-	jmp	.LBB143_53
-.LBB143_53:                             //   in Loop: Header=BB143_52 Depth=2
+	jne	t0, t1, .LBB145_55
+	jmp	.LBB145_53
+.LBB145_53:                             //   in Loop: Header=BB145_52 Depth=2
 add	r6, 4
 	mov	t0, r7
 add	t0, -4
@@ -37369,17 +37386,17 @@ add	t0, -4
 add	t1, 2147483644
 add	r0, 4
 	mov	r7, t0
-	jg	t1, r5, .LBB143_52
-	jmp	.LBB143_54
-.LBB143_54:                             // %.loopexit8.i
-                                        //   in Loop: Header=BB143_45 Depth=1
+	jg	t1, r5, .LBB145_52
+	jmp	.LBB145_54
+.LBB145_54:                             // %.loopexit8.i
+                                        //   in Loop: Header=BB145_45 Depth=1
 	mov	r7, t0
-	jz	t0, .LBB143_77
-	jmp	.LBB143_55
-.LBB143_55:                             // %.loopexit7.i7.preheader
-                                        //   in Loop: Header=BB143_45 Depth=1
-.LBB143_56:                             // %.loopexit7.i7
-                                        //   Parent Loop BB143_45 Depth=1
+	jz	t0, .LBB145_77
+	jmp	.LBB145_55
+.LBB145_55:                             // %.loopexit7.i7.preheader
+                                        //   in Loop: Header=BB145_45 Depth=1
+.LBB145_56:                             // %.loopexit7.i7
+                                        //   Parent Loop BB145_45 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t0, r6
 	rem	t0, 2
@@ -37411,40 +37428,40 @@ add	t1, 1
 	rem	t2, 256
 	div	t3, t1
 	rem	t3, 256
-	jne	t2, t3, .LBB143_58
-	jmp	.LBB143_57
-.LBB143_57:                             //   in Loop: Header=BB143_56 Depth=2
+	jne	t2, t3, .LBB145_58
+	jmp	.LBB145_57
+.LBB145_57:                             //   in Loop: Header=BB145_56 Depth=2
 add	r7, -1
 add	r6, 1
 add	r0, 1
-	jz	r7, .LBB143_77
-	jmp	.LBB143_56
-.LBB143_58:                             // %memcmp.exit
-                                        //   in Loop: Header=BB143_45 Depth=1
+	jz	r7, .LBB145_77
+	jmp	.LBB145_56
+.LBB145_58:                             // %memcmp.exit
+                                        //   in Loop: Header=BB145_45 Depth=1
 	add	rax, x2
-	jmp	.LBB143_48
-.LBB143_59:                             // %.preheader19
+	jmp	.LBB145_48
+.LBB145_59:                             // %.preheader19
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB143_60 Depth 2
-                                        //       Child Loop BB143_62 Depth 3
+                                        //     Child Loop BB145_60 Depth 2
+                                        //       Child Loop BB145_62 Depth 3
 	mov	r4, r0
-.LBB143_60:                             //   Parent Loop BB143_59 Depth=1
+.LBB145_60:                             //   Parent Loop BB145_59 Depth=1
                                         // =>  This Loop Header: Depth=2
-                                        //       Child Loop BB143_62 Depth 3
+                                        //       Child Loop BB145_62 Depth 3
 	mov	r0, r4
 	mov	r1, r0
 add	r1, -2147483648
 	mov	rax, 0
-	jg	r1, x1, .LBB143_77
-	jmp	.LBB143_61
-.LBB143_61:                             // %.preheader16.preheader
-                                        //   in Loop: Header=BB143_60 Depth=2
+	jg	r1, x1, .LBB145_77
+	jmp	.LBB145_61
+.LBB145_61:                             // %.preheader16.preheader
+                                        //   in Loop: Header=BB145_60 Depth=2
 	mov	r1, r0
 	add	r1, r3
 	mov	x6, 0
-.LBB143_62:                             // %.preheader16
-                                        //   Parent Loop BB143_59 Depth=1
-                                        //     Parent Loop BB143_60 Depth=2
+.LBB145_62:                             // %.preheader16
+                                        //   Parent Loop BB145_59 Depth=1
+                                        //     Parent Loop BB145_60 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	r4, r1
 	add	r4, x6
@@ -37503,22 +37520,22 @@ add	r7, 1
 	add	x6, x0
 add	r4, 2147483647
 	rem	x7, 256
-	jg	r4, x1, .LBB143_64
-	jmp	.LBB143_63
-.LBB143_63:                             // %.preheader16
-                                        //   in Loop: Header=BB143_62 Depth=3
-	jz	x7, .LBB143_62
-	jmp	.LBB143_64
-.LBB143_64:                             //   in Loop: Header=BB143_60 Depth=2
+	jg	r4, x1, .LBB145_64
+	jmp	.LBB145_63
+.LBB145_63:                             // %.preheader16
+                                        //   in Loop: Header=BB145_62 Depth=3
+	jz	x7, .LBB145_62
+	jmp	.LBB145_64
+.LBB145_64:                             //   in Loop: Header=BB145_60 Depth=2
 	mov	r1, r0
 	sub	r1, x7
 	mov	r4, r1
 	mov	r5, x7
 add	r5, -2147483648
 	add	r4, x6
-	jg	x4, r5, .LBB143_60
-	jmp	.LBB143_65
-.LBB143_65:                             //   in Loop: Header=BB143_59 Depth=1
+	jg	x4, r5, .LBB145_60
+	jmp	.LBB145_65
+.LBB145_65:                             //   in Loop: Header=BB145_59 Depth=1
 	mov	r5, x3
 	add	r5, r0
 	sub	r5, x7
@@ -37535,18 +37552,18 @@ add	r5, -2147483648
 	rem	r7, 4
 	mov	r6, r4
 	div	r6, 4
-	jnz	r7, .LBB143_67
-	jmp	.LBB143_66
-.LBB143_66:                             // %.preheader.i10.preheader
-                                        //   in Loop: Header=BB143_59 Depth=1
+	jnz	r7, .LBB145_67
+	jmp	.LBB145_66
+.LBB145_66:                             // %.preheader.i10.preheader
+                                        //   in Loop: Header=BB145_59 Depth=1
 	mov	r7, r5
 	div	r7, 4
 	mov	r7, [r7]
 	mov	t0, [r6]
-	je	r7, t0, .LBB143_71
-	jmp	.LBB143_67
-.LBB143_67:                             // %.loopexit7.i9
-                                        //   in Loop: Header=BB143_59 Depth=1
+	je	r7, t0, .LBB145_71
+	jmp	.LBB145_67
+.LBB145_67:                             // %.loopexit7.i9
+                                        //   in Loop: Header=BB145_59 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -37575,10 +37592,10 @@ add	t0, 1
 	mul	t0, r7
 	div	r6, t0
 	rem	r6, 256
-	jne	t1, r6, .LBB143_75
-	jmp	.LBB143_68
-.LBB143_68:                             // %.loopexit7.i9.1
-                                        //   in Loop: Header=BB143_59 Depth=1
+	jne	t1, r6, .LBB145_75
+	jmp	.LBB145_68
+.LBB145_68:                             // %.loopexit7.i9.1
+                                        //   in Loop: Header=BB145_59 Depth=1
 	mov	r6, r5
 add	r6, 1
 	mov	r7, r4
@@ -37611,10 +37628,10 @@ add	t1, 1
 	mul	t1, t0
 	div	r7, t1
 	rem	r7, 256
-	jne	r6, r7, .LBB143_75
-	jmp	.LBB143_69
-.LBB143_69:                             // %.loopexit7.i9.2
-                                        //   in Loop: Header=BB143_59 Depth=1
+	jne	r6, r7, .LBB145_75
+	jmp	.LBB145_69
+.LBB145_69:                             // %.loopexit7.i9.2
+                                        //   in Loop: Header=BB145_59 Depth=1
 	mov	r6, r5
 add	r6, 2
 	mov	r7, r4
@@ -37647,10 +37664,10 @@ add	t1, 1
 	mul	t1, t0
 	div	r7, t1
 	rem	r7, 256
-	jne	r6, r7, .LBB143_75
-	jmp	.LBB143_70
-.LBB143_70:                             // %.loopexit7.i9.3
-                                        //   in Loop: Header=BB143_59 Depth=1
+	jne	r6, r7, .LBB145_75
+	jmp	.LBB145_70
+.LBB145_70:                             // %.loopexit7.i9.3
+                                        //   in Loop: Header=BB145_59 Depth=1
 add	r5, 3
 add	r4, 3
 	mov	r6, r5
@@ -37681,10 +37698,10 @@ add	r7, 1
 	mul	r7, r6
 	div	r4, r7
 	rem	r4, 256
-	jne	r5, r4, .LBB143_75
-	jmp	.LBB143_71
-.LBB143_71:                             // %memcmp.exit12.thread
-                                        //   in Loop: Header=BB143_59 Depth=1
+	jne	r5, r4, .LBB145_75
+	jmp	.LBB145_71
+.LBB145_71:                             // %memcmp.exit12.thread
+                                        //   in Loop: Header=BB145_59 Depth=1
 	mov	x8, r3
 	mov	x9, r0
 	mov	r0, r1
@@ -37694,30 +37711,30 @@ add	r7, 1
 	mov	r1, r2
 	mov	r2, x0
 	call	memcmp
-	jz	rax, .LBB143_76
-	jmp	.LBB143_72
-.LBB143_72:                             //   in Loop: Header=BB143_59 Depth=1
+	jz	rax, .LBB145_76
+	jmp	.LBB145_72
+.LBB145_72:                             //   in Loop: Header=BB145_59 Depth=1
 	mov	r0, x3
 add	r0, -2147483648
-	jg	r0, x5, .LBB143_74
-	jmp	.LBB143_73
-.LBB143_73:                             //   in Loop: Header=BB143_59 Depth=1
+	jg	r0, x5, .LBB145_74
+	jmp	.LBB145_73
+.LBB145_73:                             //   in Loop: Header=BB145_59 Depth=1
 	mov	x3, x0
-.LBB143_74:                             //   in Loop: Header=BB143_59 Depth=1
+.LBB145_74:                             //   in Loop: Header=BB145_59 Depth=1
 add	x3, -4
 	mov	r0, x9
 	mov	r2, x10
 	mov	r3, x8
-.LBB143_75:                             // %memcmp.exit12
-                                        //   in Loop: Header=BB143_59 Depth=1
+.LBB145_75:                             // %memcmp.exit12
+                                        //   in Loop: Header=BB145_59 Depth=1
 	add	r0, x2
 	sub	r0, x7
 	add	r0, x6
-	jmp	.LBB143_59
-.LBB143_76:                             // %memcmp.exit.thread.loopexit4
+	jmp	.LBB145_59
+.LBB145_76:                             // %memcmp.exit.thread.loopexit4
 	mov	rax, x11
-.LBB143_77:                             // %memcmp.exit.thread
-.LBB143_78:                             // %memchr.exit
+.LBB145_77:                             // %memcmp.exit.thread
+.LBB145_78:                             // %memchr.exit
 	mov	x11, [rsp+64]
 	mov	x10, [rsp+65]
 	mov	x9, [rsp+66]
@@ -37740,24 +37757,24 @@ memmove:                                // @memmove
 add	r4, -2147483648
 	mov	r3, r1
 add	r3, -2147483648
-	jge	r3, r4, .LBB144_10
-	jmp	.LBB144_1
-.LBB144_1:
+	jge	r3, r4, .LBB146_10
+	jmp	.LBB146_1
+.LBB146_1:
 	mov	r3, r1
 	add	r3, r2
 	mov	r5, r3
 add	r5, -2147483648
-	jge	r4, r5, .LBB144_10
-	jmp	.LBB144_2
-.LBB144_2:
+	jge	r4, r5, .LBB146_10
+	jmp	.LBB146_2
+.LBB146_2:
 	mov	r4, r0
 	mov	r5, r2
 add	r5, -2147483648
 	mov	r6, -2147483644
 	add	r4, r2
-	jl	r5, r6, .LBB144_7
-	jmp	.LBB144_3
-.LBB144_3:
+	jl	r5, r6, .LBB146_7
+	jmp	.LBB146_3
+.LBB146_3:
 	mov	t4, r3
 	mov	t5, r4
 	call	__mcasm_and_255
@@ -37766,11 +37783,11 @@ add	r5, -2147483648
 	add	r6, r4
 	sub	r6, r5
 	rem	r6, 4
-	jnz	r6, .LBB144_8
-	jmp	.LBB144_4
-.LBB144_4:                              // %.preheader.preheader
+	jnz	r6, .LBB146_8
+	jmp	.LBB146_4
+.LBB146_4:                              // %.preheader.preheader
 	mov	r5, -2147483645
-.LBB144_5:                              // %.preheader
+.LBB146_5:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r2
 add	r2, -4
@@ -37785,16 +37802,16 @@ add	r2, -4
 	div	t0, 4
 add	r6, 2147483644
 	mov	[t0], r7
-	jg	r6, r5, .LBB144_5
-	jmp	.LBB144_6
-.LBB144_6:                              // %.loopexit9.loopexit
-.LBB144_7:                              // %.loopexit9
-	jz	r2, .LBB144_21
-	jmp	.LBB144_8
-.LBB144_8:                              // %.preheader56
+	jg	r6, r5, .LBB146_5
+	jmp	.LBB146_6
+.LBB146_6:                              // %.loopexit9.loopexit
+.LBB146_7:                              // %.loopexit9
+	jz	r2, .LBB146_21
+	jmp	.LBB146_8
+.LBB146_8:                              // %.preheader56
 add	r3, -1
 add	r4, -1
-.LBB144_9:                              // =>This Inner Loop Header: Depth=1
+.LBB146_9:                              // =>This Inner Loop Header: Depth=1
 add	r2, -1
 	mov	r1, r3
 	rem	r1, 2
@@ -37834,16 +37851,16 @@ add	r5, 1
 	mov	[r7], r6
 add	r3, -1
 add	r4, -1
-	jz	r2, .LBB144_21
-	jmp	.LBB144_9
-.LBB144_10:
+	jz	r2, .LBB146_21
+	jmp	.LBB146_9
+.LBB146_10:
 	mov	r4, r2
 add	r4, -2147483648
 	mov	r5, -2147483644
 	mov	r3, r0
-	jl	r4, r5, .LBB144_18
-	jmp	.LBB144_11
-.LBB144_11:
+	jl	r4, r5, .LBB146_18
+	jmp	.LBB146_11
+.LBB146_11:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -37853,28 +37870,28 @@ add	r4, -2147483648
 	sub	r5, r3
 	rem	r5, 4
 	mov	r3, r0
-	jnz	r5, .LBB144_19
-	jmp	.LBB144_12
-.LBB144_12:
+	jnz	r5, .LBB146_19
+	jmp	.LBB146_12
+.LBB146_12:
 	mov	r5, -2147483632
 	mov	r3, r0
-	jl	r4, r5, .LBB144_15
-	jmp	.LBB144_13
-.LBB144_13:                             // %.preheader12.preheader
+	jl	r4, r5, .LBB146_15
+	jmp	.LBB146_13
+.LBB146_13:                             // %.preheader12.preheader
 	mov	r4, -2147483633
 	mov	r3, r0
-	jmp	.LBB144_16
-.LBB144_14:
+	jmp	.LBB146_16
+.LBB146_14:
 	mov	r4, 4
-	jl	r2, r4, .LBB144_18
-	jmp	.LBB144_15
-.LBB144_15:                             // %.preheader66
+	jl	r2, r4, .LBB146_18
+	jmp	.LBB146_15
+.LBB146_15:                             // %.preheader66
 	mov	r4, -2147483645
 	mov	r7, r1
 	mov	r5, r3
 	mov	r6, r2
-	jmp	.LBB144_17
-.LBB144_16:                             // %.preheader12
+	jmp	.LBB146_17
+.LBB146_16:                             // %.preheader12
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	mov	r6, r1
@@ -37911,9 +37928,9 @@ add	r3, 16
 	mov	[t0], r6
 add	r5, 2147483632
 add	r2, -16
-	jg	r5, r4, .LBB144_16
-	jmp	.LBB144_14
-.LBB144_17:                             // =>This Inner Loop Header: Depth=1
+	jg	r5, r4, .LBB146_16
+	jmp	.LBB146_14
+.LBB146_17:                             // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r7, 4
 	mov	r7, [r7]
@@ -37926,15 +37943,15 @@ add	t0, 2147483644
 	mov	r7, r1
 	mov	r5, r3
 	mov	r6, r2
-	jg	t0, r4, .LBB144_17
-	jmp	.LBB144_18
-.LBB144_18:                             // %.loopexit11
-	jz	r2, .LBB144_21
-	jmp	.LBB144_19
-.LBB144_19:                             // %.preheader61
+	jg	t0, r4, .LBB146_17
+	jmp	.LBB146_18
+.LBB146_18:                             // %.loopexit11
+	jz	r2, .LBB146_21
+	jmp	.LBB146_19
+.LBB146_19:                             // %.preheader61
 	mov	r4, r1
 	mov	r5, r3
-.LBB144_20:                             // =>This Inner Loop Header: Depth=1
+.LBB146_20:                             // =>This Inner Loop Header: Depth=1
 add	r2, -1
 add	r4, 1
 	mov	r6, r1
@@ -37974,9 +37991,9 @@ add	r7, 1
 	mov	[r3], r1
 	mov	r1, r4
 	mov	r3, r5
-	jnz	r2, .LBB144_20
-	jmp	.LBB144_21
-.LBB144_21:                             // %.loopexit
+	jnz	r2, .LBB146_20
+	jmp	.LBB146_21
+.LBB146_21:                             // %.loopexit
 	mov	rax, r0
 	ret
 // -- End function
@@ -37986,9 +38003,9 @@ mempcpy:                                // @mempcpy
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483644
-	jl	r3, r4, .LBB145_8
-	jmp	.LBB145_1
-.LBB145_1:
+	jl	r3, r4, .LBB147_8
+	jmp	.LBB147_1
+.LBB147_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -37997,26 +38014,26 @@ add	r3, -2147483648
 	add	r5, r0
 	sub	r5, r4
 	rem	r5, 4
-	jnz	r5, .LBB145_9
-	jmp	.LBB145_2
-.LBB145_2:
+	jnz	r5, .LBB147_9
+	jmp	.LBB147_2
+.LBB147_2:
 	mov	r4, -2147483632
-	jl	r3, r4, .LBB145_5
-	jmp	.LBB145_3
-.LBB145_3:                              // %.preheader.preheader
+	jl	r3, r4, .LBB147_5
+	jmp	.LBB147_3
+.LBB147_3:                              // %.preheader.preheader
 	mov	r3, -2147483633
-	jmp	.LBB145_6
-.LBB145_4:
+	jmp	.LBB147_6
+.LBB147_4:
 	mov	r3, 4
-	jl	r2, r3, .LBB145_8
-	jmp	.LBB145_5
-.LBB145_5:                              // %.preheader35
+	jl	r2, r3, .LBB147_8
+	jmp	.LBB147_5
+.LBB147_5:                              // %.preheader35
 	mov	r3, -2147483645
 	mov	r6, r1
 	mov	r4, r0
 	mov	r5, r2
-	jmp	.LBB145_7
-.LBB145_6:                              // %.preheader
+	jmp	.LBB147_7
+.LBB147_6:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r2
 	mov	r5, r1
@@ -38053,9 +38070,9 @@ add	r0, 16
 	mov	[r7], r5
 add	r4, 2147483632
 add	r2, -16
-	jg	r4, r3, .LBB145_6
-	jmp	.LBB145_4
-.LBB145_7:                              // =>This Inner Loop Header: Depth=1
+	jg	r4, r3, .LBB147_6
+	jmp	.LBB147_4
+.LBB147_7:                              // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r6, 4
 	mov	r6, [r6]
@@ -38068,15 +38085,15 @@ add	r7, 2147483644
 	mov	r6, r1
 	mov	r4, r0
 	mov	r5, r2
-	jg	r7, r3, .LBB145_7
-	jmp	.LBB145_8
-.LBB145_8:                              // %.loopexit4
-	jz	r2, .LBB145_11
-	jmp	.LBB145_9
-.LBB145_9:                              // %.preheader32
+	jg	r7, r3, .LBB147_7
+	jmp	.LBB147_8
+.LBB147_8:                              // %.loopexit4
+	jz	r2, .LBB147_11
+	jmp	.LBB147_9
+.LBB147_9:                              // %.preheader32
 	mov	r4, r0
 	mov	r3, r1
-.LBB145_10:                             // =>This Inner Loop Header: Depth=1
+.LBB147_10:                             // =>This Inner Loop Header: Depth=1
 add	r2, -1
 add	r3, 1
 	mov	r5, r1
@@ -38116,9 +38133,9 @@ add	r6, 1
 	mov	[r4], r1
 	mov	r1, r3
 	mov	r4, r0
-	jnz	r2, .LBB145_10
-	jmp	.LBB145_11
-.LBB145_11:                             // %.loopexit
+	jnz	r2, .LBB147_10
+	jmp	.LBB147_11
+.LBB147_11:                             // %.loopexit
 	mov	rax, r0
 	ret
 // -- End function
@@ -38134,18 +38151,18 @@ memrchr:                                // @memrchr
 	rem	r1, 256
 	mov	r6, r0
 	mov	rax, 0
-.LBB146_1:                              // =>This Inner Loop Header: Depth=1
+.LBB148_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r4, r0
 	mov	r7, r2
 	add	r7, r6
 	rem	r7, 4
 	add	r4, r2
-	jz	r7, .LBB146_4
-	jmp	.LBB146_2
-.LBB146_2:                              //   in Loop: Header=BB146_1 Depth=1
-	je	r2, r5, .LBB146_16
-	jmp	.LBB146_3
-.LBB146_3:                              //   in Loop: Header=BB146_1 Depth=1
+	jz	r7, .LBB148_4
+	jmp	.LBB148_2
+.LBB148_2:                              //   in Loop: Header=BB148_1 Depth=1
+	je	r2, r5, .LBB148_16
+	jmp	.LBB148_3
+.LBB148_3:                              //   in Loop: Header=BB148_1 Depth=1
 add	r4, -1
 	mov	r7, r4
 	rem	r7, 2
@@ -38164,22 +38181,22 @@ add	t0, 1
 add	r5, 1
 add	r0, -1
 add	r6, -1
-	je	r4, r1, .LBB146_15
-	jmp	.LBB146_1
-.LBB146_4:
+	je	r4, r1, .LBB148_15
+	jmp	.LBB148_1
+.LBB148_4:
 	mov	r5, r4
 	mov	r6, r3
 add	r6, -2147483648
 	mov	r7, -2147483644
 add	r5, -1
-	jl	r6, r7, .LBB146_11
-	jmp	.LBB146_5
-.LBB146_5:
+	jl	r6, r7, .LBB148_11
+	jmp	.LBB148_5
+.LBB148_5:
 	mov	r6, r1
 	mul	r6, 16843009
 	mov	r5, 0
 	mov	r7, -2147483645
-.LBB146_6:                              // =>This Inner Loop Header: Depth=1
+.LBB148_6:                              // =>This Inner Loop Header: Depth=1
 	mov	t0, r2
 	add	t0, r5
 	add	t0, r0
@@ -38206,33 +38223,33 @@ add	t0, -4
 	mul	t0, t1
 	mul	t0, t2
 	mul	t0, t3
-	jz	t0, .LBB146_8
-	jmp	.LBB146_7
-.LBB146_7:                              //   in Loop: Header=BB146_6 Depth=1
+	jz	t0, .LBB148_8
+	jmp	.LBB148_7
+.LBB148_7:                              //   in Loop: Header=BB148_6 Depth=1
 add	r5, -4
 	mov	t0, r3
 	add	t0, r5
 	mov	t1, t0
 add	t1, -2147483648
-	jg	t1, r7, .LBB146_6
-	jmp	.LBB146_9
-.LBB146_8:                              // %split
+	jg	t1, r7, .LBB148_6
+	jmp	.LBB148_9
+.LBB148_8:                              // %split
 	add	r4, r5
 	add	r3, r5
 	mov	r5, r4
-	jmp	.LBB146_10
-.LBB146_9:                              // %._crit_edge
+	jmp	.LBB148_10
+.LBB148_9:                              // %._crit_edge
 	add	r4, r5
 	mov	r5, r4
 	mov	r3, t0
-.LBB146_10:
+.LBB148_10:
 add	r5, -1
-.LBB146_11:
+.LBB148_11:
 	mov	rax, 0
-	jz	r3, .LBB146_16
-	jmp	.LBB146_12
-.LBB146_12:                             // %.preheader.preheader
-.LBB146_13:                             // %.preheader
+	jz	r3, .LBB148_16
+	jmp	.LBB148_12
+.LBB148_12:                             // %.preheader.preheader
+.LBB148_13:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, r5
 	rem	r0, 2
@@ -38250,18 +38267,18 @@ add	r2, 1
 	div	r4, r2
 	rem	r4, 256
 	mov	rax, r5
-	je	r4, r1, .LBB146_16
-	jmp	.LBB146_14
-.LBB146_14:                             //   in Loop: Header=BB146_13 Depth=1
+	je	r4, r1, .LBB148_16
+	jmp	.LBB148_14
+.LBB148_14:                             //   in Loop: Header=BB148_13 Depth=1
 add	r3, -1
 add	r5, -1
 	mov	rax, 0
-	jz	r3, .LBB146_16
-	jmp	.LBB146_13
-.LBB146_15:                             // %..loopexit.loopexit1_crit_edge
+	jz	r3, .LBB148_16
+	jmp	.LBB148_13
+.LBB148_15:                             // %..loopexit.loopexit1_crit_edge
 	add	r0, r2
 	mov	rax, r0
-.LBB146_16:                             // %.loopexit
+.LBB148_16:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function memset
@@ -38271,16 +38288,16 @@ memset:                                 // @memset
 	mov	r3, rax
 	rem	r3, 4
 	rem	r1, 256
-	jz	r3, .LBB147_4
-	jmp	.LBB147_1
-.LBB147_1:
+	jz	r3, .LBB149_4
+	jmp	.LBB149_1
+.LBB149_1:
 	mov	r3, rax
 add	r3, 1
 	mov	r4, rax
-.LBB147_2:                              // =>This Inner Loop Header: Depth=1
-	jz	r2, .LBB147_14
-	jmp	.LBB147_3
-.LBB147_3:                              //   in Loop: Header=BB147_2 Depth=1
+.LBB149_2:                              // =>This Inner Loop Header: Depth=1
+	jz	r2, .LBB149_14
+	jmp	.LBB149_3
+.LBB149_3:                              //   in Loop: Header=BB149_2 Depth=1
 add	r2, -1
 	mov	r0, r4
 add	r0, 1
@@ -38308,33 +38325,33 @@ add	r6, 1
 	rem	r5, 4
 add	r3, 1
 	mov	r4, r0
-	jnz	r5, .LBB147_2
-	jmp	.LBB147_4
-.LBB147_4:                              // %.loopexit7
+	jnz	r5, .LBB149_2
+	jmp	.LBB149_4
+.LBB149_4:                              // %.loopexit7
 	mov	r4, r2
 add	r4, -2147483648
 	mov	r3, -2147483644
-	jl	r4, r3, .LBB147_11
-	jmp	.LBB147_5
-.LBB147_5:
+	jl	r4, r3, .LBB149_11
+	jmp	.LBB149_5
+.LBB149_5:
 	mov	r3, r1
 	mov	r5, -2147483632
 	mul	r3, 16843009
-	jl	r4, r5, .LBB147_8
-	jmp	.LBB147_6
-.LBB147_6:                              // %.preheader.preheader
+	jl	r4, r5, .LBB149_8
+	jmp	.LBB149_6
+.LBB149_6:                              // %.preheader.preheader
 	mov	r4, -2147483633
-	jmp	.LBB147_9
-.LBB147_7:
+	jmp	.LBB149_9
+.LBB149_7:
 	mov	r4, 4
-	jl	r2, r4, .LBB147_11
-	jmp	.LBB147_8
-.LBB147_8:                              // %.preheader35
+	jl	r2, r4, .LBB149_11
+	jmp	.LBB149_8
+.LBB149_8:                              // %.preheader35
 	mov	r4, -2147483645
 	mov	r5, r0
 	mov	r6, r2
-	jmp	.LBB147_10
-.LBB147_9:                              // %.preheader
+	jmp	.LBB149_10
+.LBB149_9:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r2
 	mov	r6, r0
@@ -38355,9 +38372,9 @@ add	r0, 16
 	mov	[r6], r3
 add	r5, 2147483632
 add	r2, -16
-	jg	r5, r4, .LBB147_9
-	jmp	.LBB147_7
-.LBB147_10:                             // =>This Inner Loop Header: Depth=1
+	jg	r5, r4, .LBB149_9
+	jmp	.LBB149_7
+.LBB149_10:                             // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	div	r5, 4
 add	r2, -4
@@ -38366,14 +38383,14 @@ add	r7, 2147483644
 	mov	[r5], r3
 	mov	r5, r0
 	mov	r6, r2
-	jg	r7, r4, .LBB147_10
-	jmp	.LBB147_11
-.LBB147_11:                             // %.loopexit5
-	jz	r2, .LBB147_14
-	jmp	.LBB147_12
-.LBB147_12:
+	jg	r7, r4, .LBB149_10
+	jmp	.LBB149_11
+.LBB149_11:                             // %.loopexit5
+	jz	r2, .LBB149_14
+	jmp	.LBB149_12
+.LBB149_12:
 	mov	r3, r0
-.LBB147_13:                             // =>This Inner Loop Header: Depth=1
+.LBB149_13:                             // =>This Inner Loop Header: Depth=1
 add	r2, -1
 add	r3, 1
 	mov	r4, r0
@@ -38397,9 +38414,9 @@ add	r5, 1
 	add	r7, r6
 	mov	[r0], r7
 	mov	r0, r3
-	jnz	r2, .LBB147_13
-	jmp	.LBB147_14
-.LBB147_14:                             // %.loopexit
+	jnz	r2, .LBB149_13
+	jmp	.LBB149_14
+.LBB149_14:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function rawmemchr
@@ -38408,12 +38425,12 @@ rawmemchr:                              // @rawmemchr
 	mov	r2, r0
 	rem	r2, 4
 	rem	r1, 256
-	jz	r2, .LBB148_4
-	jmp	.LBB148_1
-.LBB148_1:
+	jz	r2, .LBB150_4
+	jmp	.LBB150_1
+.LBB150_1:
 	mov	r2, r0
 add	r2, 1
-.LBB148_2:                              // =>This Inner Loop Header: Depth=1
+.LBB150_2:                              // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	rem	r3, 2
 	mul	r3, 255
@@ -38429,20 +38446,20 @@ add	r4, 1
 	mul	r4, r3
 	div	r5, r4
 	rem	r5, 256
-	je	r5, r1, .LBB148_8
-	jmp	.LBB148_3
-.LBB148_3:                              //   in Loop: Header=BB148_2 Depth=1
+	je	r5, r1, .LBB150_8
+	jmp	.LBB150_3
+.LBB150_3:                              //   in Loop: Header=BB150_2 Depth=1
 add	r0, 1
 	mov	r3, r2
 	rem	r3, 4
 add	r2, 1
-	jnz	r3, .LBB148_2
-	jmp	.LBB148_4
-.LBB148_4:                              // %.loopexit2
+	jnz	r3, .LBB150_2
+	jmp	.LBB150_4
+.LBB150_4:                              // %.loopexit2
 	mov	r2, r1
 	mul	r2, 16843009
 add	r0, -5
-.LBB148_5:                              // =>This Inner Loop Header: Depth=1
+.LBB150_5:                              // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 add	r3, 5
 	div	r3, 4
@@ -38468,10 +38485,10 @@ add	r3, 5
 	mul	r3, r5
 	mul	r3, r6
 add	r0, 4
-	jnz	r3, .LBB148_5
-	jmp	.LBB148_6
-.LBB148_6:
-.LBB148_7:                              // =>This Inner Loop Header: Depth=1
+	jnz	r3, .LBB150_5
+	jmp	.LBB150_6
+.LBB150_6:
+.LBB150_7:                              // =>This Inner Loop Header: Depth=1
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 2
@@ -38488,9 +38505,9 @@ add	r3, 1
 	mul	r3, r2
 	div	r4, r3
 	rem	r4, 256
-	jne	r4, r1, .LBB148_7
-	jmp	.LBB148_8
-.LBB148_8:                              // %.loopexit
+	jne	r4, r1, .LBB150_7
+	jmp	.LBB150_8
+.LBB150_8:                              // %.loopexit
 	mov	rax, r0
 	ret
 // -- End function
@@ -38503,9 +38520,9 @@ sub	rsp, 2
 	mov	x1, r1
 	rem	x1, 256
 	mov	x0, r0
-	jz	x1, .LBB149_3
-	jmp	.LBB149_1
-.LBB149_1:
+	jz	x1, .LBB151_3
+	jmp	.LBB151_1
+.LBB151_1:
 	mov	r0, x1
 	div	r0, 128
 	rem	r0, 2
@@ -38514,23 +38531,23 @@ sub	rsp, 2
 	sub	x1, r0
 	mov	rax, 0
 	mov	r0, x0
-.LBB149_2:                              // =>This Inner Loop Header: Depth=1
+.LBB151_2:                              // =>This Inner Loop Header: Depth=1
 	mov	x0, rax
 	mov	r1, x1
 	call	strchr
 	mov	r0, rax
 add	r0, 1
-	jz	rax, .LBB149_11
-	jmp	.LBB149_2
-.LBB149_3:
+	jz	rax, .LBB151_11
+	jmp	.LBB151_2
+.LBB151_3:
 	mov	r0, x0
 	rem	r0, 4
-	jz	r0, .LBB149_7
-	jmp	.LBB149_4
-.LBB149_4:                              // %.preheader2.i.i.preheader
+	jz	r0, .LBB151_7
+	jmp	.LBB151_4
+.LBB151_4:                              // %.preheader2.i.i.preheader
 	mov	r0, x0
 add	r0, 1
-.LBB149_5:                              // %.preheader2.i.i
+.LBB151_5:                              // %.preheader2.i.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, x0
 	rem	r1, 2
@@ -38547,18 +38564,18 @@ add	r2, 1
 	mul	r2, r1
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB149_11
-	jmp	.LBB149_6
-.LBB149_6:                              //   in Loop: Header=BB149_5 Depth=1
+	jz	r3, .LBB151_11
+	jmp	.LBB151_6
+.LBB151_6:                              //   in Loop: Header=BB151_5 Depth=1
 add	x0, 1
 	mov	r1, r0
 	rem	r1, 4
 add	r0, 1
-	jnz	r1, .LBB149_5
-	jmp	.LBB149_7
-.LBB149_7:                              // %.loopexit4.i.i.preheader
+	jnz	r1, .LBB151_5
+	jmp	.LBB151_7
+.LBB151_7:                              // %.loopexit4.i.i.preheader
 add	x0, -5
-.LBB149_8:                              // %.loopexit4.i.i
+.LBB151_8:                              // %.loopexit4.i.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x0
 add	r0, 5
@@ -38578,10 +38595,10 @@ add	r0, 5
 	mul	r0, r2
 	mul	r0, r3
 add	x0, 4
-	jnz	r0, .LBB149_8
-	jmp	.LBB149_9
-.LBB149_9:                              // %.preheader.i.i.preheader
-.LBB149_10:                             // %.preheader.i.i
+	jnz	r0, .LBB151_8
+	jmp	.LBB151_9
+.LBB151_9:                              // %.preheader.i.i.preheader
+.LBB151_10:                             // %.preheader.i.i
                                         // =>This Inner Loop Header: Depth=1
 add	x0, 1
 	mov	r0, x0
@@ -38599,9 +38616,9 @@ add	r1, 1
 	mul	r1, r0
 	div	r2, r1
 	rem	r2, 256
-	jnz	r2, .LBB149_10
-	jmp	.LBB149_11
-.LBB149_11:                             // %strrchr.exit
+	jnz	r2, .LBB151_10
+	jmp	.LBB151_11
+.LBB151_11:                             // %strrchr.exit
 	mov	rax, x0
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
@@ -38619,9 +38636,9 @@ stpcpy:                                 // @stpcpy
 	add	r3, r0
 	sub	r3, r2
 	rem	r3, 4
-	jnz	r3, .LBB150_4
-	jmp	.LBB150_1
-.LBB150_1:
+	jnz	r3, .LBB152_4
+	jmp	.LBB152_1
+.LBB152_1:
 	mov	r2, r1
 	div	r2, 4
 	mov	r2, [r2]
@@ -38639,11 +38656,11 @@ stpcpy:                                 // @stpcpy
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jz	r6, .LBB150_4
-	jmp	.LBB150_2
-.LBB150_2:                              // %.preheader.preheader
+	jz	r6, .LBB152_4
+	jmp	.LBB152_2
+.LBB152_2:                              // %.preheader.preheader
 	mov	r3, r0
-.LBB150_3:                              // %.preheader
+.LBB152_3:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r3, 4
@@ -38667,12 +38684,12 @@ add	r0, 4
 	mul	r6, r4
 	mul	r6, r5
 	mov	r3, r0
-	jnz	r6, .LBB150_3
-	jmp	.LBB150_4
-.LBB150_4:                              // %.loopexit.preheader
+	jnz	r6, .LBB152_3
+	jmp	.LBB152_4
+.LBB152_4:                              // %.loopexit.preheader
 add	r0, -1
 	mov	r2, r1
-.LBB150_5:                              // %.loopexit
+.LBB152_5:                              // %.loopexit
                                         // =>This Inner Loop Header: Depth=1
 add	r0, 1
 add	r2, 1
@@ -38713,9 +38730,9 @@ add	r3, 1
 	add	r1, r6
 	mov	[r4], r1
 	mov	r1, r2
-	jnz	r5, .LBB150_5
-	jmp	.LBB150_6
-.LBB150_6:
+	jnz	r5, .LBB152_5
+	jmp	.LBB152_6
+.LBB152_6:
 	mov	rax, r0
 	ret
 // -- End function
@@ -38725,9 +38742,9 @@ stpncpy:                                // @stpncpy
 	mov	r3, r2
 add	r3, -2147483648
 	mov	r4, -2147483644
-	jl	r3, r4, .LBB151_5
-	jmp	.LBB151_1
-.LBB151_1:
+	jl	r3, r4, .LBB153_5
+	jmp	.LBB153_1
+.LBB153_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -38736,11 +38753,11 @@ add	r3, -2147483648
 	add	r4, r0
 	sub	r4, r3
 	rem	r4, 4
-	jnz	r4, .LBB151_5
-	jmp	.LBB151_2
-.LBB151_2:                              // %.preheader5.preheader
+	jnz	r4, .LBB153_5
+	jmp	.LBB153_2
+.LBB153_2:                              // %.preheader5.preheader
 	mov	r3, -2147483645
-.LBB151_3:                              // %.preheader5
+.LBB153_3:                              // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r1
 	div	r4, 4
@@ -38759,9 +38776,9 @@ add	r3, -2147483648
 	mul	t0, r5
 	mul	t0, r6
 	mul	t0, r7
-	jz	t0, .LBB151_5
-	jmp	.LBB151_4
-.LBB151_4:                              //   in Loop: Header=BB151_3 Depth=1
+	jz	t0, .LBB153_5
+	jmp	.LBB153_4
+.LBB153_4:                              //   in Loop: Header=BB153_3 Depth=1
 	mov	r5, r2
 add	r2, -4
 add	r1, 4
@@ -38771,15 +38788,15 @@ add	r6, 4
 add	r5, 2147483644
 	mov	[r0], r4
 	mov	r0, r6
-	jg	r5, r3, .LBB151_3
-	jmp	.LBB151_5
-.LBB151_5:                              // %.loopexit6.preheader
+	jg	r5, r3, .LBB153_3
+	jmp	.LBB153_5
+.LBB153_5:                              // %.loopexit6.preheader
 	mov	r3, 0
-.LBB151_6:                              // %.loopexit6
+.LBB153_6:                              // %.loopexit6
                                         // =>This Inner Loop Header: Depth=1
-	je	r2, r3, .LBB151_12
-	jmp	.LBB151_7
-.LBB151_7:                              //   in Loop: Header=BB151_6 Depth=1
+	je	r2, r3, .LBB153_12
+	jmp	.LBB153_7
+.LBB153_7:                              //   in Loop: Header=BB153_6 Depth=1
 	mov	r4, r1
 	add	r4, r3
 	mov	r5, r4
@@ -38820,19 +38837,19 @@ add	r7, 1
 	add	r6, t0
 	mov	[r5], r6
 add	r3, 1
-	jnz	r4, .LBB151_6
-	jmp	.LBB151_8
-.LBB151_8:
+	jnz	r4, .LBB153_6
+	jmp	.LBB153_8
+.LBB153_8:
 	mov	rax, r0
 	add	rax, r3
 	mov	r1, rax
 add	r1, -1
-	je	r2, r3, .LBB151_13
-	jmp	.LBB151_9
-.LBB151_9:                              // %.preheader.preheader
+	je	r2, r3, .LBB153_13
+	jmp	.LBB153_9
+.LBB153_9:                              // %.preheader.preheader
 	sub	r2, r3
 	mov	r4, 0
-.LBB151_10:                             // %.preheader
+.LBB153_10:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r0
 	add	r5, r4
@@ -38858,18 +38875,18 @@ add	r7, 1
 	add	t1, t0
 add	r4, 1
 	mov	[r5], t1
-	jne	r2, r4, .LBB151_10
-	jmp	.LBB151_11
-.LBB151_11:                             // %.loopexit.loopexit
+	jne	r2, r4, .LBB153_10
+	jmp	.LBB153_11
+.LBB153_11:                             // %.loopexit.loopexit
 	add	r0, r3
 	add	r0, r4
 	mov	rax, r0
-	jmp	.LBB151_13
-.LBB151_12:                             // %.loopexit.loopexit1
+	jmp	.LBB153_13
+.LBB153_12:                             // %.loopexit.loopexit1
 	add	r0, r3
 	mov	r1, 0
 	mov	rax, r0
-.LBB151_13:                             // %.loopexit
+.LBB153_13:                             // %.loopexit
 	inline execute store success score r0 vm_regs if score r1 vm_regs matches 0
 	sub	rax, r1
 	mul	rax, r0
@@ -38882,13 +38899,13 @@ strcat:                                 // @strcat
 	mov	r3, r0
 	rem	r3, 4
 	mov	r2, r0
-	jz	r3, .LBB152_4
-	jmp	.LBB152_1
-.LBB152_1:                              // %.preheader2.preheader
+	jz	r3, .LBB154_4
+	jmp	.LBB154_1
+.LBB154_1:                              // %.preheader2.preheader
 	mov	r3, r0
 add	r3, 1
 	mov	r2, r0
-.LBB152_2:                              // %.preheader2
+.LBB154_2:                              // %.preheader2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r2
 	rem	r4, 2
@@ -38905,16 +38922,16 @@ add	r5, 1
 	mul	r5, r4
 	div	r6, r5
 	rem	r6, 256
-	jz	r6, .LBB152_9
-	jmp	.LBB152_3
-.LBB152_3:                              //   in Loop: Header=BB152_2 Depth=1
+	jz	r6, .LBB154_9
+	jmp	.LBB154_3
+.LBB154_3:                              //   in Loop: Header=BB154_2 Depth=1
 add	r2, 1
 	mov	r4, r3
 	rem	r4, 4
 add	r3, 1
-	jnz	r4, .LBB152_2
-	jmp	.LBB152_4
-.LBB152_4:                              // %.loopexit4
+	jnz	r4, .LBB154_2
+	jmp	.LBB154_4
+.LBB154_4:                              // %.loopexit4
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -38930,11 +38947,11 @@ add	r4, 1
 	mul	r4, r3
 	div	r5, r4
 	rem	r5, 256
-	jz	r5, .LBB152_9
-	jmp	.LBB152_5
-.LBB152_5:                              // %.preheader1.preheader
+	jz	r5, .LBB154_9
+	jmp	.LBB154_5
+.LBB154_5:                              // %.preheader1.preheader
 add	r2, -5
-.LBB152_6:                              // %.preheader1
+.LBB154_6:                              // %.preheader1
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r2
 add	r3, 5
@@ -38954,10 +38971,10 @@ add	r3, 5
 	mul	r3, r5
 	mul	r3, r6
 add	r2, 4
-	jnz	r3, .LBB152_6
-	jmp	.LBB152_7
-.LBB152_7:                              // %.preheader.preheader
-.LBB152_8:                              // %.preheader
+	jnz	r3, .LBB154_6
+	jmp	.LBB154_7
+.LBB154_7:                              // %.preheader.preheader
+.LBB154_8:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r2, 1
 	mov	r3, r2
@@ -38975,9 +38992,9 @@ add	r4, 1
 	mul	r4, r3
 	div	r5, r4
 	rem	r5, 256
-	jnz	r5, .LBB152_8
-	jmp	.LBB152_9
-.LBB152_9:                              // %.loopexit
+	jnz	r5, .LBB154_8
+	jmp	.LBB154_9
+.LBB154_9:                              // %.loopexit
 	mov	t4, r2
 	mov	t5, r1
 	call	__mcasm_and_255
@@ -38986,9 +39003,9 @@ add	r4, 1
 	add	r4, r1
 	sub	r4, r3
 	rem	r4, 4
-	jnz	r4, .LBB152_13
-	jmp	.LBB152_10
-.LBB152_10:
+	jnz	r4, .LBB154_13
+	jmp	.LBB154_10
+.LBB154_10:
 	mov	r3, r1
 	div	r3, 4
 	mov	r3, [r3]
@@ -39006,11 +39023,11 @@ add	r4, 1
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jz	r7, .LBB152_13
-	jmp	.LBB152_11
-.LBB152_11:                             // %.preheader.i.preheader
+	jz	r7, .LBB154_13
+	jmp	.LBB154_11
+.LBB154_11:                             // %.preheader.i.preheader
 	mov	r4, r2
-.LBB152_12:                             // %.preheader.i
+.LBB154_12:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r4, 4
@@ -39034,12 +39051,12 @@ add	r2, 4
 	mul	r7, r5
 	mul	r7, r6
 	mov	r4, r2
-	jnz	r7, .LBB152_12
-	jmp	.LBB152_13
-.LBB152_13:                             // %.loopexit.i.preheader
+	jnz	r7, .LBB154_12
+	jmp	.LBB154_13
+.LBB154_13:                             // %.loopexit.i.preheader
 	mov	r3, r1
 	mov	r4, r2
-.LBB152_14:                             // %.loopexit.i
+.LBB154_14:                             // %.loopexit.i
                                         // =>This Inner Loop Header: Depth=1
 add	r3, 1
 	mov	r5, r1
@@ -39080,9 +39097,9 @@ add	r5, 1
 	mov	[r2], r1
 	mov	r2, r4
 	mov	r1, r3
-	jnz	r7, .LBB152_14
-	jmp	.LBB152_15
-.LBB152_15:                             // %strcpy.exit
+	jnz	r7, .LBB154_14
+	jmp	.LBB154_15
+.LBB154_15:                             // %strcpy.exit
 	mov	rax, r0
 	ret
 // -- End function
@@ -39092,24 +39109,24 @@ strchr:                                 // @strchr
 	rem	r1, 256
 	mov	r2, r0
 	rem	r2, 4
-	jz	r1, .LBB153_3
-	jmp	.LBB153_1
-.LBB153_1:
-	jz	r2, .LBB153_11
-	jmp	.LBB153_2
-.LBB153_2:
+	jz	r1, .LBB155_3
+	jmp	.LBB155_1
+.LBB155_1:
+	jz	r2, .LBB155_11
+	jmp	.LBB155_2
+.LBB155_2:
 	mov	r2, r0
 add	r2, 1
-	jmp	.LBB153_13
-.LBB153_3:
+	jmp	.LBB155_13
+.LBB155_3:
 	mov	rax, r0
-	jz	r2, .LBB153_7
-	jmp	.LBB153_4
-.LBB153_4:                              // %.preheader2.preheader
+	jz	r2, .LBB155_7
+	jmp	.LBB155_4
+.LBB155_4:                              // %.preheader2.preheader
 	mov	r1, r0
 add	r1, 1
 	mov	rax, r0
-.LBB153_5:                              // %.preheader2
+.LBB155_5:                              // %.preheader2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, rax
 	rem	r0, 2
@@ -39126,18 +39143,18 @@ add	r2, 1
 	mul	r2, r0
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB153_22
-	jmp	.LBB153_6
-.LBB153_6:                              //   in Loop: Header=BB153_5 Depth=1
+	jz	r3, .LBB155_22
+	jmp	.LBB155_6
+.LBB155_6:                              //   in Loop: Header=BB155_5 Depth=1
 add	rax, 1
 	mov	r0, r1
 	rem	r0, 4
 add	r1, 1
-	jnz	r0, .LBB153_5
-	jmp	.LBB153_7
-.LBB153_7:                              // %.loopexit4.preheader
+	jnz	r0, .LBB155_5
+	jmp	.LBB155_7
+.LBB155_7:                              // %.loopexit4.preheader
 add	rax, -5
-.LBB153_8:                              // %.loopexit4
+.LBB155_8:                              // %.loopexit4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, rax
 add	r0, 5
@@ -39157,10 +39174,10 @@ add	r0, 5
 	mul	r0, r2
 	mul	r0, r3
 add	rax, 4
-	jnz	r0, .LBB153_8
-	jmp	.LBB153_9
-.LBB153_9:                              // %.preheader.preheader
-.LBB153_10:                             // %.preheader
+	jnz	r0, .LBB155_8
+	jmp	.LBB155_9
+.LBB155_9:                              // %.preheader.preheader
+.LBB155_10:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	rax, 1
 	mov	r0, rax
@@ -39178,9 +39195,9 @@ add	r1, 1
 	mul	r1, r0
 	div	r2, r1
 	rem	r2, 256
-	jz	r2, .LBB153_22
-	jmp	.LBB153_10
-.LBB153_11:                             // %.loopexit9
+	jz	r2, .LBB155_22
+	jmp	.LBB155_10
+.LBB155_11:                             // %.loopexit9
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
@@ -39198,13 +39215,13 @@ add	r1, 1
 	mul	r6, r3
 	mul	r6, r4
 	mul	r6, r5
-	jz	r6, .LBB153_18
-	jmp	.LBB153_12
-.LBB153_12:                             // %.preheader5.preheader
+	jz	r6, .LBB155_18
+	jmp	.LBB155_12
+.LBB155_12:                             // %.preheader5.preheader
 	mov	r3, r1
 	mul	r3, 16843009
-	jmp	.LBB153_16
-.LBB153_13:                             // =>This Inner Loop Header: Depth=1
+	jmp	.LBB155_16
+.LBB155_13:                             // =>This Inner Loop Header: Depth=1
 	mov	r4, r0
 	rem	r4, 2
 	mul	r4, 255
@@ -39221,21 +39238,21 @@ add	r5, 1
 	div	r3, r5
 	rem	r3, 256
 	mov	rax, 0
-	jz	r3, .LBB153_22
-	jmp	.LBB153_14
-.LBB153_14:                             //   in Loop: Header=BB153_13 Depth=1
+	jz	r3, .LBB155_22
+	jmp	.LBB155_14
+.LBB155_14:                             //   in Loop: Header=BB155_13 Depth=1
 	rem	r3, 256
 	mov	rax, r0
-	je	r3, r1, .LBB153_22
-	jmp	.LBB153_15
-.LBB153_15:                             //   in Loop: Header=BB153_13 Depth=1
+	je	r3, r1, .LBB155_22
+	jmp	.LBB155_15
+.LBB155_15:                             //   in Loop: Header=BB155_13 Depth=1
 add	r0, 1
 	mov	r3, r2
 	rem	r3, 4
 add	r2, 1
-	jz	r3, .LBB153_11
-	jmp	.LBB153_13
-.LBB153_16:                             // %.preheader5
+	jz	r3, .LBB155_11
+	jmp	.LBB155_13
+.LBB155_16:                             // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	t4, r2
 	mov	t5, r3
@@ -39257,9 +39274,9 @@ add	r2, 1
 	mul	r2, r4
 	mul	r2, r5
 	mul	r2, r6
-	jz	r2, .LBB153_18
-	jmp	.LBB153_17
-.LBB153_17:                             //   in Loop: Header=BB153_16 Depth=1
+	jz	r2, .LBB155_18
+	jmp	.LBB155_17
+.LBB155_17:                             //   in Loop: Header=BB155_16 Depth=1
 add	r0, 4
 	mov	r2, r0
 	div	r2, 4
@@ -39278,11 +39295,11 @@ add	r0, 4
 	mul	r7, r4
 	mul	r7, r5
 	mul	r7, r6
-	jnz	r7, .LBB153_16
-	jmp	.LBB153_18
-.LBB153_18:                             // %.loopexit6
+	jnz	r7, .LBB155_16
+	jmp	.LBB155_18
+.LBB155_18:                             // %.loopexit6
 add	r0, -1
-.LBB153_19:                             // =>This Inner Loop Header: Depth=1
+.LBB155_19:                             // =>This Inner Loop Header: Depth=1
 add	r0, 1
 	mov	r2, r0
 	rem	r2, 2
@@ -39301,15 +39318,15 @@ add	r3, 1
 	rem	r4, 256
 	mov	r2, r4
 	rem	r2, 256
-	jz	r4, .LBB153_21
-	jmp	.LBB153_20
-.LBB153_20:                             //   in Loop: Header=BB153_19 Depth=1
-	jne	r2, r1, .LBB153_19
-	jmp	.LBB153_21
-.LBB153_21:
+	jz	r4, .LBB155_21
+	jmp	.LBB155_20
+.LBB155_20:                             //   in Loop: Header=BB155_19 Depth=1
+	jne	r2, r1, .LBB155_19
+	jmp	.LBB155_21
+.LBB155_21:
 	inline execute store success score rax vm_regs if score r2 vm_regs = r1 vm_regs
 	mul	rax, r0
-.LBB153_22:                             // %.loopexit
+.LBB155_22:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function strchrnul
@@ -39319,14 +39336,14 @@ sub	rsp, 1
 	mov	[rsp], x0
 	mov	x0, r0
 	call	strchr
-	jnz	rax, .LBB154_11
-	jmp	.LBB154_1
-.LBB154_1:
+	jnz	rax, .LBB156_11
+	jmp	.LBB156_1
+.LBB156_1:
 	mov	r0, x0
 	rem	r0, 4
-	jz	r0, .LBB154_6
-	jmp	.LBB154_2
-.LBB154_2:
+	jz	r0, .LBB156_6
+	jmp	.LBB156_2
+.LBB156_2:
 	mov	r1, x0
 	rem	r1, 2
 	mul	r1, 255
@@ -39341,15 +39358,15 @@ add	r0, 1
 	div	r2, r0
 	rem	r2, 256
 	mov	rax, x0
-	jz	r2, .LBB154_10
-	jmp	.LBB154_3
-.LBB154_3:                              // %.preheader1.i.preheader
+	jz	r2, .LBB156_10
+	jmp	.LBB156_3
+.LBB156_3:                              // %.preheader1.i.preheader
 	mov	r0, x0
 add	r0, 1
 	mov	rax, x0
 	mov	x0, r0
-	jmp	.LBB154_5
-.LBB154_4:                              //   in Loop: Header=BB154_5 Depth=1
+	jmp	.LBB156_5
+.LBB156_4:                              //   in Loop: Header=BB156_5 Depth=1
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -39366,19 +39383,19 @@ add	r1, 1
 	div	r2, r1
 	rem	r2, 256
 add	x0, 1
-	jz	r2, .LBB154_10
-	jmp	.LBB154_5
-.LBB154_5:                              // %.preheader1.i
+	jz	r2, .LBB156_10
+	jmp	.LBB156_5
+.LBB156_5:                              // %.preheader1.i
                                         // =>This Inner Loop Header: Depth=1
 add	rax, 1
 	mov	r0, rax
 	rem	r0, 4
-	jnz	r0, .LBB154_4
-	jmp	.LBB154_6
-.LBB154_6:                              // %.loopexit.i.preheader
+	jnz	r0, .LBB156_4
+	jmp	.LBB156_6
+.LBB156_6:                              // %.loopexit.i.preheader
 	mov	r0, x0
 add	r0, -1
-.LBB154_7:                              // %.loopexit.i
+.LBB156_7:                              // %.loopexit.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, x0
 	div	r1, 4
@@ -39399,11 +39416,11 @@ add	r0, -1
 	mul	r1, r4
 add	x0, 4
 add	r0, 4
-	jnz	r1, .LBB154_7
-	jmp	.LBB154_8
-.LBB154_8:                              // %.preheader.i.preheader
+	jnz	r1, .LBB156_7
+	jmp	.LBB156_8
+.LBB156_8:                              // %.preheader.i.preheader
 	mov	r0, -4
-.LBB154_9:                              // %.preheader.i
+.LBB156_9:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, x0
 	add	r1, r0
@@ -39423,10 +39440,10 @@ add	r3, 1
 	rem	r1, 256
 add	rax, 1
 add	r0, 1
-	jnz	r1, .LBB154_9
-	jmp	.LBB154_10
-.LBB154_10:                             // %strlen.exit
-.LBB154_11:
+	jnz	r1, .LBB156_9
+	jmp	.LBB156_10
+.LBB156_10:                             // %strlen.exit
+.LBB156_11:
 	mov	x0, [rsp]
 add	rsp, 1
 	ret
@@ -39442,9 +39459,9 @@ strcmp:                                 // @strcmp
 	add	r3, r0
 	sub	r3, r2
 	rem	r3, 4
-	jz	r3, .LBB155_2
-	jmp	.LBB155_1
-.LBB155_1:
+	jz	r3, .LBB157_2
+	jmp	.LBB157_1
+.LBB157_1:
 	mov	r3, r0
 	rem	r3, 2
 	mul	r3, 255
@@ -39460,19 +39477,19 @@ add	r4, 1
 	mul	r4, r3
 	div	r2, r4
 	rem	r2, 256
-	jmp	.LBB155_7
-.LBB155_2:
+	jmp	.LBB157_7
+.LBB157_2:
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
 	mov	r3, r1
 	div	r3, 4
 	mov	r3, [r3]
-	jne	r2, r3, .LBB155_7
-	jmp	.LBB155_3
-.LBB155_3:                              // %.preheader5.preheader
+	jne	r2, r3, .LBB157_7
+	jmp	.LBB157_3
+.LBB157_3:                              // %.preheader5.preheader
 	mov	rax, 0
-.LBB155_4:                              // %.preheader5
+.LBB157_4:                              // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r2
 	rem	r3, 256
@@ -39487,9 +39504,9 @@ add	r4, 1
 	mul	r2, r3
 	mul	r2, r4
 	mul	r2, r5
-	jz	r2, .LBB155_13
-	jmp	.LBB155_5
-.LBB155_5:                              //   in Loop: Header=BB155_4 Depth=1
+	jz	r2, .LBB157_13
+	jmp	.LBB157_5
+.LBB157_5:                              //   in Loop: Header=BB157_4 Depth=1
 add	r0, 4
 add	r1, 4
 	mov	r2, r0
@@ -39498,18 +39515,18 @@ add	r1, 4
 	mov	r3, r1
 	div	r3, 4
 	mov	r3, [r3]
-	je	r2, r3, .LBB155_4
-	jmp	.LBB155_6
-.LBB155_6:
-.LBB155_7:
+	je	r2, r3, .LBB157_4
+	jmp	.LBB157_6
+.LBB157_6:
+.LBB157_7:
 	mov	r3, r2
 	rem	r3, 256
 	mov	rax, 0
-	jz	r3, .LBB155_12
-	jmp	.LBB155_8
-.LBB155_8:                              // %.preheader.preheader
+	jz	r3, .LBB157_12
+	jmp	.LBB157_8
+.LBB157_8:                              // %.preheader.preheader
 add	r0, 1
-.LBB155_9:                              // %.preheader
+.LBB157_9:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	rem	r3, 2
@@ -39529,9 +39546,9 @@ add	r4, 1
 	mov	r3, r2
 	rem	r3, 256
 	mov	rax, r2
-	jne	r3, r5, .LBB155_11
-	jmp	.LBB155_10
-.LBB155_10:                             //   in Loop: Header=BB155_9 Depth=1
+	jne	r3, r5, .LBB157_11
+	jmp	.LBB157_10
+.LBB157_10:                             //   in Loop: Header=BB157_9 Depth=1
 	mov	r3, r0
 	rem	r3, 2
 	mul	r3, 255
@@ -39550,11 +39567,11 @@ add	r1, 1
 	rem	r2, 256
 add	r0, 1
 	mov	rax, 0
-	jnz	r2, .LBB155_9
-	jmp	.LBB155_11
-.LBB155_11:
+	jnz	r2, .LBB157_9
+	jmp	.LBB157_11
+.LBB157_11:
 	rem	rax, 256
-.LBB155_12:
+.LBB157_12:
 	mov	r0, r1
 	rem	r0, 2
 	mul	r0, 255
@@ -39570,7 +39587,7 @@ add	r2, 1
 	div	r1, r2
 	rem	r1, 256
 	sub	rax, r1
-.LBB155_13:                             // %.loopexit
+.LBB157_13:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function strcpy
@@ -39585,9 +39602,9 @@ strcpy:                                 // @strcpy
 	sub	r3, r2
 	rem	r3, 4
 	mov	r2, r0
-	jnz	r3, .LBB156_4
-	jmp	.LBB156_1
-.LBB156_1:
+	jnz	r3, .LBB158_4
+	jmp	.LBB158_1
+.LBB158_1:
 	mov	r2, r1
 	div	r2, 4
 	mov	r3, [r2]
@@ -39606,12 +39623,12 @@ strcpy:                                 // @strcpy
 	mul	r6, r4
 	mul	r6, r5
 	mov	r2, r0
-	jz	r6, .LBB156_4
-	jmp	.LBB156_2
-.LBB156_2:                              // %.preheader.preheader
+	jz	r6, .LBB158_4
+	jmp	.LBB158_2
+.LBB158_2:                              // %.preheader.preheader
 	mov	r4, r0
 	mov	r2, r4
-.LBB156_3:                              // %.preheader
+.LBB158_3:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r1, 4
 	div	r4, 4
@@ -39635,12 +39652,12 @@ add	r2, 4
 	mul	r7, r5
 	mul	r7, r6
 	mov	r4, r2
-	jnz	r7, .LBB156_3
-	jmp	.LBB156_4
-.LBB156_4:                              // %.loopexit.preheader
+	jnz	r7, .LBB158_3
+	jmp	.LBB158_4
+.LBB158_4:                              // %.loopexit.preheader
 	mov	r3, r1
 	mov	r4, r2
-.LBB156_5:                              // %.loopexit
+.LBB158_5:                              // %.loopexit
                                         // =>This Inner Loop Header: Depth=1
 add	r3, 1
 	mov	r5, r1
@@ -39681,9 +39698,9 @@ add	r5, 1
 	mov	[r2], r1
 	mov	r2, r4
 	mov	r1, r3
-	jnz	r7, .LBB156_5
-	jmp	.LBB156_6
-.LBB156_6:
+	jnz	r7, .LBB158_5
+	jmp	.LBB158_6
+.LBB158_6:
 	mov	rax, r0
 	ret
 // -- End function
@@ -39706,9 +39723,9 @@ add	r4, 1
 	div	r2, r4
 	rem	r2, 256
 	mov	rax, r0
-	jz	r2, .LBB157_9
-	jmp	.LBB157_1
-.LBB157_1:
+	jz	r2, .LBB159_9
+	jmp	.LBB159_1
+.LBB159_1:
 	mov	r4, r1
 	rem	r4, 2
 	mul	r4, 255
@@ -39724,15 +39741,15 @@ add	r5, 1
 	mul	r5, r4
 	div	r3, r5
 	rem	r3, 256
-	jz	r3, .LBB157_3
-	jmp	.LBB157_2
-.LBB157_2:                              // %.preheader4.preheader
+	jz	r3, .LBB159_3
+	jmp	.LBB159_2
+.LBB159_2:                              // %.preheader4.preheader
 add	r1, 1
 	mov	rax, r0
-	jmp	.LBB157_5
-.LBB157_3:                              // %.preheader.preheader
+	jmp	.LBB159_5
+.LBB159_3:                              // %.preheader.preheader
 	mov	rax, r0
-.LBB157_4:                              // %.preheader
+.LBB159_4:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	rax, 1
 	mov	r1, rax
@@ -39750,16 +39767,16 @@ add	r2, 1
 	mul	r2, r1
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB157_9
-	jmp	.LBB157_4
-.LBB157_5:                              // %.preheader4
+	jz	r3, .LBB159_9
+	jmp	.LBB159_4
+.LBB159_5:                              // %.preheader4
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB157_7 Depth 2
+                                        //     Child Loop BB159_7 Depth 2
 	rem	r2, 256
 	mov	r4, r1
 	mov	r5, r3
-	jmp	.LBB157_7
-.LBB157_6:                              //   in Loop: Header=BB157_7 Depth=2
+	jmp	.LBB159_7
+.LBB159_6:                              //   in Loop: Header=BB159_7 Depth=2
 	mov	r6, r4
 	rem	r6, 2
 	mul	r6, 255
@@ -39776,14 +39793,14 @@ add	r7, 1
 	div	r5, r7
 	rem	r5, 256
 add	r4, 1
-	jz	r5, .LBB157_8
-	jmp	.LBB157_7
-.LBB157_7:                              //   Parent Loop BB157_5 Depth=1
+	jz	r5, .LBB159_8
+	jmp	.LBB159_7
+.LBB159_7:                              //   Parent Loop BB159_5 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	rem	r5, 256
-	je	r2, r5, .LBB157_9
-	jmp	.LBB157_6
-.LBB157_8:                              //   in Loop: Header=BB157_5 Depth=1
+	je	r2, r5, .LBB159_9
+	jmp	.LBB159_6
+.LBB159_8:                              //   in Loop: Header=BB159_5 Depth=1
 add	rax, 1
 	mov	r4, rax
 	rem	r4, 2
@@ -39800,9 +39817,9 @@ add	r5, 1
 	mul	r5, r4
 	div	r2, r5
 	rem	r2, 256
-	jnz	r2, .LBB157_5
-	jmp	.LBB157_9
-.LBB157_9:                              // %.loopexit
+	jnz	r2, .LBB159_5
+	jmp	.LBB159_9
+.LBB159_9:                              // %.loopexit
 	sub	rax, r0
 	ret
 // -- End function
@@ -39815,9 +39832,9 @@ sub	rsp, 2
 	mov	x1, r0
 	mov	r1, x1
 	rem	r1, 4
-	jz	r1, .LBB158_5
-	jmp	.LBB158_1
-.LBB158_1:
+	jz	r1, .LBB160_5
+	jmp	.LBB160_1
+.LBB160_1:
 	mov	r0, x1
 	rem	r0, 2
 	mul	r0, 255
@@ -39832,14 +39849,14 @@ add	r1, 1
 	div	r2, r1
 	rem	r2, 256
 	mov	x0, x1
-	jz	r2, .LBB158_9
-	jmp	.LBB158_2
-.LBB158_2:                              // %.preheader1.i.preheader
+	jz	r2, .LBB160_9
+	jmp	.LBB160_2
+.LBB160_2:                              // %.preheader1.i.preheader
 	mov	r0, x1
 add	r0, 1
 	mov	x0, x1
-	jmp	.LBB158_4
-.LBB158_3:                              //   in Loop: Header=BB158_4 Depth=1
+	jmp	.LBB160_4
+.LBB160_3:                              //   in Loop: Header=BB160_4 Depth=1
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -39856,19 +39873,19 @@ add	r2, 1
 	div	r3, r2
 	rem	r3, 256
 add	r0, 1
-	jz	r3, .LBB158_9
-	jmp	.LBB158_4
-.LBB158_4:                              // %.preheader1.i
+	jz	r3, .LBB160_9
+	jmp	.LBB160_4
+.LBB160_4:                              // %.preheader1.i
                                         // =>This Inner Loop Header: Depth=1
 add	x0, 1
 	mov	r1, x0
 	rem	r1, 4
-	jnz	r1, .LBB158_3
-	jmp	.LBB158_5
-.LBB158_5:                              // %.loopexit.i.preheader
+	jnz	r1, .LBB160_3
+	jmp	.LBB160_5
+.LBB160_5:                              // %.loopexit.i.preheader
 	mov	r1, r0
 add	r1, -1
-.LBB158_6:                              // %.loopexit.i
+.LBB160_6:                              // %.loopexit.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	div	r2, 4
@@ -39889,11 +39906,11 @@ add	r1, -1
 	mul	r2, r5
 add	r0, 4
 add	r1, 4
-	jnz	r2, .LBB158_6
-	jmp	.LBB158_7
-.LBB158_7:                              // %.preheader.i.preheader
+	jnz	r2, .LBB160_6
+	jmp	.LBB160_7
+.LBB160_7:                              // %.preheader.i.preheader
 	mov	r1, -4
-.LBB158_8:                              // %.preheader.i
+.LBB160_8:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	add	r2, r1
@@ -39913,30 +39930,30 @@ add	r4, 1
 	rem	r2, 256
 add	x0, 1
 add	r1, 1
-	jnz	r2, .LBB158_8
-	jmp	.LBB158_9
-.LBB158_9:                              // %strlen.exit
+	jnz	r2, .LBB160_8
+	jmp	.LBB160_9
+.LBB160_9:                              // %strlen.exit
 	sub	x0, x1
 add	x0, 1
 	mov	r0, x0
 	call	malloc
-	jz	rax, .LBB158_26
-	jmp	.LBB158_10
-.LBB158_10:
+	jz	rax, .LBB160_26
+	jmp	.LBB160_10
+.LBB160_10:
 	mov	r0, x0
 add	r0, -2147483648
 	mov	r1, -2147483632
 	mov	r2, rax
-	jl	r0, r1, .LBB158_23
-	jmp	.LBB158_11
-.LBB158_11:
+	jl	r0, r1, .LBB160_23
+	jmp	.LBB160_11
+.LBB160_11:
 	mov	r2, rax
 	rem	r2, 4
 	mov	r1, 8
 	sub	r1, r2
 	mov	r0, 0
 	mov	r4, x1
-.LBB158_12:                             // =>This Inner Loop Header: Depth=1
+.LBB160_12:                             // =>This Inner Loop Header: Depth=1
 	mov	r3, rax
 	mov	r5, x1
 	add	r5, r0
@@ -39977,47 +39994,47 @@ add	r7, 1
 	mov	[r3], r5
 add	r0, 1
 add	r4, 1
-	jne	r1, r0, .LBB158_12
-	jmp	.LBB158_13
-.LBB158_13:
+	jne	r1, r0, .LBB160_12
+	jmp	.LBB160_13
+.LBB160_13:
 	mov	r1, x1
 	add	r1, r0
 	add	x0, r2
 	mov	r2, r1
 	rem	r2, 4
 add	x0, -8
-	jnz	r2, .LBB158_20
-	jmp	.LBB158_14
-.LBB158_14:
+	jnz	r2, .LBB160_20
+	jmp	.LBB160_14
+.LBB160_14:
 	mov	r3, rax
 	mov	r2, x0
 add	r2, -2147483648
 	mov	r4, -2147483632
 	add	r3, r0
-	jl	r2, r4, .LBB158_16
-	jmp	.LBB158_15
-.LBB158_15:                             // %.preheader.i2.preheader
+	jl	r2, r4, .LBB160_16
+	jmp	.LBB160_15
+.LBB160_15:                             // %.preheader.i2.preheader
 	mov	r3, rax
 	add	r3, r0
 	add	x1, r0
 	mov	r0, 0
 	mov	r1, -2147483633
-	jmp	.LBB158_18
-.LBB158_16:                             // %.preheader77
+	jmp	.LBB160_18
+.LBB160_16:                             // %.preheader77
 	mov	r0, -2147483645
 	mov	r4, x0
 	mov	x1, r1
 	mov	r2, r3
-	jmp	.LBB158_19
-.LBB158_17:
+	jmp	.LBB160_19
+.LBB160_17:
 	add	r3, r0
 	add	x1, r0
 	mov	r0, 3
 	mov	r1, x1
 	mov	r2, r3
-	jg	x0, r0, .LBB158_16
-	jmp	.LBB158_23
-.LBB158_18:                             // %.preheader.i2
+	jg	x0, r0, .LBB160_16
+	jmp	.LBB160_23
+.LBB160_18:                             // %.preheader.i2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, x1
 	add	r2, r0
@@ -40055,9 +40072,9 @@ add	r4, 12
 add	x0, -16
 add	r5, 2147483632
 add	r0, 16
-	jg	r5, r1, .LBB158_18
-	jmp	.LBB158_17
-.LBB158_19:                             // =>This Inner Loop Header: Depth=1
+	jg	r5, r1, .LBB160_18
+	jmp	.LBB160_17
+.LBB160_19:                             // =>This Inner Loop Header: Depth=1
 add	x1, 4
 	div	r1, 4
 	mov	r1, [r1]
@@ -40070,9 +40087,9 @@ add	r5, 2147483644
 	mov	r4, x0
 	mov	r3, r2
 	mov	r1, x1
-	jg	r5, r0, .LBB158_19
-	jmp	.LBB158_23
-.LBB158_20:
+	jg	r5, r0, .LBB160_19
+	jmp	.LBB160_23
+.LBB160_20:
 	mov	r3, 8
 	sub	r3, r2
 	rem	r4, 4
@@ -40114,7 +40131,7 @@ add	r7, 1
 add	r2, 1
 	div	t0, r2
 add	r3, -2147483648
-.LBB158_21:                             // =>This Inner Loop Header: Depth=1
+.LBB160_21:                             // =>This Inner Loop Header: Depth=1
 	mov	t1, x0
 	mov	t2, rax
 	mov	t3, r0
@@ -40140,9 +40157,9 @@ add	x0, -4
 add	t1, 2147483644
 add	r4, 4
 	mov	r6, t3
-	jge	t1, r3, .LBB158_21
-	jmp	.LBB158_22
-.LBB158_22:
+	jge	t1, r3, .LBB160_21
+	jmp	.LBB160_22
+.LBB160_22:
 	mov	r2, r1
 	div	r2, 4
 	mul	r2, 4
@@ -40154,14 +40171,14 @@ add	r4, 4
 	add	r2, r0
 	add	r2, r4
 	mov	x1, r1
-	jmp	.LBB158_24
-.LBB158_23:                             // %.loopexit8.i
-	jz	x0, .LBB158_26
-	jmp	.LBB158_24
-.LBB158_24:                             // %.preheader
+	jmp	.LBB160_24
+.LBB160_23:                             // %.loopexit8.i
+	jz	x0, .LBB160_26
+	jmp	.LBB160_24
+.LBB160_24:                             // %.preheader
 	mov	r0, x1
 	mov	r1, r2
-.LBB158_25:                             // =>This Inner Loop Header: Depth=1
+.LBB160_25:                             // =>This Inner Loop Header: Depth=1
 add	x0, -1
 add	r0, 1
 	mov	r3, x1
@@ -40201,9 +40218,9 @@ add	r4, 1
 	mov	[r2], r5
 	mov	r2, r1
 	mov	x1, r0
-	jnz	x0, .LBB158_25
-	jmp	.LBB158_26
-.LBB158_26:                             // %memcpy.exit
+	jnz	x0, .LBB160_25
+	jmp	.LBB160_26
+.LBB160_26:                             // %memcpy.exit
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
 add	rsp, 2
@@ -40215,9 +40232,9 @@ strlen:                                 // @strlen
 	mov	r2, r0
 	rem	r2, 4
 	mov	r1, r0
-	jz	r2, .LBB159_5
-	jmp	.LBB159_1
-.LBB159_1:
+	jz	r2, .LBB161_5
+	jmp	.LBB161_1
+.LBB161_1:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -40232,14 +40249,14 @@ add	r2, 1
 	div	r3, r2
 	rem	r3, 256
 	mov	rax, r0
-	jz	r3, .LBB159_9
-	jmp	.LBB159_2
-.LBB159_2:                              // %.preheader1.preheader
+	jz	r3, .LBB161_9
+	jmp	.LBB161_2
+.LBB161_2:                              // %.preheader1.preheader
 	mov	r1, r0
 add	r1, 1
 	mov	rax, r0
-	jmp	.LBB159_4
-.LBB159_3:                              //   in Loop: Header=BB159_4 Depth=1
+	jmp	.LBB161_4
+.LBB161_3:                              //   in Loop: Header=BB161_4 Depth=1
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -40256,19 +40273,19 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 add	r1, 1
-	jz	r4, .LBB159_9
-	jmp	.LBB159_4
-.LBB159_4:                              // %.preheader1
+	jz	r4, .LBB161_9
+	jmp	.LBB161_4
+.LBB161_4:                              // %.preheader1
                                         // =>This Inner Loop Header: Depth=1
 add	rax, 1
 	mov	r2, rax
 	rem	r2, 4
-	jnz	r2, .LBB159_3
-	jmp	.LBB159_5
-.LBB159_5:                              // %.loopexit.preheader
+	jnz	r2, .LBB161_3
+	jmp	.LBB161_5
+.LBB161_5:                              // %.loopexit.preheader
 	mov	r2, r1
 add	r2, -1
-.LBB159_6:                              // %.loopexit
+.LBB161_6:                              // %.loopexit
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	div	r3, 4
@@ -40289,11 +40306,11 @@ add	r2, -1
 	mul	r3, r6
 add	r1, 4
 add	r2, 4
-	jnz	r3, .LBB159_6
-	jmp	.LBB159_7
-.LBB159_7:                              // %.preheader.preheader
+	jnz	r3, .LBB161_6
+	jmp	.LBB161_7
+.LBB161_7:                              // %.preheader.preheader
 	mov	r2, -4
-.LBB159_8:                              // %.preheader
+.LBB161_8:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	add	r3, r2
@@ -40313,9 +40330,9 @@ add	r5, 1
 	rem	r3, 256
 add	rax, 1
 add	r2, 1
-	jnz	r3, .LBB159_8
-	jmp	.LBB159_9
-.LBB159_9:                              // %.loopexit2
+	jnz	r3, .LBB161_8
+	jmp	.LBB161_9
+.LBB161_9:                              // %.loopexit2
 	sub	rax, r0
 	ret
 // -- End function
@@ -40325,13 +40342,13 @@ strncat:                                // @strncat
 	mov	rax, r0
 	mov	r3, rax
 	rem	r3, 4
-	jz	r3, .LBB160_4
-	jmp	.LBB160_1
-.LBB160_1:                              // %.preheader5.preheader
+	jz	r3, .LBB162_4
+	jmp	.LBB162_1
+.LBB162_1:                              // %.preheader5.preheader
 	mov	r3, rax
 add	r3, 1
 	mov	r0, rax
-.LBB160_2:                              // %.preheader5
+.LBB162_2:                              // %.preheader5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r0
 	rem	r4, 2
@@ -40348,16 +40365,16 @@ add	r5, 1
 	mul	r5, r4
 	div	r6, r5
 	rem	r6, 256
-	jz	r6, .LBB160_9
-	jmp	.LBB160_3
-.LBB160_3:                              //   in Loop: Header=BB160_2 Depth=1
+	jz	r6, .LBB162_9
+	jmp	.LBB162_3
+.LBB162_3:                              //   in Loop: Header=BB162_2 Depth=1
 add	r0, 1
 	mov	r4, r3
 	rem	r4, 4
 add	r3, 1
-	jnz	r4, .LBB160_2
-	jmp	.LBB160_4
-.LBB160_4:                              // %.loopexit7
+	jnz	r4, .LBB162_2
+	jmp	.LBB162_4
+.LBB162_4:                              // %.loopexit7
 	mov	r3, r0
 	rem	r3, 2
 	mul	r3, 255
@@ -40373,11 +40390,11 @@ add	r4, 1
 	mul	r4, r3
 	div	r5, r4
 	rem	r5, 256
-	jz	r5, .LBB160_9
-	jmp	.LBB160_5
-.LBB160_5:                              // %.preheader4.preheader
+	jz	r5, .LBB162_9
+	jmp	.LBB162_5
+.LBB162_5:                              // %.preheader4.preheader
 add	r0, -5
-.LBB160_6:                              // %.preheader4
+.LBB162_6:                              // %.preheader4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 add	r3, 5
@@ -40397,10 +40414,10 @@ add	r3, 5
 	mul	r3, r5
 	mul	r3, r6
 add	r0, 4
-	jnz	r3, .LBB160_6
-	jmp	.LBB160_7
-.LBB160_7:                              // %.preheader2.preheader
-.LBB160_8:                              // %.preheader2
+	jnz	r3, .LBB162_6
+	jmp	.LBB162_7
+.LBB162_7:                              // %.preheader2.preheader
+.LBB162_8:                              // %.preheader2
                                         // =>This Inner Loop Header: Depth=1
 add	r0, 1
 	mov	r3, r0
@@ -40418,13 +40435,13 @@ add	r4, 1
 	mul	r4, r3
 	div	r5, r4
 	rem	r5, 256
-	jnz	r5, .LBB160_8
-	jmp	.LBB160_9
-.LBB160_9:                              // %.loopexit3
-	jz	r2, .LBB160_14
-	jmp	.LBB160_10
-.LBB160_10:                             // %.preheader.preheader
-.LBB160_11:                             // %.preheader
+	jnz	r5, .LBB162_8
+	jmp	.LBB162_9
+.LBB162_9:                              // %.loopexit3
+	jz	r2, .LBB162_14
+	jmp	.LBB162_10
+.LBB162_10:                             // %.preheader.preheader
+.LBB162_11:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	rem	r3, 2
@@ -40463,15 +40480,15 @@ add	r4, 1
 	mul	r3, r4
 	add	r3, r7
 	mov	[r6], r3
-	jz	r5, .LBB160_14
-	jmp	.LBB160_12
-.LBB160_12:                             //   in Loop: Header=BB160_11 Depth=1
+	jz	r5, .LBB162_14
+	jmp	.LBB162_12
+.LBB162_12:                             //   in Loop: Header=BB162_11 Depth=1
 add	r0, 1
 add	r2, -1
 add	r1, 1
-	jnz	r2, .LBB160_11
-	jmp	.LBB160_13
-.LBB160_13:
+	jnz	r2, .LBB162_11
+	jmp	.LBB162_13
+.LBB162_13:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -40492,22 +40509,22 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[r0], r1
-.LBB160_14:                             // %.loopexit
+.LBB162_14:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function strncmp
 strncmp:                                // @strncmp
 // %bb.0:
 	mov	r3, 0
-	jz	r2, .LBB161_14
-	jmp	.LBB161_1
-.LBB161_1:
+	jz	r2, .LBB163_14
+	jmp	.LBB163_1
+.LBB163_1:
 	mov	r4, r2
 add	r4, -2147483648
 	mov	r5, -2147483644
-	jl	r4, r5, .LBB161_8
-	jmp	.LBB161_2
-.LBB161_2:
+	jl	r4, r5, .LBB163_8
+	jmp	.LBB163_2
+.LBB163_2:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -40516,12 +40533,12 @@ add	r4, -2147483648
 	add	r5, r0
 	sub	r5, r4
 	rem	r5, 4
-	jnz	r5, .LBB161_8
-	jmp	.LBB161_3
-.LBB161_3:                              // %.preheader10.preheader
+	jnz	r5, .LBB163_8
+	jmp	.LBB163_3
+.LBB163_3:                              // %.preheader10.preheader
 	mov	r4, 4
 	mov	r5, -2147483645
-.LBB161_4:                              // %.preheader10
+.LBB163_4:                              // %.preheader10
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r0
 	div	r6, 4
@@ -40529,12 +40546,12 @@ add	r4, -2147483648
 	mov	r7, r1
 	div	r7, 4
 	mov	r7, [r7]
-	jne	r6, r7, .LBB161_8
-	jmp	.LBB161_5
-.LBB161_5:                              //   in Loop: Header=BB161_4 Depth=1
-	je	r2, r4, .LBB161_14
-	jmp	.LBB161_6
-.LBB161_6:                              //   in Loop: Header=BB161_4 Depth=1
+	jne	r6, r7, .LBB163_8
+	jmp	.LBB163_5
+.LBB163_5:                              //   in Loop: Header=BB163_4 Depth=1
+	je	r2, r4, .LBB163_14
+	jmp	.LBB163_6
+.LBB163_6:                              //   in Loop: Header=BB163_4 Depth=1
 	mov	r7, r6
 	rem	r7, 256
 	mov	t0, r6
@@ -40548,17 +40565,17 @@ add	r4, -2147483648
 	mul	r6, r7
 	mul	r6, t0
 	mul	r6, t1
-	jz	r6, .LBB161_14
-	jmp	.LBB161_7
-.LBB161_7:                              //   in Loop: Header=BB161_4 Depth=1
+	jz	r6, .LBB163_14
+	jmp	.LBB163_7
+.LBB163_7:                              //   in Loop: Header=BB163_4 Depth=1
 add	r2, -4
 add	r0, 4
 	mov	r6, r2
 add	r6, -2147483648
 add	r1, 4
-	jg	r6, r5, .LBB161_4
-	jmp	.LBB161_8
-.LBB161_8:                              // %.loopexit11
+	jg	r6, r5, .LBB163_4
+	jmp	.LBB163_8
+.LBB163_8:                              // %.loopexit11
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -40589,22 +40606,22 @@ add	r7, 1
 	rem	r4, 256
 	div	r5, r7
 	rem	r5, 256
-	jne	r4, r5, .LBB161_13
-	jmp	.LBB161_9
-.LBB161_9:                              // %.preheader.preheader
+	jne	r4, r5, .LBB163_13
+	jmp	.LBB163_9
+.LBB163_9:                              // %.preheader.preheader
 add	r2, -1
 add	r1, 1
 add	r0, 1
-.LBB161_10:                             // %.preheader
+.LBB163_10:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	rem	r4, 256
-	jz	r4, .LBB161_14
-	jmp	.LBB161_11
-.LBB161_11:                             // %.preheader
-                                        //   in Loop: Header=BB161_10 Depth=1
-	jz	r2, .LBB161_14
-	jmp	.LBB161_12
-.LBB161_12:                             //   in Loop: Header=BB161_10 Depth=1
+	jz	r4, .LBB163_14
+	jmp	.LBB163_11
+.LBB163_11:                             // %.preheader
+                                        //   in Loop: Header=BB163_10 Depth=1
+	jz	r2, .LBB163_14
+	jmp	.LBB163_12
+.LBB163_12:                             //   in Loop: Header=BB163_10 Depth=1
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -40638,14 +40655,14 @@ add	r7, 1
 add	r2, -1
 add	r1, 1
 add	r0, 1
-	je	r4, r5, .LBB161_10
-	jmp	.LBB161_13
-.LBB161_13:                             // %.loopexit9
+	je	r4, r5, .LBB163_10
+	jmp	.LBB163_13
+.LBB163_13:                             // %.loopexit9
 	rem	r4, 256
 	rem	r5, 256
 	sub	r4, r5
 	mov	r3, r4
-.LBB161_14:                             // %.loopexit
+.LBB163_14:                             // %.loopexit
 	mov	rax, r3
 	ret
 // -- End function
@@ -40656,9 +40673,9 @@ strncpy:                                // @strncpy
 add	r3, -2147483648
 	mov	r4, -2147483644
 	mov	r7, r0
-	jl	r3, r4, .LBB162_5
-	jmp	.LBB162_1
-.LBB162_1:
+	jl	r3, r4, .LBB164_5
+	jmp	.LBB164_1
+.LBB164_1:
 	mov	t4, r1
 	mov	t5, r0
 	call	__mcasm_and_255
@@ -40668,13 +40685,13 @@ add	r3, -2147483648
 	sub	r4, r3
 	rem	r4, 4
 	mov	r7, r0
-	jnz	r4, .LBB162_5
-	jmp	.LBB162_2
-.LBB162_2:                              // %.preheader4.preheader
+	jnz	r4, .LBB164_5
+	jmp	.LBB164_2
+.LBB164_2:                              // %.preheader4.preheader
 	mov	r5, -2147483645
 	mov	r3, r0
 	mov	r4, r2
-.LBB162_3:                              // %.preheader4
+.LBB164_3:                              // %.preheader4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r1
 	div	r2, 4
@@ -40693,9 +40710,9 @@ add	r3, -2147483648
 	mul	t1, r2
 	mul	t1, r7
 	mul	t1, t0
-	jz	t1, .LBB162_6
-	jmp	.LBB162_4
-.LBB162_4:                              //   in Loop: Header=BB162_3 Depth=1
+	jz	t1, .LBB164_6
+	jmp	.LBB164_4
+.LBB164_4:                              //   in Loop: Header=BB164_3 Depth=1
 	mov	r2, r4
 add	r2, -4
 add	r1, 4
@@ -40707,16 +40724,16 @@ add	t0, 2147483644
 	mov	[r3], r6
 	mov	r3, r7
 	mov	r4, r2
-	jg	t0, r5, .LBB162_3
-	jmp	.LBB162_5
-.LBB162_5:                              // %.loopexit6
+	jg	t0, r5, .LBB164_3
+	jmp	.LBB164_5
+.LBB164_5:                              // %.loopexit6
 	mov	r4, r2
 	mov	r3, r7
-	jz	r2, .LBB162_12
-	jmp	.LBB162_6
-.LBB162_6:                              // %.loopexit5.preheader
+	jz	r2, .LBB164_12
+	jmp	.LBB164_6
+.LBB164_6:                              // %.loopexit5.preheader
 	mov	r2, 1
-.LBB162_7:                              // %.loopexit5
+.LBB164_7:                              // %.loopexit5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r3
 	mov	r5, r4
@@ -40758,19 +40775,19 @@ add	t0, 1
 	mul	r7, t0
 	add	r7, t2
 	mov	[r6], r7
-	jz	t1, .LBB162_9
-	jmp	.LBB162_8
-.LBB162_8:                              // %.loopexit5
-                                        //   in Loop: Header=BB162_7 Depth=1
+	jz	t1, .LBB164_9
+	jmp	.LBB164_8
+.LBB164_8:                              // %.loopexit5
+                                        //   in Loop: Header=BB164_7 Depth=1
 add	r1, 1
-	jne	r5, r2, .LBB162_7
-	jmp	.LBB162_9
-.LBB162_9:
-	jz	r4, .LBB162_12
-	jmp	.LBB162_10
-.LBB162_10:                             // %.preheader.preheader
+	jne	r5, r2, .LBB164_7
+	jmp	.LBB164_9
+.LBB164_9:
+	jz	r4, .LBB164_12
+	jmp	.LBB164_10
+.LBB164_10:                             // %.preheader.preheader
 	mov	r1, 0
-.LBB162_11:                             // %.preheader
+.LBB164_11:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r3
 	add	r2, r1
@@ -40795,9 +40812,9 @@ add	r6, 1
 	add	t0, r7
 add	r1, 1
 	mov	[r2], t0
-	jne	r4, r1, .LBB162_11
-	jmp	.LBB162_12
-.LBB162_12:                             // %.loopexit
+	jne	r4, r1, .LBB164_11
+	jmp	.LBB164_12
+.LBB164_12:                             // %.loopexit
 	mov	rax, r0
 	ret
 // -- End function
@@ -40809,13 +40826,13 @@ sub	rsp, 2
 	mov	[rsp], x1
 	mov	x0, r0
 	mov	x1, x0
-	jz	r1, .LBB163_4
-	jmp	.LBB163_1
-.LBB163_1:
+	jz	r1, .LBB165_4
+	jmp	.LBB165_1
+.LBB165_1:
 	mov	r0, x0
 	add	r0, r1
 	mov	r2, x0
-.LBB163_2:                              // =>This Inner Loop Header: Depth=1
+.LBB165_2:                              // =>This Inner Loop Header: Depth=1
 	mov	r3, r2
 	rem	r3, 2
 	mul	r3, 255
@@ -40832,37 +40849,37 @@ add	r4, 1
 	div	r5, r4
 	rem	r5, 256
 	mov	x1, r2
-	jz	r5, .LBB163_4
-	jmp	.LBB163_3
-.LBB163_3:                              //   in Loop: Header=BB163_2 Depth=1
+	jz	r5, .LBB165_4
+	jmp	.LBB165_3
+.LBB165_3:                              //   in Loop: Header=BB165_2 Depth=1
 add	r1, -1
 add	r2, 1
 	mov	x1, r0
-	jnz	r1, .LBB163_2
-	jmp	.LBB163_4
-.LBB163_4:                              // %.loopexit
+	jnz	r1, .LBB165_2
+	jmp	.LBB165_4
+.LBB165_4:                              // %.loopexit
 	sub	x1, x0
 	mov	r0, x1
 add	r0, 1
 	call	malloc
-	jz	rax, .LBB163_22
-	jmp	.LBB163_5
-.LBB163_5:
+	jz	rax, .LBB165_22
+	jmp	.LBB165_5
+.LBB165_5:
 	mov	r2, x1
 add	r2, -2147483648
 	mov	r3, -2147483632
 	mov	r1, rax
 	mov	r0, x1
-	jl	r2, r3, .LBB163_18
-	jmp	.LBB163_6
-.LBB163_6:
+	jl	r2, r3, .LBB165_18
+	jmp	.LBB165_6
+.LBB165_6:
 	mov	r0, rax
 	rem	r0, 4
 	mov	r2, 8
 	sub	r2, r0
 	mov	r1, 0
 	mov	r5, x0
-.LBB163_7:                              // =>This Inner Loop Header: Depth=1
+.LBB165_7:                              // =>This Inner Loop Header: Depth=1
 	mov	r3, rax
 	mov	r4, x0
 	add	r4, r1
@@ -40903,47 +40920,47 @@ add	r7, 1
 	mov	[r3], r4
 add	r1, 1
 add	r5, 1
-	jne	r2, r1, .LBB163_7
-	jmp	.LBB163_8
-.LBB163_8:
+	jne	r2, r1, .LBB165_7
+	jmp	.LBB165_8
+.LBB165_8:
 	mov	r2, x0
 	add	r2, r1
 	add	r0, x1
 	mov	r3, r2
 	rem	r3, 4
 add	r0, -8
-	jnz	r3, .LBB163_15
-	jmp	.LBB163_9
-.LBB163_9:
+	jnz	r3, .LBB165_15
+	jmp	.LBB165_9
+.LBB165_9:
 	mov	r3, rax
 	mov	r4, r0
 add	r4, -2147483648
 	mov	r5, -2147483632
 	add	r3, r1
-	jl	r4, r5, .LBB163_11
-	jmp	.LBB163_10
-.LBB163_10:                             // %.preheader.i.preheader
+	jl	r4, r5, .LBB165_11
+	jmp	.LBB165_10
+.LBB165_10:                             // %.preheader.i.preheader
 	mov	r3, rax
 	add	r3, r1
 	add	x0, r1
 	mov	r1, 0
 	mov	r2, -2147483633
-	jmp	.LBB163_13
-.LBB163_11:                             // %.preheader55
+	jmp	.LBB165_13
+.LBB165_11:                             // %.preheader55
 	mov	r4, -2147483645
 	mov	r5, r0
 	mov	x0, r2
 	mov	r1, r3
-	jmp	.LBB163_14
-.LBB163_12:
+	jmp	.LBB165_14
+.LBB165_12:
 	add	r3, r1
 	add	x0, r1
 	mov	r4, 3
 	mov	r2, x0
 	mov	r1, r3
-	jg	r0, r4, .LBB163_11
-	jmp	.LBB163_18
-.LBB163_13:                             // %.preheader.i
+	jg	r0, r4, .LBB165_11
+	jmp	.LBB165_18
+.LBB165_13:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, x0
 	add	r4, r1
@@ -40981,9 +40998,9 @@ add	r5, 12
 add	r0, -16
 add	r6, 2147483632
 add	r1, 16
-	jg	r6, r2, .LBB163_13
-	jmp	.LBB163_12
-.LBB163_14:                             // =>This Inner Loop Header: Depth=1
+	jg	r6, r2, .LBB165_13
+	jmp	.LBB165_12
+.LBB165_14:                             // =>This Inner Loop Header: Depth=1
 add	x0, 4
 	div	r2, 4
 	mov	r2, [r2]
@@ -40996,9 +41013,9 @@ add	r6, 2147483644
 	mov	r5, r0
 	mov	r3, r1
 	mov	r2, x0
-	jg	r6, r4, .LBB163_14
-	jmp	.LBB163_18
-.LBB163_15:
+	jg	r6, r4, .LBB165_14
+	jmp	.LBB165_18
+.LBB165_15:
 	mov	r4, 8
 	sub	r4, r3
 	rem	r5, 4
@@ -41040,7 +41057,7 @@ add	t0, 1
 add	r3, 1
 	div	t1, r3
 add	r4, -2147483648
-.LBB163_16:                             // =>This Inner Loop Header: Depth=1
+.LBB165_16:                             // =>This Inner Loop Header: Depth=1
 	mov	t2, r0
 	mov	t3, rax
 	mov	t4, r1
@@ -41066,9 +41083,9 @@ add	r0, -4
 add	t2, 2147483644
 add	r5, 4
 	mov	r7, t4
-	jge	t2, r4, .LBB163_16
-	jmp	.LBB163_17
-.LBB163_17:
+	jge	t2, r4, .LBB165_16
+	jmp	.LBB165_17
+.LBB165_17:
 	mov	r3, r2
 	div	r3, 4
 	mul	r3, 4
@@ -41079,14 +41096,14 @@ add	r5, 4
 	add	r1, rax
 	add	r1, r5
 	mov	x0, r2
-	jmp	.LBB163_19
-.LBB163_18:                             // %.loopexit8.i
-	jz	r0, .LBB163_21
-	jmp	.LBB163_19
-.LBB163_19:                             // %.preheader
+	jmp	.LBB165_19
+.LBB165_18:                             // %.loopexit8.i
+	jz	r0, .LBB165_21
+	jmp	.LBB165_19
+.LBB165_19:                             // %.preheader
 	mov	r2, x0
 	mov	r3, r1
-.LBB163_20:                             // =>This Inner Loop Header: Depth=1
+.LBB165_20:                             // =>This Inner Loop Header: Depth=1
 add	r0, -1
 add	r2, 1
 	mov	r4, x0
@@ -41126,9 +41143,9 @@ add	r5, 1
 	mov	[r1], r6
 	mov	r1, r3
 	mov	x0, r2
-	jnz	r0, .LBB163_20
-	jmp	.LBB163_21
-.LBB163_21:                             // %memcpy.exit
+	jnz	r0, .LBB165_20
+	jmp	.LBB165_21
+.LBB165_21:                             // %memcpy.exit
 	mov	r0, rax
 	add	r0, x1
 	mov	r1, r0
@@ -41151,7 +41168,7 @@ add	r2, 1
 	mul	r1, r2
 	add	r1, r3
 	mov	[r0], r1
-.LBB163_22:
+.LBB165_22:
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
 add	rsp, 2
@@ -41161,13 +41178,13 @@ add	rsp, 2
 strnlen:                                // @strnlen
 // %bb.0:
 	mov	rax, r0
-	jz	r1, .LBB164_4
-	jmp	.LBB164_1
-.LBB164_1:
+	jz	r1, .LBB166_4
+	jmp	.LBB166_1
+.LBB166_1:
 	mov	r2, r0
 	add	r2, r1
 	mov	r3, r0
-.LBB164_2:                              // =>This Inner Loop Header: Depth=1
+.LBB166_2:                              // =>This Inner Loop Header: Depth=1
 	mov	r4, r3
 	rem	r4, 2
 	mul	r4, 255
@@ -41184,15 +41201,15 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 	mov	rax, r3
-	jz	r6, .LBB164_4
-	jmp	.LBB164_3
-.LBB164_3:                              //   in Loop: Header=BB164_2 Depth=1
+	jz	r6, .LBB166_4
+	jmp	.LBB166_3
+.LBB166_3:                              //   in Loop: Header=BB166_2 Depth=1
 add	r1, -1
 add	r3, 1
 	mov	rax, r2
-	jnz	r1, .LBB164_2
-	jmp	.LBB164_4
-.LBB164_4:                              // %.loopexit
+	jnz	r1, .LBB166_2
+	jmp	.LBB166_4
+.LBB166_4:                              // %.loopexit
 	sub	rax, r0
 	ret
 // -- End function
@@ -41204,14 +41221,14 @@ sub	rsp, 1
 	mov	r4, r1
 	mov	x0, r0
 	mov	r3, r4
-	jz	r2, .LBB165_4
-	jmp	.LBB165_1
-.LBB165_1:
+	jz	r2, .LBB167_4
+	jmp	.LBB167_1
+.LBB167_1:
 	mov	r0, r4
 	add	r0, r2
 	mov	r1, r2
 	mov	r5, r4
-.LBB165_2:                              // =>This Inner Loop Header: Depth=1
+.LBB167_2:                              // =>This Inner Loop Header: Depth=1
 	mov	r3, r5
 	rem	r3, 2
 	mul	r3, 255
@@ -41228,23 +41245,23 @@ add	r6, 1
 	div	r7, r6
 	rem	r7, 256
 	mov	r3, r5
-	jz	r7, .LBB165_4
-	jmp	.LBB165_3
-.LBB165_3:                              //   in Loop: Header=BB165_2 Depth=1
+	jz	r7, .LBB167_4
+	jmp	.LBB167_3
+.LBB167_3:                              //   in Loop: Header=BB167_2 Depth=1
 add	r1, -1
 add	r5, 1
 	mov	r3, r0
-	jnz	r1, .LBB165_2
-	jmp	.LBB165_4
-.LBB165_4:                              // %strnlen.exit
+	jnz	r1, .LBB167_2
+	jmp	.LBB167_4
+.LBB167_4:                              // %strnlen.exit
 	sub	r3, r4
 	mov	r0, r3
 add	r0, -2147483648
 	mov	r1, r2
 add	r1, -2147483648
-	jl	r0, r1, .LBB165_6
-	jmp	.LBB165_5
-.LBB165_5:
+	jl	r0, r1, .LBB167_6
+	jmp	.LBB167_5
+.LBB167_5:
 	mov	r0, r4
 	add	r0, r3
 	mov	r1, r0
@@ -41262,31 +41279,31 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 	mov	r0, 0
-	jnz	r6, .LBB165_21
-	jmp	.LBB165_6
-.LBB165_6:
+	jnz	r6, .LBB167_21
+	jmp	.LBB167_6
+.LBB167_6:
 	mov	r0, x0
 	mov	r1, r2
 	mov	r2, r4
 	call	memmem
 	mov	r0, 0
-	jz	rax, .LBB165_21
-	jmp	.LBB165_7
-.LBB165_7:
+	jz	rax, .LBB167_21
+	jmp	.LBB167_7
+.LBB167_7:
 	mov	r2, rax
 	mov	r0, x0
 	rem	r0, 4
 	sub	r2, x0
-	jz	r0, .LBB165_13
-	jmp	.LBB165_8
-.LBB165_8:                              // %.preheader2.preheader
+	jz	r0, .LBB167_13
+	jmp	.LBB167_8
+.LBB167_8:                              // %.preheader2.preheader
 	mov	r1, x0
-.LBB165_9:                              // %.preheader2
+.LBB167_9:                              // %.preheader2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, rax
-	je	rax, r1, .LBB165_21
-	jmp	.LBB165_10
-.LBB165_10:                             //   in Loop: Header=BB165_9 Depth=1
+	je	rax, r1, .LBB167_21
+	jmp	.LBB167_10
+.LBB167_10:                             //   in Loop: Header=BB167_9 Depth=1
 	mov	r0, x0
 	rem	r0, 2
 	mul	r0, 255
@@ -41303,28 +41320,28 @@ add	r2, 1
 	div	r3, r2
 	rem	r3, 256
 	mov	r0, 0
-	jz	r3, .LBB165_21
-	jmp	.LBB165_11
-.LBB165_11:                             //   in Loop: Header=BB165_9 Depth=1
+	jz	r3, .LBB167_21
+	jmp	.LBB167_11
+.LBB167_11:                             //   in Loop: Header=BB167_9 Depth=1
 add	r1, 1
 	mov	r0, r1
 	rem	r0, 4
 add	x0, 1
-	jnz	r0, .LBB165_9
-	jmp	.LBB165_12
-.LBB165_12:                             // %.loopexit9.i.loopexit
+	jnz	r0, .LBB167_9
+	jmp	.LBB167_12
+.LBB167_12:                             // %.loopexit9.i.loopexit
 	mov	r2, rax
 	sub	r2, r1
-.LBB165_13:                             // %.loopexit9.i
+.LBB167_13:                             // %.loopexit9.i
 	mov	r0, r2
 add	r0, -2147483648
 	mov	r1, -2147483644
-	jl	r0, r1, .LBB165_17
-	jmp	.LBB165_14
-.LBB165_14:                             // %.preheader.preheader
+	jl	r0, r1, .LBB167_17
+	jmp	.LBB167_14
+.LBB167_14:                             // %.preheader.preheader
 	mov	r0, -2147483645
 	mov	r1, r2
-.LBB165_15:                             // %.preheader
+.LBB167_15:                             // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, x0
 	div	r2, 4
@@ -41342,24 +41359,24 @@ add	r0, -2147483648
 	mul	r2, r3
 	mul	r2, r4
 	mul	r2, r5
-	jz	r2, .LBB165_18
-	jmp	.LBB165_16
-.LBB165_16:                             //   in Loop: Header=BB165_15 Depth=1
+	jz	r2, .LBB167_18
+	jmp	.LBB167_16
+.LBB167_16:                             //   in Loop: Header=BB167_15 Depth=1
 	mov	r2, r1
 add	r2, -4
 	mov	r3, r1
 add	r3, 2147483644
 add	x0, 4
 	mov	r1, r2
-	jg	r3, r0, .LBB165_15
-	jmp	.LBB165_17
-.LBB165_17:                             // %.loopexit6.i
+	jg	r3, r0, .LBB167_15
+	jmp	.LBB167_17
+.LBB167_17:                             // %.loopexit6.i
 	mov	r1, r2
 	mov	r0, rax
-	jz	r2, .LBB165_21
-	jmp	.LBB165_18
-.LBB165_18:                             // %.loopexit5.i.preheader
-.LBB165_19:                             // %.loopexit5.i
+	jz	r2, .LBB167_21
+	jmp	.LBB167_18
+.LBB167_18:                             // %.loopexit5.i.preheader
+.LBB167_19:                             // %.loopexit5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x0
 	rem	r0, 2
@@ -41377,15 +41394,15 @@ add	r2, 1
 	div	r3, r2
 	rem	r3, 256
 	mov	r0, 0
-	jz	r3, .LBB165_21
-	jmp	.LBB165_20
-.LBB165_20:                             //   in Loop: Header=BB165_19 Depth=1
+	jz	r3, .LBB167_21
+	jmp	.LBB167_20
+.LBB167_20:                             //   in Loop: Header=BB167_19 Depth=1
 add	r1, -1
 add	x0, 1
 	mov	r0, rax
-	jnz	r1, .LBB165_19
-	jmp	.LBB165_21
-.LBB165_21:                             // %memchr.exit
+	jnz	r1, .LBB167_19
+	jmp	.LBB167_21
+.LBB167_21:                             // %memchr.exit
 	mov	rax, r0
 	mov	x0, [rsp]
 add	rsp, 1
@@ -41410,9 +41427,9 @@ add	r4, 1
 	div	r3, r4
 	rem	r3, 256
 	mov	rax, 0
-	jz	r3, .LBB166_7
-	jmp	.LBB166_1
-.LBB166_1:
+	jz	r3, .LBB168_7
+	jmp	.LBB168_1
+.LBB168_1:
 	mov	r4, r1
 	rem	r4, 2
 	mul	r4, 255
@@ -41428,19 +41445,19 @@ add	r5, 1
 	mul	r5, r4
 	div	r2, r5
 	rem	r2, 256
-	jz	r2, .LBB166_7
-	jmp	.LBB166_2
-.LBB166_2:                              // %.preheader.preheader
+	jz	r2, .LBB168_7
+	jmp	.LBB168_2
+.LBB168_2:                              // %.preheader.preheader
 add	r1, 1
-.LBB166_3:                              // %.preheader
+.LBB168_3:                              // %.preheader
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB166_5 Depth 2
+                                        //     Child Loop BB168_5 Depth 2
 	mov	rax, r0
 	rem	r3, 256
 	mov	r0, r1
 	mov	r4, r2
-	jmp	.LBB166_5
-.LBB166_4:                              //   in Loop: Header=BB166_5 Depth=2
+	jmp	.LBB168_5
+.LBB168_4:                              //   in Loop: Header=BB168_5 Depth=2
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -41457,14 +41474,14 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 add	r0, 1
-	jz	r4, .LBB166_6
-	jmp	.LBB166_5
-.LBB166_5:                              //   Parent Loop BB166_3 Depth=1
+	jz	r4, .LBB168_6
+	jmp	.LBB168_5
+.LBB168_5:                              //   Parent Loop BB168_3 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	rem	r4, 256
-	je	r3, r4, .LBB166_7
-	jmp	.LBB166_4
-.LBB166_6:                              //   in Loop: Header=BB166_3 Depth=1
+	je	r3, r4, .LBB168_7
+	jmp	.LBB168_4
+.LBB168_6:                              //   in Loop: Header=BB168_3 Depth=1
 add	rax, 1
 	mov	r4, rax
 	mov	r3, rax
@@ -41482,9 +41499,9 @@ add	r4, 1
 	div	r3, r4
 	rem	r3, 256
 	mov	rax, 0
-	jnz	r3, .LBB166_3
-	jmp	.LBB166_7
-.LBB166_7:                              // %.loopexit
+	jnz	r3, .LBB168_3
+	jmp	.LBB168_7
+.LBB168_7:                              // %.loopexit
 	ret
 // -- End function
 // -- Begin function strrchr
@@ -41496,9 +41513,9 @@ sub	rsp, 2
 	mov	x1, r1
 	rem	x1, 256
 	mov	x0, r0
-	jz	x1, .LBB167_3
-	jmp	.LBB167_1
-.LBB167_1:
+	jz	x1, .LBB169_3
+	jmp	.LBB169_1
+.LBB169_1:
 	mov	r0, x1
 	div	r0, 128
 	rem	r0, 2
@@ -41507,23 +41524,23 @@ sub	rsp, 2
 	sub	x1, r0
 	mov	rax, 0
 	mov	r0, x0
-.LBB167_2:                              // =>This Inner Loop Header: Depth=1
+.LBB169_2:                              // =>This Inner Loop Header: Depth=1
 	mov	x0, rax
 	mov	r1, x1
 	call	strchr
 	mov	r0, rax
 add	r0, 1
-	jz	rax, .LBB167_11
-	jmp	.LBB167_2
-.LBB167_3:
+	jz	rax, .LBB169_11
+	jmp	.LBB169_2
+.LBB169_3:
 	mov	r0, x0
 	rem	r0, 4
-	jz	r0, .LBB167_7
-	jmp	.LBB167_4
-.LBB167_4:                              // %.preheader2.i.preheader
+	jz	r0, .LBB169_7
+	jmp	.LBB169_4
+.LBB169_4:                              // %.preheader2.i.preheader
 	mov	r0, x0
 add	r0, 1
-.LBB167_5:                              // %.preheader2.i
+.LBB169_5:                              // %.preheader2.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, x0
 	rem	r1, 2
@@ -41540,18 +41557,18 @@ add	r2, 1
 	mul	r2, r1
 	div	r3, r2
 	rem	r3, 256
-	jz	r3, .LBB167_11
-	jmp	.LBB167_6
-.LBB167_6:                              //   in Loop: Header=BB167_5 Depth=1
+	jz	r3, .LBB169_11
+	jmp	.LBB169_6
+.LBB169_6:                              //   in Loop: Header=BB169_5 Depth=1
 add	x0, 1
 	mov	r1, r0
 	rem	r1, 4
 add	r0, 1
-	jnz	r1, .LBB167_5
-	jmp	.LBB167_7
-.LBB167_7:                              // %.loopexit4.i.preheader
+	jnz	r1, .LBB169_5
+	jmp	.LBB169_7
+.LBB169_7:                              // %.loopexit4.i.preheader
 add	x0, -5
-.LBB167_8:                              // %.loopexit4.i
+.LBB169_8:                              // %.loopexit4.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r0, x0
 add	r0, 5
@@ -41571,10 +41588,10 @@ add	r0, 5
 	mul	r0, r2
 	mul	r0, r3
 add	x0, 4
-	jnz	r0, .LBB167_8
-	jmp	.LBB167_9
-.LBB167_9:                              // %.preheader.i.preheader
-.LBB167_10:                             // %.preheader.i
+	jnz	r0, .LBB169_8
+	jmp	.LBB169_9
+.LBB169_9:                              // %.preheader.i.preheader
+.LBB169_10:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 add	x0, 1
 	mov	r0, x0
@@ -41592,9 +41609,9 @@ add	r1, 1
 	mul	r1, r0
 	div	r2, r1
 	rem	r2, 256
-	jnz	r2, .LBB167_10
-	jmp	.LBB167_11
-.LBB167_11:                             // %strchr.exit
+	jnz	r2, .LBB169_10
+	jmp	.LBB169_11
+.LBB169_11:                             // %strchr.exit
 	mov	rax, x0
 	mov	x1, [rsp]
 	mov	x0, [rsp+1]
@@ -41607,9 +41624,9 @@ strsep:                                 // @strsep
 	div	r0, 4
 	mov	r2, [r0]
 	mov	rax, 0
-	jz	r2, .LBB168_14
-	jmp	.LBB168_1
-.LBB168_1:
+	jz	r2, .LBB170_14
+	jmp	.LBB170_1
+.LBB170_1:
 	mov	r3, r2
 add	r3, 1
 	mov	r7, r2
@@ -41629,7 +41646,7 @@ add	r4, 1
 	rem	r6, 256
 	rem	r6, 256
 	mov	r7, r1
-.LBB168_2:                              // =>This Inner Loop Header: Depth=1
+.LBB170_2:                              // =>This Inner Loop Header: Depth=1
 	mov	t1, r7
 	rem	t1, 2
 	mul	t1, 255
@@ -41645,14 +41662,14 @@ add	t2, 1
 	mul	t2, t1
 	div	t0, t2
 	rem	t0, 256
-	jz	t0, .LBB168_5
-	jmp	.LBB168_3
-.LBB168_3:                              //   in Loop: Header=BB168_2 Depth=1
+	jz	t0, .LBB170_5
+	jmp	.LBB170_3
+.LBB170_3:                              //   in Loop: Header=BB170_2 Depth=1
 	rem	t0, 256
 add	r7, 1
-	jne	r6, t0, .LBB168_2
-	jmp	.LBB168_4
-.LBB168_4:
+	jne	r6, t0, .LBB170_2
+	jmp	.LBB170_4
+.LBB170_4:
 	mov	[r0], r3
 	mov	r0, [r5]
 	mov	r1, 0
@@ -41664,18 +41681,18 @@ add	r7, 1
 	add	r1, r0
 	mov	[r5], r1
 	mov	rax, r2
-	jmp	.LBB168_14
-.LBB168_5:                              // %.loopexit.i
-	jz	r6, .LBB168_7
-	jmp	.LBB168_6
-.LBB168_6:                              // %.preheader.i.preheader
-	jmp	.LBB168_8
-.LBB168_7:
+	jmp	.LBB170_14
+.LBB170_5:                              // %.loopexit.i
+	jz	r6, .LBB170_7
+	jmp	.LBB170_6
+.LBB170_6:                              // %.preheader.i.preheader
+	jmp	.LBB170_8
+.LBB170_7:
 	mov	[r0], 0
-	jmp	.LBB168_14
-.LBB168_8:                              // %.preheader.i
+	jmp	.LBB170_14
+.LBB170_8:                              // %.preheader.i
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB168_9 Depth 2
+                                        //     Child Loop BB170_9 Depth 2
 	mov	r4, r3
 add	r3, 1
 	mov	r7, r4
@@ -41694,7 +41711,7 @@ add	r5, 1
 	rem	r6, 256
 	rem	r6, 256
 	mov	r7, r1
-.LBB168_9:                              //   Parent Loop BB168_8 Depth=1
+.LBB170_9:                              //   Parent Loop BB170_8 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t1, r7
 	rem	t1, 2
@@ -41711,13 +41728,13 @@ add	t2, 1
 	mul	t2, t1
 	div	t0, t2
 	rem	t0, 256
-	jne	t0, r6, .LBB168_13
-	jmp	.LBB168_10
-.LBB168_10:
+	jne	t0, r6, .LBB170_13
+	jmp	.LBB170_10
+.LBB170_10:
 	mov	r1, 0
-	jz	r6, .LBB168_12
-	jmp	.LBB168_11
-.LBB168_11:
+	jz	r6, .LBB170_12
+	jmp	.LBB170_11
+.LBB170_11:
 	mov	r1, [r4]
 	mov	r6, 0
 	mov	r7, r1
@@ -41728,16 +41745,16 @@ add	t2, 1
 	add	r6, r1
 	mov	[r4], r6
 	mov	r1, r3
-.LBB168_12:
+.LBB170_12:
 	mov	[r0], r1
 	mov	rax, r2
-	jmp	.LBB168_14
-.LBB168_13:                             //   in Loop: Header=BB168_9 Depth=2
+	jmp	.LBB170_14
+.LBB170_13:                             //   in Loop: Header=BB170_9 Depth=2
 	rem	t0, 256
 add	r7, 1
-	jz	t0, .LBB168_8
-	jmp	.LBB168_9
-.LBB168_14:                             // %__strtok_r.exit
+	jz	t0, .LBB170_8
+	jmp	.LBB170_9
+.LBB170_14:                             // %__strtok_r.exit
 	ret
 // -- End function
 // -- Begin function strspn
@@ -41759,9 +41776,9 @@ add	r4, 1
 	div	r2, r4
 	rem	r2, 256
 	mov	rax, r0
-	jz	r2, .LBB169_7
-	jmp	.LBB169_1
-.LBB169_1:
+	jz	r2, .LBB171_7
+	jmp	.LBB171_1
+.LBB171_1:
 	mov	r4, r1
 	rem	r4, 2
 	mul	r4, 255
@@ -41778,19 +41795,19 @@ add	r5, 1
 	div	r3, r5
 	rem	r3, 256
 	mov	rax, r0
-	jz	r3, .LBB169_7
-	jmp	.LBB169_2
-.LBB169_2:                              // %.preheader.preheader
+	jz	r3, .LBB171_7
+	jmp	.LBB171_2
+.LBB171_2:                              // %.preheader.preheader
 add	r1, 1
 	mov	rax, r0
-.LBB169_3:                              // %.preheader
+.LBB171_3:                              // %.preheader
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB169_5 Depth 2
+                                        //     Child Loop BB171_5 Depth 2
 	rem	r2, 256
 	mov	r4, r1
 	mov	r5, r3
-	jmp	.LBB169_5
-.LBB169_4:                              //   in Loop: Header=BB169_5 Depth=2
+	jmp	.LBB171_5
+.LBB171_4:                              //   in Loop: Header=BB171_5 Depth=2
 	mov	r6, r4
 	rem	r6, 2
 	mul	r6, 255
@@ -41807,14 +41824,14 @@ add	r7, 1
 	div	r5, r7
 	rem	r5, 256
 add	r4, 1
-	jz	r5, .LBB169_7
-	jmp	.LBB169_5
-.LBB169_5:                              //   Parent Loop BB169_3 Depth=1
+	jz	r5, .LBB171_7
+	jmp	.LBB171_5
+.LBB171_5:                              //   Parent Loop BB171_3 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	rem	r5, 256
-	jne	r2, r5, .LBB169_4
-	jmp	.LBB169_6
-.LBB169_6:                              //   in Loop: Header=BB169_3 Depth=1
+	jne	r2, r5, .LBB171_4
+	jmp	.LBB171_6
+.LBB171_6:                              //   in Loop: Header=BB171_3 Depth=1
 add	rax, 1
 	mov	r4, rax
 	rem	r4, 2
@@ -41831,14 +41848,14 @@ add	r5, 1
 	mul	r5, r4
 	div	r2, r5
 	rem	r2, 256
-	jnz	r2, .LBB169_3
-	jmp	.LBB169_7
-.LBB169_7:                              // %.loopexit
+	jnz	r2, .LBB171_3
+	jmp	.LBB171_7
+.LBB171_7:                              // %.loopexit
 	sub	rax, r0
 	ret
 // -- End function
-// -- Begin function two_way_long_needle.65
-two_way_long_needle.65:                 // @two_way_long_needle.65
+// -- Begin function two_way_long_needle.66
+two_way_long_needle.66:                 // @two_way_long_needle.66
 // %bb.0:
 sub	rsp, 265
 	mov	[rsp+264], x0
@@ -41856,14 +41873,14 @@ sub	rsp, 265
 add	r7, -2147483648
 	mov	t0, -2147483646
 	mov	r4, 0
-	jl	r7, t0, .LBB170_22
-	jmp	.LBB170_1
-.LBB170_1:                              // %.preheader31.preheader
+	jl	r7, t0, .LBB172_22
+	jmp	.LBB172_1
+.LBB172_1:                              // %.preheader31.preheader
 	mov	r4, -1
 	mov	t2, 0
 	mov	t1, 1
 	mov	t0, 1
-.LBB170_2:                              // %.preheader31
+.LBB172_2:                              // %.preheader31
                                         // =>This Inner Loop Header: Depth=1
 	mov	t3, r2
 	add	t3, t1
@@ -41902,51 +41919,51 @@ add	t6, 1
 add	t5, -2147483648
 	mov	t6, t4
 add	t6, -2147483648
-	jge	t5, t6, .LBB170_4
-	jmp	.LBB170_3
-.LBB170_3:                              //   in Loop: Header=BB170_2 Depth=1
+	jge	t5, t6, .LBB172_4
+	jmp	.LBB172_3
+.LBB172_3:                              //   in Loop: Header=BB172_2 Depth=1
 	mov	r5, t1
 	sub	r5, r4
 	mov	t0, 1
-	jmp	.LBB170_9
-.LBB170_4:                              //   in Loop: Header=BB170_2 Depth=1
+	jmp	.LBB172_9
+.LBB172_4:                              //   in Loop: Header=BB172_2 Depth=1
 	rem	t4, 256
 	rem	t3, 256
-	jne	t3, t4, .LBB170_8
-	jmp	.LBB170_5
-.LBB170_5:                              //   in Loop: Header=BB170_2 Depth=1
-	je	t0, r5, .LBB170_7
-	jmp	.LBB170_6
-.LBB170_6:                              //   in Loop: Header=BB170_2 Depth=1
+	jne	t3, t4, .LBB172_8
+	jmp	.LBB172_5
+.LBB172_5:                              //   in Loop: Header=BB172_2 Depth=1
+	je	t0, r5, .LBB172_7
+	jmp	.LBB172_6
+.LBB172_6:                              //   in Loop: Header=BB172_2 Depth=1
 add	t0, 1
 	mov	t1, t2
-	jmp	.LBB170_9
-.LBB170_7:                              //   in Loop: Header=BB170_2 Depth=1
+	jmp	.LBB172_9
+.LBB172_7:                              //   in Loop: Header=BB172_2 Depth=1
 	add	t2, r5
 	mov	t0, 1
 	mov	t1, t2
-	jmp	.LBB170_9
-.LBB170_8:                              //   in Loop: Header=BB170_2 Depth=1
+	jmp	.LBB172_9
+.LBB172_8:                              //   in Loop: Header=BB172_2 Depth=1
 	mov	t1, t2
 add	t1, 1
 	mov	t0, 1
 	mov	r4, t2
 	mov	r5, 1
-.LBB170_9:                              //   in Loop: Header=BB170_2 Depth=1
+.LBB172_9:                              //   in Loop: Header=BB172_2 Depth=1
 	mov	t2, t1
 	mov	t1, t0
 	add	t1, t2
 	mov	t3, t1
 add	t3, -2147483648
-	jl	t3, r7, .LBB170_2
-	jmp	.LBB170_10
-.LBB170_10:                             // %.preheader30.preheader
+	jl	t3, r7, .LBB172_2
+	jmp	.LBB172_10
+.LBB172_10:                             // %.preheader30.preheader
 	mov	t0, -1
 	mov	t4, 0
 	mov	t3, 1
 	mov	t1, 1
 	mov	t2, 1
-.LBB170_11:                             // %.preheader30
+.LBB172_11:                             // %.preheader30
                                         // =>This Inner Loop Header: Depth=1
 	mov	t5, r2
 	add	t5, t3
@@ -41985,56 +42002,56 @@ add	rax, 1
 add	t7, -2147483648
 	mov	rax, t6
 add	rax, -2147483648
-	jge	rax, t7, .LBB170_13
-	jmp	.LBB170_12
-.LBB170_12:                             //   in Loop: Header=BB170_11 Depth=1
+	jge	rax, t7, .LBB172_13
+	jmp	.LBB172_12
+.LBB172_12:                             //   in Loop: Header=BB172_11 Depth=1
 	mov	t1, t3
 	sub	t1, t0
 	mov	t2, 1
-	jmp	.LBB170_18
-.LBB170_13:                             //   in Loop: Header=BB170_11 Depth=1
+	jmp	.LBB172_18
+.LBB172_13:                             //   in Loop: Header=BB172_11 Depth=1
 	rem	t6, 256
 	rem	t5, 256
-	jne	t5, t6, .LBB170_17
-	jmp	.LBB170_14
-.LBB170_14:                             //   in Loop: Header=BB170_11 Depth=1
-	je	t2, t1, .LBB170_16
-	jmp	.LBB170_15
-.LBB170_15:                             //   in Loop: Header=BB170_11 Depth=1
+	jne	t5, t6, .LBB172_17
+	jmp	.LBB172_14
+.LBB172_14:                             //   in Loop: Header=BB172_11 Depth=1
+	je	t2, t1, .LBB172_16
+	jmp	.LBB172_15
+.LBB172_15:                             //   in Loop: Header=BB172_11 Depth=1
 add	t2, 1
 	mov	t3, t4
-	jmp	.LBB170_18
-.LBB170_16:                             //   in Loop: Header=BB170_11 Depth=1
+	jmp	.LBB172_18
+.LBB172_16:                             //   in Loop: Header=BB172_11 Depth=1
 	add	t4, t1
 	mov	t2, 1
 	mov	t3, t4
-	jmp	.LBB170_18
-.LBB170_17:                             //   in Loop: Header=BB170_11 Depth=1
+	jmp	.LBB172_18
+.LBB172_17:                             //   in Loop: Header=BB172_11 Depth=1
 	mov	t3, t4
 add	t3, 1
 	mov	t2, 1
 	mov	t0, t4
 	mov	t1, 1
-.LBB170_18:                             //   in Loop: Header=BB170_11 Depth=1
+.LBB172_18:                             //   in Loop: Header=BB172_11 Depth=1
 	mov	t4, t3
 	mov	t3, t2
 	add	t3, t4
 	mov	t5, t3
 add	t5, -2147483648
-	jl	t5, r7, .LBB170_11
-	jmp	.LBB170_19
-.LBB170_19:
+	jl	t5, r7, .LBB172_11
+	jmp	.LBB172_19
+.LBB172_19:
 	mov	r7, r4
 add	r7, 1
 	mov	t2, t0
 add	r4, -2147483647
 add	t0, -2147483647
 add	t2, 1
-	jl	t0, r4, .LBB170_21
-	jmp	.LBB170_20
-.LBB170_20:
+	jl	t0, r4, .LBB172_21
+	jmp	.LBB172_20
+.LBB172_20:
 	mov	r5, t1
-.LBB170_21:
+.LBB172_21:
 	mov	t0, t2
 	sub	t0, r7
 	mov	r4, r7
@@ -42043,28 +42060,28 @@ add	t2, -2147483648
 	inline execute store success score r4 vm_regs if score t2 vm_regs > r4 vm_regs
 	mul	r4, t0
 	add	r4, r7
-.LBB170_22:
+.LBB172_22:
 	mov	r7, 1024
-	jmp	.LBB170_25
-.LBB170_23:
-	jz	r3, .LBB170_27
-	jmp	.LBB170_24
-.LBB170_24:                             // %.preheader28.preheader
+	jmp	.LBB172_25
+.LBB172_23:
+	jz	r3, .LBB172_27
+	jmp	.LBB172_24
+.LBB172_24:                             // %.preheader28.preheader
 	mov	r6, r3
 add	r6, -1
 	mov	r7, -1
 	mov	t0, r2
-	jmp	.LBB170_26
-.LBB170_25:                             // =>This Inner Loop Header: Depth=1
+	jmp	.LBB172_26
+.LBB172_25:                             // =>This Inner Loop Header: Depth=1
 	mov	t0, rsp
 	mul	t0, 4
 	add	t0, r6
 	div	t0, 4
 add	r6, 4
 	mov	[t0], r3
-	je	r6, r7, .LBB170_23
-	jmp	.LBB170_25
-.LBB170_26:                             // %.preheader28
+	je	r6, r7, .LBB172_23
+	jmp	.LBB172_25
+.LBB172_26:                             // %.preheader28
                                         // =>This Inner Loop Header: Depth=1
 	mov	t1, t0
 	rem	t1, 2
@@ -42089,9 +42106,9 @@ add	t2, 1
 	mov	[t1], r6
 add	r6, -1
 add	t0, 1
-	jne	r6, r7, .LBB170_26
-	jmp	.LBB170_27
-.LBB170_27:                             // %.loopexit29
+	jne	r6, r7, .LBB172_26
+	jmp	.LBB172_27
+.LBB172_27:                             // %.loopexit29
 	mov	t0, r2
 	mov	r6, r4
 add	r6, -2147483648
@@ -42099,9 +42116,9 @@ add	r6, -2147483648
 	add	t0, r5
 	mov	t3, r4
 	mov	r7, r2
-	jl	r6, t1, .LBB170_33
-	jmp	.LBB170_28
-.LBB170_28:
+	jl	r6, t1, .LBB172_33
+	jmp	.LBB172_28
+.LBB172_28:
 	mov	t4, t0
 	mov	t5, r2
 	call	__mcasm_and_255
@@ -42112,13 +42129,13 @@ add	r6, -2147483648
 	rem	t2, 4
 	mov	t1, r4
 	mov	r7, r2
-	jnz	t2, .LBB170_35
-	jmp	.LBB170_29
-.LBB170_29:                             // %.preheader.i.preheader
+	jnz	t2, .LBB172_35
+	jmp	.LBB172_29
+.LBB172_29:                             // %.preheader.i.preheader
 	mov	t2, -2147483645
 	mov	r7, r2
 	mov	t1, r4
-.LBB170_30:                             // %.preheader.i
+.LBB172_30:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t0, r7
 	add	t0, r5
@@ -42128,27 +42145,27 @@ add	r6, -2147483648
 	mov	t4, t0
 	div	t4, 4
 	mov	t4, [t4]
-	jne	t3, t4, .LBB170_34
-	jmp	.LBB170_31
-.LBB170_31:                             //   in Loop: Header=BB170_30 Depth=1
+	jne	t3, t4, .LBB172_34
+	jmp	.LBB172_31
+.LBB172_31:                             //   in Loop: Header=BB172_30 Depth=1
 	mov	t3, t1
 add	t3, -4
 	mov	t0, t1
 add	t0, 2147483644
 add	r7, 4
 	mov	t1, t3
-	jg	t0, t2, .LBB170_30
-	jmp	.LBB170_32
-.LBB170_32:                             // %.loopexit8.i.loopexit
+	jg	t0, t2, .LBB172_30
+	jmp	.LBB172_32
+.LBB172_32:                             // %.loopexit8.i.loopexit
 	mov	t0, r7
 	add	t0, r5
-.LBB170_33:                             // %.loopexit8.i
+.LBB172_33:                             // %.loopexit8.i
 	mov	t1, t3
-	jz	t3, .LBB170_38
-	jmp	.LBB170_35
-.LBB170_34:                             // %.loopexit7.i.preheader.loopexit
-.LBB170_35:                             // %.loopexit7.i.preheader
-.LBB170_36:                             // %.loopexit7.i
+	jz	t3, .LBB172_38
+	jmp	.LBB172_35
+.LBB172_34:                             // %.loopexit7.i.preheader.loopexit
+.LBB172_35:                             // %.loopexit7.i.preheader
+.LBB172_36:                             // %.loopexit7.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	t2, r7
 	rem	t2, 2
@@ -42180,15 +42197,15 @@ add	t3, 1
 	rem	t4, 256
 	div	t5, t3
 	rem	t5, 256
-	jne	t4, t5, .LBB170_58
-	jmp	.LBB170_37
-.LBB170_37:                             //   in Loop: Header=BB170_36 Depth=1
+	jne	t4, t5, .LBB172_58
+	jmp	.LBB172_37
+.LBB172_37:                             //   in Loop: Header=BB172_36 Depth=1
 add	t1, -1
 add	r7, 1
 add	t0, 1
-	jnz	t1, .LBB170_36
-	jmp	.LBB170_38
-.LBB170_38:                             // %memcmp.exit.thread
+	jnz	t1, .LBB172_36
+	jmp	.LBB172_38
+.LBB172_38:                             // %memcmp.exit.thread
 	mov	t0, r3
 	div	t0, 2048
 	rem	t0, 2
@@ -42210,25 +42227,25 @@ add	t4, -1
 	mov	t6, t1
 add	t6, -2147483648
 	mov	t7, 0
-.LBB170_39:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB170_41 Depth 2
-                                        //     Child Loop BB170_52 Depth 2
-                                        //     Child Loop BB170_54 Depth 2
+.LBB172_39:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB172_41 Depth 2
+                                        //     Child Loop BB172_52 Depth 2
+                                        //     Child Loop BB172_54 Depth 2
 	mov	rax, r1
 	sub	rax, r3
 add	rax, -2147483648
 	mov	x0, t5
 add	x0, -2147483648
-	jle	x0, rax, .LBB170_44
-	jmp	.LBB170_40
-.LBB170_40:                             //   in Loop: Header=BB170_39 Depth=1
+	jle	x0, rax, .LBB172_44
+	jmp	.LBB172_40
+.LBB172_40:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	rax, r0
 	add	rax, r1
 	mov	x1, rax
 	add	x1, r7
 	mov	x2, r7
 	mov	x3, rax
-.LBB170_41:                             //   Parent Loop BB170_39 Depth=1
+.LBB172_41:                             //   Parent Loop BB172_39 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x4, x3
 	rem	x4, 2
@@ -42246,25 +42263,25 @@ add	x5, 1
 	div	x6, x5
 	rem	x6, 256
 	mov	x4, x3
-	jz	x6, .LBB170_43
-	jmp	.LBB170_42
-.LBB170_42:                             //   in Loop: Header=BB170_41 Depth=2
+	jz	x6, .LBB172_43
+	jmp	.LBB172_42
+.LBB172_42:                             //   in Loop: Header=BB172_41 Depth=2
 add	x2, -1
 add	x3, 1
 	mov	x4, x1
-	jnz	x2, .LBB170_41
-	jmp	.LBB170_43
-.LBB170_43:                             // %strnlen.exit
-                                        //   in Loop: Header=BB170_39 Depth=1
+	jnz	x2, .LBB172_41
+	jmp	.LBB172_43
+.LBB172_43:                             // %strnlen.exit
+                                        //   in Loop: Header=BB172_39 Depth=1
 	sub	x4, rax
 	add	r1, x4
 	mov	x1, r1
 	sub	x1, r3
 add	x1, -2147483648
 	mov	rax, 0
-	jg	x0, x1, .LBB170_74
-	jmp	.LBB170_44
-.LBB170_44:                             //   in Loop: Header=BB170_39 Depth=1
+	jg	x0, x1, .LBB172_74
+	jmp	.LBB172_44
+.LBB172_44:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	rax, r0
 	add	rax, t5
 	mov	x0, rax
@@ -42290,26 +42307,26 @@ add	x2, 1
 	add	x1, x0
 	div	x1, 4
 	mov	x1, [x1]
-	jz	x1, .LBB170_49
-	jmp	.LBB170_45
-.LBB170_45:                             //   in Loop: Header=BB170_39 Depth=1
+	jz	x1, .LBB172_49
+	jmp	.LBB172_45
+.LBB172_45:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	x5, 0
-	jz	t7, .LBB170_48
-	jmp	.LBB170_46
-.LBB170_46:                             //   in Loop: Header=BB170_39 Depth=1
+	jz	t7, .LBB172_48
+	jmp	.LBB172_46
+.LBB172_46:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	t7, r5
 add	t7, -2147483648
 	mov	rax, x1
 add	rax, -2147483648
-	jge	rax, t7, .LBB170_48
-	jmp	.LBB170_47
-.LBB170_47:                             //   in Loop: Header=BB170_39 Depth=1
+	jge	rax, t7, .LBB172_48
+	jmp	.LBB172_47
+.LBB172_47:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	x1, t0
-.LBB170_48:                             //   in Loop: Header=BB170_39 Depth=1
+.LBB172_48:                             //   in Loop: Header=BB172_39 Depth=1
 	add	t5, x1
 	mov	t7, x5
-	jmp	.LBB170_39
-.LBB170_49:                             //   in Loop: Header=BB170_39 Depth=1
+	jmp	.LBB172_39
+.LBB172_49:                             //   in Loop: Header=BB172_39 Depth=1
 	mov	x1, r4
 	sub	x1, t7
 	mov	x0, t7
@@ -42319,10 +42336,10 @@ add	x0, -2147483648
 	add	x2, t7
 	mov	x1, x2
 add	x1, -2147483648
-	jge	x1, t6, .LBB170_51
-	jmp	.LBB170_50
-.LBB170_50:                             // %.preheader.preheader
-                                        //   in Loop: Header=BB170_39 Depth=1
+	jge	x1, t6, .LBB172_51
+	jmp	.LBB172_50
+.LBB172_50:                             // %.preheader.preheader
+                                        //   in Loop: Header=BB172_39 Depth=1
 	mov	x1, t2
 	add	x1, x2
 	mov	x3, t1
@@ -42331,9 +42348,9 @@ add	x1, -2147483648
 	add	x4, x2
 	add	x2, t5
 	add	x2, r0
-	jmp	.LBB170_52
-.LBB170_51:                             // %.loopexit
-                                        //   in Loop: Header=BB170_39 Depth=1
+	jmp	.LBB172_52
+.LBB172_51:                             // %.loopexit
+                                        //   in Loop: Header=BB172_39 Depth=1
 	mov	x1, t7
 	sub	x1, r4
 	inline execute store success score x2 vm_regs if score x0 vm_regs < r6 vm_regs
@@ -42342,9 +42359,9 @@ add	x1, -2147483648
 	mov	x1, t3
 	add	x1, t5
 	mov	x4, r4
-	jmp	.LBB170_54
-.LBB170_52:                             // %.preheader
-                                        //   Parent Loop BB170_39 Depth=1
+	jmp	.LBB172_54
+.LBB172_52:                             // %.preheader
+                                        //   Parent Loop BB172_39 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x5, x4
 	rem	x5, 2
@@ -42377,22 +42394,22 @@ add	x6, 1
 	div	x8, x6
 	rem	x8, 256
 	mov	x5, 0
-	jne	x7, x8, .LBB170_48
-	jmp	.LBB170_53
-.LBB170_53:                             //   in Loop: Header=BB170_52 Depth=2
+	jne	x7, x8, .LBB172_48
+	jmp	.LBB172_53
+.LBB172_53:                             //   in Loop: Header=BB172_52 Depth=2
 add	x1, 1
 add	x3, -1
 add	x4, 1
 add	x2, 1
-	jz	x3, .LBB170_51
-	jmp	.LBB170_52
-.LBB170_54:                             //   Parent Loop BB170_39 Depth=1
+	jz	x3, .LBB172_51
+	jmp	.LBB172_52
+.LBB172_54:                             //   Parent Loop BB172_39 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x3, x4
 add	x3, -2147483648
-	jge	x0, x3, .LBB170_57
-	jmp	.LBB170_55
-.LBB170_55:                             //   in Loop: Header=BB170_54 Depth=2
+	jge	x0, x3, .LBB172_57
+	jmp	.LBB172_55
+.LBB172_55:                             //   in Loop: Header=BB172_54 Depth=2
 	mov	x3, x4
 	mov	x5, t4
 	add	x5, x4
@@ -42427,20 +42444,20 @@ add	x7, 1
 	div	x8, x7
 	rem	x8, 256
 	mov	x4, x3
-	je	x5, x8, .LBB170_54
-	jmp	.LBB170_56
-.LBB170_56:                             // %._crit_edge
-                                        //   in Loop: Header=BB170_39 Depth=1
+	je	x5, x8, .LBB172_54
+	jmp	.LBB172_56
+.LBB172_56:                             // %._crit_edge
+                                        //   in Loop: Header=BB172_39 Depth=1
 add	x3, 1
 	mov	x2, x3
-.LBB170_57:                             //   in Loop: Header=BB170_39 Depth=1
+.LBB172_57:                             //   in Loop: Header=BB172_39 Depth=1
 add	t7, -2147483647
 add	x2, -2147483648
 	mov	x1, r5
 	mov	x5, t0
-	jl	x2, t7, .LBB170_74
-	jmp	.LBB170_48
-.LBB170_58:                             // %memcmp.exit
+	jl	x2, t7, .LBB172_74
+	jmp	.LBB172_48
+.LBB172_58:                             // %memcmp.exit
 	mov	r7, r3
 	sub	r7, r4
 	mov	t0, r4
@@ -42470,25 +42487,25 @@ add	t4, -1
 add	r2, -1
 	mov	t5, 0
 add	t0, -2147483648
-.LBB170_59:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB170_61 Depth 2
-                                        //     Child Loop BB170_68 Depth 2
-                                        //     Child Loop BB170_71 Depth 2
+.LBB172_59:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB172_61 Depth 2
+                                        //     Child Loop BB172_68 Depth 2
+                                        //     Child Loop BB172_71 Depth 2
 	mov	t7, r1
 	sub	t7, r3
 add	t7, -2147483648
 	mov	t6, t5
 add	t6, -2147483648
-	jle	t6, t7, .LBB170_64
-	jmp	.LBB170_60
-.LBB170_60:                             //   in Loop: Header=BB170_59 Depth=1
+	jle	t6, t7, .LBB172_64
+	jmp	.LBB172_60
+.LBB172_60:                             //   in Loop: Header=BB172_59 Depth=1
 	mov	t7, r0
 	add	t7, r1
 	mov	rax, t7
 	add	rax, r7
 	mov	x0, r7
 	mov	x1, t7
-.LBB170_61:                             //   Parent Loop BB170_59 Depth=1
+.LBB172_61:                             //   Parent Loop BB172_59 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x2, x1
 	rem	x2, 2
@@ -42506,25 +42523,25 @@ add	x3, 1
 	div	x4, x3
 	rem	x4, 256
 	mov	x2, x1
-	jz	x4, .LBB170_63
-	jmp	.LBB170_62
-.LBB170_62:                             //   in Loop: Header=BB170_61 Depth=2
+	jz	x4, .LBB172_63
+	jmp	.LBB172_62
+.LBB172_62:                             //   in Loop: Header=BB172_61 Depth=2
 add	x0, -1
 add	x1, 1
 	mov	x2, rax
-	jnz	x0, .LBB170_61
-	jmp	.LBB170_63
-.LBB170_63:                             // %strnlen.exit21
-                                        //   in Loop: Header=BB170_59 Depth=1
+	jnz	x0, .LBB172_61
+	jmp	.LBB172_63
+.LBB172_63:                             // %strnlen.exit21
+                                        //   in Loop: Header=BB172_59 Depth=1
 	sub	x2, t7
 	add	r1, x2
 	mov	t7, r1
 	sub	t7, r3
 add	t7, -2147483648
 	mov	rax, 0
-	jg	t6, t7, .LBB170_74
-	jmp	.LBB170_64
-.LBB170_64:                             //   in Loop: Header=BB170_59 Depth=1
+	jg	t6, t7, .LBB172_74
+	jmp	.LBB172_64
+.LBB172_64:                             //   in Loop: Header=BB172_59 Depth=1
 	mov	rax, r0
 	add	rax, t5
 	mov	t6, rax
@@ -42550,22 +42567,22 @@ add	x0, 1
 	add	t7, t6
 	div	t7, 4
 	mov	t6, [t7]
-	jnz	t6, .LBB170_67
-	jmp	.LBB170_65
-.LBB170_65:                             //   in Loop: Header=BB170_59 Depth=1
-	jle	t0, r6, .LBB170_70
-	jmp	.LBB170_66
-.LBB170_66:                             // %.preheader25.preheader
-                                        //   in Loop: Header=BB170_59 Depth=1
+	jnz	t6, .LBB172_67
+	jmp	.LBB172_65
+.LBB172_65:                             //   in Loop: Header=BB172_59 Depth=1
+	jle	t0, r6, .LBB172_70
+	jmp	.LBB172_66
+.LBB172_66:                             // %.preheader25.preheader
+                                        //   in Loop: Header=BB172_59 Depth=1
 	mov	t7, t3
 	add	t7, t5
 	mov	t6, 0
-	jmp	.LBB170_68
-.LBB170_67:                             //   in Loop: Header=BB170_59 Depth=1
+	jmp	.LBB172_68
+.LBB172_67:                             //   in Loop: Header=BB172_59 Depth=1
 	add	t5, t6
-	jmp	.LBB170_59
-.LBB170_68:                             // %.preheader25
-                                        //   Parent Loop BB170_59 Depth=1
+	jmp	.LBB172_59
+.LBB172_68:                             // %.preheader25
+                                        //   Parent Loop BB172_59 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	x0, t2
 	add	x0, t6
@@ -42599,23 +42616,23 @@ add	x3, 1
 	mul	x3, x2
 	div	x1, x3
 	rem	x1, 256
-	jne	x0, x1, .LBB170_73
-	jmp	.LBB170_69
-.LBB170_69:                             //   in Loop: Header=BB170_68 Depth=2
+	jne	x0, x1, .LBB172_73
+	jmp	.LBB172_69
+.LBB172_69:                             //   in Loop: Header=BB172_68 Depth=2
 add	t6, 1
-	jne	t1, t6, .LBB170_68
-	jmp	.LBB170_70
-.LBB170_70:                             // %.loopexit26.preheader
-                                        //   in Loop: Header=BB170_59 Depth=1
+	jne	t1, t6, .LBB172_68
+	jmp	.LBB172_70
+.LBB172_70:                             // %.loopexit26.preheader
+                                        //   in Loop: Header=BB172_59 Depth=1
 	mov	t7, t4
 	add	t7, t5
 	mov	x0, r4
-.LBB170_71:                             // %.loopexit26
-                                        //   Parent Loop BB170_59 Depth=1
+.LBB172_71:                             // %.loopexit26
+                                        //   Parent Loop BB172_59 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
-	jz	x0, .LBB170_74
-	jmp	.LBB170_72
-.LBB170_72:                             //   in Loop: Header=BB170_71 Depth=2
+	jz	x0, .LBB172_74
+	jmp	.LBB172_72
+.LBB172_72:                             //   in Loop: Header=BB172_71 Depth=2
 	mov	t6, x0
 	mov	x1, r2
 	add	x1, x0
@@ -42651,14 +42668,14 @@ add	x3, 1
 	rem	x4, 256
 	mov	x0, t6
 	mov	t6, r5
-	je	x1, x4, .LBB170_71
-	jmp	.LBB170_73
-.LBB170_73:                             // %.loopexit24
-                                        //   in Loop: Header=BB170_59 Depth=1
+	je	x1, x4, .LBB172_71
+	jmp	.LBB172_73
+.LBB172_73:                             // %.loopexit24
+                                        //   in Loop: Header=BB172_59 Depth=1
 	add	t5, t6
 add	t5, 1
-	jmp	.LBB170_59
-.LBB170_74:                             // %.loopexit22
+	jmp	.LBB172_59
+.LBB172_74:                             // %.loopexit22
 	mov	x8, [rsp+256]
 	mov	x7, [rsp+257]
 	mov	x6, [rsp+258]
@@ -42692,9 +42709,9 @@ add	r4, 1
 	div	r1, r4
 	rem	r1, 256
 	mov	rax, r0
-	jz	r1, .LBB171_79
-	jmp	.LBB171_1
-.LBB171_1:
+	jz	r1, .LBB173_79
+	jmp	.LBB173_1
+.LBB173_1:
 	mov	r7, r2
 add	r7, 1
 	mov	r4, r7
@@ -42712,9 +42729,9 @@ add	r6, 1
 	mul	r6, r4
 	div	r3, r6
 	rem	r3, 256
-	jnz	r3, .LBB171_3
-	jmp	.LBB171_2
-.LBB171_2:
+	jnz	r3, .LBB173_3
+	jmp	.LBB173_2
+.LBB173_2:
 	rem	r1, 256
 	mov	r2, r1
 	div	r2, 128
@@ -42723,8 +42740,8 @@ add	r6, 1
 	add	r2, r2
 	sub	r1, r2
 	call	strchr
-	jmp	.LBB171_79
-.LBB171_3:
+	jmp	.LBB173_79
+.LBB173_3:
 	mov	r4, r2
 add	r4, 2
 	mov	r6, r4
@@ -42741,9 +42758,9 @@ add	t0, 1
 	mul	t0, r6
 	div	r4, t0
 	rem	r4, 256
-	jnz	r4, .LBB171_9
-	jmp	.LBB171_4
-.LBB171_4:
+	jnz	r4, .LBB173_9
+	jmp	.LBB173_4
+.LBB173_4:
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -42760,9 +42777,9 @@ add	r5, 1
 	div	r4, r5
 	rem	r4, 256
 	mov	rax, 0
-	jz	r4, .LBB171_79
-	jmp	.LBB171_5
-.LBB171_5:                              // %.preheader.preheader
+	jz	r4, .LBB173_79
+	jmp	.LBB173_5
+.LBB173_5:                              // %.preheader.preheader
 	rem	r1, 256
 	mul	r1, 65536
 	rem	r3, 256
@@ -42770,16 +42787,16 @@ add	r5, 1
 add	r0, -2
 	mov	r1, 0
 	mov	r2, r0
-.LBB171_6:                              // %.preheader
+.LBB173_6:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	rem	r4, 256
 	mul	r1, 65536
 	add	r1, r4
 add	r2, 1
-	je	r3, r1, .LBB171_8
-	jmp	.LBB171_7
-.LBB171_7:                              // %.preheader
-                                        //   in Loop: Header=BB171_6 Depth=1
+	je	r3, r1, .LBB173_8
+	jmp	.LBB173_7
+.LBB173_7:                              // %.preheader
+                                        //   in Loop: Header=BB173_6 Depth=1
 add	r0, 3
 	mov	r5, r0
 	rem	r5, 2
@@ -42798,13 +42815,13 @@ add	r6, 1
 	mov	r5, r4
 	rem	r5, 256
 	mov	r0, r2
-	jnz	r5, .LBB171_6
-	jmp	.LBB171_8
-.LBB171_8:
+	jnz	r5, .LBB173_6
+	jmp	.LBB173_8
+.LBB173_8:
 	inline execute store success score rax vm_regs if score r3 vm_regs = r1 vm_regs
 	mul	rax, r2
-	jmp	.LBB171_79
-.LBB171_9:
+	jmp	.LBB173_79
+.LBB173_9:
 	mov	r6, r2
 add	r6, 3
 	mov	t0, r6
@@ -42821,9 +42838,9 @@ add	t1, 1
 	mul	t1, t0
 	div	r6, t1
 	rem	r6, 256
-	jnz	r6, .LBB171_15
-	jmp	.LBB171_10
-.LBB171_10:
+	jnz	r6, .LBB173_15
+	jmp	.LBB173_10
+.LBB173_10:
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -42840,9 +42857,9 @@ add	r6, 1
 	div	r2, r6
 	rem	r2, 256
 	mov	rax, 0
-	jz	r2, .LBB171_79
-	jmp	.LBB171_11
-.LBB171_11:                             // %.preheader22.preheader
+	jz	r2, .LBB173_79
+	jmp	.LBB173_11
+.LBB173_11:                             // %.preheader22.preheader
 	mul	r1, 16777216
 	rem	r3, 256
 	mul	r3, 65536
@@ -42853,16 +42870,16 @@ add	r6, 1
 add	r0, -3
 	mov	r1, 0
 	mov	r3, r0
-.LBB171_12:                             // %.preheader22
+.LBB173_12:                             // %.preheader22
                                         // =>This Inner Loop Header: Depth=1
 	rem	r2, 256
 	add	r1, r2
 	mul	r1, 256
 add	r3, 1
-	je	r4, r1, .LBB171_14
-	jmp	.LBB171_13
-.LBB171_13:                             // %.preheader22
-                                        //   in Loop: Header=BB171_12 Depth=1
+	je	r4, r1, .LBB173_14
+	jmp	.LBB173_13
+.LBB173_13:                             // %.preheader22
+                                        //   in Loop: Header=BB173_12 Depth=1
 add	r0, 4
 	mov	r5, r0
 	rem	r5, 2
@@ -42881,13 +42898,13 @@ add	r6, 1
 	mov	r5, r2
 	rem	r5, 256
 	mov	r0, r3
-	jnz	r5, .LBB171_12
-	jmp	.LBB171_14
-.LBB171_14:
+	jnz	r5, .LBB173_12
+	jmp	.LBB173_14
+.LBB173_14:
 	inline execute store success score rax vm_regs if score r4 vm_regs = r1 vm_regs
 	mul	rax, r3
-	jmp	.LBB171_79
-.LBB171_15:
+	jmp	.LBB173_79
+.LBB173_15:
 	mov	t0, r2
 add	t0, 4
 	mov	t1, t0
@@ -42904,9 +42921,9 @@ add	t2, 1
 	mul	t2, t1
 	div	t0, t2
 	rem	t0, 256
-	jnz	t0, .LBB171_21
-	jmp	.LBB171_16
-.LBB171_16:
+	jnz	t0, .LBB173_21
+	jmp	.LBB173_16
+.LBB173_16:
 	mov	r5, r0
 	rem	r5, 2
 	mul	r5, 255
@@ -42923,9 +42940,9 @@ add	r7, 1
 	div	r2, r7
 	rem	r2, 256
 	mov	rax, 0
-	jz	r2, .LBB171_79
-	jmp	.LBB171_17
-.LBB171_17:                             // %.preheader23.preheader
+	jz	r2, .LBB173_79
+	jmp	.LBB173_17
+.LBB173_17:                             // %.preheader23.preheader
 	mul	r1, 16777216
 	rem	r3, 256
 	mul	r3, 65536
@@ -42937,7 +42954,7 @@ add	r7, 1
 	add	r6, r4
 add	r0, -4
 	mov	r1, 0
-.LBB171_18:                             // %.preheader23
+.LBB173_18:                             // %.preheader23
                                         // =>This Inner Loop Header: Depth=1
 	rem	r2, 256
 	mul	r1, 256
@@ -42959,25 +42976,25 @@ add	r5, 1
 	div	r2, r5
 	rem	r2, 256
 add	r0, 1
-	jz	r2, .LBB171_20
-	jmp	.LBB171_19
-.LBB171_19:                             // %.preheader23
-                                        //   in Loop: Header=BB171_18 Depth=1
-	jne	r6, r1, .LBB171_18
-	jmp	.LBB171_20
-.LBB171_20:
+	jz	r2, .LBB173_20
+	jmp	.LBB173_19
+.LBB173_19:                             // %.preheader23
+                                        //   in Loop: Header=BB173_18 Depth=1
+	jne	r6, r1, .LBB173_18
+	jmp	.LBB173_20
+.LBB173_20:
 	inline execute store success score rax vm_regs if score r6 vm_regs = r1 vm_regs
 	mul	rax, r0
-	jmp	.LBB171_79
-.LBB171_21:
+	jmp	.LBB173_79
+.LBB173_21:
 	mov	r1, r2
-	jz	r5, .LBB171_25
-	jmp	.LBB171_22
-.LBB171_22:                             // %.preheader1.i.preheader
+	jz	r5, .LBB173_25
+	jmp	.LBB173_22
+.LBB173_22:                             // %.preheader1.i.preheader
 	mov	r3, r2
 	mov	r1, r7
-	jmp	.LBB171_24
-.LBB171_23:                             //   in Loop: Header=BB171_24 Depth=1
+	jmp	.LBB173_24
+.LBB173_23:                             //   in Loop: Header=BB173_24 Depth=1
 	mov	r4, r1
 	rem	r4, 2
 	mul	r4, 255
@@ -42994,19 +43011,19 @@ add	r5, 1
 	div	r6, r5
 	rem	r6, 256
 add	r1, 1
-	jz	r6, .LBB171_29
-	jmp	.LBB171_24
-.LBB171_24:                             // %.preheader1.i
+	jz	r6, .LBB173_29
+	jmp	.LBB173_24
+.LBB173_24:                             // %.preheader1.i
                                         // =>This Inner Loop Header: Depth=1
 add	r3, 1
 	mov	r4, r3
 	rem	r4, 4
-	jnz	r4, .LBB171_23
-	jmp	.LBB171_25
-.LBB171_25:                             // %.loopexit.i.preheader
+	jnz	r4, .LBB173_23
+	jmp	.LBB173_25
+.LBB173_25:                             // %.loopexit.i.preheader
 	mov	r4, r1
 add	r4, -1
-.LBB171_26:                             // %.loopexit.i
+.LBB173_26:                             // %.loopexit.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	div	r3, 4
@@ -43027,11 +43044,11 @@ add	r4, -1
 	mul	r5, t0
 add	r1, 4
 add	r4, 4
-	jnz	r5, .LBB171_26
-	jmp	.LBB171_27
-.LBB171_27:                             // %.preheader.i.preheader
+	jnz	r5, .LBB173_26
+	jmp	.LBB173_27
+.LBB173_27:                             // %.preheader.i.preheader
 	mov	r4, -4
-.LBB171_28:                             // %.preheader.i
+.LBB173_28:                             // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	add	r5, r4
@@ -43051,9 +43068,9 @@ add	r7, 1
 	rem	r5, 256
 add	r3, 1
 add	r4, 1
-	jnz	r5, .LBB171_28
-	jmp	.LBB171_29
-.LBB171_29:                             // %strlen.exit
+	jnz	r5, .LBB173_28
+	jmp	.LBB173_29
+.LBB173_29:                             // %strlen.exit
 	sub	r3, r2
 	mov	r1, r3
 	div	r1, 512
@@ -43065,7 +43082,7 @@ add	r4, 512
 	mov	r1, r0
 	add	r1, r4
 	mov	r5, 0
-.LBB171_30:                             // =>This Inner Loop Header: Depth=1
+.LBB173_30:                             // =>This Inner Loop Header: Depth=1
 	mov	r6, r0
 	add	r6, r5
 	mov	r7, r6
@@ -43083,28 +43100,28 @@ add	t0, 1
 	mul	t0, r7
 	div	t1, t0
 	rem	t1, 256
-	jz	t1, .LBB171_32
-	jmp	.LBB171_31
-.LBB171_31:                             //   in Loop: Header=BB171_30 Depth=1
+	jz	t1, .LBB173_32
+	jmp	.LBB173_31
+.LBB173_31:                             //   in Loop: Header=BB173_30 Depth=1
 add	r5, 1
-	je	r4, r5, .LBB171_33
-	jmp	.LBB171_30
-.LBB171_32:                             // %.strnlen.exit_crit_edge
+	je	r4, r5, .LBB173_33
+	jmp	.LBB173_30
+.LBB173_32:                             // %.strnlen.exit_crit_edge
 	mov	r1, r6
-.LBB171_33:                             // %strnlen.exit
+.LBB173_33:                             // %strnlen.exit
 	sub	r1, r0
 	mov	r5, r1
 add	r5, -2147483648
 	mov	r4, r3
 add	r4, -2147483648
 	mov	rax, 0
-	jl	r5, r4, .LBB171_79
-	jmp	.LBB171_34
-.LBB171_34:
+	jl	r5, r4, .LBB173_79
+	jmp	.LBB173_34
+.LBB173_34:
 	mov	r5, -2147483394
-	jg	r4, r5, .LBB171_78
-	jmp	.LBB171_35
-.LBB171_35:
+	jg	r4, r5, .LBB173_78
+	jmp	.LBB173_35
+.LBB173_35:
 	add	r1, r0
 	mov	r7, r3
 	mov	r6, rsp
@@ -43115,9 +43132,9 @@ add	r7, 1
 	mov	t0, 64
 	mov	r5, r7
 	rem	r5, 256
-	jz	t1, .LBB171_40
-	jmp	.LBB171_36
-.LBB171_36:
+	jz	t1, .LBB173_40
+	jmp	.LBB173_36
+.LBB173_36:
 	mov	t0, rsp
 	mul	t0, 4
 	mov	t1, t0
@@ -43146,9 +43163,9 @@ add	t3, 1
 	mov	[t0], t5
 	mov	t2, 3
 	mov	t0, 63
-	je	t1, t2, .LBB171_40
-	jmp	.LBB171_37
-.LBB171_37:
+	je	t1, t2, .LBB173_40
+	jmp	.LBB173_37
+.LBB173_37:
 	mov	r6, rsp
 	mul	r6, 4
 add	r6, 2
@@ -43177,9 +43194,9 @@ add	t3, 1
 	mov	[t0], t5
 	mov	t2, 2
 	mov	t0, 62
-	je	t1, t2, .LBB171_40
-	jmp	.LBB171_38
-.LBB171_38:
+	je	t1, t2, .LBB173_40
+	jmp	.LBB173_38
+.LBB173_38:
 	mov	r6, rsp
 	mul	r6, 4
 add	r6, 3
@@ -43208,9 +43225,9 @@ add	t3, 1
 	mov	[t0], t5
 	mov	t2, 1
 	mov	t0, 61
-	je	t1, t2, .LBB171_40
-	jmp	.LBB171_39
-.LBB171_39:
+	je	t1, t2, .LBB173_40
+	jmp	.LBB173_39
+.LBB173_39:
 	mov	r6, rsp
 	mul	r6, 4
 add	r6, 4
@@ -43238,23 +43255,23 @@ add	t2, 1
 	add	t4, t3
 	mov	[t0], t4
 	mov	t0, 60
-.LBB171_40:                             // %.preheader.i16.preheader
+.LBB173_40:                             // %.preheader.i16.preheader
 	sub	r1, r3
 	mul	r7, 16843009
 	mov	t1, -2147483633
-	jmp	.LBB171_43
-.LBB171_41:
+	jmp	.LBB173_43
+.LBB173_41:
 	mov	t1, t0
 add	t1, 16
 	mov	t2, 20
-	jl	t1, t2, .LBB171_45
-	jmp	.LBB171_42
-.LBB171_42:                             // %.preheader175.preheader
+	jl	t1, t2, .LBB173_45
+	jmp	.LBB173_42
+.LBB173_42:                             // %.preheader175.preheader
 	mov	t1, -2147483645
 	mov	t2, r6
 	mov	t3, t0
-	jmp	.LBB171_44
-.LBB171_43:                             // %.preheader.i16
+	jmp	.LBB173_44
+.LBB173_43:                             // %.preheader.i16
                                         // =>This Inner Loop Header: Depth=1
 	mov	t2, t0
 	mov	t3, r6
@@ -43275,9 +43292,9 @@ add	r6, 16
 	mov	[t3], r7
 add	t2, 2147483632
 add	t0, -16
-	jg	t2, t1, .LBB171_43
-	jmp	.LBB171_41
-.LBB171_44:                             // %.preheader175
+	jg	t2, t1, .LBB173_43
+	jmp	.LBB173_41
+.LBB173_44:                             // %.preheader175
                                         // =>This Inner Loop Header: Depth=1
 add	r6, 4
 	div	t2, 4
@@ -43287,14 +43304,14 @@ add	t4, 2147483644
 	mov	[t2], r7
 	mov	t2, r6
 	mov	t3, t0
-	jg	t4, t1, .LBB171_44
-	jmp	.LBB171_45
-.LBB171_45:                             // %.loopexit5.i
-	jz	t0, .LBB171_48
-	jmp	.LBB171_46
-.LBB171_46:
+	jg	t4, t1, .LBB173_44
+	jmp	.LBB173_45
+.LBB173_45:                             // %.loopexit5.i
+	jz	t0, .LBB173_48
+	jmp	.LBB173_46
+.LBB173_46:
 	mov	r7, r6
-.LBB171_47:                             // =>This Inner Loop Header: Depth=1
+.LBB173_47:                             // =>This Inner Loop Header: Depth=1
 add	t0, -1
 add	r7, 1
 	mov	t1, r6
@@ -43318,15 +43335,15 @@ add	t2, 1
 	add	t4, t3
 	mov	[r6], t4
 	mov	r6, r7
-	jnz	t0, .LBB171_47
-	jmp	.LBB171_48
-.LBB171_48:                             // %memset.exit
-	jz	r3, .LBB171_51
-	jmp	.LBB171_49
-.LBB171_49:                             // %.preheader27.preheader
+	jnz	t0, .LBB173_47
+	jmp	.LBB173_48
+.LBB173_48:                             // %memset.exit
+	jz	r3, .LBB173_51
+	jmp	.LBB173_49
+.LBB173_49:                             // %.preheader27.preheader
 	mov	r5, r2
 	mov	r6, r3
-.LBB171_50:                             // %.preheader27
+.LBB173_50:                             // %.preheader27
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r5
 	rem	r7, 2
@@ -43370,19 +43387,19 @@ add	t1, 1
 	mov	[r7], t0
 add	r6, -1
 add	r5, 1
-	jnz	r6, .LBB171_50
-	jmp	.LBB171_51
-.LBB171_51:                             // %.loopexit28
+	jnz	r6, .LBB173_50
+	jmp	.LBB173_51
+.LBB173_51:                             // %.loopexit28
 	mov	r5, 2047
 	mov	r6, -2147483644
 	mov	r7, -2147483645
-.LBB171_52:                             // =>This Loop Header: Depth=1
-                                        //     Child Loop BB171_61 Depth 2
-                                        //       Child Loop BB171_63 Depth 3
-                                        //       Child Loop BB171_68 Depth 3
-                                        //     Child Loop BB171_57 Depth 2
-                                        //       Child Loop BB171_58 Depth 3
-                                        //     Child Loop BB171_74 Depth 2
+.LBB173_52:                             // =>This Loop Header: Depth=1
+                                        //     Child Loop BB173_61 Depth 2
+                                        //       Child Loop BB173_63 Depth 3
+                                        //       Child Loop BB173_68 Depth 3
+                                        //     Child Loop BB173_57 Depth 2
+                                        //       Child Loop BB173_58 Depth 3
+                                        //     Child Loop BB173_74 Depth 2
 add	r0, -1
 	mov	t0, r0
 	add	t0, r3
@@ -43423,28 +43440,28 @@ add	t2, 1
 add	t0, -2147483648
 	mov	r0, r1
 add	r0, -2147483648
-	jg	t0, r0, .LBB171_71
-	jmp	.LBB171_53
-.LBB171_53:                             // %.preheader24
-                                        //   in Loop: Header=BB171_52 Depth=1
-	jl	r4, r6, .LBB171_55
-	jmp	.LBB171_54
-.LBB171_54:                             // %.preheader24.split.preheader
-                                        //   in Loop: Header=BB171_52 Depth=1
-	jmp	.LBB171_61
-.LBB171_55:                             // %.preheader24.split.us
-                                        //   in Loop: Header=BB171_52 Depth=1
-	jz	r3, .LBB171_77
-	jmp	.LBB171_56
-.LBB171_56:                             // %.loopexit8.i.us.preheader
-                                        //   in Loop: Header=BB171_52 Depth=1
-.LBB171_57:                             // %.loopexit8.i.us
-                                        //   Parent Loop BB171_52 Depth=1
+	jg	t0, r0, .LBB173_71
+	jmp	.LBB173_53
+.LBB173_53:                             // %.preheader24
+                                        //   in Loop: Header=BB173_52 Depth=1
+	jl	r4, r6, .LBB173_55
+	jmp	.LBB173_54
+.LBB173_54:                             // %.preheader24.split.preheader
+                                        //   in Loop: Header=BB173_52 Depth=1
+	jmp	.LBB173_61
+.LBB173_55:                             // %.preheader24.split.us
+                                        //   in Loop: Header=BB173_52 Depth=1
+	jz	r3, .LBB173_77
+	jmp	.LBB173_56
+.LBB173_56:                             // %.loopexit8.i.us.preheader
+                                        //   in Loop: Header=BB173_52 Depth=1
+.LBB173_57:                             // %.loopexit8.i.us
+                                        //   Parent Loop BB173_52 Depth=1
                                         // =>  This Loop Header: Depth=2
-                                        //       Child Loop BB171_58 Depth 3
+                                        //       Child Loop BB173_58 Depth 3
 	mov	t0, 0
-.LBB171_58:                             //   Parent Loop BB171_52 Depth=1
-                                        //     Parent Loop BB171_57 Depth=2
+.LBB173_58:                             //   Parent Loop BB173_52 Depth=1
+                                        //     Parent Loop BB173_57 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	t1, r2
 	mov	t2, rax
@@ -43478,10 +43495,10 @@ add	t4, 1
 	mul	t4, t3
 	div	t1, t4
 	rem	t1, 256
-	je	t2, t1, .LBB171_60
-	jmp	.LBB171_59
-.LBB171_59:                             // %memcmp.exit.us
-                                        //   in Loop: Header=BB171_57 Depth=2
+	je	t2, t1, .LBB173_60
+	jmp	.LBB173_59
+.LBB173_59:                             // %memcmp.exit.us
+                                        //   in Loop: Header=BB173_57 Depth=2
 	mov	t0, rax
 	add	t0, r3
 	mov	t1, t0
@@ -43519,17 +43536,17 @@ add	t2, 1
 	add	rax, t1
 	mov	t0, rax
 add	t0, -2147483648
-	jg	t0, r0, .LBB171_71
-	jmp	.LBB171_57
-.LBB171_60:                             //   in Loop: Header=BB171_58 Depth=3
+	jg	t0, r0, .LBB173_71
+	jmp	.LBB173_57
+.LBB173_60:                             //   in Loop: Header=BB173_58 Depth=3
 add	t0, 1
-	je	r3, t0, .LBB171_77
-	jmp	.LBB171_58
-.LBB171_61:                             // %.preheader24.split
-                                        //   Parent Loop BB171_52 Depth=1
+	je	r3, t0, .LBB173_77
+	jmp	.LBB173_58
+.LBB173_61:                             // %.preheader24.split
+                                        //   Parent Loop BB173_52 Depth=1
                                         // =>  This Loop Header: Depth=2
-                                        //       Child Loop BB171_63 Depth 3
-                                        //       Child Loop BB171_68 Depth 3
+                                        //       Child Loop BB173_63 Depth 3
+                                        //       Child Loop BB173_68 Depth 3
 	mov	t0, rax
 	mov	t4, t0
 	mov	t5, r2
@@ -43543,15 +43560,15 @@ add	t0, 1
 	mov	t1, r3
 	mov	t0, r2
 	mov	t2, rax
-	jnz	t3, .LBB171_67
-	jmp	.LBB171_62
-.LBB171_62:                             // %.preheader.i19.preheader
-                                        //   in Loop: Header=BB171_61 Depth=2
+	jnz	t3, .LBB173_67
+	jmp	.LBB173_62
+.LBB173_62:                             // %.preheader.i19.preheader
+                                        //   in Loop: Header=BB173_61 Depth=2
 	mov	t3, 0
 	mov	t4, r3
-.LBB171_63:                             // %.preheader.i19
-                                        //   Parent Loop BB171_52 Depth=1
-                                        //     Parent Loop BB171_61 Depth=2
+.LBB173_63:                             // %.preheader.i19
+                                        //   Parent Loop BB173_52 Depth=1
+                                        //     Parent Loop BB173_61 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	t0, r2
 	mov	t2, rax
@@ -43563,33 +43580,33 @@ add	t0, 1
 	mov	t5, t0
 	div	t5, 4
 	mov	t5, [t5]
-	jne	t1, t5, .LBB171_66
-	jmp	.LBB171_64
-.LBB171_64:                             //   in Loop: Header=BB171_63 Depth=3
+	jne	t1, t5, .LBB173_66
+	jmp	.LBB173_64
+.LBB173_64:                             //   in Loop: Header=BB173_63 Depth=3
 	mov	t1, t4
 add	t1, -4
 	mov	t0, t4
 add	t0, 2147483644
 add	t3, 4
 	mov	t4, t1
-	jg	t0, r7, .LBB171_63
-	jmp	.LBB171_65
-.LBB171_65:                             // %.loopexit8.i.loopexit
-                                        //   in Loop: Header=BB171_61 Depth=2
+	jg	t0, r7, .LBB173_63
+	jmp	.LBB173_65
+.LBB173_65:                             // %.loopexit8.i.loopexit
+                                        //   in Loop: Header=BB173_61 Depth=2
 	mov	t0, r2
 	add	t0, t3
 	add	t3, rax
 	mov	t2, t3
-	jz	t1, .LBB171_77
-	jmp	.LBB171_67
-.LBB171_66:                             // %.loopexit7.i17.preheader.loopexit
-                                        //   in Loop: Header=BB171_61 Depth=2
+	jz	t1, .LBB173_77
+	jmp	.LBB173_67
+.LBB173_66:                             // %.loopexit7.i17.preheader.loopexit
+                                        //   in Loop: Header=BB173_61 Depth=2
 	mov	t1, t4
-.LBB171_67:                             // %.loopexit7.i17.preheader
-                                        //   in Loop: Header=BB171_61 Depth=2
-.LBB171_68:                             // %.loopexit7.i17
-                                        //   Parent Loop BB171_52 Depth=1
-                                        //     Parent Loop BB171_61 Depth=2
+.LBB173_67:                             // %.loopexit7.i17.preheader
+                                        //   in Loop: Header=BB173_61 Depth=2
+.LBB173_68:                             // %.loopexit7.i17
+                                        //   Parent Loop BB173_52 Depth=1
+                                        //     Parent Loop BB173_61 Depth=2
                                         // =>    This Inner Loop Header: Depth=3
 	mov	t3, t2
 	rem	t3, 2
@@ -43621,16 +43638,16 @@ add	t4, 1
 	rem	t5, 256
 	div	t6, t4
 	rem	t6, 256
-	jne	t5, t6, .LBB171_70
-	jmp	.LBB171_69
-.LBB171_69:                             //   in Loop: Header=BB171_68 Depth=3
+	jne	t5, t6, .LBB173_70
+	jmp	.LBB173_69
+.LBB173_69:                             //   in Loop: Header=BB173_68 Depth=3
 add	t1, -1
 add	t2, 1
 add	t0, 1
-	jz	t1, .LBB171_77
-	jmp	.LBB171_68
-.LBB171_70:                             // %memcmp.exit
-                                        //   in Loop: Header=BB171_61 Depth=2
+	jz	t1, .LBB173_77
+	jmp	.LBB173_68
+.LBB173_70:                             // %memcmp.exit
+                                        //   in Loop: Header=BB173_61 Depth=2
 	mov	t0, rax
 	add	t0, r3
 	mov	t1, t0
@@ -43668,10 +43685,10 @@ add	t2, 1
 	add	rax, t1
 	mov	t0, rax
 add	t0, -2147483648
-	jle	t0, r0, .LBB171_61
-	jmp	.LBB171_71
-.LBB171_71:                             // %.loopexit
-                                        //   in Loop: Header=BB171_52 Depth=1
+	jle	t0, r0, .LBB173_61
+	jmp	.LBB173_71
+.LBB173_71:                             // %.loopexit
+                                        //   in Loop: Header=BB173_52 Depth=1
 	mov	t0, r1
 	add	t0, r3
 	mov	r0, t0
@@ -43691,15 +43708,15 @@ add	t1, 1
 	div	t2, t1
 	rem	t2, 256
 	mov	rax, 0
-	jz	t2, .LBB171_77
-	jmp	.LBB171_72
-.LBB171_72:                             //   in Loop: Header=BB171_52 Depth=1
+	jz	t2, .LBB173_77
+	jmp	.LBB173_72
+.LBB173_72:                             //   in Loop: Header=BB173_52 Depth=1
 	mov	t1, t0
 add	t1, 2048
 	mov	t2, 0
-	jmp	.LBB171_74
-.LBB171_73:                             // %thread-pre-split
-                                        //   in Loop: Header=BB171_74 Depth=2
+	jmp	.LBB173_74
+.LBB173_73:                             // %thread-pre-split
+                                        //   in Loop: Header=BB173_74 Depth=2
 add	t2, 1
 	mov	t3, t2
 	add	t3, t0
@@ -43718,17 +43735,17 @@ add	t5, 1
 	mul	t5, t4
 	div	t6, t5
 	rem	t6, 256
-	jz	t6, .LBB171_75
-	jmp	.LBB171_74
-.LBB171_74:                             //   Parent Loop BB171_52 Depth=1
+	jz	t6, .LBB173_75
+	jmp	.LBB173_74
+.LBB173_74:                             //   Parent Loop BB173_52 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
-	je	t2, r5, .LBB171_76
-	jmp	.LBB171_73
-.LBB171_75:                             // %thread-pre-split.strnlen.exit21_crit_edge
-                                        //   in Loop: Header=BB171_52 Depth=1
+	je	t2, r5, .LBB173_76
+	jmp	.LBB173_73
+.LBB173_75:                             // %thread-pre-split.strnlen.exit21_crit_edge
+                                        //   in Loop: Header=BB173_52 Depth=1
 	mov	t1, t3
-.LBB171_76:                             // %strnlen.exit21
-                                        //   in Loop: Header=BB171_52 Depth=1
+.LBB173_76:                             // %strnlen.exit21
+                                        //   in Loop: Header=BB173_52 Depth=1
 	sub	t1, t0
 	add	r1, t1
 	mov	t0, r1
@@ -43736,31 +43753,31 @@ add	t0, -2147483648
 	mov	t1, r0
 add	t1, -2147483648
 	mov	rax, 0
-	jle	t1, t0, .LBB171_52
-	jmp	.LBB171_77
-.LBB171_77:                             // %memcmp.exit.thread
-	jmp	.LBB171_79
-.LBB171_78:
-	call	two_way_long_needle.65
-.LBB171_79:
+	jle	t1, t0, .LBB173_52
+	jmp	.LBB173_77
+.LBB173_77:                             // %memcmp.exit.thread
+	jmp	.LBB173_79
+.LBB173_78:
+	call	two_way_long_needle.66
+.LBB173_79:
 add	rsp, 16
 	ret
 // -- End function
 // -- Begin function strtok
 strtok:                                 // @strtok
 // %bb.0:
-	jnz	r0, .LBB172_2
-	jmp	.LBB172_1
-.LBB172_1:
-	mov	r0, mcasm_static_0162f9d0460b89d10b8609df1bafc310
+	jnz	r0, .LBB174_2
+	jmp	.LBB174_1
+.LBB174_1:
+	mov	r0, mcasm_static_9f7490340406cb593dc78d71194c1f96
 	mov	r0, [r0]
 	mov	rax, 0
-	jz	r0, .LBB172_14
-	jmp	.LBB172_2
-.LBB172_2:                              // %.preheader7.i.preheader
-.LBB172_3:                              // %.preheader7.i
+	jz	r0, .LBB174_14
+	jmp	.LBB174_2
+.LBB174_2:                              // %.preheader7.i.preheader
+.LBB174_3:                              // %.preheader7.i
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB172_4 Depth 2
+                                        //     Child Loop BB174_4 Depth 2
 	mov	r2, r0
 	mov	r3, r2
 	rem	r3, 2
@@ -43780,7 +43797,7 @@ add	r0, 1
 	rem	r4, 256
 	rem	r4, 256
 	mov	r3, r1
-.LBB172_4:                              //   Parent Loop BB172_3 Depth=1
+.LBB174_4:                              //   Parent Loop BB174_3 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r6, r3
 	rem	r6, 2
@@ -43797,22 +43814,22 @@ add	r7, 1
 	mul	r7, r6
 	div	r5, r7
 	rem	r5, 256
-	jz	r5, .LBB172_6
-	jmp	.LBB172_5
-.LBB172_5:                              //   in Loop: Header=BB172_4 Depth=2
+	jz	r5, .LBB174_6
+	jmp	.LBB174_5
+.LBB174_5:                              //   in Loop: Header=BB174_4 Depth=2
 	rem	r5, 256
 add	r3, 1
-	je	r4, r5, .LBB172_3
-	jmp	.LBB172_4
-.LBB172_6:                              // %.loopexit.i
+	je	r4, r5, .LBB174_3
+	jmp	.LBB174_4
+.LBB174_6:                              // %.loopexit.i
 	mov	r3, 0
 	mov	rax, 0
-	jz	r4, .LBB172_13
-	jmp	.LBB172_7
-.LBB172_7:                              // %.preheader.i.preheader
-.LBB172_8:                              // %.preheader.i
+	jz	r4, .LBB174_13
+	jmp	.LBB174_7
+.LBB174_7:                              // %.preheader.i.preheader
+.LBB174_8:                              // %.preheader.i
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB172_9 Depth 2
+                                        //     Child Loop BB174_9 Depth 2
 	mov	r4, r0
 add	r0, 1
 	mov	r7, r4
@@ -43831,7 +43848,7 @@ add	r5, 1
 	rem	r6, 256
 	rem	r6, 256
 	mov	r7, r1
-.LBB172_9:                              //   Parent Loop BB172_8 Depth=1
+.LBB174_9:                              //   Parent Loop BB174_8 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t1, r7
 	rem	t1, 2
@@ -43848,13 +43865,13 @@ add	t2, 1
 	mul	t2, t1
 	div	t0, t2
 	rem	t0, 256
-	jne	t0, r6, .LBB172_12
-	jmp	.LBB172_10
-.LBB172_10:
+	jne	t0, r6, .LBB174_12
+	jmp	.LBB174_10
+.LBB174_10:
 	mov	rax, r2
-	jz	r6, .LBB172_13
-	jmp	.LBB172_11
-.LBB172_11:
+	jz	r6, .LBB174_13
+	jmp	.LBB174_11
+.LBB174_11:
 	mov	r1, [r4]
 	mov	r3, 0
 	mov	r6, r1
@@ -43866,37 +43883,37 @@ add	t2, 1
 	mov	[r4], r3
 	mov	r3, r0
 	mov	rax, r2
-	jmp	.LBB172_13
-.LBB172_12:                             //   in Loop: Header=BB172_9 Depth=2
+	jmp	.LBB174_13
+.LBB174_12:                             //   in Loop: Header=BB174_9 Depth=2
 	rem	t0, 256
 add	r7, 1
-	jz	t0, .LBB172_8
-	jmp	.LBB172_9
-.LBB172_13:                             // %__strtok_r.exit.sink.split
-	mov	r0, mcasm_static_0162f9d0460b89d10b8609df1bafc310
+	jz	t0, .LBB174_8
+	jmp	.LBB174_9
+.LBB174_13:                             // %__strtok_r.exit.sink.split
+	mov	r0, mcasm_static_9f7490340406cb593dc78d71194c1f96
 	mov	[r0], r3
-.LBB172_14:                             // %__strtok_r.exit
+.LBB174_14:                             // %__strtok_r.exit
 	ret
 // -- End function
 // -- Begin function __strtok_r
 __strtok_r:                             // @__strtok_r
 // %bb.0:
-	jnz	r0, .LBB173_2
-	jmp	.LBB173_1
-.LBB173_1:
+	jnz	r0, .LBB175_2
+	jmp	.LBB175_1
+.LBB175_1:
 	mov	r0, r2
 	div	r0, 4
 	mov	r0, [r0]
 	mov	rax, 0
-	jz	r0, .LBB173_20
-	jmp	.LBB173_2
-.LBB173_2:
-	jz	r3, .LBB173_4
-	jmp	.LBB173_3
-.LBB173_3:                              // %.preheader7.preheader
+	jz	r0, .LBB175_20
+	jmp	.LBB175_2
+.LBB175_2:
+	jz	r3, .LBB175_4
+	jmp	.LBB175_3
+.LBB175_3:                              // %.preheader7.preheader
 	mov	r3, r0
-	jmp	.LBB173_7
-.LBB173_4:
+	jmp	.LBB175_7
+.LBB175_4:
 	mov	r3, r0
 	mov	r7, r0
 	rem	r7, 2
@@ -43917,7 +43934,7 @@ add	r3, 1
 	mov	r7, r4
 	rem	r7, 256
 	mov	t0, r1
-.LBB173_5:                              // =>This Inner Loop Header: Depth=1
+.LBB175_5:                              // =>This Inner Loop Header: Depth=1
 	mov	t2, t0
 	rem	t2, 2
 	mul	t2, 255
@@ -43933,16 +43950,16 @@ add	t3, 1
 	mul	t3, t2
 	div	t1, t3
 	rem	t1, 256
-	jz	t1, .LBB173_11
-	jmp	.LBB173_6
-.LBB173_6:                              //   in Loop: Header=BB173_5 Depth=1
+	jz	t1, .LBB175_11
+	jmp	.LBB175_6
+.LBB175_6:                              //   in Loop: Header=BB175_5 Depth=1
 	rem	t1, 256
 add	t0, 1
-	je	r7, t1, .LBB173_10
-	jmp	.LBB173_5
-.LBB173_7:                              // %.preheader7
+	je	r7, t1, .LBB175_10
+	jmp	.LBB175_5
+.LBB175_7:                              // %.preheader7
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB173_8 Depth 2
+                                        //     Child Loop BB175_8 Depth 2
 	mov	r0, r3
 	mov	r5, r0
 	rem	r5, 2
@@ -43963,7 +43980,7 @@ add	r3, 1
 	mov	r5, r4
 	rem	r5, 256
 	mov	r6, r1
-.LBB173_8:                              //   Parent Loop BB173_7 Depth=1
+.LBB175_8:                              //   Parent Loop BB175_7 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t0, r6
 	rem	t0, 2
@@ -43980,14 +43997,14 @@ add	t1, 1
 	mul	t1, t0
 	div	r7, t1
 	rem	r7, 256
-	jz	r7, .LBB173_11
-	jmp	.LBB173_9
-.LBB173_9:                              //   in Loop: Header=BB173_8 Depth=2
+	jz	r7, .LBB175_11
+	jmp	.LBB175_9
+.LBB175_9:                              //   in Loop: Header=BB175_8 Depth=2
 	rem	r7, 256
 add	r6, 1
-	je	r5, r7, .LBB173_7
-	jmp	.LBB173_8
-.LBB173_10:
+	je	r5, r7, .LBB175_7
+	jmp	.LBB175_8
+.LBB175_10:
 	div	r2, 4
 	mov	[r2], r3
 	mov	r1, [r6]
@@ -44000,21 +44017,21 @@ add	r6, 1
 	add	r2, r1
 	mov	[r6], r2
 	mov	rax, r0
-	jmp	.LBB173_20
-.LBB173_11:                             // %.loopexit
+	jmp	.LBB175_20
+.LBB175_11:                             // %.loopexit
 	rem	r4, 256
-	jz	r4, .LBB173_13
-	jmp	.LBB173_12
-.LBB173_12:                             // %.preheader.preheader
-	jmp	.LBB173_14
-.LBB173_13:
+	jz	r4, .LBB175_13
+	jmp	.LBB175_12
+.LBB175_12:                             // %.preheader.preheader
+	jmp	.LBB175_14
+.LBB175_13:
 	div	r2, 4
 	mov	[r2], 0
 	mov	rax, 0
-	jmp	.LBB173_20
-.LBB173_14:                             // %.preheader
+	jmp	.LBB175_20
+.LBB175_14:                             // %.preheader
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB173_15 Depth 2
+                                        //     Child Loop BB175_15 Depth 2
 	mov	r4, r3
 add	r3, 1
 	mov	r7, r4
@@ -44033,7 +44050,7 @@ add	r5, 1
 	rem	r6, 256
 	rem	r6, 256
 	mov	r7, r1
-.LBB173_15:                             //   Parent Loop BB173_14 Depth=1
+.LBB175_15:                             //   Parent Loop BB175_14 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t1, r7
 	rem	t1, 2
@@ -44050,13 +44067,13 @@ add	t2, 1
 	mul	t2, t1
 	div	t0, t2
 	rem	t0, 256
-	jne	t0, r6, .LBB173_19
-	jmp	.LBB173_16
-.LBB173_16:
+	jne	t0, r6, .LBB175_19
+	jmp	.LBB175_16
+.LBB175_16:
 	mov	r1, 0
-	jz	r6, .LBB173_18
-	jmp	.LBB173_17
-.LBB173_17:
+	jz	r6, .LBB175_18
+	jmp	.LBB175_17
+.LBB175_17:
 	mov	r1, [r4]
 	mov	r6, 0
 	mov	r7, r1
@@ -44067,33 +44084,33 @@ add	t2, 1
 	add	r6, r1
 	mov	[r4], r6
 	mov	r1, r3
-.LBB173_18:
+.LBB175_18:
 	div	r2, 4
 	mov	[r2], r1
 	mov	rax, r0
-	jmp	.LBB173_20
-.LBB173_19:                             //   in Loop: Header=BB173_15 Depth=2
+	jmp	.LBB175_20
+.LBB175_19:                             //   in Loop: Header=BB175_15 Depth=2
 	rem	t0, 256
 add	r7, 1
-	jz	t0, .LBB173_14
-	jmp	.LBB173_15
-.LBB173_20:
+	jz	t0, .LBB175_14
+	jmp	.LBB175_15
+.LBB175_20:
 	ret
 // -- End function
 // -- Begin function strtok_r
 strtok_r:                               // @strtok_r
 // %bb.0:
 	div	r2, 4
-	jnz	r0, .LBB174_2
-	jmp	.LBB174_1
-.LBB174_1:
+	jnz	r0, .LBB176_2
+	jmp	.LBB176_1
+.LBB176_1:
 	mov	r0, [r2]
 	mov	rax, 0
-	jz	r0, .LBB174_14
-	jmp	.LBB174_2
-.LBB174_2:                              // %.preheader31
-.LBB174_3:                              // =>This Loop Header: Depth=1
-                                        //     Child Loop BB174_4 Depth 2
+	jz	r0, .LBB176_14
+	jmp	.LBB176_2
+.LBB176_2:                              // %.preheader31
+.LBB176_3:                              // =>This Loop Header: Depth=1
+                                        //     Child Loop BB176_4 Depth 2
 	mov	r3, r0
 	mov	r5, r3
 	rem	r5, 2
@@ -44113,7 +44130,7 @@ add	r0, 1
 	rem	r4, 256
 	rem	r4, 256
 	mov	r5, r1
-.LBB174_4:                              //   Parent Loop BB174_3 Depth=1
+.LBB176_4:                              //   Parent Loop BB176_3 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r7, r5
 	rem	r7, 2
@@ -44130,22 +44147,22 @@ add	t0, 1
 	mul	t0, r7
 	div	r6, t0
 	rem	r6, 256
-	jz	r6, .LBB174_6
-	jmp	.LBB174_5
-.LBB174_5:                              //   in Loop: Header=BB174_4 Depth=2
+	jz	r6, .LBB176_6
+	jmp	.LBB176_5
+.LBB176_5:                              //   in Loop: Header=BB176_4 Depth=2
 	rem	r6, 256
 add	r5, 1
-	je	r4, r6, .LBB174_3
-	jmp	.LBB174_4
-.LBB174_6:
+	je	r4, r6, .LBB176_3
+	jmp	.LBB176_4
+.LBB176_6:
 	mov	r5, 0
 	mov	rax, 0
-	jz	r4, .LBB174_13
-	jmp	.LBB174_7
-.LBB174_7:                              // %.preheader.preheader
-.LBB174_8:                              // %.preheader
+	jz	r4, .LBB176_13
+	jmp	.LBB176_7
+.LBB176_7:                              // %.preheader.preheader
+.LBB176_8:                              // %.preheader
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB174_9 Depth 2
+                                        //     Child Loop BB176_9 Depth 2
 	mov	r4, r0
 add	r0, 1
 	mov	t0, r4
@@ -44164,7 +44181,7 @@ add	r6, 1
 	rem	r7, 256
 	rem	r7, 256
 	mov	t0, r1
-.LBB174_9:                              //   Parent Loop BB174_8 Depth=1
+.LBB176_9:                              //   Parent Loop BB176_8 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	t2, t0
 	rem	t2, 2
@@ -44181,13 +44198,13 @@ add	t3, 1
 	mul	t3, t2
 	div	t1, t3
 	rem	t1, 256
-	jne	t1, r7, .LBB174_12
-	jmp	.LBB174_10
-.LBB174_10:
+	jne	t1, r7, .LBB176_12
+	jmp	.LBB176_10
+.LBB176_10:
 	mov	rax, r3
-	jz	r7, .LBB174_13
-	jmp	.LBB174_11
-.LBB174_11:
+	jz	r7, .LBB176_13
+	jmp	.LBB176_11
+.LBB176_11:
 	mov	r1, [r4]
 	mov	r5, 0
 	mov	r7, r1
@@ -44199,119 +44216,19 @@ add	t3, 1
 	mov	[r4], r5
 	mov	r5, r0
 	mov	rax, r3
-	jmp	.LBB174_13
-.LBB174_12:                             //   in Loop: Header=BB174_9 Depth=2
+	jmp	.LBB176_13
+.LBB176_12:                             //   in Loop: Header=BB176_9 Depth=2
 	rem	t1, 256
 add	t0, 1
-	jz	t1, .LBB174_8
-	jmp	.LBB174_9
-.LBB174_13:
+	jz	t1, .LBB176_8
+	jmp	.LBB176_9
+.LBB176_13:
 	mov	[r2], r5
-.LBB174_14:
+.LBB176_14:
 	ret
 // -- End function
 // -- Begin function mbrtoc16
 mbrtoc16:                               // @mbrtoc16
-// %bb.0:
-	mov	rax, 0
-                                        // implicit-def: $r3
-	jz	r1, .LBB175_5
-	jmp	.LBB175_1
-.LBB175_1:
-	mov	rax, -2
-	jz	r2, .LBB175_7
-	jmp	.LBB175_2
-.LBB175_2:
-	mov	r2, r1
-	rem	r2, 2
-	mul	r2, 255
-add	r2, 1
-	mov	r4, r1
-	rem	r4, 4
-	div	r4, 2
-	div	r1, 4
-	mov	r3, [r1]
-	mul	r4, 65535
-add	r4, 1
-	mul	r4, r2
-	div	r3, r4
-	rem	r3, 256
-	mul	r3, 16777216
-	div	r3, 16777216
-	mov	rax, -1
-	jg	r3, rax, .LBB175_4
-	jmp	.LBB175_3
-.LBB175_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r0], 84
-	jmp	.LBB175_7
-.LBB175_4:
-	inline execute store success score rax vm_regs unless score r3 vm_regs matches 0
-.LBB175_5:                              // %mbrtowc.exit
-	jz	r0, .LBB175_7
-	jmp	.LBB175_6
-.LBB175_6:
-	rem	r3, 65536
-	mov	r1, r0
-	div	r1, 4
-	mov	r2, [r1]
-	rem	r0, 4
-	div	r0, 2
-	mul	r0, 65535
-add	r0, 1
-	mov	r4, r2
-	div	r4, r0
-	rem	r4, 65536
-	sub	r3, r4
-	mul	r3, r0
-	add	r3, r2
-	mov	[r1], r3
-.LBB175_7:                              // %mbrtowc.exit.thread
-	ret
-// -- End function
-// -- Begin function c16rtomb
-c16rtomb:                               // @c16rtomb
-// %bb.0:
-	mov	rax, 1
-	jz	r0, .LBB176_4
-	jmp	.LBB176_1
-.LBB176_1:
-	mov	r2, r1
-add	r2, -2147483648
-	mov	r3, -2147483520
-	jl	r2, r3, .LBB176_3
-	jmp	.LBB176_2
-.LBB176_2:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
-	mov	[r0], 84
-	mov	rax, -1
-	jmp	.LBB176_4
-.LBB176_3:
-	mov	r2, r0
-	rem	r2, 2
-	mul	r2, 255
-add	r2, 1
-	mov	r3, r0
-	rem	r3, 4
-	div	r3, 2
-	div	r0, 4
-	mov	r4, [r0]
-	mul	r3, 65535
-add	r3, 1
-	mul	r3, r2
-	rem	r1, 256
-	mov	r2, r4
-	div	r2, r3
-	rem	r2, 256
-	sub	r1, r2
-	mul	r1, r3
-	add	r1, r4
-	mov	[r0], r1
-.LBB176_4:                              // %wcrtomb.exit
-	ret
-// -- End function
-// -- Begin function mbrtoc32
-mbrtoc32:                               // @mbrtoc32
 // %bb.0:
 	mov	rax, 0
                                         // implicit-def: $r3
@@ -44342,7 +44259,7 @@ add	r4, 1
 	jg	r3, rax, .LBB177_4
 	jmp	.LBB177_3
 .LBB177_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
 	jmp	.LBB177_7
 .LBB177_4:
@@ -44351,13 +44268,26 @@ add	r4, 1
 	jz	r0, .LBB177_7
 	jmp	.LBB177_6
 .LBB177_6:
-	div	r0, 4
-	mov	[r0], r3
+	rem	r3, 65536
+	mov	r1, r0
+	div	r1, 4
+	mov	r2, [r1]
+	rem	r0, 4
+	div	r0, 2
+	mul	r0, 65535
+add	r0, 1
+	mov	r4, r2
+	div	r4, r0
+	rem	r4, 65536
+	sub	r3, r4
+	mul	r3, r0
+	add	r3, r2
+	mov	[r1], r3
 .LBB177_7:                              // %mbrtowc.exit.thread
 	ret
 // -- End function
-// -- Begin function c32rtomb
-c32rtomb:                               // @c32rtomb
+// -- Begin function c16rtomb
+c16rtomb:                               // @c16rtomb
 // %bb.0:
 	mov	rax, 1
 	jz	r0, .LBB178_4
@@ -44369,7 +44299,7 @@ add	r2, -2147483648
 	jl	r2, r3, .LBB178_3
 	jmp	.LBB178_2
 .LBB178_2:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB178_4
@@ -44397,6 +44327,93 @@ add	r3, 1
 .LBB178_4:                              // %wcrtomb.exit
 	ret
 // -- End function
+// -- Begin function mbrtoc32
+mbrtoc32:                               // @mbrtoc32
+// %bb.0:
+	mov	rax, 0
+                                        // implicit-def: $r3
+	jz	r1, .LBB179_5
+	jmp	.LBB179_1
+.LBB179_1:
+	mov	rax, -2
+	jz	r2, .LBB179_7
+	jmp	.LBB179_2
+.LBB179_2:
+	mov	r2, r1
+	rem	r2, 2
+	mul	r2, 255
+add	r2, 1
+	mov	r4, r1
+	rem	r4, 4
+	div	r4, 2
+	div	r1, 4
+	mov	r3, [r1]
+	mul	r4, 65535
+add	r4, 1
+	mul	r4, r2
+	div	r3, r4
+	rem	r3, 256
+	mul	r3, 16777216
+	div	r3, 16777216
+	mov	rax, -1
+	jg	r3, rax, .LBB179_4
+	jmp	.LBB179_3
+.LBB179_3:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r0], 84
+	jmp	.LBB179_7
+.LBB179_4:
+	inline execute store success score rax vm_regs unless score r3 vm_regs matches 0
+.LBB179_5:                              // %mbrtowc.exit
+	jz	r0, .LBB179_7
+	jmp	.LBB179_6
+.LBB179_6:
+	div	r0, 4
+	mov	[r0], r3
+.LBB179_7:                              // %mbrtowc.exit.thread
+	ret
+// -- End function
+// -- Begin function c32rtomb
+c32rtomb:                               // @c32rtomb
+// %bb.0:
+	mov	rax, 1
+	jz	r0, .LBB180_4
+	jmp	.LBB180_1
+.LBB180_1:
+	mov	r2, r1
+add	r2, -2147483648
+	mov	r3, -2147483520
+	jl	r2, r3, .LBB180_3
+	jmp	.LBB180_2
+.LBB180_2:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
+	mov	[r0], 84
+	mov	rax, -1
+	jmp	.LBB180_4
+.LBB180_3:
+	mov	r2, r0
+	rem	r2, 2
+	mul	r2, 255
+add	r2, 1
+	mov	r3, r0
+	rem	r3, 4
+	div	r3, 2
+	div	r0, 4
+	mov	r4, [r0]
+	mul	r3, 65535
+add	r3, 1
+	mul	r3, r2
+	rem	r1, 256
+	mov	r2, r4
+	div	r2, r3
+	rem	r2, 256
+	sub	r1, r2
+	mul	r1, r3
+	add	r1, r4
+	mov	[r0], r1
+.LBB180_4:                              // %wcrtomb.exit
+	ret
+// -- End function
 // -- Begin function btowc
 btowc:                                  // @btowc
 // %bb.0:
@@ -44404,11 +44421,11 @@ btowc:                                  // @btowc
 add	r1, -2147483648
 	mov	r2, -2147483521
 	mov	rax, -1
-	jg	r1, r2, .LBB179_2
-	jmp	.LBB179_1
-.LBB179_1:
+	jg	r1, r2, .LBB181_2
+	jmp	.LBB181_1
+.LBB181_1:
 	mov	rax, r0
-.LBB179_2:
+.LBB181_2:
 	ret
 // -- End function
 // -- Begin function wctob
@@ -44418,37 +44435,37 @@ wctob:                                  // @wctob
 add	r1, -2147483648
 	mov	r2, -2147483521
 	mov	rax, -1
-	jg	r1, r2, .LBB180_2
-	jmp	.LBB180_1
-.LBB180_1:
+	jg	r1, r2, .LBB182_2
+	jmp	.LBB182_1
+.LBB182_1:
 	mov	rax, r0
-.LBB180_2:
+.LBB182_2:
 	ret
 // -- End function
 // -- Begin function mbsinit
 mbsinit:                                // @mbsinit
 // %bb.0:
 	mov	rax, 1
-	jz	r0, .LBB181_2
-	jmp	.LBB181_1
-.LBB181_1:
+	jz	r0, .LBB183_2
+	jmp	.LBB183_1
+.LBB183_1:
 	div	r0, 4
 	mov	r0, [r0]
 	inline execute store success score rax vm_regs if score r0 vm_regs matches 0
-.LBB181_2:
+.LBB183_2:
 	ret
 // -- End function
 // -- Begin function mbrtowc
 mbrtowc:                                // @mbrtowc
 // %bb.0:
 	mov	rax, 0
-	jz	r1, .LBB182_7
-	jmp	.LBB182_1
-.LBB182_1:
+	jz	r1, .LBB184_7
+	jmp	.LBB184_1
+.LBB184_1:
 	mov	rax, -2
-	jz	r2, .LBB182_7
-	jmp	.LBB182_2
-.LBB182_2:
+	jz	r2, .LBB184_7
+	jmp	.LBB184_2
+.LBB184_2:
 	mov	r2, r1
 	rem	r2, 2
 	mul	r2, 255
@@ -44471,35 +44488,35 @@ add	r3, 1
 	mov	r2, r1
 	sub	r2, r3
 	mov	rax, -1
-	jg	r2, rax, .LBB182_4
-	jmp	.LBB182_3
-.LBB182_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	r2, rax, .LBB184_4
+	jmp	.LBB184_3
+.LBB184_3:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
-	jmp	.LBB182_7
-.LBB182_4:
-	jz	r0, .LBB182_6
-	jmp	.LBB182_5
-.LBB182_5:
+	jmp	.LBB184_7
+.LBB184_4:
+	jz	r0, .LBB184_6
+	jmp	.LBB184_5
+.LBB184_5:
 	div	r0, 4
 	mov	[r0], r1
-.LBB182_6:
+.LBB184_6:
 	rem	r2, 256
 	inline execute store success score rax vm_regs unless score r2 vm_regs matches 0
-.LBB182_7:
+.LBB184_7:
 	ret
 // -- End function
 // -- Begin function mbrlen
 mbrlen:                                 // @mbrlen
 // %bb.0:
 	mov	rax, 0
-	jz	r0, .LBB183_5
-	jmp	.LBB183_1
-.LBB183_1:
+	jz	r0, .LBB185_5
+	jmp	.LBB185_1
+.LBB185_1:
 	mov	rax, -2
-	jz	r1, .LBB183_5
-	jmp	.LBB183_2
-.LBB183_2:
+	jz	r1, .LBB185_5
+	jmp	.LBB185_2
+.LBB185_2:
 	mov	r1, r0
 	rem	r1, 2
 	mul	r1, 255
@@ -44517,35 +44534,35 @@ add	r2, 1
 	mul	r0, 16777216
 	div	r0, 16777216
 	mov	rax, -1
-	jg	r0, rax, .LBB183_4
-	jmp	.LBB183_3
-.LBB183_3:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jg	r0, rax, .LBB185_4
+	jmp	.LBB185_3
+.LBB185_3:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
-	jmp	.LBB183_5
-.LBB183_4:
+	jmp	.LBB185_5
+.LBB185_4:
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches 0
-.LBB183_5:
+.LBB185_5:
 	ret
 // -- End function
 // -- Begin function wcrtomb
 wcrtomb:                                // @wcrtomb
 // %bb.0:
 	mov	rax, 1
-	jz	r0, .LBB184_4
-	jmp	.LBB184_1
-.LBB184_1:
+	jz	r0, .LBB186_4
+	jmp	.LBB186_1
+.LBB186_1:
 	mov	r2, r1
 add	r2, -2147483648
 	mov	r3, -2147483520
-	jl	r2, r3, .LBB184_3
-	jmp	.LBB184_2
-.LBB184_2:
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	r2, r3, .LBB186_3
+	jmp	.LBB186_2
+.LBB186_2:
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
 	mov	rax, -1
-	jmp	.LBB184_4
-.LBB184_3:
+	jmp	.LBB186_4
+.LBB186_3:
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -44566,22 +44583,22 @@ add	r3, 1
 	mul	r1, r3
 	add	r1, r4
 	mov	[r0], r1
-.LBB184_4:
+.LBB186_4:
 	ret
 // -- End function
 // -- Begin function mbstowcs
 mbstowcs:                               // @mbstowcs
 // %bb.0:
-	jz	r0, .LBB185_2
-	jmp	.LBB185_1
-.LBB185_1:                              // %.preheader9.preheader
+	jz	r0, .LBB187_2
+	jmp	.LBB187_1
+.LBB187_1:                              // %.preheader9.preheader
 	mov	r3, 0
 	mov	r4, -1
 	mov	r5, r2
 add	r5, -2147483648
 	mov	r6, r0
-	jmp	.LBB185_6
-.LBB185_2:
+	jmp	.LBB187_6
+.LBB187_2:
 	mov	r3, r1
 	rem	r3, 2
 	mul	r3, 255
@@ -44598,13 +44615,13 @@ add	r4, 1
 	div	r5, r4
 	rem	r5, 256
 	mov	rax, 0
-	jz	r5, .LBB185_15
-	jmp	.LBB185_3
-.LBB185_3:                              // %.preheader.preheader
+	jz	r5, .LBB187_15
+	jmp	.LBB187_3
+.LBB187_3:                              // %.preheader.preheader
 add	r1, 1
 	mov	r4, 0
 	mov	r3, 0
-.LBB185_4:                              // %.preheader
+.LBB187_4:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	rem	r5, 256
 	mov	r6, r5
@@ -44613,9 +44630,9 @@ add	r1, 1
 	mul	r6, 128
 	add	r6, r6
 	sub	r5, r6
-	jl	r5, r4, .LBB185_8
-	jmp	.LBB185_5
-.LBB185_5:                              //   in Loop: Header=BB185_4 Depth=1
+	jl	r5, r4, .LBB187_8
+	jmp	.LBB187_5
+.LBB187_5:                              //   in Loop: Header=BB187_4 Depth=1
 	mov	r5, r1
 	add	r5, r3
 	mov	r6, r5
@@ -44633,9 +44650,9 @@ add	r7, 1
 	div	r5, r7
 	rem	r5, 256
 add	r3, 1
-	jz	r5, .LBB185_12
-	jmp	.LBB185_4
-.LBB185_6:                              // %.preheader9
+	jz	r5, .LBB187_12
+	jmp	.LBB187_4
+.LBB187_6:                              // %.preheader9
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r1
 	add	r7, r3
@@ -44655,111 +44672,111 @@ add	t1, 1
 	rem	r7, 256
 	mul	r7, 16777216
 	div	r7, 16777216
-	jz	r7, .LBB185_12
-	jmp	.LBB185_7
-.LBB185_7:                              //   in Loop: Header=BB185_6 Depth=1
-	jg	r7, r4, .LBB185_9
-	jmp	.LBB185_8
-.LBB185_8:                              // %.loopexit
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jz	r7, .LBB187_12
+	jmp	.LBB187_7
+.LBB187_7:                              //   in Loop: Header=BB187_6 Depth=1
+	jg	r7, r4, .LBB187_9
+	jmp	.LBB187_8
+.LBB187_8:                              // %.loopexit
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
 	mov	rax, -1
-	jmp	.LBB185_15
-.LBB185_9:                              //   in Loop: Header=BB185_6 Depth=1
+	jmp	.LBB187_15
+.LBB187_9:                              //   in Loop: Header=BB187_6 Depth=1
 	mov	t0, r3
 add	t0, -2147483648
-	jge	t0, r5, .LBB185_11
-	jmp	.LBB185_10
-.LBB185_10:                             //   in Loop: Header=BB185_6 Depth=1
+	jge	t0, r5, .LBB187_11
+	jmp	.LBB187_10
+.LBB187_10:                             //   in Loop: Header=BB187_6 Depth=1
 	rem	r7, 256
 	mov	t0, r6
 	div	t0, 4
 	mov	[t0], r7
-.LBB185_11:                             //   in Loop: Header=BB185_6 Depth=1
+.LBB187_11:                             //   in Loop: Header=BB187_6 Depth=1
 add	r3, 1
 add	r6, 4
 	mov	rax, r2
-	je	r2, r3, .LBB185_15
-	jmp	.LBB185_6
-.LBB185_12:                             // %.loopexit8
+	je	r2, r3, .LBB187_15
+	jmp	.LBB187_6
+.LBB187_12:                             // %.loopexit8
 	mov	rax, r3
-	jz	r0, .LBB185_15
-	jmp	.LBB185_13
-.LBB185_13:                             // %.loopexit8
+	jz	r0, .LBB187_15
+	jmp	.LBB187_13
+.LBB187_13:                             // %.loopexit8
 add	r2, -2147483648
 	mov	r1, r3
 add	r1, -2147483648
 	mov	rax, r3
-	jge	r1, r2, .LBB185_15
-	jmp	.LBB185_14
-.LBB185_14:
+	jge	r1, r2, .LBB187_15
+	jmp	.LBB187_14
+.LBB187_14:
 	mov	r1, r3
 	mul	r1, 4
 	add	r0, r1
 	div	r0, 4
 	mov	[r0], 0
 	mov	rax, r3
-.LBB185_15:                             // %.loopexit12
+.LBB187_15:                             // %.loopexit12
 	ret
 // -- End function
 // -- Begin function wcstombs
 wcstombs:                               // @wcstombs
 // %bb.0:
-	jz	r0, .LBB186_2
-	jmp	.LBB186_1
-.LBB186_1:                              // %.preheader9.preheader
+	jz	r0, .LBB188_2
+	jmp	.LBB188_1
+.LBB188_1:                              // %.preheader9.preheader
 	mov	r3, 0
 	mov	r4, -2147483520
 	mov	r5, r2
 add	r5, -2147483648
-	jmp	.LBB186_6
-.LBB186_2:
+	jmp	.LBB188_6
+.LBB188_2:
 	mov	r3, r1
 	div	r3, 4
 	mov	r4, [r3]
 	mov	rax, 0
-	jz	r4, .LBB186_15
-	jmp	.LBB186_3
-.LBB186_3:                              // %.preheader.preheader
+	jz	r4, .LBB188_15
+	jmp	.LBB188_3
+.LBB188_3:                              // %.preheader.preheader
 add	r1, 4
 	mov	r3, 0
 	mov	r5, -2147483521
-.LBB186_4:                              // %.preheader
+.LBB188_4:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 add	r4, -2147483648
-	jg	r4, r5, .LBB186_8
-	jmp	.LBB186_5
-.LBB186_5:                              //   in Loop: Header=BB186_4 Depth=1
+	jg	r4, r5, .LBB188_8
+	jmp	.LBB188_5
+.LBB188_5:                              //   in Loop: Header=BB188_4 Depth=1
 	mov	r4, r1
 	div	r4, 4
 	mov	r4, [r4]
 add	r3, 1
 add	r1, 4
-	jz	r4, .LBB186_12
-	jmp	.LBB186_4
-.LBB186_6:                              // %.preheader9
+	jz	r4, .LBB188_12
+	jmp	.LBB188_4
+.LBB188_6:                              // %.preheader9
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r1
 	div	r6, 4
 	mov	r6, [r6]
-	jz	r6, .LBB186_12
-	jmp	.LBB186_7
-.LBB186_7:                              //   in Loop: Header=BB186_6 Depth=1
+	jz	r6, .LBB188_12
+	jmp	.LBB188_7
+.LBB188_7:                              //   in Loop: Header=BB188_6 Depth=1
 	mov	r7, r6
 add	r7, -2147483648
-	jl	r7, r4, .LBB186_9
-	jmp	.LBB186_8
-.LBB186_8:                              // %.loopexit
-	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	jl	r7, r4, .LBB188_9
+	jmp	.LBB188_8
+.LBB188_8:                              // %.loopexit
+	mov	r0, mcasm_static_ae1ee433e898fbebe332713895a0ca5e
 	mov	[r0], 84
 	mov	rax, -1
-	jmp	.LBB186_15
-.LBB186_9:                              //   in Loop: Header=BB186_6 Depth=1
+	jmp	.LBB188_15
+.LBB188_9:                              //   in Loop: Header=BB188_6 Depth=1
 	mov	r7, r3
 add	r7, -2147483648
-	jge	r7, r5, .LBB186_11
-	jmp	.LBB186_10
-.LBB186_10:                             //   in Loop: Header=BB186_6 Depth=1
+	jge	r7, r5, .LBB188_11
+	jmp	.LBB188_10
+.LBB188_10:                             //   in Loop: Header=BB188_6 Depth=1
 	mov	r7, r0
 	add	r7, r3
 	mov	t0, r7
@@ -44782,24 +44799,24 @@ add	t1, 1
 	mul	r6, t1
 	add	r6, t2
 	mov	[r7], r6
-.LBB186_11:                             //   in Loop: Header=BB186_6 Depth=1
+.LBB188_11:                             //   in Loop: Header=BB188_6 Depth=1
 add	r3, 1
 add	r1, 4
 	mov	rax, r2
-	je	r2, r3, .LBB186_15
-	jmp	.LBB186_6
-.LBB186_12:                             // %.loopexit8
+	je	r2, r3, .LBB188_15
+	jmp	.LBB188_6
+.LBB188_12:                             // %.loopexit8
 	mov	rax, r3
-	jz	r0, .LBB186_15
-	jmp	.LBB186_13
-.LBB186_13:                             // %.loopexit8
+	jz	r0, .LBB188_15
+	jmp	.LBB188_13
+.LBB188_13:                             // %.loopexit8
 add	r2, -2147483648
 	mov	r1, r3
 add	r1, -2147483648
 	mov	rax, r3
-	jge	r1, r2, .LBB186_15
-	jmp	.LBB186_14
-.LBB186_14:
+	jge	r1, r2, .LBB188_15
+	jmp	.LBB188_14
+.LBB188_14:
 	add	r0, r3
 	mov	r1, r0
 	rem	r1, 2
@@ -44822,22 +44839,22 @@ add	r2, 1
 	add	r1, r4
 	mov	[r0], r1
 	mov	rax, r3
-.LBB186_15:                             // %.loopexit12
+.LBB188_15:                             // %.loopexit12
 	ret
 // -- End function
 // -- Begin function wcslen
 wcslen:                                 // @wcslen
 // %bb.0:
 	mov	rax, -1
-.LBB187_1:                              // =>This Inner Loop Header: Depth=1
+.LBB189_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
 add	rax, 1
 add	r0, 4
-	jnz	r1, .LBB187_1
-	jmp	.LBB187_2
-.LBB187_2:
+	jnz	r1, .LBB189_1
+	jmp	.LBB189_2
+.LBB189_2:
 	ret
 // -- End function
 // -- Begin function wcscpy
@@ -44845,7 +44862,7 @@ wcscpy:                                 // @wcscpy
 // %bb.0:
 	mov	rax, r0
 	mov	r0, 0
-.LBB188_1:                              // =>This Inner Loop Header: Depth=1
+.LBB190_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r2, r1
 	add	r2, r0
 	div	r2, 4
@@ -44855,9 +44872,9 @@ wcscpy:                                 // @wcscpy
 	div	r3, 4
 	mov	[r3], r2
 add	r0, 4
-	jnz	r2, .LBB188_1
-	jmp	.LBB188_2
-.LBB188_2:
+	jnz	r2, .LBB190_1
+	jmp	.LBB190_2
+.LBB190_2:
 	ret
 // -- End function
 // -- Begin function wcsncpy
@@ -44865,47 +44882,47 @@ wcsncpy:                                // @wcsncpy
 // %bb.0:
 	mov	rax, r0
 	mov	r0, 0
-	jz	r2, .LBB189_4
-	jmp	.LBB189_1
-.LBB189_1:                              // %.preheader3.preheader
+	jz	r2, .LBB191_4
+	jmp	.LBB191_1
+.LBB191_1:                              // %.preheader3.preheader
 	mov	r3, rax
-.LBB189_2:                              // %.preheader3
+.LBB191_2:                              // %.preheader3
                                         // =>This Inner Loop Header: Depth=1
 	mov	r4, r1
 	div	r4, 4
 	mov	r4, [r4]
-	jz	r4, .LBB189_4
-	jmp	.LBB189_3
-.LBB189_3:                              //   in Loop: Header=BB189_2 Depth=1
+	jz	r4, .LBB191_4
+	jmp	.LBB191_3
+.LBB191_3:                              //   in Loop: Header=BB191_2 Depth=1
 	mov	r5, r3
 	div	r5, 4
 	mov	[r5], r4
 add	r0, 1
 add	r3, 4
 add	r1, 4
-	je	r2, r0, .LBB189_7
-	jmp	.LBB189_2
-.LBB189_4:                              // %.loopexit4
+	je	r2, r0, .LBB191_7
+	jmp	.LBB191_2
+.LBB191_4:                              // %.loopexit4
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r3, r2
 add	r3, -2147483648
-	jle	r3, r1, .LBB189_7
-	jmp	.LBB189_5
-.LBB189_5:                              // %.preheader.preheader
+	jle	r3, r1, .LBB191_7
+	jmp	.LBB191_5
+.LBB191_5:                              // %.preheader.preheader
 	sub	r2, r0
 	mul	r0, 4
 	add	r0, rax
-.LBB189_6:                              // %.preheader
+.LBB191_6:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r0
 	div	r1, 4
 	mov	[r1], 0
 add	r2, -1
 add	r0, 4
-	jnz	r2, .LBB189_6
-	jmp	.LBB189_7
-.LBB189_7:                              // %.loopexit
+	jnz	r2, .LBB191_6
+	jmp	.LBB191_7
+.LBB191_7:                              // %.loopexit
 	ret
 // -- End function
 // -- Begin function wcscat
@@ -44913,18 +44930,18 @@ wcscat:                                 // @wcscat
 // %bb.0:
 	mov	rax, r0
 	mov	r0, 0
-.LBB190_1:                              // =>This Inner Loop Header: Depth=1
+.LBB192_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r2, rax
 	add	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
 add	r0, 4
-	jnz	r2, .LBB190_1
-	jmp	.LBB190_2
-.LBB190_2:
+	jnz	r2, .LBB192_1
+	jmp	.LBB192_2
+.LBB192_2:
 add	r0, -4
 	mov	r2, r1
-.LBB190_3:                              // =>This Inner Loop Header: Depth=1
+.LBB192_3:                              // =>This Inner Loop Header: Depth=1
 	div	r1, 4
 	mov	r3, [r1]
 add	r2, 4
@@ -44934,9 +44951,9 @@ add	r2, 4
 	mov	[r1], r3
 add	r0, 4
 	mov	r1, r2
-	jnz	r3, .LBB190_3
-	jmp	.LBB190_4
-.LBB190_4:
+	jnz	r3, .LBB192_3
+	jmp	.LBB192_4
+.LBB192_4:
 	ret
 // -- End function
 // -- Begin function wcsncat
@@ -44944,29 +44961,29 @@ wcsncat:                                // @wcsncat
 // %bb.0:
 	mov	rax, r0
 add	r0, -4
-.LBB191_1:                              // =>This Inner Loop Header: Depth=1
+.LBB193_1:                              // =>This Inner Loop Header: Depth=1
 add	r0, 4
 	mov	r3, r0
 	div	r3, 4
 	mov	r3, [r3]
-	jnz	r3, .LBB191_1
-	jmp	.LBB191_2
-.LBB191_2:
+	jnz	r3, .LBB193_1
+	jmp	.LBB193_2
+.LBB193_2:
 	mov	r5, 0
-	jz	r2, .LBB191_6
-	jmp	.LBB191_3
-.LBB191_3:                              // %.preheader.preheader
+	jz	r2, .LBB193_6
+	jmp	.LBB193_3
+.LBB193_3:                              // %.preheader.preheader
 	mov	r3, 0
 	mov	r4, r0
-.LBB191_4:                              // %.preheader
+.LBB193_4:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r1
 	div	r5, 4
 	mov	r6, [r5]
 	mov	r5, r3
-	jz	r6, .LBB191_6
-	jmp	.LBB191_5
-.LBB191_5:                              //   in Loop: Header=BB191_4 Depth=1
+	jz	r6, .LBB193_6
+	jmp	.LBB193_5
+.LBB193_5:                              //   in Loop: Header=BB193_4 Depth=1
 	mov	r5, r4
 	div	r5, 4
 	mov	[r5], r6
@@ -44974,9 +44991,9 @@ add	r3, 1
 add	r4, 4
 add	r1, 4
 	mov	r5, r2
-	jne	r2, r3, .LBB191_4
-	jmp	.LBB191_6
-.LBB191_6:                              // %.loopexit
+	jne	r2, r3, .LBB193_4
+	jmp	.LBB193_6
+.LBB193_6:                              // %.loopexit
 	mul	r5, 4
 	add	r0, r5
 	div	r0, 4
@@ -44990,28 +45007,28 @@ wcscmp:                                 // @wcscmp
 	div	r2, 4
 	mov	r2, [r2]
 	mov	r3, 0
-	jz	r2, .LBB192_4
-	jmp	.LBB192_1
-.LBB192_1:                              // %.preheader.preheader
+	jz	r2, .LBB194_4
+	jmp	.LBB194_1
+.LBB194_1:                              // %.preheader.preheader
 add	r0, 4
-.LBB192_2:                              // %.preheader
+.LBB194_2:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r1
 	div	r3, 4
 	mov	r4, [r3]
 	mov	r3, r2
-	jne	r2, r4, .LBB192_4
-	jmp	.LBB192_3
-.LBB192_3:                              //   in Loop: Header=BB192_2 Depth=1
+	jne	r2, r4, .LBB194_4
+	jmp	.LBB194_3
+.LBB194_3:                              //   in Loop: Header=BB194_2 Depth=1
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
 add	r1, 4
 add	r0, 4
 	mov	r3, 0
-	jnz	r2, .LBB192_2
-	jmp	.LBB192_4
-.LBB192_4:                              // %.loopexit
+	jnz	r2, .LBB194_2
+	jmp	.LBB194_4
+.LBB194_4:                              // %.loopexit
 	div	r1, 4
 	mov	r0, [r1]
 	inline execute store success score r1 vm_regs if score r3 vm_regs < r0 vm_regs
@@ -45023,17 +45040,17 @@ add	r0, 4
 wcsncmp:                                // @wcsncmp
 // %bb.0:
 	mov	rax, 0
-	jz	r2, .LBB193_6
-	jmp	.LBB193_1
-.LBB193_1:                              // %.preheader.preheader
-	jmp	.LBB193_3
-.LBB193_2:                              //   in Loop: Header=BB193_3 Depth=1
+	jz	r2, .LBB195_6
+	jmp	.LBB195_1
+.LBB195_1:                              // %.preheader.preheader
+	jmp	.LBB195_3
+.LBB195_2:                              //   in Loop: Header=BB195_3 Depth=1
 add	r2, -1
 add	r1, 4
 add	r0, 4
-	jz	r2, .LBB193_6
-	jmp	.LBB193_3
-.LBB193_3:                              // %.preheader
+	jz	r2, .LBB195_6
+	jmp	.LBB195_3
+.LBB195_3:                              // %.preheader
                                         // =>This Inner Loop Header: Depth=1
 	mov	r3, r0
 	div	r3, 4
@@ -45041,42 +45058,42 @@ add	r0, 4
 	mov	r4, r1
 	div	r4, 4
 	mov	r4, [r4]
-	jz	r3, .LBB193_5
-	jmp	.LBB193_4
-.LBB193_4:                              // %.preheader
-                                        //   in Loop: Header=BB193_3 Depth=1
-	je	r3, r4, .LBB193_2
-	jmp	.LBB193_5
-.LBB193_5:
+	jz	r3, .LBB195_5
+	jmp	.LBB195_4
+.LBB195_4:                              // %.preheader
+                                        //   in Loop: Header=BB195_3 Depth=1
+	je	r3, r4, .LBB195_2
+	jmp	.LBB195_5
+.LBB195_5:
 	inline execute store success score r0 vm_regs if score r3 vm_regs < r4 vm_regs
 	inline execute store success score rax vm_regs if score r3 vm_regs > r4 vm_regs
 	sub	rax, r0
-.LBB193_6:                              // %.loopexit
+.LBB195_6:                              // %.loopexit
 	ret
 // -- End function
 // -- Begin function wcschr
 wcschr:                                 // @wcschr
 // %bb.0:
-.LBB194_1:                              // =>This Inner Loop Header: Depth=1
+.LBB196_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
 	mov	rax, r0
-	je	r2, r1, .LBB194_3
-	jmp	.LBB194_2
-.LBB194_2:                              //   in Loop: Header=BB194_1 Depth=1
+	je	r2, r1, .LBB196_3
+	jmp	.LBB196_2
+.LBB196_2:                              //   in Loop: Header=BB196_1 Depth=1
 add	r0, 4
 	mov	rax, 0
-	jnz	r2, .LBB194_1
-	jmp	.LBB194_3
-.LBB194_3:
+	jnz	r2, .LBB196_1
+	jmp	.LBB196_3
+.LBB196_3:
 	ret
 // -- End function
 // -- Begin function wcsrchr
 wcsrchr:                                // @wcsrchr
 // %bb.0:
 	mov	rax, 0
-.LBB195_1:                              // =>This Inner Loop Header: Depth=1
+.LBB197_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r2, r0
 	div	r2, 4
 	mov	r2, [r2]
@@ -45087,87 +45104,13 @@ wcsrchr:                                // @wcsrchr
 	mul	rax, r4
 	add	rax, r3
 add	r0, 4
-	jnz	r2, .LBB195_1
-	jmp	.LBB195_2
-.LBB195_2:
+	jnz	r2, .LBB197_1
+	jmp	.LBB197_2
+.LBB197_2:
 	ret
 // -- End function
 // -- Begin function wcsspn
 wcsspn:                                 // @wcsspn
-// %bb.0:
-	mov	r2, r0
-	div	r2, 4
-	mov	r2, [r2]
-	mov	rax, 0
-	jz	r2, .LBB196_6
-	jmp	.LBB196_1
-.LBB196_1:                              // %.preheader.preheader
-.LBB196_2:                              // %.preheader
-                                        // =>This Loop Header: Depth=1
-                                        //     Child Loop BB196_3 Depth 2
-	mov	r3, r1
-.LBB196_3:                              //   Parent Loop BB196_2 Depth=1
-                                        // =>  This Inner Loop Header: Depth=2
-	mov	r4, r3
-	div	r4, 4
-	mov	r4, [r4]
-	je	r4, r2, .LBB196_5
-	jmp	.LBB196_4
-.LBB196_4:                              //   in Loop: Header=BB196_3 Depth=2
-add	r3, 4
-	jz	r4, .LBB196_6
-	jmp	.LBB196_3
-.LBB196_5:                              //   in Loop: Header=BB196_2 Depth=1
-add	rax, 1
-	mov	r2, rax
-	mul	r2, 4
-	add	r2, r0
-	div	r2, 4
-	mov	r2, [r2]
-	jnz	r2, .LBB196_2
-	jmp	.LBB196_6
-.LBB196_6:                              // %.loopexit
-	ret
-// -- End function
-// -- Begin function wcscspn
-wcscspn:                                // @wcscspn
-// %bb.0:
-	mov	r2, r0
-	div	r2, 4
-	mov	r2, [r2]
-	mov	rax, 0
-	jz	r2, .LBB197_6
-	jmp	.LBB197_1
-.LBB197_1:                              // %.preheader.preheader
-.LBB197_2:                              // %.preheader
-                                        // =>This Loop Header: Depth=1
-                                        //     Child Loop BB197_3 Depth 2
-	mov	r3, r1
-.LBB197_3:                              //   Parent Loop BB197_2 Depth=1
-                                        // =>  This Inner Loop Header: Depth=2
-	mov	r4, r3
-	div	r4, 4
-	mov	r4, [r4]
-	je	r4, r2, .LBB197_6
-	jmp	.LBB197_4
-.LBB197_4:                              //   in Loop: Header=BB197_3 Depth=2
-add	r3, 4
-	jnz	r4, .LBB197_3
-	jmp	.LBB197_5
-.LBB197_5:                              //   in Loop: Header=BB197_2 Depth=1
-add	rax, 1
-	mov	r2, rax
-	mul	r2, 4
-	add	r2, r0
-	div	r2, 4
-	mov	r2, [r2]
-	jnz	r2, .LBB197_2
-	jmp	.LBB197_6
-.LBB197_6:                              // %.loopexit
-	ret
-// -- End function
-// -- Begin function wcspbrk
-wcspbrk:                                // @wcspbrk
 // %bb.0:
 	mov	r2, r0
 	div	r2, 4
@@ -45179,29 +45122,103 @@ wcspbrk:                                // @wcspbrk
 .LBB198_2:                              // %.preheader
                                         // =>This Loop Header: Depth=1
                                         //     Child Loop BB198_3 Depth 2
+	mov	r3, r1
+.LBB198_3:                              //   Parent Loop BB198_2 Depth=1
+                                        // =>  This Inner Loop Header: Depth=2
+	mov	r4, r3
+	div	r4, 4
+	mov	r4, [r4]
+	je	r4, r2, .LBB198_5
+	jmp	.LBB198_4
+.LBB198_4:                              //   in Loop: Header=BB198_3 Depth=2
+add	r3, 4
+	jz	r4, .LBB198_6
+	jmp	.LBB198_3
+.LBB198_5:                              //   in Loop: Header=BB198_2 Depth=1
+add	rax, 1
+	mov	r2, rax
+	mul	r2, 4
+	add	r2, r0
+	div	r2, 4
+	mov	r2, [r2]
+	jnz	r2, .LBB198_2
+	jmp	.LBB198_6
+.LBB198_6:                              // %.loopexit
+	ret
+// -- End function
+// -- Begin function wcscspn
+wcscspn:                                // @wcscspn
+// %bb.0:
+	mov	r2, r0
+	div	r2, 4
+	mov	r2, [r2]
+	mov	rax, 0
+	jz	r2, .LBB199_6
+	jmp	.LBB199_1
+.LBB199_1:                              // %.preheader.preheader
+.LBB199_2:                              // %.preheader
+                                        // =>This Loop Header: Depth=1
+                                        //     Child Loop BB199_3 Depth 2
+	mov	r3, r1
+.LBB199_3:                              //   Parent Loop BB199_2 Depth=1
+                                        // =>  This Inner Loop Header: Depth=2
+	mov	r4, r3
+	div	r4, 4
+	mov	r4, [r4]
+	je	r4, r2, .LBB199_6
+	jmp	.LBB199_4
+.LBB199_4:                              //   in Loop: Header=BB199_3 Depth=2
+add	r3, 4
+	jnz	r4, .LBB199_3
+	jmp	.LBB199_5
+.LBB199_5:                              //   in Loop: Header=BB199_2 Depth=1
+add	rax, 1
+	mov	r2, rax
+	mul	r2, 4
+	add	r2, r0
+	div	r2, 4
+	mov	r2, [r2]
+	jnz	r2, .LBB199_2
+	jmp	.LBB199_6
+.LBB199_6:                              // %.loopexit
+	ret
+// -- End function
+// -- Begin function wcspbrk
+wcspbrk:                                // @wcspbrk
+// %bb.0:
+	mov	r2, r0
+	div	r2, 4
+	mov	r2, [r2]
+	mov	rax, 0
+	jz	r2, .LBB200_6
+	jmp	.LBB200_1
+.LBB200_1:                              // %.preheader.preheader
+.LBB200_2:                              // %.preheader
+                                        // =>This Loop Header: Depth=1
+                                        //     Child Loop BB200_3 Depth 2
 	mov	rax, r0
 	mov	r0, r1
-.LBB198_3:                              //   Parent Loop BB198_2 Depth=1
+.LBB200_3:                              //   Parent Loop BB200_2 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r3, r0
 	div	r3, 4
 	mov	r3, [r3]
-	je	r3, r2, .LBB198_6
-	jmp	.LBB198_4
-.LBB198_4:                              //   in Loop: Header=BB198_3 Depth=2
+	je	r3, r2, .LBB200_6
+	jmp	.LBB200_4
+.LBB200_4:                              //   in Loop: Header=BB200_3 Depth=2
 add	r0, 4
-	jnz	r3, .LBB198_3
-	jmp	.LBB198_5
-.LBB198_5:                              //   in Loop: Header=BB198_2 Depth=1
+	jnz	r3, .LBB200_3
+	jmp	.LBB200_5
+.LBB200_5:                              //   in Loop: Header=BB200_2 Depth=1
 add	rax, 4
 	mov	r0, rax
 	div	r0, 4
 	mov	r2, [r0]
 	mov	r0, rax
 	mov	rax, 0
-	jnz	r2, .LBB198_2
-	jmp	.LBB198_6
-.LBB198_6:                              // %.loopexit
+	jnz	r2, .LBB200_2
+	jmp	.LBB200_6
+.LBB200_6:                              // %.loopexit
 	ret
 // -- End function
 // -- Begin function wcsstr
@@ -45209,39 +45226,39 @@ wcsstr:                                 // @wcsstr
 // %bb.0:
 	mov	r2, -1
 	mov	r3, r1
-.LBB199_1:                              // =>This Inner Loop Header: Depth=1
+.LBB201_1:                              // =>This Inner Loop Header: Depth=1
 	mov	r4, r3
 	div	r4, 4
 	mov	r4, [r4]
 add	r2, 1
 add	r3, 4
-	jnz	r4, .LBB199_1
-	jmp	.LBB199_2
-.LBB199_2:
+	jnz	r4, .LBB201_1
+	jmp	.LBB201_2
+.LBB201_2:
 	mov	rax, r0
-	jz	r2, .LBB199_11
-	jmp	.LBB199_3
-.LBB199_3:
+	jz	r2, .LBB201_11
+	jmp	.LBB201_3
+.LBB201_3:
 	mov	r3, r0
 	div	r3, 4
 	mov	r3, [r3]
 	mov	rax, 0
-	jz	r3, .LBB199_11
-	jmp	.LBB199_4
-.LBB199_4:                              // %.preheader.preheader
-.LBB199_5:                              // %.preheader
+	jz	r3, .LBB201_11
+	jmp	.LBB201_4
+.LBB201_4:                              // %.preheader.preheader
+.LBB201_5:                              // %.preheader
                                         // =>This Loop Header: Depth=1
-                                        //     Child Loop BB199_7 Depth 2
+                                        //     Child Loop BB201_7 Depth 2
 	mov	rax, r0
 	mov	r0, 0
 	mov	r3, r2
-	jmp	.LBB199_7
-.LBB199_6:                              //   in Loop: Header=BB199_7 Depth=2
+	jmp	.LBB201_7
+.LBB201_6:                              //   in Loop: Header=BB201_7 Depth=2
 add	r3, -1
 add	r0, 4
-	jz	r3, .LBB199_11
-	jmp	.LBB199_7
-.LBB199_7:                              //   Parent Loop BB199_5 Depth=1
+	jz	r3, .LBB201_11
+	jmp	.LBB201_7
+.LBB201_7:                              //   Parent Loop BB201_5 Depth=1
                                         // =>  This Inner Loop Header: Depth=2
 	mov	r4, rax
 	add	r4, r0
@@ -45251,24 +45268,24 @@ add	r0, 4
 	add	r5, r0
 	div	r5, 4
 	mov	r5, [r5]
-	jz	r4, .LBB199_9
-	jmp	.LBB199_8
-.LBB199_8:                              //   in Loop: Header=BB199_7 Depth=2
-	je	r4, r5, .LBB199_6
-	jmp	.LBB199_9
-.LBB199_9:                              //   in Loop: Header=BB199_5 Depth=1
-	je	r4, r5, .LBB199_11
-	jmp	.LBB199_10
-.LBB199_10:                             //   in Loop: Header=BB199_5 Depth=1
+	jz	r4, .LBB201_9
+	jmp	.LBB201_8
+.LBB201_8:                              //   in Loop: Header=BB201_7 Depth=2
+	je	r4, r5, .LBB201_6
+	jmp	.LBB201_9
+.LBB201_9:                              //   in Loop: Header=BB201_5 Depth=1
+	je	r4, r5, .LBB201_11
+	jmp	.LBB201_10
+.LBB201_10:                             //   in Loop: Header=BB201_5 Depth=1
 add	rax, 4
 	mov	r0, rax
 	div	r0, 4
 	mov	r3, [r0]
 	mov	r0, rax
 	mov	rax, 0
-	jnz	r3, .LBB199_5
-	jmp	.LBB199_11
-.LBB199_11:                             // %.loopexit
+	jnz	r3, .LBB201_5
+	jmp	.LBB201_11
+.LBB201_11:                             // %.loopexit
 	ret
 // -- End function
 // -- Begin function iswalnum
@@ -45278,9 +45295,9 @@ iswalnum:                               // @iswalnum
 add	r1, -2147483648
 	mov	r2, -2147483521
 	mov	rax, 0
-	jg	r1, r2, .LBB200_2
-	jmp	.LBB200_1
-.LBB200_1:
+	jg	r1, r2, .LBB202_2
+	jmp	.LBB202_1
+.LBB202_1:
 	mov	r1, r0
 	rem	r1, 32
 	mov	r2, r0
@@ -45303,7 +45320,7 @@ add	r0, 2147483600
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-.LBB200_2:
+.LBB202_2:
 	ret
 // -- End function
 // -- Begin function iswalpha
@@ -45409,9 +45426,9 @@ iswpunct:                               // @iswpunct
 add	r2, 2147483521
 	mov	r3, 2147483554
 	mov	r1, 0
-	jl	r2, r3, .LBB208_2
-	jmp	.LBB208_1
-.LBB208_1:
+	jl	r2, r3, .LBB210_2
+	jmp	.LBB210_1
+.LBB210_1:
 	mov	r1, r0
 	rem	r1, 32
 	mov	r2, r0
@@ -45430,7 +45447,7 @@ add	r0, 2147483590
 	inline execute store result storage std:vm bitand.idx int 1 run scoreboard players get r0 vm_regs
 	inline function std:_internal/bit_and_nibble with storage std:vm bitand
 	mov	r1, rax
-.LBB208_2:                              // %ispunct.exit
+.LBB210_2:                              // %ispunct.exit
 	mov	rax, r1
 	ret
 // -- End function
@@ -45441,27 +45458,27 @@ iswspace:                               // @iswspace
 add	r1, -2147483648
 	mov	r2, -2147483521
 	mov	rax, 0
-	jg	r1, r2, .LBB209_5
-	jmp	.LBB209_1
-.LBB209_1:
+	jg	r1, r2, .LBB211_5
+	jmp	.LBB211_1
+.LBB211_1:
 	mov	r2, r0
 add	r2, 2147483639
 	mov	r1, -2147483646
 	mov	rax, 1
-	jl	r2, r1, .LBB209_5
-	jmp	.LBB209_2
-.LBB209_2:
+	jl	r2, r1, .LBB211_5
+	jmp	.LBB211_2
+.LBB211_2:
 	mov	r2, r0
 add	r2, 2147483636
-	jl	r2, r1, .LBB209_5
-	jmp	.LBB209_3
-.LBB209_3:
+	jl	r2, r1, .LBB211_5
+	jmp	.LBB211_3
+.LBB211_3:
 	mov	r1, 32
-	je	r0, r1, .LBB209_5
-	jmp	.LBB209_4
-.LBB209_4:
+	je	r0, r1, .LBB211_5
+	jmp	.LBB211_4
+.LBB211_4:
 	inline execute store success score rax vm_regs if score r0 vm_regs matches 11
-.LBB209_5:                              // %isspace.exit
+.LBB211_5:                              // %isspace.exit
 	ret
 // -- End function
 // -- Begin function iswupper
@@ -45478,9 +45495,9 @@ iswxdigit:                              // @iswxdigit
 add	r1, -2147483648
 	mov	r2, -2147483521
 	mov	rax, 0
-	jg	r1, r2, .LBB211_2
-	jmp	.LBB211_1
-.LBB211_1:
+	jg	r1, r2, .LBB213_2
+	jmp	.LBB213_1
+.LBB213_1:
 	mov	r1, r0
 add	r1, 2147483600
 	inline execute store success score r1 vm_regs unless score r1 vm_regs matches -2147483638..
@@ -45503,7 +45520,7 @@ add	r0, 2147483583
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-.LBB211_2:
+.LBB213_2:
 	ret
 // -- End function
 // -- Begin function towlower
@@ -45512,11 +45529,11 @@ towlower:                               // @towlower
 	mov	rax, r0
 add	r0, 2147483557
 	mov	r1, 2147483622
-	jl	r0, r1, .LBB212_2
-	jmp	.LBB212_1
-.LBB212_1:
+	jl	r0, r1, .LBB214_2
+	jmp	.LBB214_1
+.LBB214_1:
 add	rax, 32
-.LBB212_2:
+.LBB214_2:
 	ret
 // -- End function
 // -- Begin function towupper
@@ -45525,11 +45542,11 @@ towupper:                               // @towupper
 	mov	rax, r0
 add	r0, 2147483525
 	mov	r1, 2147483622
-	jl	r0, r1, .LBB213_2
-	jmp	.LBB213_1
-.LBB213_1:
+	jl	r0, r1, .LBB215_2
+	jmp	.LBB215_1
+.LBB215_1:
 add	rax, -32
-.LBB213_2:
+.LBB215_2:
 	ret
 // -- End function
 // -- Begin function wctype
@@ -45541,9 +45558,9 @@ sub	rsp, 1
 	rem	r3, 4
 	mov	r2, r0
 	div	r2, 4
-	jz	r3, .LBB214_2
-	jmp	.LBB214_1
-.LBB214_1:
+	jz	r3, .LBB216_2
+	jmp	.LBB216_1
+.LBB216_1:
 	mov	r4, r0
 	rem	r4, 2
 	mul	r4, 255
@@ -45556,27 +45573,27 @@ add	r5, 1
 	mul	r5, r4
 	div	r1, r5
 	rem	r1, 256
-	mov	r4, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
+	mov	r4, mcasm_static_dcf1ab166c9443c19bcdc258c9015825
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jmp	.LBB214_7
-.LBB214_2:
+	jmp	.LBB216_7
+.LBB216_2:
 	mov	r1, [r2]
-	mov	t0, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
-	mov	r4, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
+	mov	t0, mcasm_static_dcf1ab166c9443c19bcdc258c9015825
+	mov	r4, mcasm_static_dcf1ab166c9443c19bcdc258c9015825
 	mov	r7, 1970170977
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_7
-	jmp	.LBB214_3
-.LBB214_3:                              // %.preheader5.i.preheader
+	jne	r1, r7, .LBB216_7
+	jmp	.LBB216_3
+.LBB216_3:                              // %.preheader5.i.preheader
 	mul	t0, 4
 	mov	r4, t0
 	mov	r5, r0
 	mov	rax, 1
-.LBB214_4:                              // %.preheader5.i
+.LBB216_4:                              // %.preheader5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -45591,9 +45608,9 @@ add	r5, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_5
-.LBB214_5:                              //   in Loop: Header=BB214_4 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_5
+.LBB216_5:                              //   in Loop: Header=BB216_4 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -45602,19 +45619,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_4
-	jmp	.LBB214_6
-.LBB214_6:
+	je	r7, r6, .LBB216_4
+	jmp	.LBB216_6
+.LBB216_6:
 	mov	r6, r7
-.LBB214_7:
+.LBB216_7:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_12
-	jmp	.LBB214_8
-.LBB214_8:                              // %.preheader.i.preheader
+	jz	t0, .LBB216_12
+	jmp	.LBB216_8
+.LBB216_8:                              // %.preheader.i.preheader
 add	r5, 1
-.LBB214_9:                              // %.preheader.i
+.LBB216_9:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -45634,9 +45651,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_11
-	jmp	.LBB214_10
-.LBB214_10:                             //   in Loop: Header=BB214_9 Depth=1
+	jne	t0, t1, .LBB216_11
+	jmp	.LBB216_10
+.LBB216_10:                             //   in Loop: Header=BB216_9 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -45655,11 +45672,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_9
-	jmp	.LBB214_11
-.LBB214_11:
+	jnz	r6, .LBB216_9
+	jmp	.LBB216_11
+.LBB216_11:
 	rem	r7, 256
-.LBB214_12:                             // %strcmp.exit
+.LBB216_12:                             // %strcmp.exit
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -45675,28 +45692,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 1
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_13
-.LBB214_13:
-	mov	r4, mcasm_static_92e79ec19e19be7414c52c2f9183e4b1
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_13
+.LBB216_13:
+	mov	r4, mcasm_static_52ede1d4149dba9ad63784afb2a4a286
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_19
-	jmp	.LBB214_14
-.LBB214_14:
+	jnz	r3, .LBB216_19
+	jmp	.LBB216_14
+.LBB216_14:
 	mov	r1, [r2]
 	mov	r7, 1752198241
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_19
-	jmp	.LBB214_15
-.LBB214_15:                             // %.preheader5.i2.preheader
-	mov	r4, mcasm_static_92e79ec19e19be7414c52c2f9183e4b1
+	jne	r1, r7, .LBB216_19
+	jmp	.LBB216_15
+.LBB216_15:                             // %.preheader5.i2.preheader
+	mov	r4, mcasm_static_52ede1d4149dba9ad63784afb2a4a286
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 2
-.LBB214_16:                             // %.preheader5.i2
+.LBB216_16:                             // %.preheader5.i2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -45711,9 +45728,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_17
-.LBB214_17:                             //   in Loop: Header=BB214_16 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_17
+.LBB216_17:                             //   in Loop: Header=BB216_16 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -45722,19 +45739,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_16
-	jmp	.LBB214_18
-.LBB214_18:
+	je	r7, r6, .LBB216_16
+	jmp	.LBB216_18
+.LBB216_18:
 	mov	r6, r7
-.LBB214_19:
+.LBB216_19:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_24
-	jmp	.LBB214_20
-.LBB214_20:                             // %.preheader.i1.preheader
+	jz	t0, .LBB216_24
+	jmp	.LBB216_20
+.LBB216_20:                             // %.preheader.i1.preheader
 add	r5, 1
-.LBB214_21:                             // %.preheader.i1
+.LBB216_21:                             // %.preheader.i1
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -45754,9 +45771,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_23
-	jmp	.LBB214_22
-.LBB214_22:                             //   in Loop: Header=BB214_21 Depth=1
+	jne	t0, t1, .LBB216_23
+	jmp	.LBB216_22
+.LBB216_22:                             //   in Loop: Header=BB216_21 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -45775,11 +45792,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_21
-	jmp	.LBB214_23
-.LBB214_23:
+	jnz	r6, .LBB216_21
+	jmp	.LBB216_23
+.LBB216_23:
 	rem	r7, 256
-.LBB214_24:                             // %strcmp.exit3
+.LBB216_24:                             // %strcmp.exit3
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -45795,28 +45812,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 2
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_25
-.LBB214_25:
-	mov	r4, mcasm_static_c3d0656ed319f73bbb74cd477a685fe0
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_25
+.LBB216_25:
+	mov	r4, mcasm_static_f58ad99e640348c0f66eb316ce5bd088
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_31
-	jmp	.LBB214_26
-.LBB214_26:
+	jnz	r3, .LBB216_31
+	jmp	.LBB216_26
+.LBB216_26:
 	mov	r1, [r2]
 	mov	r7, 1851878498
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_31
-	jmp	.LBB214_27
-.LBB214_27:                             // %.preheader5.i5.preheader
-	mov	r4, mcasm_static_c3d0656ed319f73bbb74cd477a685fe0
+	jne	r1, r7, .LBB216_31
+	jmp	.LBB216_27
+.LBB216_27:                             // %.preheader5.i5.preheader
+	mov	r4, mcasm_static_f58ad99e640348c0f66eb316ce5bd088
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 3
-.LBB214_28:                             // %.preheader5.i5
+.LBB216_28:                             // %.preheader5.i5
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -45831,9 +45848,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_29
-.LBB214_29:                             //   in Loop: Header=BB214_28 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_29
+.LBB216_29:                             //   in Loop: Header=BB216_28 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -45842,19 +45859,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_28
-	jmp	.LBB214_30
-.LBB214_30:
+	je	r7, r6, .LBB216_28
+	jmp	.LBB216_30
+.LBB216_30:
 	mov	r6, r7
-.LBB214_31:
+.LBB216_31:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_36
-	jmp	.LBB214_32
-.LBB214_32:                             // %.preheader.i4.preheader
+	jz	t0, .LBB216_36
+	jmp	.LBB216_32
+.LBB216_32:                             // %.preheader.i4.preheader
 add	r5, 1
-.LBB214_33:                             // %.preheader.i4
+.LBB216_33:                             // %.preheader.i4
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -45874,9 +45891,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_35
-	jmp	.LBB214_34
-.LBB214_34:                             //   in Loop: Header=BB214_33 Depth=1
+	jne	t0, t1, .LBB216_35
+	jmp	.LBB216_34
+.LBB216_34:                             //   in Loop: Header=BB216_33 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -45895,11 +45912,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_33
-	jmp	.LBB214_35
-.LBB214_35:
+	jnz	r6, .LBB216_33
+	jmp	.LBB216_35
+.LBB216_35:
 	rem	r7, 256
-.LBB214_36:                             // %strcmp.exit6
+.LBB216_36:                             // %strcmp.exit6
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -45915,28 +45932,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 3
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_37
-.LBB214_37:
-	mov	r4, mcasm_static_809dfcf8d01c52c5abe988c89e3923b0
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_37
+.LBB216_37:
+	mov	r4, mcasm_static_57712ba19d4ca0cf912b05bf8cff263b
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_43
-	jmp	.LBB214_38
-.LBB214_38:
+	jnz	r3, .LBB216_43
+	jmp	.LBB216_38
+.LBB216_38:
 	mov	r1, [r2]
 	mov	r7, 1920233059
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_43
-	jmp	.LBB214_39
-.LBB214_39:                             // %.preheader5.i8.preheader
-	mov	r4, mcasm_static_809dfcf8d01c52c5abe988c89e3923b0
+	jne	r1, r7, .LBB216_43
+	jmp	.LBB216_39
+.LBB216_39:                             // %.preheader5.i8.preheader
+	mov	r4, mcasm_static_57712ba19d4ca0cf912b05bf8cff263b
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 4
-.LBB214_40:                             // %.preheader5.i8
+.LBB216_40:                             // %.preheader5.i8
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -45951,9 +45968,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_41
-.LBB214_41:                             //   in Loop: Header=BB214_40 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_41
+.LBB216_41:                             //   in Loop: Header=BB216_40 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -45962,19 +45979,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_40
-	jmp	.LBB214_42
-.LBB214_42:
+	je	r7, r6, .LBB216_40
+	jmp	.LBB216_42
+.LBB216_42:
 	mov	r6, r7
-.LBB214_43:
+.LBB216_43:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_48
-	jmp	.LBB214_44
-.LBB214_44:                             // %.preheader.i7.preheader
+	jz	t0, .LBB216_48
+	jmp	.LBB216_44
+.LBB216_44:                             // %.preheader.i7.preheader
 add	r5, 1
-.LBB214_45:                             // %.preheader.i7
+.LBB216_45:                             // %.preheader.i7
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -45994,9 +46011,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_47
-	jmp	.LBB214_46
-.LBB214_46:                             //   in Loop: Header=BB214_45 Depth=1
+	jne	t0, t1, .LBB216_47
+	jmp	.LBB216_46
+.LBB216_46:                             //   in Loop: Header=BB216_45 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -46015,11 +46032,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_45
-	jmp	.LBB214_47
-.LBB214_47:
+	jnz	r6, .LBB216_45
+	jmp	.LBB216_47
+.LBB216_47:
 	rem	r7, 256
-.LBB214_48:                             // %strcmp.exit9
+.LBB216_48:                             // %strcmp.exit9
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -46035,28 +46052,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 4
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_49
-.LBB214_49:
-	mov	r4, mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_49
+.LBB216_49:
+	mov	r4, mcasm_static_783e4eef4f6403f3b803c0eaf6fe77ad
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_55
-	jmp	.LBB214_50
-.LBB214_50:
+	jnz	r3, .LBB216_55
+	jmp	.LBB216_50
+.LBB216_50:
 	mov	r1, [r2]
 	mov	r7, 1768384868
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_55
-	jmp	.LBB214_51
-.LBB214_51:                             // %.preheader5.i11.preheader
-	mov	r4, mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be
+	jne	r1, r7, .LBB216_55
+	jmp	.LBB216_51
+.LBB216_51:                             // %.preheader5.i11.preheader
+	mov	r4, mcasm_static_783e4eef4f6403f3b803c0eaf6fe77ad
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 5
-.LBB214_52:                             // %.preheader5.i11
+.LBB216_52:                             // %.preheader5.i11
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -46071,9 +46088,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_53
-.LBB214_53:                             //   in Loop: Header=BB214_52 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_53
+.LBB216_53:                             //   in Loop: Header=BB216_52 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -46082,19 +46099,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_52
-	jmp	.LBB214_54
-.LBB214_54:
+	je	r7, r6, .LBB216_52
+	jmp	.LBB216_54
+.LBB216_54:
 	mov	r6, r7
-.LBB214_55:
+.LBB216_55:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_60
-	jmp	.LBB214_56
-.LBB214_56:                             // %.preheader.i10.preheader
+	jz	t0, .LBB216_60
+	jmp	.LBB216_56
+.LBB216_56:                             // %.preheader.i10.preheader
 add	r5, 1
-.LBB214_57:                             // %.preheader.i10
+.LBB216_57:                             // %.preheader.i10
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -46114,9 +46131,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_59
-	jmp	.LBB214_58
-.LBB214_58:                             //   in Loop: Header=BB214_57 Depth=1
+	jne	t0, t1, .LBB216_59
+	jmp	.LBB216_58
+.LBB216_58:                             //   in Loop: Header=BB216_57 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -46135,11 +46152,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_57
-	jmp	.LBB214_59
-.LBB214_59:
+	jnz	r6, .LBB216_57
+	jmp	.LBB216_59
+.LBB216_59:
 	rem	r7, 256
-.LBB214_60:                             // %strcmp.exit12
+.LBB216_60:                             // %strcmp.exit12
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -46155,28 +46172,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 5
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_61
-.LBB214_61:
-	mov	r4, mcasm_static_c5b0ce037834051c3f16e1abb32dfe62
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_61
+.LBB216_61:
+	mov	r4, mcasm_static_3d99be769b80cc7be91bb8d6ce33dd56
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_67
-	jmp	.LBB214_62
-.LBB214_62:
+	jnz	r3, .LBB216_67
+	jmp	.LBB216_62
+.LBB216_62:
 	mov	r1, [r2]
 	mov	r7, 1885434471
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_67
-	jmp	.LBB214_63
-.LBB214_63:                             // %.preheader5.i14.preheader
-	mov	r4, mcasm_static_c5b0ce037834051c3f16e1abb32dfe62
+	jne	r1, r7, .LBB216_67
+	jmp	.LBB216_63
+.LBB216_63:                             // %.preheader5.i14.preheader
+	mov	r4, mcasm_static_3d99be769b80cc7be91bb8d6ce33dd56
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 6
-.LBB214_64:                             // %.preheader5.i14
+.LBB216_64:                             // %.preheader5.i14
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -46191,9 +46208,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_65
-.LBB214_65:                             //   in Loop: Header=BB214_64 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_65
+.LBB216_65:                             //   in Loop: Header=BB216_64 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -46202,19 +46219,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_64
-	jmp	.LBB214_66
-.LBB214_66:
+	je	r7, r6, .LBB216_64
+	jmp	.LBB216_66
+.LBB216_66:
 	mov	r6, r7
-.LBB214_67:
+.LBB216_67:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_72
-	jmp	.LBB214_68
-.LBB214_68:                             // %.preheader.i13.preheader
+	jz	t0, .LBB216_72
+	jmp	.LBB216_68
+.LBB216_68:                             // %.preheader.i13.preheader
 add	r5, 1
-.LBB214_69:                             // %.preheader.i13
+.LBB216_69:                             // %.preheader.i13
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -46234,9 +46251,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_71
-	jmp	.LBB214_70
-.LBB214_70:                             //   in Loop: Header=BB214_69 Depth=1
+	jne	t0, t1, .LBB216_71
+	jmp	.LBB216_70
+.LBB216_70:                             //   in Loop: Header=BB216_69 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -46255,11 +46272,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_69
-	jmp	.LBB214_71
-.LBB214_71:
+	jnz	r6, .LBB216_69
+	jmp	.LBB216_71
+.LBB216_71:
 	rem	r7, 256
-.LBB214_72:                             // %strcmp.exit15
+.LBB216_72:                             // %strcmp.exit15
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -46275,28 +46292,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 6
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_73
-.LBB214_73:
-	mov	r4, mcasm_static_19df5b5060e7f2703ff9a8309280162e
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_73
+.LBB216_73:
+	mov	r4, mcasm_static_2e999608b1d92d11259d5f4e9114e0fe
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_79
-	jmp	.LBB214_74
-.LBB214_74:
+	jnz	r3, .LBB216_79
+	jmp	.LBB216_74
+.LBB216_74:
 	mov	r1, [r2]
 	mov	r7, 1702326124
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_79
-	jmp	.LBB214_75
-.LBB214_75:                             // %.preheader5.i17.preheader
-	mov	r4, mcasm_static_19df5b5060e7f2703ff9a8309280162e
+	jne	r1, r7, .LBB216_79
+	jmp	.LBB216_75
+.LBB216_75:                             // %.preheader5.i17.preheader
+	mov	r4, mcasm_static_2e999608b1d92d11259d5f4e9114e0fe
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 7
-.LBB214_76:                             // %.preheader5.i17
+.LBB216_76:                             // %.preheader5.i17
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -46311,9 +46328,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_77
-.LBB214_77:                             //   in Loop: Header=BB214_76 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_77
+.LBB216_77:                             //   in Loop: Header=BB216_76 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -46322,19 +46339,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_76
-	jmp	.LBB214_78
-.LBB214_78:
+	je	r7, r6, .LBB216_76
+	jmp	.LBB216_78
+.LBB216_78:
 	mov	r6, r7
-.LBB214_79:
+.LBB216_79:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_84
-	jmp	.LBB214_80
-.LBB214_80:                             // %.preheader.i16.preheader
+	jz	t0, .LBB216_84
+	jmp	.LBB216_80
+.LBB216_80:                             // %.preheader.i16.preheader
 add	r5, 1
-.LBB214_81:                             // %.preheader.i16
+.LBB216_81:                             // %.preheader.i16
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -46354,9 +46371,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_83
-	jmp	.LBB214_82
-.LBB214_82:                             //   in Loop: Header=BB214_81 Depth=1
+	jne	t0, t1, .LBB216_83
+	jmp	.LBB216_82
+.LBB216_82:                             //   in Loop: Header=BB216_81 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -46375,11 +46392,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_81
-	jmp	.LBB214_83
-.LBB214_83:
+	jnz	r6, .LBB216_81
+	jmp	.LBB216_83
+.LBB216_83:
 	rem	r7, 256
-.LBB214_84:                             // %strcmp.exit18
+.LBB216_84:                             // %strcmp.exit18
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -46395,28 +46412,28 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 7
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_85
-.LBB214_85:
-	mov	r4, mcasm_static_d429d1241727042201bd8ecd949daaa9
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_85
+.LBB216_85:
+	mov	r4, mcasm_static_a95565bd4be744d05454e6139c462892
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
-	jnz	r3, .LBB214_91
-	jmp	.LBB214_86
-.LBB214_86:
+	jnz	r3, .LBB216_91
+	jmp	.LBB216_86
+.LBB216_86:
 	mov	r1, [r2]
 	mov	r7, 1852404336
 	mov	r6, r1
 	mov	r5, r0
-	jne	r1, r7, .LBB214_91
-	jmp	.LBB214_87
-.LBB214_87:                             // %.preheader5.i20.preheader
-	mov	r4, mcasm_static_d429d1241727042201bd8ecd949daaa9
+	jne	r1, r7, .LBB216_91
+	jmp	.LBB216_87
+.LBB216_87:                             // %.preheader5.i20.preheader
+	mov	r4, mcasm_static_a95565bd4be744d05454e6139c462892
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 8
-.LBB214_88:                             // %.preheader5.i20
+.LBB216_88:                             // %.preheader5.i20
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r7
 	rem	r6, 256
@@ -46431,9 +46448,9 @@ add	r6, 1
 	mul	r7, r6
 	mul	r7, t0
 	mul	r7, t1
-	jz	r7, .LBB214_113
-	jmp	.LBB214_89
-.LBB214_89:                             //   in Loop: Header=BB214_88 Depth=1
+	jz	r7, .LBB216_113
+	jmp	.LBB216_89
+.LBB216_89:                             //   in Loop: Header=BB216_88 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r6, r5
@@ -46442,19 +46459,19 @@ add	r4, 4
 	mov	r6, r4
 	div	r6, 4
 	mov	r6, [r6]
-	je	r7, r6, .LBB214_88
-	jmp	.LBB214_90
-.LBB214_90:
+	je	r7, r6, .LBB216_88
+	jmp	.LBB216_90
+.LBB216_90:
 	mov	r6, r7
-.LBB214_91:
+.LBB216_91:
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, 0
-	jz	t0, .LBB214_96
-	jmp	.LBB214_92
-.LBB214_92:                             // %.preheader.i19.preheader
+	jz	t0, .LBB216_96
+	jmp	.LBB216_92
+.LBB216_92:                             // %.preheader.i19.preheader
 add	r5, 1
-.LBB214_93:                             // %.preheader.i19
+.LBB216_93:                             // %.preheader.i19
                                         // =>This Inner Loop Header: Depth=1
 	mov	r7, r4
 	rem	r7, 2
@@ -46474,9 +46491,9 @@ add	t0, 1
 	mov	t0, r6
 	rem	t0, 256
 	mov	r7, r6
-	jne	t0, t1, .LBB214_95
-	jmp	.LBB214_94
-.LBB214_94:                             //   in Loop: Header=BB214_93 Depth=1
+	jne	t0, t1, .LBB216_95
+	jmp	.LBB216_94
+.LBB216_94:                             //   in Loop: Header=BB216_93 Depth=1
 	mov	r7, r5
 	rem	r7, 2
 	mul	r7, 255
@@ -46495,11 +46512,11 @@ add	r4, 1
 	rem	r6, 256
 add	r5, 1
 	mov	r7, 0
-	jnz	r6, .LBB214_93
-	jmp	.LBB214_95
-.LBB214_95:
+	jnz	r6, .LBB216_93
+	jmp	.LBB216_95
+.LBB216_95:
 	rem	r7, 256
-.LBB214_96:                             // %strcmp.exit21
+.LBB216_96:                             // %strcmp.exit21
 	mov	r5, r4
 	rem	r5, 2
 	mul	r5, 255
@@ -46515,26 +46532,26 @@ add	r6, 1
 	div	r4, r6
 	rem	r4, 256
 	mov	rax, 8
-	je	r7, r4, .LBB214_113
-	jmp	.LBB214_97
-.LBB214_97:
-	mov	r4, mcasm_static_01697a09b4764cbe7c46d8850ebe4abe
+	je	r7, r4, .LBB216_113
+	jmp	.LBB216_97
+.LBB216_97:
+	mov	r4, mcasm_static_4f167916e05ede7cbf4ec525c3c53469
 	mul	r4, 4
 	mov	r5, r0
-	jnz	r3, .LBB214_103
-	jmp	.LBB214_98
-.LBB214_98:
+	jnz	r3, .LBB216_103
+	jmp	.LBB216_98
+.LBB216_98:
 	mov	r1, [r2]
 	mov	r2, 1668183408
 	mov	r5, r0
-	jne	r1, r2, .LBB214_103
-	jmp	.LBB214_99
-.LBB214_99:                             // %.preheader5.i23.preheader
-	mov	r4, mcasm_static_01697a09b4764cbe7c46d8850ebe4abe
+	jne	r1, r2, .LBB216_103
+	jmp	.LBB216_99
+.LBB216_99:                             // %.preheader5.i23.preheader
+	mov	r4, mcasm_static_4f167916e05ede7cbf4ec525c3c53469
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 9
-.LBB214_100:                            // %.preheader5.i23
+.LBB216_100:                            // %.preheader5.i23
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r2
 	rem	r1, 256
@@ -46549,9 +46566,9 @@ add	r6, 1
 	mul	r2, r1
 	mul	r2, r3
 	mul	r2, r6
-	jz	r2, .LBB214_113
-	jmp	.LBB214_101
-.LBB214_101:                            //   in Loop: Header=BB214_100 Depth=1
+	jz	r2, .LBB216_113
+	jmp	.LBB216_101
+.LBB216_101:                            //   in Loop: Header=BB216_100 Depth=1
 add	r5, 4
 add	r4, 4
 	mov	r1, r5
@@ -46560,19 +46577,19 @@ add	r4, 4
 	mov	r1, r4
 	div	r1, 4
 	mov	r1, [r1]
-	je	r2, r1, .LBB214_100
-	jmp	.LBB214_102
-.LBB214_102:
+	je	r2, r1, .LBB216_100
+	jmp	.LBB216_102
+.LBB216_102:
 	mov	r1, r2
-.LBB214_103:
+.LBB216_103:
 	mov	r3, r1
 	rem	r3, 256
 	mov	r2, 0
-	jz	r3, .LBB214_108
-	jmp	.LBB214_104
-.LBB214_104:                            // %.preheader.i22.preheader
+	jz	r3, .LBB216_108
+	jmp	.LBB216_104
+.LBB216_104:                            // %.preheader.i22.preheader
 add	r5, 1
-.LBB214_105:                            // %.preheader.i22
+.LBB216_105:                            // %.preheader.i22
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r4
 	rem	r2, 2
@@ -46592,9 +46609,9 @@ add	r3, 1
 	mov	r3, r1
 	rem	r3, 256
 	mov	r2, r1
-	jne	r3, r6, .LBB214_107
-	jmp	.LBB214_106
-.LBB214_106:                            //   in Loop: Header=BB214_105 Depth=1
+	jne	r3, r6, .LBB216_107
+	jmp	.LBB216_106
+.LBB216_106:                            //   in Loop: Header=BB216_105 Depth=1
 	mov	r2, r5
 	rem	r2, 2
 	mul	r2, 255
@@ -46613,11 +46630,11 @@ add	r4, 1
 	rem	r1, 256
 add	r5, 1
 	mov	r2, 0
-	jnz	r1, .LBB214_105
-	jmp	.LBB214_107
-.LBB214_107:
+	jnz	r1, .LBB216_105
+	jmp	.LBB216_107
+.LBB216_107:
 	rem	r2, 256
-.LBB214_108:                            // %strcmp.exit24
+.LBB216_108:                            // %strcmp.exit24
 	mov	r1, r4
 	rem	r1, 2
 	mul	r1, 255
@@ -46633,38 +46650,38 @@ add	r3, 1
 	div	r4, r3
 	rem	r4, 256
 	mov	rax, 9
-	je	r2, r4, .LBB214_113
-	jmp	.LBB214_109
-.LBB214_109:
-	mov	r1, mcasm_static_25a4fae20a2dd6bb96790476aac01ae7
+	je	r2, r4, .LBB216_113
+	jmp	.LBB216_109
+.LBB216_109:
+	mov	r1, mcasm_static_629521432810321c3d2bf4270d6e9cbc
 	mul	r1, 4
 	mov	x0, r0
 	call	strcmp
 	mov	r0, rax
 	mov	rax, 10
-	jz	r0, .LBB214_113
-	jmp	.LBB214_110
-.LBB214_110:
-	mov	r1, mcasm_static_8c065488832860db2ca2f96ee629c597
+	jz	r0, .LBB216_113
+	jmp	.LBB216_110
+.LBB216_110:
+	mov	r1, mcasm_static_9f0bf92ecbdff5e1b643e5907e78f427
 	mul	r1, 4
 	mov	r0, x0
 	call	strcmp
 	mov	r1, rax
 	mov	rax, 11
-	jz	r1, .LBB214_113
-	jmp	.LBB214_111
-.LBB214_111:
-	mov	r1, mcasm_static_37ef15edf3b3b67a8f98b3f38ed7a2df
+	jz	r1, .LBB216_113
+	jmp	.LBB216_111
+.LBB216_111:
+	mov	r1, mcasm_static_d78cec1e5a80dd5065d71be40d796c10
 	mul	r1, 4
 	mov	r0, x0
 	call	strcmp
 	mov	r0, rax
 	mov	rax, 12
-	jz	r0, .LBB214_113
-	jmp	.LBB214_112
-.LBB214_112:
+	jz	r0, .LBB216_113
+	jmp	.LBB216_112
+.LBB216_112:
 	mov	rax, 0
-.LBB214_113:                            // %strcmp.exit.thread
+.LBB216_113:                            // %strcmp.exit.thread
 	mov	x0, [rsp]
 add	rsp, 1
 	ret
@@ -46674,71 +46691,71 @@ iswctype:                               // @iswctype
 // %bb.0:
 	mov	r2, 6
 	mov	rax, 0
-	jg	r1, r2, .LBB215_8
-	jmp	.LBB215_1
-.LBB215_1:
+	jg	r1, r2, .LBB217_8
+	jmp	.LBB217_1
+.LBB217_1:
 	mov	r2, 3
-	jg	r1, r2, .LBB215_5
-	jmp	.LBB215_2
-.LBB215_2:
+	jg	r1, r2, .LBB217_5
+	jmp	.LBB217_2
+.LBB217_2:
 	mov	r2, 1
-	je	r1, r2, .LBB215_15
-	jmp	.LBB215_3
-.LBB215_3:
+	je	r1, r2, .LBB217_15
+	jmp	.LBB217_3
+.LBB217_3:
 	mov	r2, 2
-	je	r1, r2, .LBB215_17
-	jmp	.LBB215_4
-.LBB215_4:
+	je	r1, r2, .LBB217_17
+	jmp	.LBB217_4
+.LBB217_4:
 	mov	r2, 3
-	je	r1, r2, .LBB215_19
-	jmp	.LBB215_40
-.LBB215_5:
+	je	r1, r2, .LBB217_19
+	jmp	.LBB217_40
+.LBB217_5:
 	mov	r2, 4
-	je	r1, r2, .LBB215_21
-	jmp	.LBB215_6
-.LBB215_6:
+	je	r1, r2, .LBB217_21
+	jmp	.LBB217_6
+.LBB217_6:
 	mov	r2, 5
-	je	r1, r2, .LBB215_23
-	jmp	.LBB215_7
-.LBB215_7:
+	je	r1, r2, .LBB217_23
+	jmp	.LBB217_7
+.LBB217_7:
 	mov	r2, 6
-	je	r1, r2, .LBB215_25
-	jmp	.LBB215_40
-.LBB215_8:
+	je	r1, r2, .LBB217_25
+	jmp	.LBB217_40
+.LBB217_8:
 	mov	r2, 9
-	jg	r1, r2, .LBB215_12
-	jmp	.LBB215_9
-.LBB215_9:
+	jg	r1, r2, .LBB217_12
+	jmp	.LBB217_9
+.LBB217_9:
 	mov	r2, 7
-	je	r1, r2, .LBB215_27
-	jmp	.LBB215_10
-.LBB215_10:
+	je	r1, r2, .LBB217_27
+	jmp	.LBB217_10
+.LBB217_10:
 	mov	r2, 8
-	je	r1, r2, .LBB215_29
-	jmp	.LBB215_11
-.LBB215_11:
+	je	r1, r2, .LBB217_29
+	jmp	.LBB217_11
+.LBB217_11:
 	mov	r2, 9
-	je	r1, r2, .LBB215_31
-	jmp	.LBB215_40
-.LBB215_12:
+	je	r1, r2, .LBB217_31
+	jmp	.LBB217_40
+.LBB217_12:
 	mov	r2, 10
-	je	r1, r2, .LBB215_33
-	jmp	.LBB215_13
-.LBB215_13:
+	je	r1, r2, .LBB217_33
+	jmp	.LBB217_13
+.LBB217_13:
 	mov	r2, 11
-	je	r1, r2, .LBB215_35
-	jmp	.LBB215_14
-.LBB215_14:
+	je	r1, r2, .LBB217_35
+	jmp	.LBB217_14
+.LBB217_14:
 	mov	r2, 12
-	je	r1, r2, .LBB215_37
-	jmp	.LBB215_40
-.LBB215_15:
+	je	r1, r2, .LBB217_37
+	jmp	.LBB217_40
+.LBB217_15:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_16
-.LBB215_16:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_16
+.LBB217_16:
 	mov	r1, r0
 	rem	r1, 32
 	mov	r2, r0
@@ -46761,14 +46778,14 @@ add	r0, 2147483600
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-	jmp	.LBB215_40
-.LBB215_17:
+	jmp	.LBB217_40
+.LBB217_17:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_18
-.LBB215_18:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_18
+.LBB217_18:
 	mov	r1, r0
 	rem	r1, 32
 	div	r0, 64
@@ -46777,14 +46794,14 @@ add	r1, -2147483648
 	add	r0, r1
 add	r0, 2147483583
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483622..
-	jmp	.LBB215_40
-.LBB215_19:
+	jmp	.LBB217_40
+.LBB217_19:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_20
-.LBB215_20:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_20
+.LBB217_20:
 	inline execute store success score r1 vm_regs if score r0 vm_regs matches 32
 	inline execute store success score r0 vm_regs if score r0 vm_regs matches 9
 	mov	r2, r1
@@ -46798,14 +46815,14 @@ add	r1, -2147483648
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-	jmp	.LBB215_40
-.LBB215_21:
+	jmp	.LBB217_40
+.LBB217_21:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_22
-.LBB215_22:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_22
+.LBB217_22:
 	inline execute store success score r1 vm_regs unless score r0 vm_regs matches 32..
 	inline execute store success score r0 vm_regs if score r0 vm_regs matches 127
 	mov	r2, r1
@@ -46819,54 +46836,54 @@ add	r1, -2147483648
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-	jmp	.LBB215_40
-.LBB215_23:
+	jmp	.LBB217_40
+.LBB217_23:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_24
-.LBB215_24:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_24
+.LBB217_24:
 add	r0, 2147483600
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483638..
-	jmp	.LBB215_40
-.LBB215_25:
+	jmp	.LBB217_40
+.LBB217_25:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_26
-.LBB215_26:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_26
+.LBB217_26:
 add	r0, 2147483615
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483554..
-	jmp	.LBB215_40
-.LBB215_27:
+	jmp	.LBB217_40
+.LBB217_27:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_28
-.LBB215_28:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_28
+.LBB217_28:
 add	r0, 2147483551
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483622..
-	jmp	.LBB215_40
-.LBB215_29:
+	jmp	.LBB217_40
+.LBB217_29:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_30
-.LBB215_30:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_30
+.LBB217_30:
 add	r0, 2147483616
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483553..
-	jmp	.LBB215_40
-.LBB215_31:
+	jmp	.LBB217_40
+.LBB217_31:
 	mov	r1, r0
 add	r1, 2147483521
 	mov	r2, 2147483554
-	jl	r1, r2, .LBB215_40
-	jmp	.LBB215_32
-.LBB215_32:
+	jl	r1, r2, .LBB217_40
+	jmp	.LBB217_32
+.LBB217_32:
 	mov	r1, r0
 	rem	r1, 32
 	mov	r2, r0
@@ -46886,36 +46903,36 @@ add	r0, 2147483590
 	inline function std:_internal/bit_and_nibble with storage std:vm bitand
 	mov	r0, rax
 	mov	rax, r0
-	jmp	.LBB215_40
-.LBB215_33:
+	jmp	.LBB217_40
+.LBB217_33:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_34
-.LBB215_34:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_34
+.LBB217_34:
 	mov	r1, r0
 add	r1, 2147483639
 	mov	r2, -2147483624
-	jl	r1, r2, .LBB215_39
-	jmp	.LBB215_40
-.LBB215_35:
+	jl	r1, r2, .LBB217_39
+	jmp	.LBB217_40
+.LBB217_35:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_36
-.LBB215_36:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_36
+.LBB217_36:
 add	r0, 2147483583
 	inline execute store success score rax vm_regs unless score r0 vm_regs matches -2147483622..
-	jmp	.LBB215_40
-.LBB215_37:
+	jmp	.LBB217_40
+.LBB217_37:
 	mov	r1, r0
 add	r1, -2147483648
 	mov	r2, -2147483521
-	jg	r1, r2, .LBB215_40
-	jmp	.LBB215_38
-.LBB215_38:
+	jg	r1, r2, .LBB217_40
+	jmp	.LBB217_38
+.LBB217_38:
 	mov	r1, r0
 add	r1, 2147483600
 	inline execute store success score r1 vm_regs unless score r1 vm_regs matches -2147483638..
@@ -46938,8 +46955,8 @@ add	r0, 2147483583
 	mov	r0, rax
 	mov	rax, r2
 	sub	rax, r0
-	jmp	.LBB215_40
-.LBB215_39:                             // %switch.lookup
+	jmp	.LBB217_40
+.LBB217_39:                             // %switch.lookup
 add	r0, -9
 	mov	r1, r0
 	div	r1, 4
@@ -46969,7 +46986,7 @@ add	r2, 1
 	rem	r0, 2
 add	r0, 1
 	div	rax, r0
-.LBB215_40:                             // %ispunct.exit
+.LBB217_40:                             // %ispunct.exit
 	rem	rax, 2
 	ret
 // -- End function
@@ -46978,9 +46995,9 @@ wctrans:                                // @wctrans
 // %bb.0:
 	mov	r2, r0
 	rem	r2, 4
-	jz	r2, .LBB216_2
-	jmp	.LBB216_1
-.LBB216_1:
+	jz	r2, .LBB218_2
+	jmp	.LBB218_1
+.LBB218_1:
 	mov	r3, r0
 	rem	r3, 2
 	mul	r3, 255
@@ -46995,29 +47012,29 @@ add	r4, 1
 	mul	r4, r3
 	div	r1, r4
 	rem	r1, 256
-	mov	r3, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
+	mov	r3, mcasm_static_2c7aba3cff1fb596b8626ffb2f7b47b5
 	mul	r3, 4
 	mov	r5, r1
 	mov	r4, r0
-	jmp	.LBB216_7
-.LBB216_2:
+	jmp	.LBB218_7
+.LBB218_2:
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
-	mov	r7, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
-	mov	r3, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
+	mov	r7, mcasm_static_2c7aba3cff1fb596b8626ffb2f7b47b5
+	mov	r3, mcasm_static_2c7aba3cff1fb596b8626ffb2f7b47b5
 	mov	r6, 1869377396
 	mul	r3, 4
 	mov	r5, r1
 	mov	r4, r0
-	jne	r1, r6, .LBB216_7
-	jmp	.LBB216_3
-.LBB216_3:                              // %.preheader5.i.preheader
+	jne	r1, r6, .LBB218_7
+	jmp	.LBB218_3
+.LBB218_3:                              // %.preheader5.i.preheader
 	mul	r7, 4
 	mov	r3, r7
 	mov	r4, r0
 	mov	rax, 1
-.LBB216_4:                              // %.preheader5.i
+.LBB218_4:                              // %.preheader5.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r5, r6
 	rem	r5, 256
@@ -47032,9 +47049,9 @@ add	r4, 1
 	mul	r6, r5
 	mul	r6, r7
 	mul	r6, t0
-	jz	r6, .LBB216_26
-	jmp	.LBB216_5
-.LBB216_5:                              //   in Loop: Header=BB216_4 Depth=1
+	jz	r6, .LBB218_26
+	jmp	.LBB218_5
+.LBB218_5:                              //   in Loop: Header=BB218_4 Depth=1
 add	r4, 4
 add	r3, 4
 	mov	r5, r4
@@ -47043,19 +47060,19 @@ add	r3, 4
 	mov	r5, r3
 	div	r5, 4
 	mov	r5, [r5]
-	je	r6, r5, .LBB216_4
-	jmp	.LBB216_6
-.LBB216_6:
+	je	r6, r5, .LBB218_4
+	jmp	.LBB218_6
+.LBB218_6:
 	mov	r5, r6
-.LBB216_7:
+.LBB218_7:
 	mov	r7, r5
 	rem	r7, 256
 	mov	r6, 0
-	jz	r7, .LBB216_12
-	jmp	.LBB216_8
-.LBB216_8:                              // %.preheader.i.preheader
+	jz	r7, .LBB218_12
+	jmp	.LBB218_8
+.LBB218_8:                              // %.preheader.i.preheader
 add	r4, 1
-.LBB216_9:                              // %.preheader.i
+.LBB218_9:                              // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
 	mov	r6, r3
 	rem	r6, 2
@@ -47075,9 +47092,9 @@ add	r7, 1
 	mov	r7, r5
 	rem	r7, 256
 	mov	r6, r5
-	jne	r7, t0, .LBB216_11
-	jmp	.LBB216_10
-.LBB216_10:                             //   in Loop: Header=BB216_9 Depth=1
+	jne	r7, t0, .LBB218_11
+	jmp	.LBB218_10
+.LBB218_10:                             //   in Loop: Header=BB218_9 Depth=1
 	mov	r6, r4
 	rem	r6, 2
 	mul	r6, 255
@@ -47096,11 +47113,11 @@ add	r3, 1
 	rem	r5, 256
 add	r4, 1
 	mov	r6, 0
-	jnz	r5, .LBB216_9
-	jmp	.LBB216_11
-.LBB216_11:
+	jnz	r5, .LBB218_9
+	jmp	.LBB218_11
+.LBB218_11:
 	rem	r6, 256
-.LBB216_12:                             // %strcmp.exit
+.LBB218_12:                             // %strcmp.exit
 	mov	r4, r3
 	rem	r4, 2
 	mul	r4, 255
@@ -47116,24 +47133,24 @@ add	r5, 1
 	div	r3, r5
 	rem	r3, 256
 	mov	rax, 1
-	je	r6, r3, .LBB216_26
-	jmp	.LBB216_13
-.LBB216_13:
-	mov	r3, mcasm_static_372741a8cdfaffc5e296ef2474167b36
+	je	r6, r3, .LBB218_26
+	jmp	.LBB218_13
+.LBB218_13:
+	mov	r3, mcasm_static_ed14ae5a7630cfabd2f4b00049ab2025
 	mul	r3, 4
-	jnz	r2, .LBB216_19
-	jmp	.LBB216_14
-.LBB216_14:
+	jnz	r2, .LBB218_19
+	jmp	.LBB218_14
+.LBB218_14:
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
 	mov	r2, 1886744436
-	jne	r1, r2, .LBB216_19
-	jmp	.LBB216_15
-.LBB216_15:                             // %.preheader5.i2.preheader
-	mov	r3, mcasm_static_372741a8cdfaffc5e296ef2474167b36
+	jne	r1, r2, .LBB218_19
+	jmp	.LBB218_15
+.LBB218_15:                             // %.preheader5.i2.preheader
+	mov	r3, mcasm_static_ed14ae5a7630cfabd2f4b00049ab2025
 	mul	r3, 4
-.LBB216_16:                             // %.preheader5.i2
+.LBB218_16:                             // %.preheader5.i2
                                         // =>This Inner Loop Header: Depth=1
 	mov	r1, r2
 	rem	r1, 256
@@ -47148,9 +47165,9 @@ add	r5, 1
 	mul	r2, r1
 	mul	r2, r4
 	mul	r2, r5
-	jz	r2, .LBB216_25
-	jmp	.LBB216_17
-.LBB216_17:                             //   in Loop: Header=BB216_16 Depth=1
+	jz	r2, .LBB218_25
+	jmp	.LBB218_17
+.LBB218_17:                             //   in Loop: Header=BB218_16 Depth=1
 add	r0, 4
 add	r3, 4
 	mov	r1, r0
@@ -47159,20 +47176,20 @@ add	r3, 4
 	mov	r1, r3
 	div	r1, 4
 	mov	r1, [r1]
-	je	r2, r1, .LBB216_16
-	jmp	.LBB216_18
-.LBB216_18:
+	je	r2, r1, .LBB218_16
+	jmp	.LBB218_18
+.LBB218_18:
 	mov	r1, r2
-.LBB216_19:
+.LBB218_19:
 	mov	r4, r1
 	rem	r4, 256
 	mov	rax, 0
 	mov	r2, 0
-	jz	r4, .LBB216_24
-	jmp	.LBB216_20
-.LBB216_20:                             // %.preheader.i1.preheader
+	jz	r4, .LBB218_24
+	jmp	.LBB218_20
+.LBB218_20:                             // %.preheader.i1.preheader
 add	r0, 1
-.LBB216_21:                             // %.preheader.i1
+.LBB218_21:                             // %.preheader.i1
                                         // =>This Inner Loop Header: Depth=1
 	mov	r2, r3
 	rem	r2, 2
@@ -47192,9 +47209,9 @@ add	r4, 1
 	mov	r4, r1
 	rem	r4, 256
 	mov	r2, r1
-	jne	r4, r5, .LBB216_23
-	jmp	.LBB216_22
-.LBB216_22:                             //   in Loop: Header=BB216_21 Depth=1
+	jne	r4, r5, .LBB218_23
+	jmp	.LBB218_22
+.LBB218_22:                             //   in Loop: Header=BB218_21 Depth=1
 	mov	r2, r0
 	rem	r2, 2
 	mul	r2, 255
@@ -47213,11 +47230,11 @@ add	r3, 1
 	rem	r1, 256
 add	r0, 1
 	mov	r2, 0
-	jnz	r1, .LBB216_21
-	jmp	.LBB216_23
-.LBB216_23:
+	jnz	r1, .LBB218_21
+	jmp	.LBB218_23
+.LBB218_23:
 	rem	r2, 256
-.LBB216_24:                             // %strcmp.exit3
+.LBB218_24:                             // %strcmp.exit3
 	mov	r0, r3
 	rem	r0, 2
 	mul	r0, 255
@@ -47232,11 +47249,11 @@ add	r1, 1
 	mul	r1, r0
 	div	r3, r1
 	rem	r3, 256
-	jne	r2, r3, .LBB216_26
-	jmp	.LBB216_25
-.LBB216_25:                             // %strcmp.exit3.thread
+	jne	r2, r3, .LBB218_26
+	jmp	.LBB218_25
+.LBB218_25:                             // %strcmp.exit3.thread
 	mov	rax, 2
-.LBB216_26:                             // %strcmp.exit.thread
+.LBB218_26:                             // %strcmp.exit.thread
 	ret
 // -- End function
 // -- Begin function towctrans
@@ -47244,86 +47261,86 @@ towctrans:                              // @towctrans
 // %bb.0:
 	mov	r2, 2
 	mov	rax, r0
-	je	r1, r2, .LBB217_5
-	jmp	.LBB217_1
-.LBB217_1:
+	je	r1, r2, .LBB219_5
+	jmp	.LBB219_1
+.LBB219_1:
 	mov	r0, 1
-	jne	r1, r0, .LBB217_8
-	jmp	.LBB217_2
-.LBB217_2:
+	jne	r1, r0, .LBB219_8
+	jmp	.LBB219_2
+.LBB219_2:
 	mov	r0, rax
 add	r0, -2147483648
 	mov	r1, -2147483521
-	jg	r0, r1, .LBB217_8
-	jmp	.LBB217_3
-.LBB217_3:
+	jg	r0, r1, .LBB219_8
+	jmp	.LBB219_3
+.LBB219_3:
 	mov	r0, rax
 add	r0, 2147483557
 	mov	r1, 2147483622
-	jl	r0, r1, .LBB217_8
-	jmp	.LBB217_4
-.LBB217_4:
+	jl	r0, r1, .LBB219_8
+	jmp	.LBB219_4
+.LBB219_4:
 add	rax, 32
-	jmp	.LBB217_8
-.LBB217_5:
+	jmp	.LBB219_8
+.LBB219_5:
 	mov	r0, rax
 add	r0, -2147483648
 	mov	r1, -2147483521
-	jg	r0, r1, .LBB217_8
-	jmp	.LBB217_6
-.LBB217_6:
+	jg	r0, r1, .LBB219_8
+	jmp	.LBB219_6
+.LBB219_6:
 	mov	r0, rax
 add	r0, 2147483525
 	mov	r1, 2147483622
-	jl	r0, r1, .LBB217_8
-	jmp	.LBB217_7
-.LBB217_7:
+	jl	r0, r1, .LBB219_8
+	jmp	.LBB219_7
+.LBB219_7:
 add	rax, -32
-.LBB217_8:
+.LBB219_8:
 	ret
 // -- End function
-static mcasm_static_cf7b6a186de454c4e5352a76517b0009 [67]
-static mcasm_static_5b8cdf912760119a3498061c9a1399a5 [67]
-static mcasm_static_368956e07d994a0d9602a9c442d61606 [1230196560, 88]
-static mcasm_static_36914da6bd59d815d8c81917939de4c9 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2139062143, 2139062143]
-static mcasm_static_a4722d7b59115d329bef295b0b410b4c [46]
-static mcasm_static_096a9822b69c8a2f6a92e751d549904d [0]
-static mcasm_static_46f38d6012f8968693a85d47fe614e7a [0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_809586e309f25607abcec9f49f9040e1 [0]
-static mcasm_static_34be09132aa94ea6c44011704f6b43cb [0]
-static mcasm_static_f1d48bbc8be1887bff67e6383933d433 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_cd151c8c883945b6891095bd78eb3dfb [1819635240, 10604]
-static mcasm_static_239e5e9659481212ddc5fbd1957554db [858927408, 926299444, 1111570744, 1178944579, 1246316615, 1313688651, 1381060687, 1448432723, 1515804759, 0]
-static mcasm_static_714bfdd7f1b92a6d455ab2f422417b1a [0]
-static mcasm_static_72813e9a63e7d0df6e7b21f9d09ab4b8 [5128526]
-static mcasm_static_1ece623353b1cab8f105ecb3c96a6b2e [4607561]
-static mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97 [5136718]
-static mcasm_static_27878e4d2e3100fff1109604f5edb02c [7233902]
-static mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886 [1768320585, 2037672302, 0]
-static mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc [6712937]
-static mcasm_static_43b17c675882d75c627e42789c6be2c6 [1718503725, 1953066601, 121]
-static mcasm_static_8c2d8f6c217e4728de8446ab3309138c [1718511917, 0]
-static mcasm_static_9e57774e4e313d4e21c467fe7ba2541d [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257, 0]
-static mcasm_static_314cbd88965a3cf7229c2dfb436985d6 [858927408, 926299444, 1650538808, 1717920867, 1785292903, 1852664939, 1920036975, 1987409011, 2054781047, 0]
-static mcasm_static_71720d85d3d6c4ae24b78382d3498c8c [0, 0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8 [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257]
-static mcasm_static_0162f9d0460b89d10b8609df1bafc310 [0]
-static mcasm_static_adcad3cf9ba1bba81274f642ce3ce287 [0]
-static mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2 [1970170977, 109]
-static mcasm_static_92e79ec19e19be7414c52c2f9183e4b1 [1752198241, 97]
-static mcasm_static_c3d0656ed319f73bbb74cd477a685fe0 [1851878498, 107]
-static mcasm_static_809dfcf8d01c52c5abe988c89e3923b0 [1920233059, 108]
-static mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be [1768384868, 116]
-static mcasm_static_c5b0ce037834051c3f16e1abb32dfe62 [1885434471, 104]
-static mcasm_static_19df5b5060e7f2703ff9a8309280162e [1702326124, 114]
-static mcasm_static_d429d1241727042201bd8ecd949daaa9 [1852404336, 116]
-static mcasm_static_01697a09b4764cbe7c46d8850ebe4abe [1668183408, 116]
-static mcasm_static_25a4fae20a2dd6bb96790476aac01ae7 [1667330163, 101]
-static mcasm_static_8c065488832860db2ca2f96ee629c597 [1701867637, 114]
-static mcasm_static_37ef15edf3b3b67a8f98b3f38ed7a2df [1734960248, 29801]
-static mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480 [1869377396, 7497079]
-static mcasm_static_372741a8cdfaffc5e296ef2474167b36 [1886744436, 7497072]
-static mcasm_static_51176b8ba9596b27d3a6effd2373a592 [0, 0]
+static mcasm_static_09219e9c9168507a572d54a64861d1a1 [67]
+static mcasm_static_9317c33de01f2f68f43aaacf2173602d [67]
+static mcasm_static_97a9cde00ca273e8f8850f5ff6772d85 [1230196560, 88]
+static mcasm_static_0ca18dc6c7407d464c08880073795a58 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2139062143, 2139062143]
+static mcasm_static_d701b5dce02c7b559e1a069c5600aa7e [46]
+static mcasm_static_fe6102167b8dd44b057ce42fb8e4b15c [0]
+static mcasm_static_58ced05d1f787fe03c9cfb202d9610a0 [0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_05d4e15dd2ed070a8e93a59bfc035e21 [0]
+static mcasm_static_237e432c3d18ae5fdfed1eb62c230ffd [0]
+static mcasm_static_e0fb6a589b73ab9938676f3dc01a3c8d [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_5ba6b95bc6c49106d0ddab21811f428e [1819635240, 10604]
+static mcasm_static_642c9e643c107493f458c9ad08d5542a [858927408, 926299444, 1111570744, 1178944579, 1246316615, 1313688651, 1381060687, 1448432723, 1515804759, 0]
+static mcasm_static_4f50d417a2235afe2f73dae90f4d277f [0]
+static mcasm_static_c9fc1c90045f3677bbcb41e788f1be6d [5128526]
+static mcasm_static_7027c027df22c4272771e72cb0834ecb [4607561]
+static mcasm_static_ae1ee433e898fbebe332713895a0ca5e [0]
+static mcasm_static_dd41dd3d516ac085a65f36d5d7992547 [5136718]
+static mcasm_static_5f339c1c547c65826c99b86c51aa66cc [7233902]
+static mcasm_static_bce6b3ce2d159fec8b82a3c0c07d4682 [1768320585, 2037672302, 0]
+static mcasm_static_a2e9d3ee7c5bfc30424be8b780b9f6c5 [6712937]
+static mcasm_static_7601f0ef9bca0b9a86bb0880c4f62112 [1718503725, 1953066601, 121]
+static mcasm_static_27a62d0ba77357b7c49a10c587cb217e [1718511917, 0]
+static mcasm_static_50c48ff16e394687ffbdcdf7377a60f7 [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257, 0]
+static mcasm_static_adf5165c6cc7f6256c6c2031663a1e3c [858927408, 926299444, 1650538808, 1717920867, 1785292903, 1852664939, 1920036975, 1987409011, 2054781047, 0]
+static mcasm_static_ec368ae398e631dc85cc2dab5c582524 [0, 0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_50602a1580ab8762fe6e0bf21206ef78 [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257]
+static mcasm_static_9f7490340406cb593dc78d71194c1f96 [0]
+static mcasm_static_dcf1ab166c9443c19bcdc258c9015825 [1970170977, 109]
+static mcasm_static_52ede1d4149dba9ad63784afb2a4a286 [1752198241, 97]
+static mcasm_static_f58ad99e640348c0f66eb316ce5bd088 [1851878498, 107]
+static mcasm_static_57712ba19d4ca0cf912b05bf8cff263b [1920233059, 108]
+static mcasm_static_783e4eef4f6403f3b803c0eaf6fe77ad [1768384868, 116]
+static mcasm_static_3d99be769b80cc7be91bb8d6ce33dd56 [1885434471, 104]
+static mcasm_static_2e999608b1d92d11259d5f4e9114e0fe [1702326124, 114]
+static mcasm_static_a95565bd4be744d05454e6139c462892 [1852404336, 116]
+static mcasm_static_4f167916e05ede7cbf4ec525c3c53469 [1668183408, 116]
+static mcasm_static_629521432810321c3d2bf4270d6e9cbc [1667330163, 101]
+static mcasm_static_9f0bf92ecbdff5e1b643e5907e78f427 [1701867637, 114]
+static mcasm_static_d78cec1e5a80dd5065d71be40d796c10 [1734960248, 29801]
+static mcasm_static_2c7aba3cff1fb596b8626ffb2f7b47b5 [1869377396, 7497079]
+static mcasm_static_ed14ae5a7630cfabd2f4b00049ab2025 [1886744436, 7497072]
+static mcasm_static_e275a564673ff1f841ce9427a05616ee [0, 0, 0]
 
 #ifndef __mcasm_and_85_defined
 #define __mcasm_and_85_defined 1

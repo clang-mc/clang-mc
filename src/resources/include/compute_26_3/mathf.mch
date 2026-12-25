@@ -20,13 +20,17 @@ sqrtf:
     re r0, -2147483648
     re r0, 2139095040
     mov rax, 2143289344
-    rl r0, 0
+    jl r0, 0, .negative
     rg r0, 2139095040
     inline scoreboard players operation t0 vm_regs = r0 vm_regs
     inline function std:fpu_fn/unpack_a
     inline data modify storage std:vm fpu_r set compute default float std:fpu/sqrt
     inline function std:fpu_fn/pack_r
     ret
+.negative:
+    // Signed words above -8388608 encode negative NaNs. Preserve errno.
+    rg r0, -8388608
+    jmp __mc_sqrtf_domain
 
 // Vanilla sin/cos use a 65536-entry lookup table. Reduce x to a quadrant
 // and a remainder in [-pi/4,pi/4], then use binary32 polynomials.

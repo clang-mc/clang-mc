@@ -1,7 +1,15 @@
 #ifndef _LIBC_ERRNO_H_
 #define _LIBC_ERRNO_H_
 
-extern int errno;
+// Static data names in the precompiled library are private to that library.
+#ifdef __cplusplus
+extern "C" {
+#endif
+int *__errno_location(void);
+#ifdef __cplusplus
+}
+#endif
+#define errno (*__errno_location())
 
 #define EPERM 1
 #define ENOENT 2

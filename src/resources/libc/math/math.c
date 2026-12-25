@@ -63,6 +63,13 @@ double sqrt(double x)
     return g;
 }
 
+// The 26.3 assembly implementation calls this after LTO has removed sqrtf's body.
+__attribute__((used)) float __mc_sqrtf_domain(void)
+{
+    errno = EDOM;
+    return NAN;
+}
+
 MC_VERSIONED_MATH float sqrtf(float x)
 {
     const int unit = 1 << 23;
@@ -72,10 +79,8 @@ MC_VERSIONED_MATH float sqrtf(float x)
         return __builtin_bit_cast(float, bits | 0x00400000);
     if (mag == 0 || bits == 0x7f800000)
         return x;
-    if (bits < 0) {
-        errno = EDOM;
-        return NAN;
-    }
+    if (bits < 0)
+        return __mc_sqrtf_domain();
 
     // Write x as (m / unit) times an even power of two, with 1 <= m / unit < 4.
     int e = bits >> 23;
