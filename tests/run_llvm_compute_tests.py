@@ -4,13 +4,16 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from run_compute_tests import BIN, f32_u32, load_interp, u32_to_i32
 
 
 def test_c_compute_blocks(tmp: Path) -> None:
     source = tmp / "blocks.c"
-    source.write_text("""#define EXPORT __declspec(dllexport)
+    source.write_text("""#include <complex.h>
+#include <math.h>
+#define EXPORT __declspec(dllexport)
 typedef unsigned char bytes __attribute__((ext_vector_type(4)));
 typedef unsigned words __attribute__((ext_vector_type(4)));
 EXPORT int clip(int a, int b) {
@@ -25,6 +28,14 @@ EXPORT int scale_in(float x) { return (int)(x * 0.25f); }
 EXPORT float scale_out(int x) { return (float)x * 0.25f; }
 EXPORT float scale_float(float x) { return x * 0.25f; }
 EXPORT float root(float x) { return __builtin_sqrtf(x); }
+EXPORT float mag(float x, float y) {
+    float _Complex z;
+    __real__ z = x;
+    __imag__ z = y;
+    return cabsf(z);
+}
+EXPORT float copy_sign(float x, float y) { return copysignf(x, y); }
+EXPORT float absolute(float x) { return fabsf(x); }
 EXPORT unsigned sat(unsigned a, unsigned b) {
     bytes x = __builtin_bit_cast(bytes, a), y = __builtin_bit_cast(bytes, b);
     return __builtin_bit_cast(unsigned, __builtin_elementwise_add_sat(x, y));
@@ -39,9 +50,13 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
     clang = BIN.with_name("clang" + BIN.suffix)
     for name, version, flags in [
         ("c_legacy", "1.21.4", []), ("c_native", "26.3", []), ("c_lto", "26.3", ["-flto"]),
+        ("c_legacy_lto", "1.21.4", ["-flto"]),
     ]:
         archive = tmp / f"{name}.zip"
-        subprocess.run([clang, "-target", "mcasm", "-O2", "-fdeclspec", *flags, source,
+        # Exercise calls inside the packaged libc even when the front end could
+        # replace the public entry with an intrinsic.
+        subprocess.run([clang, "-target", "mcasm", "-O2", "-fdeclspec", *flags,
+                        "-fno-builtin-cabsf", "-fno-builtin-copysignf", "-fno-builtin-fabsf", source,
                         "-Xclang-mc", "--mc-version", "-Xclang-mc", version,
                         "-Xclang-mc", "-B", "-Xclang-mc", name, "-o", archive.name],
                        cwd=tmp, check=True)
@@ -54,7 +69,7 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
                 else:
                     assert "run compute " not in body, (name, fn, body)
         m = load_interp(archive)
-        for fn, a, b, want in [
+        cases = [
             ("clip", -7, -2, 3), ("average", -1, 0, 127),
             # A floating ABI value carries IEEE bits, while from_int and
             # from_float convert numeric values inside a provider tree.
@@ -64,12 +79,31 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
             ("scale_float", f32_u32(-7.0), 0, f32_u32(-1.75)),
             ("scale_float", f32_u32(-0.0), 0, f32_u32(-0.0)),
             ("root", f32_u32(2.25), 0, f32_u32(1.5)),
+            ("mag", f32_u32(3), f32_u32(4), f32_u32(5)),
+            ("copy_sign", 0x80000000, f32_u32(1), 0),
+            ("copy_sign", 0x80000000, f32_u32(-1), 0x80000000),
+            ("copy_sign", 0xFFC12345, f32_u32(1), 0x7FC12345),
+            ("absolute", 0x80000000, 0, 0),
+            ("absolute", 0xFFC12345, 0, 0x7FC12345),
             ("sat", 0x80FF0102, 0x803001FF, 0xFFFF02FF),
             ("dot", -1, -1, 260100), ("wrap", 0x80000000, -1, 0x7FFFFFFF),
-        ]:
+        ]
+        if version == "26.3":
+            # cabsf must still reach the version-selected sqrtf after libc LTO.
+            for exp in (-40, 50):
+                scale = 2.0 ** exp
+                cases.append(("mag", f32_u32(3 * scale), f32_u32(4 * scale), f32_u32(5 * scale)))
+            cases.append(("mag", f32_u32(2.0 ** -74), f32_u32(2.0 ** -74), f32_u32(2.0 ** -73.5)))
+        for fn, a, b, want in cases:
             m.sset("r0", u32_to_i32(a))
             m.sset("r1", u32_to_i32(b))
-            m.run_top("_ll_shared:" + fn, None)
+            if fn == "mag" and a == f32_u32(3):
+                with patch.object(m, "eval_float_provider", wraps=m.eval_float_provider) as calls:
+                    m.run_top("_ll_shared:" + fn, None)
+                used_sqrt = any(call.args == ("std:fpu/sqrt",) for call in calls.call_args_list)
+                assert used_sqrt == (version == "26.3"), (name, fn, used_sqrt)
+            else:
+                m.run_top("_ll_shared:" + fn, None)
             assert m.sget("rax") == u32_to_i32(want), (name, fn, m.sget("rax"), want)
     print("PASS c_compute_blocks")
 

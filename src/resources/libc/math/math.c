@@ -5,12 +5,16 @@
 #define TWO_PI 6.28318530717958647692
 #define HALF_PI 1.57079632679489661923
 
+// build_libc.sh optimizes the whole library before the MC version is known.
+// Keep these calls visible to the assembler and the LTO math overlay pass.
+#define MC_VERSIONED_MATH __attribute__((noinline))
+
 double fabs(double x) { return x < 0.0 ? -x : x; }
-float fabsf(float x) { return x < 0.0f ? -x : x; }
+MC_VERSIONED_MATH float fabsf(float x) { return __builtin_fabsf(x); }
 long double fabsl(long double x) { return x < 0.0L ? -x : x; }
 
 double trunc(double x) { return (double)(int)x; }
-float truncf(float x) { return (float)trunc((double)x); }
+MC_VERSIONED_MATH float truncf(float x) { return (float)trunc((double)x); }
 long double truncl(long double x) { return (long double)trunc((double)x); }
 
 double floor(double x)
@@ -21,7 +25,7 @@ double floor(double x)
     return (double)i;
 }
 
-float floorf(float x) { return (float)floor((double)x); }
+MC_VERSIONED_MATH float floorf(float x) { return (float)floor((double)x); }
 long double floorl(long double x) { return (long double)floor((double)x); }
 
 double ceil(double x)
@@ -32,7 +36,7 @@ double ceil(double x)
     return (double)i;
 }
 
-float ceilf(float x) { return (float)ceil((double)x); }
+MC_VERSIONED_MATH float ceilf(float x) { return (float)ceil((double)x); }
 long double ceill(long double x) { return (long double)ceil((double)x); }
 
 double round(double x)
@@ -40,7 +44,7 @@ double round(double x)
     return x < 0.0 ? ceil(x - 0.5) : floor(x + 0.5);
 }
 
-float roundf(float x) { return (float)round((double)x); }
+MC_VERSIONED_MATH float roundf(float x) { return (float)round((double)x); }
 long double roundl(long double x) { return (long double)round((double)x); }
 
 double sqrt(double x)
@@ -59,7 +63,7 @@ double sqrt(double x)
     return g;
 }
 
-float sqrtf(float x) { return (float)sqrt((double)x); }
+MC_VERSIONED_MATH float sqrtf(float x) { return (float)sqrt((double)x); }
 long double sqrtl(long double x) { return (long double)sqrt((double)x); }
 
 static double reduce_angle(double x)
@@ -84,7 +88,7 @@ double sin(double x)
         + (x2 * x2 * x2 * x2) / 362880.0);
 }
 
-float sinf(float x) { return (float)sin((double)x); }
+MC_VERSIONED_MATH float sinf(float x) { return (float)sin((double)x); }
 long double sinl(long double x) { return (long double)sin((double)x); }
 
 double cos(double x)
@@ -100,7 +104,7 @@ double cos(double x)
         + (x2 * x2 * x2 * x2) / 40320.0;
 }
 
-float cosf(float x) { return (float)cos((double)x); }
+MC_VERSIONED_MATH float cosf(float x) { return (float)cos((double)x); }
 long double cosl(long double x) { return (long double)cos((double)x); }
 
 double tan(double x)
@@ -113,7 +117,7 @@ double tan(double x)
     return sin(x) / c;
 }
 
-float tanf(float x) { return (float)tan((double)x); }
+MC_VERSIONED_MATH float tanf(float x) { return (float)tan((double)x); }
 long double tanl(long double x) { return (long double)tan((double)x); }
 
 double exp(double x)
@@ -134,7 +138,7 @@ double exp(double x)
     return sum;
 }
 
-float expf(float x) { return (float)exp((double)x); }
+MC_VERSIONED_MATH float expf(float x) { return (float)exp((double)x); }
 long double expl(long double x) { return (long double)exp((double)x); }
 
 double log(double x)
@@ -201,7 +205,7 @@ double pow(double x, double y)
     return exp(y * log(x));
 }
 
-float powf(float x, float y) { return (float)pow((double)x, (double)y); }
+MC_VERSIONED_MATH float powf(float x, float y) { return (float)pow((double)x, (double)y); }
 long double powl(long double x, long double y) { return (long double)pow((double)x, (double)y); }
 
 double fmod(double x, double y)
@@ -213,7 +217,7 @@ double fmod(double x, double y)
     return x - trunc(x / y) * y;
 }
 
-float fmodf(float x, float y) { return (float)fmod((double)x, (double)y); }
+MC_VERSIONED_MATH float fmodf(float x, float y) { return (float)fmod((double)x, (double)y); }
 long double fmodl(long double x, long double y) { return (long double)fmod((double)x, (double)y); }
 
 double copysign(double x, double y) { return signbit(y) ? -fabs(x) : fabs(x); }
