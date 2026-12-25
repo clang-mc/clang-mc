@@ -503,6 +503,28 @@ def test_o2_rename_avoids_datadir_collision() -> None:
                 raise AssertionError(f"missing compiled helper containing {marker}")
 
 
+def test_execute_stores_keep_individual_results() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "store.mcasm"
+        prefixes = [
+            "execute store result storage repro:tmp value int 1 run ",
+            "execute store success score run vm_regs run ",
+            "execute if score r2 vm_regs matches 1 store result score rax vm_regs run ",
+        ]
+        lines = [prefix + "scoreboard players get " + reg + " vm_regs"
+                 for prefix in prefixes for reg in ("r0", "r1")]
+        src.write_text("api repro:store:\n" + "".join(f"    inline {line}\n" for line in lines)
+                       + "    ret\n", encoding="utf-8")
+        build = temp / "build"
+        result = _run_asm([str(src), "-c", "-N", "repro", "-O2", "-B", str(build)], temp)
+        if result.returncode != 0:
+            raise AssertionError(f"compile failed:\n{result.stderr}\n{result.stdout}")
+        body = _funcs(build)["repro:store"]
+        if [line for line in body.splitlines() if line.startswith("execute ")] != lines:
+            raise AssertionError(f"execute stores were grouped or reordered:\n{body}")
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
@@ -519,6 +541,7 @@ def main() -> int:
         ("o2_rename_datadir_edge_cases_and_plain_text", test_o2_rename_datadir_edge_cases_and_plain_text),
         ("o2_rename_preserves_datadir_internal_override", test_o2_rename_preserves_datadir_internal_override),
         ("o2_rename_execute_score_named_run", test_o2_rename_execute_score_named_run),
+        ("execute_stores_keep_individual_results", test_execute_stores_keep_individual_results),
     )
     failures = 0
     for name, check in checks:

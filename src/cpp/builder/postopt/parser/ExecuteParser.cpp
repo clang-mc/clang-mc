@@ -389,6 +389,11 @@ std::optional<std::pair<std::string, size_t>> findCommonExecutePrefix(
     for (size_t i = 0; i < minLength; ++i) {
         const auto &token = allTokens[0][i];
         if (std::ranges::all_of(allTokens, [&](const auto &tokens) { return tokens[i] == token; })) {
+            // A store consumes the result of its own command. Hoisting it onto
+            // a helper call loses intermediate writes and changes the result.
+            if (i > 0 && allTokens[0][i - 1] == "store" && (token == "result" || token == "success")) {
+                return std::nullopt;
+            }
             commonLength = i + 1;
         } else {
             break;

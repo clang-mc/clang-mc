@@ -641,6 +641,16 @@ api t_block:scale:
         yield %2
     }
     ret
+api t_block:chain:
+    compute rax {
+        add %0, r0, 2
+        yield %0
+    }
+    compute rax {
+        mul %0, rax, 3
+        yield %0
+    }
+    ret
 """
     target = ["--mc-version", "26.3"]
     proc, _ = compile_mcasm_raw(src, tmp, "blocks_pre", ["-E", *target])
@@ -661,11 +671,14 @@ api t_block:scale:
                 assert text.count("run compute default integer ") == 1, text
                 assert not any(line.lstrip().startswith(("yield ", "}", "mul %"))
                                for line in text.splitlines()), text
+            chain = zf.read("data/t_block/function/chain.mcfunction").decode()
+            assert chain.count("execute store result score rax vm_regs run compute default integer ") == 2, chain
         m = load_interp(z)
         for fn, x, y, want in [
             ("clip", -7, -2, 3), ("clip", -7, 2, 0), ("clip", 65535, 1, 255),
             ("reuse", -1, 0, 65280), ("reuse", 513, 0, 2),
             ("scale", -7, 0, -1), ("scale", 16777219, 0, 4194305),
+            ("chain", 5, 0, 21), ("chain", -7, 0, -15),
         ]:
             m.sset("r0", x)
             m.sset("r1", y)
