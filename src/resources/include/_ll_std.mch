@@ -13,6 +13,7 @@
 #include "compiler_rt/divdi3.mch"
 #include "compiler_rt/extendsfdf2.mch"
 #include "compiler_rt/fixdfsi.mch"
+#include "compiler_rt/fixunssfsi.mch"
 #include "compiler_rt/floatunsidf.mch"
 #include "compiler_rt/floatunsisf.mch"
 #include "compiler_rt/floatsidf.mch"

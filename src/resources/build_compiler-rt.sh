@@ -23,6 +23,7 @@ divsf3
 extendsfdf2
 fixdfsi
 fixsfsi
+fixunssfsi
 floatunsidf
 floatunsisf
 floatsidf

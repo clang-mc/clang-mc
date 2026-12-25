@@ -270,6 +270,10 @@ api fast_sf_test:f2i:
     call __fixsfsi
     ret
 
+api fast_sf_test:f2u:
+    call __fixunssfsi
+    ret
+
 api fast_sf_test:d2i:
     call __fixdfsi
     ret
@@ -458,6 +462,15 @@ def _run_bit_exact_suite(interp, label: str) -> dict[str, float]:
         if got != exp:
             raise AssertionError(f"[{label}] __fixsfsi(0x{u:08x}): got {got}, exp {exp}")
         stats["f2i"].append(c)
+
+    for u, expected in [
+        (0x00000001, 0), (0xBF800000, 0), (0x3FC00000, 1),
+        (0x4EFFFFFF, 0x7FFFFF80), (0x4F000000, 0x80000000),
+        (0x4F000001, 0x80000100), (0x4F7FFFFF, 0xFFFFFF00),
+        (0x4F800000, 0xFFFFFFFF), (POS_INF_U32, 0xFFFFFFFF),
+    ]:
+        got, _ = _call_interp(interp, "fast_sf_test:f2u", u32_to_i32(u))
+        assert got == u32_to_i32(expected), (label, "__fixunssfsi", hex(u), got)
 
     # 4) add & sub
     arith_vals = [
