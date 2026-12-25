@@ -63,7 +63,52 @@ double sqrt(double x)
     return g;
 }
 
-MC_VERSIONED_MATH float sqrtf(float x) { return (float)sqrt((double)x); }
+MC_VERSIONED_MATH float sqrtf(float x)
+{
+    const int unit = 1 << 23;
+    int bits = __builtin_bit_cast(int, x);
+    int mag = bits & 0x7fffffff;
+    if (mag > 0x7f800000)
+        return __builtin_bit_cast(float, bits | 0x00400000);
+    if (mag == 0 || bits == 0x7f800000)
+        return x;
+    if (bits < 0) {
+        errno = EDOM;
+        return NAN;
+    }
+
+    // Write x as (m / unit) times an even power of two, with 1 <= m / unit < 4.
+    int e = bits >> 23;
+    int m = bits & (unit - 1);
+    if (e == 0) {
+        e = 1;
+        while (m < unit) {
+            m *= 2;
+            --e;
+        }
+    } else {
+        m += unit;
+    }
+    if ((e & 1) == 0)
+        m *= 2;
+
+    // Extract the root of N = m * unit without forming the 48-bit product.
+    // At each bit, r = (N - q*q) / bit. All intermediates fit in 26 bits.
+    int q = unit;
+    int r = 2 * (m - unit);
+    for (int bit = unit / 2; bit != 0; bit >>= 1) {
+        int trial = 2 * q + bit;
+        if (r >= trial) {
+            r -= trial;
+            q += bit;
+        }
+        r *= 2;
+    }
+    // r is twice the remainder. N is integral, so a half-way tie is impossible.
+    q += r > 2 * q;
+    int result = ((e + 127) / 2 - 1) * unit + q;
+    return __builtin_bit_cast(float, result);
+}
 long double sqrtl(long double x) { return (long double)sqrt((double)x); }
 
 static double reduce_angle(double x)

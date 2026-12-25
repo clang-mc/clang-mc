@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """End-to-end gate for the matching Mcasm Clang, llvm-link, opt and clang-mc."""
+import math
 import subprocess
 import tempfile
 import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from run_compute_tests import BIN, f32_u32, load_interp, u32_to_i32
+from run_compute_tests import BIN, f32_u32, load_interp, u32_f32, u32_to_i32
 
 
 def test_c_compute_blocks(tmp: Path) -> None:
@@ -88,12 +89,15 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
             ("sat", 0x80FF0102, 0x803001FF, 0xFFFF02FF),
             ("dot", -1, -1, 260100), ("wrap", 0x80000000, -1, 0x7FFFFFFF),
         ]
-        if version == "26.3":
-            # cabsf must still reach the version-selected sqrtf after libc LTO.
-            for exp in (-40, 50):
-                scale = 2.0 ** exp
-                cases.append(("mag", f32_u32(3 * scale), f32_u32(4 * scale), f32_u32(5 * scale)))
-            cases.append(("mag", f32_u32(2.0 ** -74), f32_u32(2.0 ** -74), f32_u32(2.0 ** -73.5)))
+        for exp in (-40, 50):
+            scale = 2.0 ** exp
+            cases.append(("mag", f32_u32(3 * scale), f32_u32(4 * scale), f32_u32(5 * scale)))
+        cases.append(("mag", f32_u32(2.0 ** -74), f32_u32(2.0 ** -74), f32_u32(2.0 ** -73.5)))
+        # Test both exponent parities and the subnormal/normal boundary.
+        for word in (0, 0x80000000, 1, 2, 3, 0x007FFFFF, 0x00800000, 0x00800001,
+                     0x3F7FFFFF, 0x3F800001, 0x3FF4B74A, 0x40000000, 0x7F7FFFFF, 0x7F800000):
+            cases.append(("root", word, 0, f32_u32(math.sqrt(u32_f32(word)))))
+        cases.append(("root", f32_u32(-1), 0, 0x7FC00000))
         for fn, a, b, want in cases:
             m.sset("r0", u32_to_i32(a))
             m.sset("r1", u32_to_i32(b))

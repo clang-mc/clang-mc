@@ -4,38 +4,38 @@ cabi 2
 #include "_ll_std"
 
 cinit
-	mov	r0, mcasm_static_b0e951d4316a7518aeaa869e8bbd6a10
-	mov	r1, mcasm_static_cd36d54534a50704403fe04b30abf13a
+	mov	r0, mcasm_static_36914da6bd59d815d8c81917939de4c9
+	mov	r1, mcasm_static_a4722d7b59115d329bef295b0b410b4c
 	mul	r1, 4
 	mov	[r0], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+1], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+2], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+3], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+4], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+5], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+6], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+7], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+8], r1
-	mov	r1, mcasm_static_6072c8886d86e4cf84a3fc117a467052
+	mov	r1, mcasm_static_096a9822b69c8a2f6a92e751d549904d
 	mul	r1, 4
 	mov	[r0+9], r1
-	mov	r0, mcasm_static_60abe143d000b3980b623697fcd9a27a
+	mov	r0, mcasm_static_51176b8ba9596b27d3a6effd2373a592
 	movd	r1, two_way_long_needle
 	mov	[r0], r1
 	movd	r1, two_way_long_needle.65
@@ -712,7 +712,7 @@ add	r0, -2147483648
 	jg	r0, r2, .LBB30_25
 	jmp	.LBB30_1
 .LBB30_1:
-	mov	rax, mcasm_static_2324ce3d58f2fd99b6532d5acab15d07
+	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
 	mul	rax, 4
 	jz	r1, .LBB30_25
 	jmp	.LBB30_2
@@ -741,7 +741,7 @@ add	r5, 1
 	jmp	.LBB30_4
 .LBB30_4:
 	mov	r3, [r4]
-	mov	rax, mcasm_static_2324ce3d58f2fd99b6532d5acab15d07
+	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
 	mov	r5, 67
 	mul	rax, 4
 	je	r3, r5, .LBB30_25
@@ -753,7 +753,7 @@ add	r5, 1
 	jmp	.LBB30_6
 .LBB30_6:                               // %.preheader.i.preheader
 	mov	r5, 0
-	mov	r6, mcasm_static_d5d8d5aeb9a1c801edf8286f97ebf85b
+	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
 	mul	r6, 4
 .LBB30_7:                               // %.preheader.i
                                         // =>This Inner Loop Header: Depth=1
@@ -798,13 +798,13 @@ add	t0, 1
 	jnz	r3, .LBB30_7
 	jmp	.LBB30_9
 .LBB30_9:                               // %strcmp.exitsplit
-	mov	r6, mcasm_static_d5d8d5aeb9a1c801edf8286f97ebf85b
+	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
 	mul	r6, 4
 	add	r6, r5
 	mov	r3, 0
 	jmp	.LBB30_11
 .LBB30_10:                              // %.preheader.i.strcmp.exit_crit_edge
-	mov	r6, mcasm_static_d5d8d5aeb9a1c801edf8286f97ebf85b
+	mov	r6, mcasm_static_5b8cdf912760119a3498061c9a1399a5
 	mul	r6, 4
 	add	r6, r5
 .LBB30_11:                              // %strcmp.exit
@@ -822,20 +822,20 @@ add	r7, 1
 	mul	r7, r5
 	div	r6, r7
 	rem	r6, 256
-	mov	rax, mcasm_static_2324ce3d58f2fd99b6532d5acab15d07
+	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
 	rem	r3, 256
 	mul	rax, 4
 	je	r3, r6, .LBB30_25
 	jmp	.LBB30_12
 .LBB30_12:
-	mov	r3, mcasm_static_7578daba6ba131c3297936be0100013b
+	mov	r3, mcasm_static_368956e07d994a0d9602a9c442d61606
 	mul	r3, 4
 	jnz	r2, .LBB30_18
 	jmp	.LBB30_13
 .LBB30_13:                              // %.thread24
 	mov	r0, [r4]
-	mov	r4, mcasm_static_7578daba6ba131c3297936be0100013b
-	mov	r3, mcasm_static_7578daba6ba131c3297936be0100013b
+	mov	r4, mcasm_static_368956e07d994a0d9602a9c442d61606
+	mov	r3, mcasm_static_368956e07d994a0d9602a9c442d61606
 	mov	r2, 1230196560
 	mul	r3, 4
 	jne	r0, r2, .LBB30_18
@@ -945,7 +945,7 @@ add	r1, 1
 	jne	r2, r3, .LBB30_25
 	jmp	.LBB30_24
 .LBB30_24:                              // %strcmp.exit3.thread
-	mov	rax, mcasm_static_2324ce3d58f2fd99b6532d5acab15d07
+	mov	rax, mcasm_static_cf7b6a186de454c4e5352a76517b0009
 	mul	rax, 4
 .LBB30_25:                              // %strcmp.exit.thread
 	ret
@@ -953,7 +953,7 @@ add	r1, 1
 // -- Begin function localeconv
 localeconv:                             // @localeconv
 // %bb.0:
-	mov	rax, mcasm_static_b0e951d4316a7518aeaa869e8bbd6a10
+	mov	rax, mcasm_static_36914da6bd59d815d8c81917939de4c9
 	mul	rax, 4
 	ret
 // -- End function
@@ -1432,7 +1432,7 @@ sub	rsp, 4
 	jg	rax, r0, .LBB47_2
 	jmp	.LBB47_1
 .LBB47_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	x0, 2146959360
 	mov	x1, 0
@@ -2049,13 +2049,484 @@ add	rsp, 4
 // -- Begin function sqrtf
 sqrtf:                                  // @sqrtf
 // %bb.0:
-	call	__extendsfdf2
-	mov	r1, t0
+	mov	rax, r0
+	mov	r1, rax
+	div	r1, 1073741824
+	div	r1, 2
+	mul	r1, -2147483648
+	sub	r0, r1
+	mov	r1, 2139095041
+	jl	r0, r1, .LBB48_2
+	jmp	.LBB48_1
+.LBB48_1:
 	mov	r0, rax
-	call	sqrt
-	mov	r1, t0
+	div	r0, 4194304
+	rem	r0, 2
+	mul	r0, 4194304
+	sub	rax, r0
+add	rax, 4194304
+	jmp	.LBB48_101
+.LBB48_2:
+	mov	r1, 2139095040
+	je	rax, r1, .LBB48_101
+	jmp	.LBB48_3
+.LBB48_3:
+	jz	r0, .LBB48_101
+	jmp	.LBB48_4
+.LBB48_4:
+	mov	r0, -1
+	jg	rax, r0, .LBB48_6
+	jmp	.LBB48_5
+.LBB48_5:
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
+	mov	[r0], 33
+	mov	rax, 2143289344
+	jmp	.LBB48_101
+.LBB48_6:
 	mov	r0, rax
-	call	__truncdfsf2
+	div	r0, 8388608
+	rem	r0, 512
+	rem	rax, 8388608
+	jnz	r0, .LBB48_9
+	jmp	.LBB48_7
+.LBB48_7:                               // %.preheader.preheader
+	mov	r0, 1
+	mov	r1, 4194304
+.LBB48_8:                               // %.preheader
+                                        // =>This Inner Loop Header: Depth=1
+	mov	r2, rax
+	mul	rax, 2
+add	r0, -1
+	jl	r2, r1, .LBB48_8
+	jmp	.LBB48_10
+.LBB48_9:
+add	rax, 8388608
+.LBB48_10:                              // %.loopexit
+	mov	r4, r0
+add	r4, -1
+	rem	r4, 2
+add	r4, 1
+	mul	r4, rax
+	mul	r4, 2
+add	r4, -16777216
+	mov	r5, 20971520
+	mov	r3, 8388608
+	jl	r4, r5, .LBB48_12
+	jmp	.LBB48_11
+.LBB48_11:
+	mov	r3, 12582912
+.LBB48_12:
+	mov	r2, 0
+	mov	r1, 0
+	jl	r4, r5, .LBB48_14
+	jmp	.LBB48_13
+.LBB48_13:
+	mov	r1, -20971520
+.LBB48_14:
+	add	r1, r4
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 2097152
+	jl	r1, r4, .LBB48_16
+	jmp	.LBB48_15
+.LBB48_15:
+	mov	r2, 2097152
+.LBB48_16:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_18
+	jmp	.LBB48_17
+.LBB48_17:
+	mov	r5, r4
+.LBB48_18:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 1048576
+	jl	r1, r4, .LBB48_20
+	jmp	.LBB48_19
+.LBB48_19:
+	mov	r3, 1048576
+.LBB48_20:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_22
+	jmp	.LBB48_21
+.LBB48_21:
+	mov	r5, r4
+.LBB48_22:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 524288
+	jl	r1, r4, .LBB48_24
+	jmp	.LBB48_23
+.LBB48_23:
+	mov	r2, 524288
+.LBB48_24:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_26
+	jmp	.LBB48_25
+.LBB48_25:
+	mov	r5, r4
+.LBB48_26:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 262144
+	jl	r1, r4, .LBB48_28
+	jmp	.LBB48_27
+.LBB48_27:
+	mov	r3, 262144
+.LBB48_28:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_30
+	jmp	.LBB48_29
+.LBB48_29:
+	mov	r5, r4
+.LBB48_30:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 131072
+	jl	r1, r4, .LBB48_32
+	jmp	.LBB48_31
+.LBB48_31:
+	mov	r2, 131072
+.LBB48_32:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_34
+	jmp	.LBB48_33
+.LBB48_33:
+	mov	r5, r4
+.LBB48_34:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 65536
+	jl	r1, r4, .LBB48_36
+	jmp	.LBB48_35
+.LBB48_35:
+	mov	r3, 65536
+.LBB48_36:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_38
+	jmp	.LBB48_37
+.LBB48_37:
+	mov	r5, r4
+.LBB48_38:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 32768
+	jl	r1, r4, .LBB48_40
+	jmp	.LBB48_39
+.LBB48_39:
+	mov	r2, 32768
+.LBB48_40:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_42
+	jmp	.LBB48_41
+.LBB48_41:
+	mov	r5, r4
+.LBB48_42:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 16384
+	jl	r1, r4, .LBB48_44
+	jmp	.LBB48_43
+.LBB48_43:
+	mov	r3, 16384
+.LBB48_44:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_46
+	jmp	.LBB48_45
+.LBB48_45:
+	mov	r5, r4
+.LBB48_46:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 8192
+	jl	r1, r4, .LBB48_48
+	jmp	.LBB48_47
+.LBB48_47:
+	mov	r2, 8192
+.LBB48_48:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_50
+	jmp	.LBB48_49
+.LBB48_49:
+	mov	r5, r4
+.LBB48_50:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 4096
+	jl	r1, r4, .LBB48_52
+	jmp	.LBB48_51
+.LBB48_51:
+	mov	r3, 4096
+.LBB48_52:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_54
+	jmp	.LBB48_53
+.LBB48_53:
+	mov	r5, r4
+.LBB48_54:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 2048
+	jl	r1, r4, .LBB48_56
+	jmp	.LBB48_55
+.LBB48_55:
+	mov	r2, 2048
+.LBB48_56:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_58
+	jmp	.LBB48_57
+.LBB48_57:
+	mov	r5, r4
+.LBB48_58:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 1024
+	jl	r1, r4, .LBB48_60
+	jmp	.LBB48_59
+.LBB48_59:
+	mov	r3, 1024
+.LBB48_60:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_62
+	jmp	.LBB48_61
+.LBB48_61:
+	mov	r5, r4
+.LBB48_62:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 512
+	jl	r1, r4, .LBB48_64
+	jmp	.LBB48_63
+.LBB48_63:
+	mov	r2, 512
+.LBB48_64:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_66
+	jmp	.LBB48_65
+.LBB48_65:
+	mov	r5, r4
+.LBB48_66:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 256
+	jl	r1, r4, .LBB48_68
+	jmp	.LBB48_67
+.LBB48_67:
+	mov	r3, 256
+.LBB48_68:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_70
+	jmp	.LBB48_69
+.LBB48_69:
+	mov	r5, r4
+.LBB48_70:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 128
+	jl	r1, r4, .LBB48_72
+	jmp	.LBB48_71
+.LBB48_71:
+	mov	r2, 128
+.LBB48_72:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_74
+	jmp	.LBB48_73
+.LBB48_73:
+	mov	r5, r4
+.LBB48_74:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+add	r4, 64
+	jl	r1, r4, .LBB48_76
+	jmp	.LBB48_75
+.LBB48_75:
+	mov	r3, 64
+.LBB48_76:
+	add	r3, r2
+	mov	r2, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_78
+	jmp	.LBB48_77
+.LBB48_77:
+	mov	r5, r4
+.LBB48_78:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r4, r3
+	mul	r4, 2
+add	r4, 32
+	jl	r1, r4, .LBB48_80
+	jmp	.LBB48_79
+.LBB48_79:
+	mov	r2, 32
+.LBB48_80:
+	add	r2, r3
+	mov	r3, 0
+	mov	r5, 0
+	jl	r1, r4, .LBB48_82
+	jmp	.LBB48_81
+.LBB48_81:
+	mov	r5, r4
+.LBB48_82:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r5, r2
+	mul	r5, 2
+add	r5, 16
+	jl	r1, r5, .LBB48_84
+	jmp	.LBB48_83
+.LBB48_83:
+	mov	r3, 16
+.LBB48_84:
+	add	r3, r2
+	mov	r4, 0
+	mov	r2, 0
+	jl	r1, r5, .LBB48_86
+	jmp	.LBB48_85
+.LBB48_85:
+	mov	r2, r5
+.LBB48_86:
+	sub	r1, r2
+	mul	r1, 2
+	mov	r5, r3
+	mul	r5, 2
+add	r5, 8
+	jl	r1, r5, .LBB48_88
+	jmp	.LBB48_87
+.LBB48_87:
+	mov	r4, 8
+.LBB48_88:
+	add	r4, r3
+	mov	r2, 0
+	mov	r3, 0
+	jl	r1, r5, .LBB48_90
+	jmp	.LBB48_89
+.LBB48_89:
+	mov	r3, r5
+.LBB48_90:
+	sub	r1, r3
+	mul	r1, 2
+	mov	r3, r4
+	mul	r3, 2
+add	r3, 4
+	jl	r1, r3, .LBB48_92
+	jmp	.LBB48_91
+.LBB48_91:
+	mov	r2, 4
+.LBB48_92:
+	add	r2, r4
+	mov	r4, 0
+	jl	r1, r3, .LBB48_94
+	jmp	.LBB48_93
+.LBB48_93:
+	mov	r4, r3
+.LBB48_94:
+	sub	r1, r4
+	mul	r1, 2
+	mov	r4, r2
+	mul	r4, 2
+	mov	r3, 2
+	jg	r1, r4, .LBB48_96
+	jmp	.LBB48_95
+.LBB48_95:
+	mov	r3, 0
+.LBB48_96:
+	mov	r5, r4
+add	r5, 2
+	add	r3, r2
+	jg	r1, r4, .LBB48_98
+	jmp	.LBB48_97
+.LBB48_97:
+	mov	r5, 0
+.LBB48_98:
+	sub	r1, r5
+	mul	r1, 2
+	mov	r5, r3
+	mul	r5, 2
+	mov	r4, -1
+	sub	r4, r5
+	inline execute store success score r2 vm_regs if score r1 vm_regs > r5 vm_regs
+	add	r2, r3
+	jg	r1, r5, .LBB48_100
+	jmp	.LBB48_99
+.LBB48_99:
+	mov	r4, 0
+.LBB48_100:
+	add	r4, r1
+add	r0, 127
+	inline execute store success score r1 vm_regs if score r4 vm_regs > r2 vm_regs
+	mov	r3, r0
+	div	r3, 1073741824
+	div	r3, 2
+	sub	r0, r3
+	div	r0, 2
+	mul	r0, 8388608
+	add	r0, r2
+	add	r0, r1
+add	r0, -8388608
+	mov	rax, r0
+.LBB48_101:
 	ret
 // -- End function
 #endif
@@ -2087,7 +2558,7 @@ sub	rsp, 8
 	jl	r2, r1, .LBB50_2
 	jmp	.LBB50_1
 .LBB50_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	t0, 2146959360
 	mov	rax, 0
@@ -2278,7 +2749,7 @@ sub	rsp, 6
 	jl	r2, r1, .LBB53_2
 	jmp	.LBB53_1
 .LBB53_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	t0, 2146959360
 	mov	rax, 0
@@ -2464,7 +2935,7 @@ sub	rsp, 5
 	jnz	rax, .LBB56_2
 	jmp	.LBB56_1
 .LBB56_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	r2, 0
 	mov	r3, 0
 	mov	[r0], 34
@@ -2524,7 +2995,7 @@ sub	rsp, 6
 	jnz	rax, .LBB57_2
 	jmp	.LBB57_1
 .LBB57_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	r1, 0
 	mov	[r0], 34
 	mov	r0, x1
@@ -2580,7 +3051,7 @@ sub	rsp, 5
 	jnz	rax, .LBB58_2
 	jmp	.LBB58_1
 .LBB58_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	r2, 0
 	mov	r3, 0
 	mov	[r0], 34
@@ -2633,7 +3104,7 @@ sub	rsp, 8
 	jl	rax, r0, .LBB59_2
 	jmp	.LBB59_1
 .LBB59_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	x2, 2146435072
 	mov	x3, 0
@@ -2717,7 +3188,7 @@ sub	rsp, 8
 	jl	rax, r0, .LBB60_2
 	jmp	.LBB60_1
 .LBB60_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	rax, 2139095040
 	jmp	.LBB60_6
@@ -2801,7 +3272,7 @@ sub	rsp, 8
 	jl	rax, r0, .LBB61_2
 	jmp	.LBB61_1
 .LBB61_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	x2, 2146435072
 	mov	x3, 0
@@ -2881,7 +3352,7 @@ sub	rsp, 7
 	jg	rax, r0, .LBB62_2
 	jmp	.LBB62_1
 .LBB62_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	x1, 2146959360
 	mov	x2, 0
@@ -2895,7 +3366,7 @@ sub	rsp, 7
 	jnz	rax, .LBB62_4
 	jmp	.LBB62_3
 .LBB62_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	x1, -1048576
 	mov	x2, 0
@@ -3606,7 +4077,7 @@ sub	rsp, 8
 	jg	rax, x5, .LBB65_9
 	jmp	.LBB65_8
 .LBB65_8:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	x0, 2146959360
 	jmp	.LBB65_14
@@ -3631,7 +4102,7 @@ sub	rsp, 8
 	jl	rax, r0, .LBB65_11
 	jmp	.LBB65_10
 .LBB65_10:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	x0, 2146435072
 	jmp	.LBB65_14
@@ -3745,7 +4216,7 @@ sub	rsp, 5
 	jnz	rax, .LBB68_2
 	jmp	.LBB68_1
 .LBB68_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	t0, 2146959360
 	jmp	.LBB68_3
@@ -3798,7 +4269,7 @@ sub	rsp, 4
 	jnz	rax, .LBB69_2
 	jmp	.LBB69_1
 .LBB69_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	rax, 2143289344
 	jmp	.LBB69_3
@@ -3865,7 +4336,7 @@ sub	rsp, 5
 	jnz	rax, .LBB70_2
 	jmp	.LBB70_1
 .LBB70_1:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 33
 	mov	t0, 2146959360
 	jmp	.LBB70_3
@@ -4285,7 +4756,7 @@ add	r2, 2147483641
 	jmp	.LBB80_1
 .LBB80_1:
 	mul	r0, 4
-	mov	r2, mcasm_static_58f50ff912805fff0de5a7ba699e7bbd
+	mov	r2, mcasm_static_46f38d6012f8968693a85d47fe614e7a
 	mul	r2, 4
 	add	r2, r0
 	div	r2, 4
@@ -4306,7 +4777,7 @@ add	r1, 2147483641
 .LBB81_1:
 	mov	r1, r0
 	mul	r1, 4
-	mov	r2, mcasm_static_58f50ff912805fff0de5a7ba699e7bbd
+	mov	r2, mcasm_static_46f38d6012f8968693a85d47fe614e7a
 	mul	r2, 4
 	add	r2, r1
 	div	r2, 4
@@ -4521,14 +4992,14 @@ add	rsp, 8
 putchar:                                // @putchar
 // %bb.0:
 	mov	rax, r0
-	mov	r0, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
+	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
 	mov	r1, [r0]
 	rem	rax, 256
 	mov	r2, 10
 	jne	rax, r2, .LBB87_2
 	jmp	.LBB87_1
 .LBB87_1:
-	mov	r2, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -4562,7 +5033,7 @@ add	r0, -2147483648
 	jl	r0, r2, .LBB87_4
 	jmp	.LBB87_3
 .LBB87_3:
-	mov	r0, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r0, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r0, 4
 	add	r0, r1
 	mov	r1, r0
@@ -4591,8 +5062,8 @@ add	r2, 1
 .LBB87_4:
 	mov	r0, r1
 add	r0, 1
-	mov	r2, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
-	mov	r3, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r2, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r3, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r3, 4
 	add	r3, r1
 	mov	[r2], r0
@@ -4674,12 +5145,12 @@ add	rsp, 7
 // -- Begin function __stdout_linebuf_flush
 __stdout_linebuf_flush:                 // @__stdout_linebuf_flush
 // %bb.0:
-	mov	r0, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
+	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
 	mov	r1, [r0]
 	jz	r1, .LBB91_2
 	jmp	.LBB91_1
 .LBB91_1:
-	mov	r2, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -4713,14 +5184,14 @@ add	r3, 1
 __stdout_linebuf_putc:                  // @__stdout_linebuf_putc
 // %bb.0:
 	mov	rax, r0
-	mov	r0, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
+	mov	r0, mcasm_static_34be09132aa94ea6c44011704f6b43cb
 	mov	r1, [r0]
 	rem	rax, 256
 	mov	r2, 10
 	jne	rax, r2, .LBB92_2
 	jmp	.LBB92_1
 .LBB92_1:
-	mov	r2, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r2, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r2, 4
 	add	r2, r1
 	mov	r1, r2
@@ -4754,7 +5225,7 @@ add	r0, -2147483648
 	jl	r0, r2, .LBB92_4
 	jmp	.LBB92_3
 .LBB92_3:
-	mov	r0, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r0, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r0, 4
 	add	r0, r1
 	mov	r1, r0
@@ -4783,8 +5254,8 @@ add	r2, 1
 .LBB92_4:
 	mov	r0, r1
 add	r0, 1
-	mov	r2, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
-	mov	r3, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r2, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r3, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r3, 4
 	add	r3, r1
 	mov	[r2], r0
@@ -4836,8 +5307,8 @@ sub	rsp, 14
 	mov	r3, 10
 	mov	r4, 168430090
 	mov	r5, -2147483645
-	mov	r6, mcasm_static_03a7d80bf5eda06f80c5195ef26c384a
-	mov	r7, mcasm_static_e017d545a908298880d2e4c6d5c54b65
+	mov	r6, mcasm_static_34be09132aa94ea6c44011704f6b43cb
+	mov	r7, mcasm_static_f1d48bbc8be1887bff67e6383933d433
 	mul	r7, 4
 	mov	t0, -2147482625
 	mov	t1, -2147483632
@@ -5429,7 +5900,7 @@ add	x1, 1
 	jnz	x2, .LBB94_5
 	jmp	.LBB94_4
 .LBB94_4:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 12
 	mov	rax, -1
 	jmp	.LBB94_9
@@ -5529,27 +6000,27 @@ add	r0, 423
 	mov	x5, 35
 	mov	t1, 46
 	mov	x6, -2147483638
-	mov	r0, mcasm_static_33605ac167652b5e8d19ffe24195ef8b
+	mov	r0, mcasm_static_714bfdd7f1b92a6d455ab2f422417b1a
 	mul	r0, 4
 	mov	[rsp+18], r0
-	mov	r0, mcasm_static_c9475774d64a3e89caa30b96e864bfa1
+	mov	r0, mcasm_static_27878e4d2e3100fff1109604f5edb02c
 	mul	r0, 4
-	mov	r1, mcasm_static_cf1592fd8ac00550a6ed7c3dff3d2461
+	mov	r1, mcasm_static_72813e9a63e7d0df6e7b21f9d09ab4b8
 	mul	r1, 4
 	mov	[rsp+7], r0
 	sub	r1, r0
 	mov	[rsp+6], r1
-	mov	r0, mcasm_static_c5a04bec6dc883559491792bf1407185
+	mov	r0, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
 	mul	r0, 4
-	mov	r1, mcasm_static_b2d1c1e6111ed0e06d9f8b27465a4bd9
+	mov	r1, mcasm_static_1ece623353b1cab8f105ecb3c96a6b2e
 	mul	r1, 4
 	mov	[rsp+15], r0
 	sub	r1, r0
 	mov	[rsp+14], r1
-	mov	r0, mcasm_static_dbe450a7cb5b459e5de4511640dfcf1f
+	mov	r0, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
 	mul	r0, 4
 	mov	[rsp+8], r0
-	mov	r0, mcasm_static_efe8871c39822f19ff35ff64e76f167f
+	mov	r0, mcasm_static_cd151c8c883945b6891095bd78eb3dfb
 	mul	r0, 4
 	mov	[rsp+10], r0
 	mov	x10, 1
@@ -12022,9 +12493,9 @@ sub	rsp, 31
 	jmp	.LBB96_3
 .LBB96_3:
 	inline execute store success score r0 vm_regs if score x2 vm_regs matches 0
-	mov	r1, mcasm_static_21e5a454ba75470a8be2c4017889e308
+	mov	r1, mcasm_static_239e5e9659481212ddc5fbd1957554db
 	mul	r1, 4
-	mov	x12, mcasm_static_dbe450a7cb5b459e5de4511640dfcf1f
+	mov	x12, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
 	mul	x12, 4
 	sub	x12, r1
 	mul	x12, r0
@@ -13115,8 +13586,8 @@ add	r3, 1
 	je	r0, r2, .LBB107_25
 	jmp	.LBB107_11
 .LBB107_11:
-	mov	r6, mcasm_static_7b1c464099bf352a132a3644b87c6700
-	mov	r2, mcasm_static_7b1c464099bf352a132a3644b87c6700
+	mov	r6, mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97
+	mov	r2, mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
@@ -13202,8 +13673,8 @@ add	r4, 1
 	je	r0, r2, .LBB107_25
 	jmp	.LBB107_19
 .LBB107_19:
-	mov	r6, mcasm_static_c9475774d64a3e89caa30b96e864bfa1
-	mov	r2, mcasm_static_c9475774d64a3e89caa30b96e864bfa1
+	mov	r6, mcasm_static_27878e4d2e3100fff1109604f5edb02c
+	mov	r2, mcasm_static_27878e4d2e3100fff1109604f5edb02c
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
@@ -13374,7 +13845,7 @@ add	r2, 1
 	call	free
 	jmp	.LBB107_83
 .LBB107_27:
-	mov	r2, mcasm_static_85d55e97f729c5f2551c6d1b16dd2487
+	mov	r2, mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886
 	mul	r2, 4
 	mov	r4, r0
 	mov	r3, x1
@@ -13390,7 +13861,7 @@ add	r2, 1
 	jne	r0, r5, .LBB107_33
 	jmp	.LBB107_29
 .LBB107_29:                             // %.preheader5.i8.preheader
-	mov	r2, mcasm_static_85d55e97f729c5f2551c6d1b16dd2487
+	mov	r2, mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886
 	mul	r2, 4
 	mov	r3, x1
 .LBB107_30:                             // %.preheader5.i8
@@ -13504,8 +13975,8 @@ add	r4, 1
 	je	r0, r2, .LBB107_47
 	jmp	.LBB107_41
 .LBB107_41:
-	mov	r6, mcasm_static_c5a04bec6dc883559491792bf1407185
-	mov	r2, mcasm_static_c5a04bec6dc883559491792bf1407185
+	mov	r6, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
+	mov	r2, mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc
 	mul	r2, 4
 	mov	r3, r0
 	rem	r3, 256
@@ -13676,7 +14147,7 @@ add	r2, 1
 	call	free
 	jmp	.LBB107_83
 .LBB107_49:
-	mov	r2, mcasm_static_f3558d6729bc17c6fcc9cf5d1cc25067
+	mov	r2, mcasm_static_43b17c675882d75c627e42789c6be2c6
 	mul	r2, 4
 	mov	r4, r0
 	mov	r3, x1
@@ -13692,7 +14163,7 @@ add	r2, 1
 	jne	r0, r5, .LBB107_55
 	jmp	.LBB107_51
 .LBB107_51:                             // %.preheader5.i15.preheader
-	mov	r2, mcasm_static_f3558d6729bc17c6fcc9cf5d1cc25067
+	mov	r2, mcasm_static_43b17c675882d75c627e42789c6be2c6
 	mul	r2, 4
 	mov	r3, x1
 .LBB107_52:                             // %.preheader5.i15
@@ -13796,7 +14267,7 @@ add	r4, 1
 	je	r5, r2, .LBB107_73
 	jmp	.LBB107_61
 .LBB107_61:
-	mov	r2, mcasm_static_2e428f10f457d5aabc0f69dd39bbcf31
+	mov	r2, mcasm_static_8c2d8f6c217e4728de8446ab3309138c
 	mul	r2, 4
 	mov	r3, x1
 	jnz	r1, .LBB107_67
@@ -13810,7 +14281,7 @@ add	r4, 1
 	jne	r0, r1, .LBB107_67
 	jmp	.LBB107_63
 .LBB107_63:                             // %.preheader5.i18.preheader
-	mov	r2, mcasm_static_2e428f10f457d5aabc0f69dd39bbcf31
+	mov	r2, mcasm_static_8c2d8f6c217e4728de8446ab3309138c
 	mul	r2, 4
 	mov	r3, x1
 .LBB107_64:                             // %.preheader5.i18
@@ -17497,7 +17968,7 @@ add	r2, 1
 add	r3, 1
 	mov	r4, r2
 add	r4, -2147483648
-	mov	r5, mcasm_static_dbe450a7cb5b459e5de4511640dfcf1f
+	mov	r5, mcasm_static_314cbd88965a3cf7229c2dfb436985d6
 	mul	r5, 4
 	jmp	.LBB111_16
 .LBB111_7:
@@ -17531,7 +18002,7 @@ add	r4, -2147483648
 	jl	r4, r6, .LBB111_10
 	jmp	.LBB111_8
 .LBB111_8:                              // %.preheader.preheader
-	mov	r3, mcasm_static_db0b0b8607ef754408db405d39cf64a5
+	mov	r3, mcasm_static_9e57774e4e313d4e21c467fe7ba2541d
 	mul	r3, 4
 	mov	r4, -2147473649
 	mov	r5, r0
@@ -17677,7 +18148,7 @@ add	r5, 1
 .LBB111_12:
 	mov	r4, r0
 	mul	r4, 2
-	mov	r3, mcasm_static_db0b0b8607ef754408db405d39cf64a5
+	mov	r3, mcasm_static_9e57774e4e313d4e21c467fe7ba2541d
 	mul	r3, 4
 	add	r3, r4
 	mov	r4, r2
@@ -19019,7 +19490,7 @@ add	rsp, 1
 // -- Begin function __mcf_ftoa
 __mcf_ftoa:                             // @__mcf_ftoa
 // %bb.0:
-	mov	r3, mcasm_static_f97f6be70359e6cbb3f84d517a1565c2
+	mov	r3, mcasm_static_71720d85d3d6c4ae24b78382d3498c8c
 	mul	r3, 4
 	mov	r2, 9
 	jmp	gcvt_fast
@@ -19626,7 +20097,7 @@ add	r0, -4
 	mov	[x14+7], r0
 	mov	x2, 0
 	mov	x13, -2147483645
-	mov	x5, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	x5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	x5, 4
 	mov	x10, 1
 	mov	x12, 99999999
@@ -21036,7 +21507,7 @@ add	t0, -1
 	div	x2, 65536
 	rem	x2, 65536
 	mov	x5, -2147483645
-	mov	r1, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r1, 4
 	mov	[x14+1], r1
 	mov	[x14+2], r0
@@ -22318,7 +22789,7 @@ add	r2, -1
 	jmp	.LBB119_144
 .LBB119_144:
 	mov	r4, 0
-	mov	r3, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r3, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r3, 4
 add	r2, -2147483648
 	mov	r5, rax
@@ -28607,7 +29078,7 @@ add	x6, 182050
 add	x7, 128
 	mov	r1, 0
 	mov	x11, 99999999
-	mov	x1, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	x1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	x1, 4
 	mov	x4, -2147483645
 	mov	r0, 0
@@ -29783,7 +30254,7 @@ add	r0, -2147483648
 	sub	t5, r0
 	mov	t6, 200
 	mov	x1, -2147483645
-	mov	r0, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r0, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r0, 4
 	mov	[x14+3], r0
 	mov	x12, r1
@@ -31768,7 +32239,7 @@ add	r4, -1
 	add	r5, x0
 add	r5, -1
 	mov	r7, 0
-	mov	r6, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r6, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r6, 4
 add	r4, -2147483648
 	mov	t0, rax
@@ -31939,7 +32410,7 @@ add	r4, -2147483648
 	jmp	.LBB127_173
 .LBB127_173:
 	mov	r4, 0
-	mov	r5, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r5, 4
 	mov	r6, -2047483649
 .LBB127_174:                            // %memcpy.exit93
@@ -32159,7 +32630,7 @@ add	r4, -4
 	sub	r3, r5
 	mul	r7, 2
 	mov	r6, r3
-	mov	t0, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	t0, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	t0, 4
 	add	t0, r7
 add	r6, -1
@@ -32240,7 +32711,7 @@ add	r7, 1
 	jmp	.LBB127_179
 .LBB127_179:
 	mul	rax, 2
-	mov	r3, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r3, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r3, 4
 	add	r3, rax
 	mov	r4, r3
@@ -32581,7 +33052,7 @@ add	r5, -2147483648
 	add	r2, r4
 	mov	r4, r2
 	mul	r4, 2
-	mov	r5, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r5, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r5, 4
 	add	r5, r4
 	add	x0, r3
@@ -32690,7 +33161,7 @@ add	r0, 5
 	jmp	.LBB127_201
 .LBB127_200:                            // %memcpy.exit97
 	mul	x1, 2
-	mov	r1, mcasm_static_add1dc2bf23ab191987faae104e2aeaa
+	mov	r1, mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8
 	mul	r1, 4
 	add	r1, x1
 	add	x0, r3
@@ -32888,7 +33359,7 @@ add	r5, 1
 	mov	r4, 32
 	jmp	.LBB130_5
 .LBB130_3:
-	mov	r2, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r2, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r2], 22
 	mov	rax, 0
 	jz	r1, .LBB130_40
@@ -33186,7 +33657,7 @@ add	t1, -48
 	jz	r0, .LBB130_40
 	jmp	.LBB130_39
 .LBB130_39:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	rax, r2
 .LBB130_40:
@@ -33228,7 +33699,7 @@ add	r3, -2147483648
 	mov	r0, x1
 	jmp	.LBB131_5
 .LBB131_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 22
 	mov	x4, 0
 	mov	x3, 0
@@ -33497,7 +33968,7 @@ add	r2, -2147483648
 	jnz	r2, .LBB131_41
 	jmp	.LBB131_34
 .LBB131_34:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	r0, -2147483638
 	mov	r1, -2147483623
@@ -33646,7 +34117,7 @@ add	r5, 1
 	mov	r4, 32
 	jmp	.LBB132_5
 .LBB132_3:
-	mov	r2, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r2, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r2], 22
 	mov	rax, 0
 	jz	r1, .LBB132_40
@@ -33940,7 +34411,7 @@ add	r7, -48
 	jz	r0, .LBB132_40
 	jmp	.LBB132_39
 .LBB132_39:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	rax, -1
 .LBB132_40:
@@ -33979,7 +34450,7 @@ add	r3, -2147483648
 	mov	r0, x1
 	jmp	.LBB133_5
 .LBB133_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 22
 	mov	x4, 0
 	mov	x3, 0
@@ -34233,7 +34704,7 @@ add	r2, -2147483648
 	jnz	r2, .LBB133_39
 	jmp	.LBB133_32
 .LBB133_32:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 34
 	mov	r0, -2147483638
 	mov	r1, -2147483623
@@ -43281,7 +43752,7 @@ strtok:                                 // @strtok
 	jnz	r0, .LBB172_2
 	jmp	.LBB172_1
 .LBB172_1:
-	mov	r0, mcasm_static_9606ac6ee781d07fc7412a410a3d01eb
+	mov	r0, mcasm_static_0162f9d0460b89d10b8609df1bafc310
 	mov	r0, [r0]
 	mov	rax, 0
 	jz	r0, .LBB172_14
@@ -43402,7 +43873,7 @@ add	r7, 1
 	jz	t0, .LBB172_8
 	jmp	.LBB172_9
 .LBB172_13:                             // %__strtok_r.exit.sink.split
-	mov	r0, mcasm_static_9606ac6ee781d07fc7412a410a3d01eb
+	mov	r0, mcasm_static_0162f9d0460b89d10b8609df1bafc310
 	mov	[r0], r3
 .LBB172_14:                             // %__strtok_r.exit
 	ret
@@ -43771,7 +44242,7 @@ add	r4, 1
 	jg	r3, rax, .LBB175_4
 	jmp	.LBB175_3
 .LBB175_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	jmp	.LBB175_7
 .LBB175_4:
@@ -43811,7 +44282,7 @@ add	r2, -2147483648
 	jl	r2, r3, .LBB176_3
 	jmp	.LBB176_2
 .LBB176_2:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB176_4
@@ -43871,7 +44342,7 @@ add	r4, 1
 	jg	r3, rax, .LBB177_4
 	jmp	.LBB177_3
 .LBB177_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	jmp	.LBB177_7
 .LBB177_4:
@@ -43898,7 +44369,7 @@ add	r2, -2147483648
 	jl	r2, r3, .LBB178_3
 	jmp	.LBB178_2
 .LBB178_2:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB178_4
@@ -44003,7 +44474,7 @@ add	r3, 1
 	jg	r2, rax, .LBB182_4
 	jmp	.LBB182_3
 .LBB182_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	jmp	.LBB182_7
 .LBB182_4:
@@ -44049,7 +44520,7 @@ add	r2, 1
 	jg	r0, rax, .LBB183_4
 	jmp	.LBB183_3
 .LBB183_3:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	jmp	.LBB183_5
 .LBB183_4:
@@ -44070,7 +44541,7 @@ add	r2, -2147483648
 	jl	r2, r3, .LBB184_3
 	jmp	.LBB184_2
 .LBB184_2:
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB184_4
@@ -44190,7 +44661,7 @@ add	t1, 1
 	jg	r7, r4, .LBB185_9
 	jmp	.LBB185_8
 .LBB185_8:                              // %.loopexit
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB185_15
@@ -44279,7 +44750,7 @@ add	r7, -2147483648
 	jl	r7, r4, .LBB186_9
 	jmp	.LBB186_8
 .LBB186_8:                              // %.loopexit
-	mov	r0, mcasm_static_3347d7826977456985eb298fafc8d2d1
+	mov	r0, mcasm_static_adcad3cf9ba1bba81274f642ce3ce287
 	mov	[r0], 84
 	mov	rax, -1
 	jmp	.LBB186_15
@@ -45085,15 +45556,15 @@ add	r5, 1
 	mul	r5, r4
 	div	r1, r5
 	rem	r1, 256
-	mov	r4, mcasm_static_96f954167b0312a79759e7d6eedea048
+	mov	r4, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
 	jmp	.LBB214_7
 .LBB214_2:
 	mov	r1, [r2]
-	mov	t0, mcasm_static_96f954167b0312a79759e7d6eedea048
-	mov	r4, mcasm_static_96f954167b0312a79759e7d6eedea048
+	mov	t0, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
+	mov	r4, mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2
 	mov	r7, 1970170977
 	mul	r4, 4
 	mov	r6, r1
@@ -45207,7 +45678,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_13
 .LBB214_13:
-	mov	r4, mcasm_static_ed411b8ea1db4c660946f1d0cf7d7c84
+	mov	r4, mcasm_static_92e79ec19e19be7414c52c2f9183e4b1
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45221,7 +45692,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_19
 	jmp	.LBB214_15
 .LBB214_15:                             // %.preheader5.i2.preheader
-	mov	r4, mcasm_static_ed411b8ea1db4c660946f1d0cf7d7c84
+	mov	r4, mcasm_static_92e79ec19e19be7414c52c2f9183e4b1
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 2
@@ -45327,7 +45798,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_25
 .LBB214_25:
-	mov	r4, mcasm_static_935ce156945d83fe189d6d1fb62f3d4d
+	mov	r4, mcasm_static_c3d0656ed319f73bbb74cd477a685fe0
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45341,7 +45812,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_31
 	jmp	.LBB214_27
 .LBB214_27:                             // %.preheader5.i5.preheader
-	mov	r4, mcasm_static_935ce156945d83fe189d6d1fb62f3d4d
+	mov	r4, mcasm_static_c3d0656ed319f73bbb74cd477a685fe0
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 3
@@ -45447,7 +45918,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_37
 .LBB214_37:
-	mov	r4, mcasm_static_02f52d9d7774abefd0b58966e6109458
+	mov	r4, mcasm_static_809dfcf8d01c52c5abe988c89e3923b0
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45461,7 +45932,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_43
 	jmp	.LBB214_39
 .LBB214_39:                             // %.preheader5.i8.preheader
-	mov	r4, mcasm_static_02f52d9d7774abefd0b58966e6109458
+	mov	r4, mcasm_static_809dfcf8d01c52c5abe988c89e3923b0
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 4
@@ -45567,7 +46038,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_49
 .LBB214_49:
-	mov	r4, mcasm_static_7891d8bff072b4be705f89131953dd1e
+	mov	r4, mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45581,7 +46052,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_55
 	jmp	.LBB214_51
 .LBB214_51:                             // %.preheader5.i11.preheader
-	mov	r4, mcasm_static_7891d8bff072b4be705f89131953dd1e
+	mov	r4, mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 5
@@ -45687,7 +46158,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_61
 .LBB214_61:
-	mov	r4, mcasm_static_049d6b4b724249042ebd8658c2e4eb32
+	mov	r4, mcasm_static_c5b0ce037834051c3f16e1abb32dfe62
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45701,7 +46172,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_67
 	jmp	.LBB214_63
 .LBB214_63:                             // %.preheader5.i14.preheader
-	mov	r4, mcasm_static_049d6b4b724249042ebd8658c2e4eb32
+	mov	r4, mcasm_static_c5b0ce037834051c3f16e1abb32dfe62
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 6
@@ -45807,7 +46278,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_73
 .LBB214_73:
-	mov	r4, mcasm_static_329a8b0006f7ffd20adcc493e8316cde
+	mov	r4, mcasm_static_19df5b5060e7f2703ff9a8309280162e
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45821,7 +46292,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_79
 	jmp	.LBB214_75
 .LBB214_75:                             // %.preheader5.i17.preheader
-	mov	r4, mcasm_static_329a8b0006f7ffd20adcc493e8316cde
+	mov	r4, mcasm_static_19df5b5060e7f2703ff9a8309280162e
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 7
@@ -45927,7 +46398,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_85
 .LBB214_85:
-	mov	r4, mcasm_static_3491340a3fa4306b1af3e3dcdeb9b218
+	mov	r4, mcasm_static_d429d1241727042201bd8ecd949daaa9
 	mul	r4, 4
 	mov	r6, r1
 	mov	r5, r0
@@ -45941,7 +46412,7 @@ add	r6, 1
 	jne	r1, r7, .LBB214_91
 	jmp	.LBB214_87
 .LBB214_87:                             // %.preheader5.i20.preheader
-	mov	r4, mcasm_static_3491340a3fa4306b1af3e3dcdeb9b218
+	mov	r4, mcasm_static_d429d1241727042201bd8ecd949daaa9
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 8
@@ -46047,7 +46518,7 @@ add	r6, 1
 	je	r7, r4, .LBB214_113
 	jmp	.LBB214_97
 .LBB214_97:
-	mov	r4, mcasm_static_48348f0c4c4db1fb87f7013525695792
+	mov	r4, mcasm_static_01697a09b4764cbe7c46d8850ebe4abe
 	mul	r4, 4
 	mov	r5, r0
 	jnz	r3, .LBB214_103
@@ -46059,7 +46530,7 @@ add	r6, 1
 	jne	r1, r2, .LBB214_103
 	jmp	.LBB214_99
 .LBB214_99:                             // %.preheader5.i23.preheader
-	mov	r4, mcasm_static_48348f0c4c4db1fb87f7013525695792
+	mov	r4, mcasm_static_01697a09b4764cbe7c46d8850ebe4abe
 	mul	r4, 4
 	mov	r5, r0
 	mov	rax, 9
@@ -46165,7 +46636,7 @@ add	r3, 1
 	je	r2, r4, .LBB214_113
 	jmp	.LBB214_109
 .LBB214_109:
-	mov	r1, mcasm_static_752db791e83bacc8e0bedfc24233a69a
+	mov	r1, mcasm_static_25a4fae20a2dd6bb96790476aac01ae7
 	mul	r1, 4
 	mov	x0, r0
 	call	strcmp
@@ -46174,7 +46645,7 @@ add	r3, 1
 	jz	r0, .LBB214_113
 	jmp	.LBB214_110
 .LBB214_110:
-	mov	r1, mcasm_static_bb5b3cec7061d4a020746b50226a063a
+	mov	r1, mcasm_static_8c065488832860db2ca2f96ee629c597
 	mul	r1, 4
 	mov	r0, x0
 	call	strcmp
@@ -46183,7 +46654,7 @@ add	r3, 1
 	jz	r1, .LBB214_113
 	jmp	.LBB214_111
 .LBB214_111:
-	mov	r1, mcasm_static_a1af3fa66a112420d7d12af0d5d89270
+	mov	r1, mcasm_static_37ef15edf3b3b67a8f98b3f38ed7a2df
 	mul	r1, 4
 	mov	r0, x0
 	call	strcmp
@@ -46524,7 +46995,7 @@ add	r4, 1
 	mul	r4, r3
 	div	r1, r4
 	rem	r1, 256
-	mov	r3, mcasm_static_11ef57bef034bfa325b09f94b848cd7d
+	mov	r3, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
 	mul	r3, 4
 	mov	r5, r1
 	mov	r4, r0
@@ -46533,8 +47004,8 @@ add	r4, 1
 	mov	r1, r0
 	div	r1, 4
 	mov	r1, [r1]
-	mov	r7, mcasm_static_11ef57bef034bfa325b09f94b848cd7d
-	mov	r3, mcasm_static_11ef57bef034bfa325b09f94b848cd7d
+	mov	r7, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
+	mov	r3, mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480
 	mov	r6, 1869377396
 	mul	r3, 4
 	mov	r5, r1
@@ -46648,7 +47119,7 @@ add	r5, 1
 	je	r6, r3, .LBB216_26
 	jmp	.LBB216_13
 .LBB216_13:
-	mov	r3, mcasm_static_f2d84cb0e774a73575808a05051fb589
+	mov	r3, mcasm_static_372741a8cdfaffc5e296ef2474167b36
 	mul	r3, 4
 	jnz	r2, .LBB216_19
 	jmp	.LBB216_14
@@ -46660,7 +47131,7 @@ add	r5, 1
 	jne	r1, r2, .LBB216_19
 	jmp	.LBB216_15
 .LBB216_15:                             // %.preheader5.i2.preheader
-	mov	r3, mcasm_static_f2d84cb0e774a73575808a05051fb589
+	mov	r3, mcasm_static_372741a8cdfaffc5e296ef2474167b36
 	mul	r3, 4
 .LBB216_16:                             // %.preheader5.i2
                                         // =>This Inner Loop Header: Depth=1
@@ -46811,48 +47282,48 @@ add	rax, -32
 .LBB217_8:
 	ret
 // -- End function
-static mcasm_static_2324ce3d58f2fd99b6532d5acab15d07 [67]
-static mcasm_static_d5d8d5aeb9a1c801edf8286f97ebf85b [67]
-static mcasm_static_7578daba6ba131c3297936be0100013b [1230196560, 88]
-static mcasm_static_b0e951d4316a7518aeaa869e8bbd6a10 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2139062143, 2139062143]
-static mcasm_static_cd36d54534a50704403fe04b30abf13a [46]
-static mcasm_static_6072c8886d86e4cf84a3fc117a467052 [0]
-static mcasm_static_58f50ff912805fff0de5a7ba699e7bbd [0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_272a1712a7377d2ff0d5241f565b7a06 [0]
-static mcasm_static_03a7d80bf5eda06f80c5195ef26c384a [0]
-static mcasm_static_e017d545a908298880d2e4c6d5c54b65 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_efe8871c39822f19ff35ff64e76f167f [1819635240, 10604]
-static mcasm_static_21e5a454ba75470a8be2c4017889e308 [858927408, 926299444, 1111570744, 1178944579, 1246316615, 1313688651, 1381060687, 1448432723, 1515804759, 0]
-static mcasm_static_33605ac167652b5e8d19ffe24195ef8b [0]
-static mcasm_static_cf1592fd8ac00550a6ed7c3dff3d2461 [5128526]
-static mcasm_static_b2d1c1e6111ed0e06d9f8b27465a4bd9 [4607561]
-static mcasm_static_7b1c464099bf352a132a3644b87c6700 [5136718]
-static mcasm_static_c9475774d64a3e89caa30b96e864bfa1 [7233902]
-static mcasm_static_85d55e97f729c5f2551c6d1b16dd2487 [1768320585, 2037672302, 0]
-static mcasm_static_c5a04bec6dc883559491792bf1407185 [6712937]
-static mcasm_static_f3558d6729bc17c6fcc9cf5d1cc25067 [1718503725, 1953066601, 121]
-static mcasm_static_2e428f10f457d5aabc0f69dd39bbcf31 [1718511917, 0]
-static mcasm_static_db0b0b8607ef754408db405d39cf64a5 [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257, 0]
-static mcasm_static_dbe450a7cb5b459e5de4511640dfcf1f [858927408, 926299444, 1650538808, 1717920867, 1785292903, 1852664939, 1920036975, 1987409011, 2054781047, 0]
-static mcasm_static_f97f6be70359e6cbb3f84d517a1565c2 [0, 0, 0, 0, 0, 0, 0, 0]
-static mcasm_static_add1dc2bf23ab191987faae104e2aeaa [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257]
-static mcasm_static_9606ac6ee781d07fc7412a410a3d01eb [0]
-static mcasm_static_3347d7826977456985eb298fafc8d2d1 [0]
-static mcasm_static_96f954167b0312a79759e7d6eedea048 [1970170977, 109]
-static mcasm_static_ed411b8ea1db4c660946f1d0cf7d7c84 [1752198241, 97]
-static mcasm_static_935ce156945d83fe189d6d1fb62f3d4d [1851878498, 107]
-static mcasm_static_02f52d9d7774abefd0b58966e6109458 [1920233059, 108]
-static mcasm_static_7891d8bff072b4be705f89131953dd1e [1768384868, 116]
-static mcasm_static_049d6b4b724249042ebd8658c2e4eb32 [1885434471, 104]
-static mcasm_static_329a8b0006f7ffd20adcc493e8316cde [1702326124, 114]
-static mcasm_static_3491340a3fa4306b1af3e3dcdeb9b218 [1852404336, 116]
-static mcasm_static_48348f0c4c4db1fb87f7013525695792 [1668183408, 116]
-static mcasm_static_752db791e83bacc8e0bedfc24233a69a [1667330163, 101]
-static mcasm_static_bb5b3cec7061d4a020746b50226a063a [1701867637, 114]
-static mcasm_static_a1af3fa66a112420d7d12af0d5d89270 [1734960248, 29801]
-static mcasm_static_11ef57bef034bfa325b09f94b848cd7d [1869377396, 7497079]
-static mcasm_static_f2d84cb0e774a73575808a05051fb589 [1886744436, 7497072]
-static mcasm_static_60abe143d000b3980b623697fcd9a27a [0, 0]
+static mcasm_static_cf7b6a186de454c4e5352a76517b0009 [67]
+static mcasm_static_5b8cdf912760119a3498061c9a1399a5 [67]
+static mcasm_static_368956e07d994a0d9602a9c442d61606 [1230196560, 88]
+static mcasm_static_36914da6bd59d815d8c81917939de4c9 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2139062143, 2139062143]
+static mcasm_static_a4722d7b59115d329bef295b0b410b4c [46]
+static mcasm_static_096a9822b69c8a2f6a92e751d549904d [0]
+static mcasm_static_46f38d6012f8968693a85d47fe614e7a [0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_809586e309f25607abcec9f49f9040e1 [0]
+static mcasm_static_34be09132aa94ea6c44011704f6b43cb [0]
+static mcasm_static_f1d48bbc8be1887bff67e6383933d433 [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_cd151c8c883945b6891095bd78eb3dfb [1819635240, 10604]
+static mcasm_static_239e5e9659481212ddc5fbd1957554db [858927408, 926299444, 1111570744, 1178944579, 1246316615, 1313688651, 1381060687, 1448432723, 1515804759, 0]
+static mcasm_static_714bfdd7f1b92a6d455ab2f422417b1a [0]
+static mcasm_static_72813e9a63e7d0df6e7b21f9d09ab4b8 [5128526]
+static mcasm_static_1ece623353b1cab8f105ecb3c96a6b2e [4607561]
+static mcasm_static_c0290794bf6a4cf9ea4ec57a75895c97 [5136718]
+static mcasm_static_27878e4d2e3100fff1109604f5edb02c [7233902]
+static mcasm_static_9b1ccc4dbe8d4b32497ddbd5866c0886 [1768320585, 2037672302, 0]
+static mcasm_static_46e54ec3f8af5f554cfbe7ed9b3090fc [6712937]
+static mcasm_static_43b17c675882d75c627e42789c6be2c6 [1718503725, 1953066601, 121]
+static mcasm_static_8c2d8f6c217e4728de8446ab3309138c [1718511917, 0]
+static mcasm_static_9e57774e4e313d4e21c467fe7ba2541d [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257, 0]
+static mcasm_static_314cbd88965a3cf7229c2dfb436985d6 [858927408, 926299444, 1650538808, 1717920867, 1785292903, 1852664939, 1920036975, 1987409011, 2054781047, 0]
+static mcasm_static_71720d85d3d6c4ae24b78382d3498c8c [0, 0, 0, 0, 0, 0, 0, 0]
+static mcasm_static_e9fc84c310a3ec5b0bd63d591855e6b8 [825241648, 858796592, 892351536, 925906480, 959461424, 825307185, 858862129, 892417073, 925972017, 959526961, 825372722, 858927666, 892482610, 926037554, 959592498, 825438259, 858993203, 892548147, 926103091, 959658035, 825503796, 859058740, 892613684, 926168628, 959723572, 825569333, 859124277, 892679221, 926234165, 959789109, 825634870, 859189814, 892744758, 926299702, 959854646, 825700407, 859255351, 892810295, 926365239, 959920183, 825765944, 859320888, 892875832, 926430776, 959985720, 825831481, 859386425, 892941369, 926496313, 960051257]
+static mcasm_static_0162f9d0460b89d10b8609df1bafc310 [0]
+static mcasm_static_adcad3cf9ba1bba81274f642ce3ce287 [0]
+static mcasm_static_2d7ae119fc80d2d0735ce0f07ad083e2 [1970170977, 109]
+static mcasm_static_92e79ec19e19be7414c52c2f9183e4b1 [1752198241, 97]
+static mcasm_static_c3d0656ed319f73bbb74cd477a685fe0 [1851878498, 107]
+static mcasm_static_809dfcf8d01c52c5abe988c89e3923b0 [1920233059, 108]
+static mcasm_static_9eb773b8f39a5a18573bbc3d6d2ac4be [1768384868, 116]
+static mcasm_static_c5b0ce037834051c3f16e1abb32dfe62 [1885434471, 104]
+static mcasm_static_19df5b5060e7f2703ff9a8309280162e [1702326124, 114]
+static mcasm_static_d429d1241727042201bd8ecd949daaa9 [1852404336, 116]
+static mcasm_static_01697a09b4764cbe7c46d8850ebe4abe [1668183408, 116]
+static mcasm_static_25a4fae20a2dd6bb96790476aac01ae7 [1667330163, 101]
+static mcasm_static_8c065488832860db2ca2f96ee629c597 [1701867637, 114]
+static mcasm_static_37ef15edf3b3b67a8f98b3f38ed7a2df [1734960248, 29801]
+static mcasm_static_6eefa2ef94d8e44a1ca377c186c6b480 [1869377396, 7497079]
+static mcasm_static_372741a8cdfaffc5e296ef2474167b36 [1886744436, 7497072]
+static mcasm_static_51176b8ba9596b27d3a6effd2373a592 [0, 0]
 
 #ifndef __mcasm_and_85_defined
 #define __mcasm_and_85_defined 1
