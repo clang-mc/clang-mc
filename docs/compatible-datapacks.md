@@ -4,7 +4,7 @@ Run `clang hello.c` with the project's Mcasm Clang and matching `clang-mc` in th
 
 | Input | Automatic range | Single release |
 | --- | --- | --- |
-| C | `clang hello.c` | `clang -Xclang-mc=--mc-version -Xclang-mc=26.3 hello.c` |
+| C | `clang hello.c` | `clang -Xclang-mc --mc-version -Xclang-mc 26.3 hello.c` |
 | Assembly | `clang-mc -N demo hello.mcasm` | `clang-mc -N demo --mc-version 26.3 hello.mcasm` |
 
 ## Choosing a range
@@ -21,7 +21,7 @@ For an explicit target, the linker follows the root `data/` tree and the custom 
 
 ## Runtime selection
 
-With an explicit 26.3 target, `clang -O2 -Xclang-mc=--mc-version -Xclang-mc=26.3 demo.c` can fold long integer expressions into `compute` commands. The assembler keeps scoreboard arithmetic when an intermediate value might overflow. Automatic compatibility builds retain the software math implementations.
+With an explicit 26.3 target, `clang -O2 -Xclang-mc --mc-version -Xclang-mc 26.3 demo.c` can select [compute blocks](mcasm-compute.md) for integer, mixed numeric and packed byte expressions. LLVM can keep a wrapping operation on the scoreboard and feed its result to a block. Automatic compatibility builds retain the software math implementations. Writing a live `compute` block explicitly raises the minimum pack version to 26.3.
 
 The 26.3 runtime accelerates `fabsf`, `sqrtf`, `sinf`, `cosf`, `tanf`, `expf`, `powf`, `fmodf`, `floorf`, `ceilf`, `truncf` and `roundf` from `<math.h>`. The C trigonometric functions use argument reduction and polynomials. The slot operations in `<mcfpu.h>` expose Minecraft's own approximations and share scratch storage. Read the result before calling other code that uses the same slots. A failed native computation can write zero to storage.
 

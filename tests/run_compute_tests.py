@@ -615,14 +615,91 @@ api t_fsf:div:
     print("PASS fast_sf_with_mc263")
 
 
+def test_compute_blocks(tmp: Path) -> None:
+    src = """api t_block:clip:
+    compute rax {
+        sdiv %0, r0, r1
+        max %1, %0, 0
+        min %2, %1, 255
+        yield %2
+    }
+    ret
+api t_block:reuse:
+    compute r0 {
+        floor_mod %7, r0, 256
+        mul %12, %7, %7
+        add %13, %12, %7
+        yield %13
+    }
+    mov rax, r0
+    ret
+api t_block:scale:
+    compute rax {
+        from_int %0, r0
+        mul %1, %0, 2.5e-1f
+        from_float %2, %1
+        yield %2
+    }
+    ret
+"""
+    target = ["--mc-version", "26.3"]
+    proc, _ = compile_mcasm_raw(src, tmp, "blocks_pre", ["-E", *target])
+    assert proc.returncode == 0, proc.stderr
+    canonical = (tmp / "blocks_pre.mci").read_text(encoding="utf8")
+    assert "mul %12, %7, %7" in canonical and "yield %13" in canonical
+    assert "mul %1, %0, 0.25f" in canonical
+    for name, source, args in [
+        ("blocks_debug", src, ["-O0", "-g", *target]),
+        ("blocks_opt", canonical, ["-O2", *target]),
+        ("blocks_auto", src, ["-O2"]),
+    ]:
+        z = compile_mcasm(source, tmp, name, args)
+        with zipfile.ZipFile(z) as zf:
+            assert json.loads(zf.read("pack.mcmeta"))["pack"]["pack_format"] == 121
+            for fn in ("clip", "reuse", "scale"):
+                text = zf.read(f"data/t_block/function/{fn}.mcfunction").decode()
+                assert text.count("run compute default integer ") == 1, text
+                assert not any(line.lstrip().startswith(("yield ", "}", "mul %"))
+                               for line in text.splitlines()), text
+        m = load_interp(z)
+        for fn, x, y, want in [
+            ("clip", -7, -2, 3), ("clip", -7, 2, 0), ("clip", 65535, 1, 255),
+            ("reuse", -1, 0, 65280), ("reuse", 513, 0, 2),
+            ("scale", -7, 0, -1), ("scale", 16777219, 0, 4194305),
+        ]:
+            m.sset("r0", x)
+            m.sset("r1", y)
+            m.run_top("t_block:" + fn, None)
+            assert m.sget("rax") == want, (name, fn, x, y, m.sget("rax"), want)
+
+    proc, _ = compile_mcasm_raw(src, tmp, "blocks_old", ["--mc-version", "1.21.4"])
+    assert proc.returncode != 0 and "26.3" in proc.stderr + proc.stdout
+    expansion = "add %0, r0, 0\n" + "".join(
+        f"add %{n}, %{n - 1}, %{n - 1}\n" for n in range(1, 14))
+    for i, body in enumerate([
+        "add %0, %1, 1\nyield %0", "add %0, r0, 1\nsub %0, %0, 1\nyield %0",
+        "add %0, r0, 1", "add %0, 1, 2\nyield %0\nyield %0",
+        "add %0, r0, 0.5f\nyield %0", "from_int %0, r1\nyield %0",
+        "from_float %0, +-1.5f\nyield %0", "from_float %0, 1e999f\nyield %0",
+        "from_float %0, 1.5junkf\nyield %0",
+        "mul %0, r0, [r1]\nyield %0", "inline say hello", "jmp .exit",
+        expansion + "yield %13",
+    ]):
+        source = "api t_block:bad:\ncompute rax {\n" + body + "\n}\nret\n"
+        proc, _ = compile_mcasm_raw(source, tmp, f"blocks_bad_{i}", target)
+        assert proc.returncode != 0, body
+    print("PASS compute_blocks")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="compute_test_") as td:
         tmp = Path(td)
+        test_compute_blocks(tmp)
         test_version_gating_and_wpo(tmp)
         test_shifts_and_isqrt(tmp)
         test_fpu_and_mathf(tmp)
         test_fast_sf_with_mc263(tmp)
-    print("\n4/4 compute test suites passed")
+    print("\n5/5 compute test suites passed")
     return 0
 
 

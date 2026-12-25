@@ -58,6 +58,7 @@ target("clang-mc-core")
         "src/cpp/i18n/I18n.cpp",
         "src/cpp/ir/IR.cpp",
         "src/cpp/ir/IRCommon.cpp",
+        "src/cpp/ir/ops/Compute.cpp",
         "src/cpp/ir/OpCommon.cpp",
         "src/cpp/ir/controlFlow/JmpTable.cpp",
         "src/cpp/ir/verify/Verifier.cpp",

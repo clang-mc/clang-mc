@@ -19,6 +19,7 @@
 #include "ir/iops/Special.h"
 #include "ir/ops/Static.h"
 #include "ir/ops/Inline.h"
+#include "ir/ops/Compute.h"
 #include "ir/iops/CmpLike.h"
 #include "parse/PreProcessor.h"
 #include "random"
@@ -53,6 +54,7 @@ void IR::parse(std::string &&code) {
             continue;
         }
 
+        bool inCompute = false;
         try {
             if (str[0] == '#') {
                 auto splits = string::split(str.substr(1), ' ', 2);
@@ -136,8 +138,18 @@ void IR::parse(std::string &&code) {
                     context.setCAbi(true);
                     continue;
                 }
+                const auto start = i;
+                const auto firstLine = lineState.lineNumber;
                 OpPtr op;
-                if (str == "cinit") {
+                if ((str.front() == 'c' || str.front() == 'C') &&
+                    str.size() >= 7 && (str.size() == 7 || str[7] == ' ') &&
+                    string::toLowerCase(str.substr(0, 7)) == "compute") {
+                    inCompute = str.ends_with('{');
+                    if (config.getMcVersion() && *config.getMcVersion() < McVersion{26, 3, 0})
+                        throw ParseException(i18n("ir.compute.version"));
+                    op = Compute::parse(lines, i, lineState);
+                    inCompute = false;
+                } else if (str == "cinit") {
                     if (!hasCAbi) {
                         throw ParseException(i18nFormat("ir.invalid_op", str));
                     }
@@ -166,8 +178,10 @@ void IR::parse(std::string &&code) {
                     }
                 }
 
-                this->sourceMap.emplace(op.get(), lines[i]);
-                this->lineStateMap.emplace(op.get(), lineState);
+                this->sourceMap.emplace(op.get(), lines[start]);
+                auto origin = lineState;
+                origin.lineNumber = firstLine;
+                this->lineStateMap.emplace(op.get(), std::move(origin));
 
                 if (Label *ptr = INSTANCEOF(op, Label)) {
                     if (!ptr->getLocal()) {
@@ -184,6 +198,13 @@ void IR::parse(std::string &&code) {
         } catch (const ParseException &e) {
             logger->error(createIRMessage(lineState, lines[i], e.what()));
             errors++;
+            // The remaining local definitions are not top-level instructions.
+            if (inCompute) {
+                while (i + 1 < lines.size() && string::trim(string::removeComment(lines[i])) != "}") {
+                    ++i;
+                    ++lineState.lineNumber;
+                }
+            }
         }
     }
 
@@ -476,7 +497,10 @@ static bool emitWithLoader(const OpPtr &op, BuildContext &context, StringBuilder
             builder.appendLine(source);
             if (source != strEval) {
                 builder.append("# aka '");
-                builder.append(strEval);
+                for (auto part : string::split(strEval, '\n')) {
+                    if (part.data() != strEval.data()) builder.append("\n# ");
+                    builder.append(part);
+                }
                 builder.appendLine('\'');
             }
         }

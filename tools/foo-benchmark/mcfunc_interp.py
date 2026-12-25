@@ -32,7 +32,7 @@ for f in glob.glob(os.path.join(ROOT, 'data', '**', '*.mcfunction'), recursive=T
     for ln in open(f, encoding='utf-8'):
         ln = ln.rstrip('\n')
         s = ln.strip()
-        if s:
+        if s and not s.startswith('#'):
             lines.append(s)
     FUNCS[key] = lines
 
