@@ -7,6 +7,7 @@
 
 #include <cstdlib>
 #include "utils/Native.h"
+#include "utils/string/StringUtils.h"
 
 #if defined(__clang__)
 #  pragma clang diagnostic push
@@ -40,12 +41,17 @@ public:
     }
 
     FORCEINLINE std::string generate() {
-        auto result = std::string(length, '\0');
-        for (size_t i = 0; i < length; i++) {
-            result[i] = DICTIONARY[counters[i]];
+        while (true) {
+            auto result = std::string(length, '\0');
+            for (size_t i = 0; i < length; i++) {
+                result[i] = DICTIONARY[counters[i]];
+            }
+            incrementCounters();
+            // 短名可能直接用作 .mcfunction 文件名，在所有平台上跳过设备名。
+            if (!string::isWindowsReservedDeviceName(result)) {
+                return result;
+            }
         }
-        incrementCounters();
-        return result;
     }
 
 private:

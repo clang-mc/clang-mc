@@ -3,6 +3,7 @@
 #include "config/ArgParser.h"
 #include "ir/OpCommon.h"
 #include "objects/Int.h"
+#include "objects/NameGenerator.h"
 #include "parse/PreProcessor.h"
 #include "utils/string/StringUtils.h"
 
@@ -15,6 +16,19 @@
 
 #define CATCH_CONFIG_MAIN
 #include <catch2/catch_all.hpp>
+
+TEST_CASE("NameGenerator skips Windows device names without losing other short names") {
+    NameGenerator generator;
+    // All one- to three-letter names except aux, con, nul and prn.
+    constexpr size_t count = 26 + 26 * 26 + 26 * 26 * 26 - 4;
+    HashSet<std::string> seen;
+    for (size_t i = 0; i < count; ++i) {
+        const auto name = generator.generate();
+        REQUIRE(string::isValidMCFunctionPath(name));
+        REQUIRE(seen.emplace(name).second);
+    }
+    CHECK(generator.generate() == "aaaa");
+}
 
 TEST_CASE("removeComment keeps comment markers inside quoted literals") {
     CHECK(string::removeComment("inline tellraw @a {\"text\":\"; //\"}")
