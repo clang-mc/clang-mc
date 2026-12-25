@@ -1,19 +1,22 @@
 name: Set up Mcasm Clang
-description: Build or restore the compiler paired with the checked-in C runtime
+description: Build or restore Mcasm Clang and the matching LTO tools
 inputs:
   revision:
-    description: Commit of clang-mc/llvm-project used to produce the runtime
+    description: Commit of clang-mc/llvm-project paired with this assembler and runtime
     required: false
-    default: "adc1e545b45bdc0087c422c108b6c2179c65d0bd"
+    default: "d68c1a62d5adaa17306b632757245cd25183d3c9"
 runs:
   using: composite
   steps:
-    - name: Cache Mcasm Clang
+    - name: Cache Mcasm Clang and LTO tools
       id: mcasm-clang
       uses: actions/cache@v4
       with:
-        path: build/bin/clang.exe
-        key: mcasm-clang-${{ runner.os }}-${{ inputs.revision }}
+        path: |
+          build/bin/clang.exe
+          build/bin/llvm-link.exe
+          build/bin/opt.exe
+        key: mcasm-clang-lto-${{ runner.os }}-${{ runner.arch }}-${{ inputs.revision }}
 
     - name: Check out the Mcasm Clang source
       if: steps.mcasm-clang.outputs.cache-hit != 'true'
@@ -24,7 +27,7 @@ runs:
         path: .ci-llvm
         persist-credentials: false
 
-    - name: Build Mcasm Clang
+    - name: Build Mcasm Clang and LTO tools
       if: steps.mcasm-clang.outputs.cache-hit != 'true'
       shell: pwsh
       run: |
@@ -34,6 +37,15 @@ runs:
           -DLLVM_INCLUDE_TESTS=OFF -DCLANG_INCLUDE_TESTS=OFF `
           -DLLVM_INCLUDE_EXAMPLES=OFF -DLLVM_INCLUDE_BENCHMARKS=OFF
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        cmake --build $llvmBuild --config Release --target clang --parallel 2
+        cmake --build $llvmBuild --config Release --target clang llvm-link opt --parallel 2
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        Copy-Item -LiteralPath (Join-Path $llvmBuild 'Release/bin/clang.exe') -Destination 'build/bin/clang.exe'
+        foreach ($tool in 'clang.exe', 'llvm-link.exe', 'opt.exe') {
+          Copy-Item -LiteralPath (Join-Path $llvmBuild "Release/bin/$tool") -Destination 'build/bin/'
+        }
+
+    # The bitcode belongs to the current clang-mc checkout, even on a tool cache hit.
+    - name: Install Mcasm runtime bitcode
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory -Force -Path 'build/lib/mcasm' | Out-Null
+        Copy-Item -Path 'src/resources/lib/mcasm/*.bc' -Destination 'build/lib/mcasm/'

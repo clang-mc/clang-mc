@@ -99,6 +99,12 @@ jobs:
           PYTHONUTF8: '1'
         run: python tests/run_fast_tests.py
 
+      - name: Test Mcasm compute lowering with and without LTO
+        if: matrix.filename == 'windows-amd64.exe'
+        env:
+          PYTHONUTF8: '1'
+        run: python tests/run_llvm_compute_tests.py
+
       - name: Upload artifact
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
