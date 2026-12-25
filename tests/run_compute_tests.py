@@ -687,6 +687,9 @@ api t_block:chain:
 
     proc, _ = compile_mcasm_raw(src, tmp, "blocks_old", ["--mc-version", "1.21.4"])
     assert proc.returncode != 0 and "26.3" in proc.stderr + proc.stdout
+    proc, _ = compile_mcasm_raw("api t_block:bad:\ncompute rax {\nadd %bad, r0, 1\n}\nret\n",
+                                tmp, "blocks_local", target)
+    assert proc.returncode != 0 and "%0" in proc.stderr + proc.stdout, proc.stderr
     expansion = "add %0, r0, 0\n" + "".join(
         f"add %{n}, %{n - 1}, %{n - 1}\n" for n in range(1, 14))
     for i, body in enumerate([

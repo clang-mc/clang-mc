@@ -190,8 +190,8 @@ target("clang-mc-core")
             text = text:gsub('"', '\\"')
             text = text:gsub("\n", '\\n"\n"')
 
-            -- 替换模板占位符
-            content = content:gsub("@" .. lang.key .. "@", text)
+            -- 用回调原样插入译文，防止 gsub 将 %0 等字面量解释为匹配引用。
+            content = content:gsub("@" .. lang.key .. "@", function() return text end)
         end
 
         os.mkdir(outdir)
