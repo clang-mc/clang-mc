@@ -4,7 +4,7 @@ inputs:
   revision:
     description: Commit of clang-mc/llvm-project paired with this assembler and runtime
     required: false
-    default: "d68c1a62d5adaa17306b632757245cd25183d3c9"
+    default: "7f6eb5fb97991f9398baec7c4af4ea02fb1fd1ed"
 runs:
   using: composite
   steps:

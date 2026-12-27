@@ -116,6 +116,20 @@ jobs:
           MCFINTERP_DIR: ${{ github.workspace }}/.ci-mcfinterp
         run: python tests/run_llvm_compute_tests.py
 
+      - name: Test Mcasm numeric conversions
+        if: matrix.filename == 'windows-amd64.exe'
+        env:
+          PYTHONUTF8: '1'
+          MCFINTERP_DIR: ${{ github.workspace }}/.ci-mcfinterp
+        run: python tests/run_llvm_conversion_tests.py
+
+      - name: Test Mcasm floating-point register lowering
+        if: matrix.filename == 'windows-amd64.exe'
+        env:
+          PYTHONUTF8: '1'
+          MCFINTERP_DIR: ${{ github.workspace }}/.ci-mcfinterp
+        run: python tests/run_llvm_fpu_tests.py
+
       - name: Upload artifact
         if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
         uses: actions/upload-artifact@v4
