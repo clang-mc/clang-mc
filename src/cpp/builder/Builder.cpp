@@ -3,6 +3,7 @@
 //
 
 #include "Builder.h"
+#include "FloatCodec.h"
 #include "RuntimePack.h"
 #include "extern/ResourceManager.h"
 #include "PostOptimizer.h"
@@ -287,6 +288,13 @@ void Builder::build() {
         }
     }
 
+    const auto floats = FloatCodec::resources(context, mcFunctions);
+    for (const auto &[relative, body] : floats.providers) {
+        const auto path = config.getBuildDir() / relative;
+        ensureParentDir(path);
+        writeFile(path, body);
+        floatProviderPaths.insert(relative);
+    }
     for (auto &mcFunction: mcFunctions) {
         for (const auto &entry: mcFunction) {
             const auto &path = config.getBuildDir() / entry.first;
@@ -349,6 +357,11 @@ void Builder::build() {
 
     FuncName onLoadFunc = allocateGeneratedFunc(dataFuncName);
     StringBuilder onLoadFuncContent = StringBuilder("schedule function std:init_vm 1t");
+    // Storage survives reloads. Only programs using native float registers
+    // need to discard stale values. The first write creates the path lazily.
+    if (floats.usesRegisters) {
+        onLoadFuncContent.append("\ndata remove storage std:fp regs");
+    }
     if (!dataFuncName.empty()) {
         onLoadFuncContent.append(fmt::format("\nschedule function {} 1t", dataFuncName));
     }
@@ -482,7 +495,11 @@ void Builder::link() const {
     auto extra = readPackFiles(config.getDataDir(), false, &verbatim);
     auto roots = readPackFiles(config.getBuildDir(), true);
     const auto active = runtimepack::activeResources(extra, config.getMcVersion());
-    for (const auto &[path, source] : active) roots.insert_or_assign(path, extra.at(source));
+    for (const auto &[path, source] : active) {
+        if (floatProviderPaths.contains(path))
+            throw ParseException(fmt::format("reserved float provider: {}", path.generic_string()));
+        roots.insert_or_assign(path, extra.at(source));
+    }
     const auto usage = scanRuntimeUsage(config, roots);
     const auto &target = config.getMcVersion();
     const auto first = target.value_or(usage.minimum);

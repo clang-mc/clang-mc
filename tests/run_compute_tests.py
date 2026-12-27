@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify Minecraft 26.3 `/compute` arithmetic acceleration (Items 1 & 2):
   - Version gating (--mc-version 1.21.4 vs 26.3) & provider WPO
+  - Typed compute blocks, scalar float registers, conversion and register lifetime
   - Bit-exact dynamic shifts (__pow2u and C << / >>) & isqrt
   - Bit-exact IEEE-754 unpack/pack round-trip & <math.h> *f() hardware FPU accuracy
   - Native <mcfpu.h> fused ops (dot4, poly3, hypot, length3)
@@ -696,9 +697,9 @@ api t_block:reuse:
     ret
 api t_block:scale:
     compute rax {
-        from_int %0, r0
-        mul %1, %0, 2.5e-1f
-        from_float %2, %1
+        itof %0, r0
+        fmul %1, %0, 2.5e-1f
+        ftoi %2, %1
         yield %2
     }
     ret
@@ -718,7 +719,7 @@ api t_block:chain:
     assert proc.returncode == 0, proc.stderr
     canonical = (tmp / "blocks_pre.mci").read_text(encoding="utf8")
     assert "mul %12, %7, %7" in canonical and "yield %13" in canonical
-    assert "mul %1, %0, 0.25f" in canonical
+    assert "fmul %1, %0, 0.25f" in canonical
     for name, source, args in [
         ("blocks_debug", src, ["-O0", "-g", *target]),
         ("blocks_opt", canonical, ["-O2", *target]),
@@ -756,9 +757,9 @@ api t_block:chain:
     for i, body in enumerate([
         "add %0, %1, 1\nyield %0", "add %0, r0, 1\nsub %0, %0, 1\nyield %0",
         "add %0, r0, 1", "add %0, 1, 2\nyield %0\nyield %0",
-        "add %0, r0, 0.5f\nyield %0", "from_int %0, r1\nyield %0",
-        "from_float %0, +-1.5f\nyield %0", "from_float %0, 1e999f\nyield %0",
-        "from_float %0, 1.5junkf\nyield %0",
+        "add %0, r0, 0.5f\nyield %0", "itof %0, r1\nyield %0",
+        "ftoi %0, +-1.5f\nyield %0", "ftoi %0, 1e999f\nyield %0",
+        "ftoi %0, 1.5junkf\nyield %0",
         "mul %0, r0, [r1]\nyield %0", "inline say hello", "jmp .exit",
         expansion + "yield %13",
     ]):
@@ -768,16 +769,200 @@ api t_block:chain:
     print("PASS compute_blocks")
 
 
+def test_float_register_load(tmp: Path) -> None:
+    # A float operation inside a pure numeric block does not use FPR storage.
+    for i, (body, uses_registers) in enumerate([
+        ("mov rax, 123", False),
+        ("compute rax {\nitof %0, r0\nftoi %1, %0\nyield %1\n}", False),
+        ("compute rax {\nfdec %0, r0\nftoi %1, %0\nyield %1\n}", False),
+        ("mov rax, 1\nret\nexport t_fp:dead:\nitof f0, r1\nfenc rax, f0", False),
+        ("ftoi rax, f0", True), ("itof f0, r0", True), ("fenc rax, f0", True),
+        ("itof f0, r0\nfmul f1, f0, 2f\nftoi rax, f1", True),
+    ]):
+        archive = compile_mcasm(f"api t_fp:load:\n{body}\nret\n", tmp, f"fp_load_{i}", ["-O2"])
+        m = load_vm(archive)
+        with zipfile.ZipFile(archive) as zf:
+            entries = json.loads(zf.read("data/minecraft/tags/function/load.json"))["values"]
+        lines = [line.raw for entry in entries for line in m.funcs[entry]]
+        assert lines.count("data remove storage std:fp regs") == int(uses_registers), (body, lines)
+        if uses_registers:
+            m.store.set("std:fp", "regs.f0", 3.5)
+            m.store.set("std:fp", "other", 7)
+            initialize(m, entries)
+            assert not m.store.exists("std:fp", "regs") and m.store.get("std:fp", "other") == 7
+            m.run_top("t_fp:load", None)
+            if body.startswith("ftoi"):
+                assert m.score.get("rax") == 0
+    print("PASS float_register_load")
+
+
+def test_float_registers(tmp: Path) -> None:
+    src = """api t_fp:numeric:
+    itof f0, r0
+    fmov f1, 0.25f
+    fmul f0, f0, f1
+    fadd f1, f0, -2.5f
+    ftoi rax, f1
+    ret
+api t_fp:alias:
+    fmov f0, 1.25f
+    fmov f1, 4f
+    fmov F7, -3f
+    compute f0 {
+        fmul %0, f0, f1
+        fadd %1, %0, f7
+        fadd %2, %1, f0
+        yield %2
+    }
+    fmov f2, f0
+    ftoi rax, f2
+    ret
+api t_fp:roundtrip:
+    fdec f0, r0
+    fenc rax, f0
+    ret
+api t_fp:literal:
+    fdec f0, 0x3f800000
+    fenc rax, f0
+    ret
+api t_fp:nested:
+    compute f2 {
+        fdec %0, r1
+        fadd %1, %0, 0.5f
+        yield %1
+    }
+    compute rax {
+        fenc %0, f2
+        add %1, %0, 1
+        yield %1
+    }
+    ret
+api t_fp:barrier:
+    fmov f5, 4.25f
+    call observe
+    fmov f5, 7.5f
+    inline data modify storage std:vm captured set from storage std:fp regs.f5
+    fmov f5, 9.5f
+    ftoi rax, f5
+    ret
+observe:
+    ftoi r2, f5
+    ret
+api t_fp:overwrite:
+    fdec f3, x15
+    fmov f3, -8.5f
+    ftoi rax, f3
+    ret
+"""
+    cases = {
+        "fadd": ("1.5f, 2f", 3.5), "fsub": ("1.5f, 2f", -0.5),
+        "fmul": ("-1.5f, 2f", -3.0), "fdiv": ("7f, 2f", 3.5),
+        "frem": ("-7.25f, 2f", -1.25), "fpow": ("2f, 3f", 8.0),
+        "fmin": ("0.5f, -1.5f", -1.5), "fmax": ("0.5f, -1.5f", 0.5),
+        "fabs": ("-3.25f", 3.25), "fneg": ("2.25f", -2.25),
+        "fsqrt": ("6.25f", 2.5), "fceil": ("-1.25f", -1.0),
+        "ffloor": ("-1.25f", -2.0), "fround": ("1.75f", 2.0),
+        "ftrunc": ("-1.75f", -1.0), "fsin": ("0f", 0.0), "fcos": ("0f", 1.0),
+    }
+    for op, (args, _) in cases.items():
+        src += f"api t_fp:{op}:\n    {op} f6, {args}\n    ret\n"
+    target = ["--mc-version", "26.3"]
+    proc, _ = compile_mcasm_raw(src, tmp, "fp_pre", ["-E", *target])
+    assert proc.returncode == 0, proc.stderr
+    canonical = (tmp / "fp_pre.mci").read_text(encoding="utf8")
+    assert "fmov f7, -3f" in canonical and "compute f0 {" in canonical
+    assert "fdec %0, r1" in canonical and "fenc %0, f2" in canonical
+    for name, source, args in [
+        ("fp_debug", src, ["-O0", "-g", *target]),
+        ("fp_opt", canonical, ["-O2", *target]),
+        ("fp_auto", src, ["-O2"]),
+    ]:
+        archive = compile_mcasm(source, tmp, name, args)
+        with zipfile.ZipFile(archive) as zf:
+            assert json.loads(zf.read("pack.mcmeta"))["pack"]["pack_format"] == 121
+            text = zf.read("data/t_fp/function/nested.mcfunction").decode()
+            assert text.count("set compute default float ") == 1, text
+            assert text.count("run compute default integer ") == 1, text
+            assert "std:fp regs.f2" in text and "std:fp/dec/r1" in text and "std:fp/enc/f2" in text
+            moves = zf.read("data/t_fp/function/roundtrip.mcfunction").decode()
+            assert "set compute default float std:fp/dec/r0" in moves, moves
+            assert "run compute default integer std:fp/enc/f0" in moves, moves
+            if "-O2" in args:
+                assert not any("/fp/dec/x15." in path for path in zf.namelist())
+        m = load_vm(archive)
+        m.store.set("std:vm", "regs.f2", -1234.0)  # std:vm is disjoint from std:fp
+        for op, (_, expected) in cases.items():
+            m.run_top("t_fp:" + op, None)
+            assert m.store.get("std:fp", "regs.f6") == expected, (name, op)
+        for x, want in [(10, 0), (-7, -4), (16777219, 4194302)]:
+            m.score.set("r0", x)
+            m.run_top("t_fp:numeric", None)
+            assert m.score.get("rax") == want, (name, x, m.score.get("rax"))
+        m.run_top("t_fp:alias", None)
+        assert m.score.get("rax") == 3 and m.store.get("std:fp", "regs.f2") == 3.25
+        assert m.store.get("std:fp", "regs.f7") == -3.0 and m.store.get("std:vm", "regs.f2") == -1234.0
+        m.run_top("t_fp:literal", None)
+        assert m.score.get("rax") == f32_u32(1.0) and m.store.get("std:fp", "regs.f0") == 1.0
+        m.score.set("r1", f32_u32(1.5))
+        m.run_top("t_fp:nested", None)
+        assert m.score.get("rax") == f32_u32(2.0) + 1 and m.store.get("std:fp", "regs.f2") == 2.0
+        m.run_top("t_fp:barrier", None)
+        assert (m.score.get("r2"), m.store.get("std:vm", "captured"), m.score.get("rax")) == (4, 7.5, 9)
+        m.run_top("t_fp:overwrite", None)
+        assert m.score.get("rax") == -8
+        assert all(f"f{i}" not in m.score.scores for i in range(8))
+        # The codec suite checks every exponent bin. Exercise register reuse
+        # across calls here, including the subnormal/normal boundary.
+        for bits in (0, 1, 0x007fffff, 0x00800000, 0x7f7fffff, 0x80000001, 0xbf800000, 0xff7fffff):
+            m.score.set("r0", u32_to_i32(bits))
+            m.run_top("t_fp:roundtrip", None)
+            assert i32_to_u32(m.score.get("rax")) == bits, (name, hex(bits), m.score.get("rax"))
+            assert m.store.get("std:fp", "regs.f0") == u32_f32(bits), (name, hex(bits))
+    print("PASS float_registers")
+
+
+def test_float_diagnostics(tmp: Path) -> None:
+    old = "api t_fp:bad:\nitof f0, r0\nret\n"
+    proc, _ = compile_mcasm_raw(old, tmp, "fp_old", ["--mc-version", "1.21.4"])
+    assert proc.returncode != 0 and "26.3" in proc.stderr + proc.stdout
+    bad = [
+        "fadd f0, f1, 2", "fadd f0, r1, r2", "fadd r0, f1, f2", "fmov f8, f0",
+        "fmov f0, %0", "fmov f0, 0", "fmov f00, 0f", "fmov r1, 0f",
+        "ftoi f0, f1", "itof r1, r2", "itof f0, f1", "ftoi r1, r2",
+        "fdec f0, 0x7f800000", "fdec f0, -1", "fdec f0, f1", "fenc r0, 1f",
+        "fadd f0, f1", "fmov f0, 0f,", "itof f0, -", "itof f0, --1", "itof f0, 0x-1",
+        "mov r0, f0", "mov f0, 0", "add f1, 1", "mov r0, [f0]", "mov r0, [r1+f2*4]",
+        "push f0", "pop f0",
+        "compute f0 {\nadd %0, r0, r1\nyield %0\n}",
+        "compute rax {\nfmov %0, f0\nfenc %1, %0\nyield %1\n}",
+        "compute f1 {\nadd %0, r0, 0\nfdec %1, %0\nyield %1\n}",
+        "compute f1 {\nfrom_int %0, r0\nyield %0\n}",
+        "compute r0 {\nfrom_float %0, 1.5f\nyield %0\n}",
+    ]
+    for op in ("add", "sub", "mul", "min", "max", "pow"):
+        bad.append(f"compute f0 {{\n{op} %0, 2f, 3f\nyield %0\n}}")
+    for op in ("abs", "sqrt", "sin", "cos", "ceil", "floor", "truncate", "round"):
+        bad.append(f"compute f0 {{\n{op} %0, 2f\nyield %0\n}}")
+    for i, body in enumerate(bad):
+        proc, _ = compile_mcasm_raw(f"api t_fp:bad:\n{body}\nret\n", tmp, f"fp_bad_{i}",
+                                    ["-E", "--mc-version", "26.3"])
+        assert 0 < proc.returncode < 256 and (proc.stderr or proc.stdout), (body, proc.returncode)
+    print("PASS float_diagnostics")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="compute_test_") as td:
         tmp = Path(td)
         test_compute_blocks(tmp)
+        test_float_register_load(tmp)
+        test_float_registers(tmp)
+        test_float_diagnostics(tmp)
         test_version_gating_and_wpo(tmp)
         test_shifts_and_isqrt(tmp)
         test_fpu_and_mathf(tmp)
         test_inverse_float(tmp)
         test_fast_sf_with_mc263(tmp)
-    print("\n6/6 compute test suites passed")
+    print("\n9/9 compute test suites passed")
     return 0
 
 

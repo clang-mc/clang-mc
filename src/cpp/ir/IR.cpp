@@ -47,6 +47,7 @@ void IR::parse(std::string &&code) {
 
     size_t errors = 0;
     bool hasCAbi = false;
+    const bool legacyTarget = config.getMcVersion() && *config.getMcVersion() < McVersion{26, 3, 0};
     for (size_t i = 0; i < lines.size(); ++i, ++lineState.lineNumber) {
         const auto str = string::trim(string::removeComment(lines[i]));
         if (UNLIKELY(str.empty())) {
@@ -144,8 +145,7 @@ void IR::parse(std::string &&code) {
                     str.size() >= 7 && (str.size() == 7 || str[7] == ' ') &&
                     string::toLowerCase(str.substr(0, 7)) == "compute") {
                     inCompute = str.ends_with('{');
-                    if (config.getMcVersion() && *config.getMcVersion() < McVersion{26, 3, 0})
-                        throw ParseException(i18n("ir.compute.version"));
+                    if (legacyTarget) throw ParseException(i18n("ir.compute.version"));
                     op = Compute::parse(lines, i, lineState);
                     inCompute = false;
                 } else if (str == "cinit") {
@@ -159,6 +159,7 @@ void IR::parse(std::string &&code) {
                     op = std::make_unique<CInitializer>(std::move(name));
                 } else {
                     op = createOp(lineState, str);
+                    if (legacyTarget && INSTANCEOF(op, Compute)) throw ParseException(i18n("ir.compute.version"));
                 }
 
                 if (Label *ptr = INSTANCEOF(op, Label)) {

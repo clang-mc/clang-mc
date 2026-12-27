@@ -29,6 +29,7 @@ COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("whole-program optimization", [PYTHON, "tests/run_wpo_tests.py"]),
     ("fast soft-float", [PYTHON, "tests/run_fast_sf_tests.py"]),
     ("mc26.3 compute accel", [PYTHON, "tests/run_compute_tests.py"]),
+    ("binary32 providers", [PYTHON, "tests/run_float_codec_tests.py"]),
     ("stopwatch scheduler & time", [PYTHON, "tests/run_sched_tests.py"]),
     ("obfuscation", [PYTHON, "tests/run_obf_tests.py"]),
 )

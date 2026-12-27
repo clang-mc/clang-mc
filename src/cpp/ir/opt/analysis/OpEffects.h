@@ -6,7 +6,7 @@
 // 这里给出的模型对 clang-mc VM 保守但正确：vm_regs 是全局、持久、跨函数的状态，
 // 任何 call/calld/syscall/inline 都可能读写任意寄存器；内存(Ptr)操作会在 compile()
 // 阶段偷偷借用 rax/s* 做中转（见 Movd.h 注释）。因此：
-//   - 只对“可跟踪寄存器”(pushable 通用寄存器 rax/r0-7/t0-7/x0-15) 做常量/活跃性推理；
+//   - 只跟踪可压栈的通用寄存器与浮点寄存器的活跃性，常量传播只处理通用寄存器；
 //   - barrier 指令清空一切已知常量、并把所有可跟踪寄存器视为被使用；
 //   - clobbersScratch 表示该指令可能顺带破坏 rax（内存类指令），据此让 rax 常量失效。
 //
@@ -45,10 +45,10 @@
 
 namespace opt {
 
-// 可安全跟踪的通用寄存器：pushable 的通用寄存器（rax/r0-7/t0-7/x0-15）。
+// 浮点寄存器有独立的存储和读写集合，不能通过整数栈 push/pop。
 // rsp/shp/s0-s4/sb_* 都是 pushable=false，被排除在外。
 FORCEINLINE bool isTrackable(const Register *r) {
-    return r != nullptr && r->getPushable();
+    return r != nullptr && (r->getPushable() || r->getFloating());
 }
 
 // rax 是 clang-mc 事实上的暂存寄存器：内存类指令 compile() 时可能借它中转。

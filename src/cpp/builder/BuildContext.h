@@ -15,9 +15,12 @@ private:
     std::string startFunc;
     std::vector<i32> staticData;
     bool cAbi = false;
+    bool usesFloatRegisters = false;
     // Initialized once by the ABI v2 data loader, before any C initializer.
     std::set<i32> scoreConstants;
     std::set<std::string> heapRegisters;
+    // One source leaf per binary32 conversion. Build the provider trees after DCE.
+    HashMap<std::string, Json> floatCodecSources;
     std::vector<std::string> cInitializers;
     std::shared_ptr<Register> staticBaseReg;
     // 编译期累积的内部（非 export/extern/api）函数 mc 名（ns:path 形式），
@@ -33,8 +36,10 @@ public:
 
     DATA(StaticData, staticData);
     DATA_POD(CAbi, cAbi);
+    DATA_POD(UsesFloatRegisters, usesFloatRegisters);
     GETTER(ScoreConstants, scoreConstants);
     GETTER(HeapRegisters, heapRegisters);
+    GETTER(FloatCodecSources, floatCodecSources);
     GETTER(CInitializers, cInitializers);
 
     // Physical slots. Raw assembly retains its original zero-based layout.

@@ -5,6 +5,7 @@
 #ifndef CLANG_MC_REGISTER_H
 #define CLANG_MC_REGISTER_H
 
+#include <array>
 #include "Value.h"
 #include "i18n/I18n.h"
 #include "utils/string/StringUtils.h"
@@ -15,8 +16,10 @@ class Register : public Value {
 private:
     const std::string name;
     const bool pushable;
+    const bool floating;
 
-    explicit Register(std::string name, bool pushable) noexcept : name(std::move(name)), pushable(pushable) {
+    explicit Register(std::string name, bool pushable, bool floating = false) noexcept :
+        name(std::move(name)), pushable(pushable), floating(floating) {
     }
 
     friend class Registers;
@@ -27,6 +30,8 @@ public:
     GETTER(Name, name);
 
     GETTER_POD(Pushable, pushable)
+
+    GETTER_POD(Floating, floating)
 
     [[nodiscard]] std::string toString() const noexcept override {
         return getName();
@@ -95,6 +100,29 @@ public:
     static inline const auto S2 = create("s2", false);
     static inline const auto S3 = create("s3", false);
     static inline const auto S4 = create("s4", false);
+
+    // Only typed instructions can address NBT registers. In particular, the
+    // ordinary register parser must never turn fN into a vm_regs score.
+    static constexpr size_t FloatCount = 8;
+
+    static const Register *floatFromName(std::string_view name) {
+        if (!name.starts_with('f') && !name.starts_with('F')) return nullptr;
+        static const auto bank = [] {
+            std::array<std::unique_ptr<Register>, FloatCount> result;
+            for (size_t i = 0; i < result.size(); ++i)
+                result[i].reset(new Register("f" + std::to_string(i), false, true));
+            return result;
+        }();
+        const auto lowered = string::toLowerCase(name);
+        for (const auto &reg : bank)
+            if (reg->getName() == lowered) return reg.get();
+        return nullptr;
+    }
+
+    static const Register *fromComputeName(std::string_view name) {
+        if (const auto *reg = floatFromName(name)) return reg;
+        return fromName(name).get();
+    }
 
     static std::shared_ptr<Register> fromName(const std::string_view &name) {
         SWITCH_STR(string::toLowerCase(name)) {

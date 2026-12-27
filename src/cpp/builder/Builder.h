@@ -16,6 +16,7 @@ private:
     std::vector<McFunctions> mcFunctions;
     BuildContext context;
     Path onLoadFuncPath;
+    std::set<Path> floatProviderPaths;
 public:
     explicit Builder(const Config &config, std::vector<McFunctions> &&mcFunctions, BuildContext context) :
         config(config), mcFunctions(std::move(mcFunctions)), context(context) {

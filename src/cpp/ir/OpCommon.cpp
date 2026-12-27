@@ -12,8 +12,8 @@
 #pragma clang diagnostic ignored "-Wunsafe-buffer-usage"
 
 PURE i32 parseToNumber(std::string_view string) {
-    assert(!string.empty());
     string = string::trim(string);
+    if (string.empty()) throw ParseException(i18n("ir.op.invalid_number_format"));
 
     // 字符
     if (string.front() == '\'' && string.back() == '\'' && string.size() == 3) {
@@ -33,6 +33,8 @@ PURE i32 parseToNumber(std::string_view string) {
             string = string::trim(string.substr(1));
         }
     }
+
+    if (string.empty()) throw ParseException(i18n("ir.op.invalid_number_format"));
 
     // 处理前缀
     if (string.size() > 2) {
@@ -57,6 +59,9 @@ PURE i32 parseToNumber(std::string_view string) {
         base = 8;
         string = string.substr(0, string.size() - 1);
     }
+
+    if (string[offset] == '-' || string[offset] == '+')
+        throw ParseException(i18n("ir.op.invalid_number_format"));
 
     // 解析数字
     i64 result;
@@ -224,6 +229,8 @@ PURE ValuePtr createValue(const LineState &line, const std::string &string) {
 
     if (string.front() == '[' && string.back() == ']') {
         auto fixedStr = string.substr(1, string.length() - 2);
+        if (Registers::floatFromName(string::trim(fixedStr)))
+            throw ParseException(i18nFormat("ir.compute.score", fixedStr));
         try {
             return createPtr(fixedStr);
         } catch (const ParseException &e) {
@@ -244,5 +251,7 @@ PURE ValuePtr createValue(const LineState &line, const std::string &string) {
     } catch (const ParseException &) {
     }
 
+    // Do not silently reinterpret a floating register as a static symbol.
+    if (Registers::floatFromName(string)) throw ParseException(i18nFormat("ir.compute.score", string));
     return std::make_shared<Symbol>(fixSymbol(line, string));
 }
