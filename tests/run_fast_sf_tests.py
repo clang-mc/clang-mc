@@ -6,8 +6,6 @@ checked by classification because the fast path can canonicalize the payload.
 """
 from __future__ import annotations
 
-import importlib.util
-import math
 import struct
 import subprocess
 import sys
@@ -18,7 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / "build" / "bin" / ("clang-mc.exe" if sys.platform == "win32" else "clang-mc")
-INTERP_PATH = ROOT / "tools" / "foo-benchmark" / "mcfunc_interp.py"
+
+sys.path.insert(0, str(ROOT / "tools"))
+from mcasm_eval import Profiler, load_vm
 
 QNAN_U32 = 0x7FC00000
 POS_INF_U32 = 0x7F800000
@@ -303,35 +303,21 @@ def _compile_harness(temp: Path, tag: str, extra_flags: list[str]) -> Path:
     return build_dir
 
 
-def _load_interp(build_dir: Path):
-    old_argv = sys.argv
-    try:
-        sys.argv = [str(INTERP_PATH), str(build_dir)]
-        spec = importlib.util.spec_from_file_location("mcfunc_interp_inst", INTERP_PATH)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.run_init()
-        return mod
-    finally:
-        sys.argv = old_argv
-
-
 def _call_interp(interp, fn: str, r0: int, r1: int = 0) -> tuple[int, int]:
     # Seed callee-saved registers & rsp to verify fast_sf preserves them
     sentinels = {f"x{k}": 0x1000 + k for k in range(16)}
     sentinels["rsp"] = 65536
     for reg, val in sentinels.items():
-        interp.sset(reg, val)
-    interp.sset("r0", r0)
-    interp.sset("r1", r1)
-    interp.counting = True
-    interp.counter = 0
+        interp.score.set(reg, val)
+    interp.score.set("r0", r0)
+    interp.score.set("r1", r1)
+    interp.profiler = Profiler()
+
     interp.run_top(fn, None)
-    interp.counting = False
     for reg, val in sentinels.items():
-        if interp.sget(reg) != val:
-            raise AssertionError(f"{fn} clobbered callee-saved {reg}: expected {val}, got {interp.sget(reg)}")
-    return interp.sget("rax"), interp.counter
+        if interp.score.get(reg) != val:
+            raise AssertionError(f"{fn} clobbered callee-saved {reg}: expected {val}, got {interp.score.get(reg)}")
+    return interp.score.get("rax"), interp.profiler.counter
 
 
 def test_cli_selection() -> None:
@@ -584,14 +570,14 @@ def test_fast_sf_exact_and_benchmark() -> None:
         b_fast_o0 = _compile_harness(temp, "fast_o0", ["--enable-fast-sf", "-O0"])
         b_rt_o2 = _compile_harness(temp, "rt_o2", ["-O2"])
 
-        interp_o0 = _load_interp(b_fast_o0)
+        interp_o0 = load_vm(b_fast_o0)
         _run_bit_exact_suite(interp_o0, "fast_sf -O0")
 
-        interp_o2 = _load_interp(b_fast_o2)
+        interp_o2 = load_vm(b_fast_o2)
         _run_bit_exact_suite(interp_o2, "fast_sf -O2")
-        fast_avg = _benchmark_commands(_load_interp(b_fast_o2))
+        fast_avg = _benchmark_commands(load_vm(b_fast_o2))
 
-        interp_rt = _load_interp(b_rt_o2)
+        interp_rt = load_vm(b_rt_o2)
         _run_bit_exact_suite(interp_rt, "compiler-rt -O2")
         # Both precisions share the signed conversion implementation.
         for value in (2**31 - 1.5, 2**31, 2**31 + 1, 2**32 - 1):
@@ -601,7 +587,7 @@ def test_fast_sf_exact_and_benchmark() -> None:
                 expected = max(-(2**31), min(2**31 - 1, int(x)))
                 if got != expected:
                     raise AssertionError(f"__fixdfsi({x}) returned {got}, expected {expected}")
-        rt_avg = _benchmark_commands(_load_interp(b_rt_o2))
+        rt_avg = _benchmark_commands(load_vm(b_rt_o2))
 
         print("Benchmark (avg MC commands/call, -O2):")
         for op in ("cmp", "i2f", "f2i", "add", "sub", "mul", "div"):

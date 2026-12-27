@@ -2,6 +2,7 @@
 """Profile the ABI v2 probes with McfInterp after normal scheduled initialization."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -24,6 +25,7 @@ def compile_pack(work, name, flags, version="1.21.4"):
 
         command([BIN / ("clang" + SUFFIX), BENCH / "cases" / (name + ".c"),
                  "-target", "mcasm", "-S", "-O2", "-fdeclspec", "-nostdinc",
+                 "-Xclang-mc", "--mc-version", "-Xclang-mc", version,
                  "-I", BUILD / "libc/include", "-I", BUILD / "include",
                  "-I", BUILD / "libmc/include", *flags, "-o", asm])
         command([BIN / ("clang-mc" + SUFFIX), asm, "-N", "abi", "-O2",
@@ -34,22 +36,20 @@ def compile_pack(work, name, flags, version="1.21.4"):
 
 
 def measure(pack, cases):
-    from src.evaluator import Profiler, RecordingHost
-    from src.loader import load_all
-    from src.vm import Interpreter
+    from mcasm_eval import Interpreter, Profiler, initialize, read_pack
 
-    funcs = load_all(pack)
-    tag = json.loads((pack / "data/minecraft/tags/function/load.json").read_text())
-    steps = [cmd.argv[2] for cmd in funcs[tag["values"][0]] if cmd.head == "schedule"]
-    if not steps or steps[0] != "std:init_vm":
-        raise AssertionError(steps)
+    funcs, entries = read_pack(pack)
     for case, expected in cases.items():
+        entry = "_ll_shared:bench_" + case
+        if entry not in funcs:
+            raise ValueError(f"Missing benchmark entry {entry} in {pack}")
         vm = Interpreter(funcs)
-        vm.host = RecordingHost()
-        for step in steps:
-            vm.run_top(step, None)
+        initialize(vm, entries)
         if vm.score.get("rsp") != 16384:
             raise AssertionError("stack not restored after initialization")
+        # CoreMark returns zero on success. A missing write must not pass on
+        # the initial value of rax.
+        vm.score.set("rax", ~expected)
         # Record the high-water mark through the scoreboard write interface.
         minimum = 16384
         assign = vm.score.set
@@ -64,7 +64,7 @@ def measure(pack, cases):
         vm.score.set = track
         vm.profiler = Profiler(22_000_000)
         try:
-            vm.run_top("_ll_shared:bench_" + case, None)
+            vm.run_top(entry, None)
         finally:
             vm.score.set = assign
         if vm.score.get("rax") != expected or vm.score.get("rsp") != 16384:
@@ -81,10 +81,12 @@ def measure(pack, cases):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--interp", type=Path, required=True, help="McfInterp checkout")
+    parser.add_argument("--interp", type=Path, help="McfInterp checkout")
     parser.add_argument("--mc-version", default="1.21.4", help="Minecraft version to target")
     args = parser.parse_args()
-    sys.path.insert(0, str(args.interp.resolve()))
+    if args.interp:
+        os.environ["MCFINTERP_DIR"] = str(args.interp.resolve())
+    sys.path.insert(0, str(ROOT / "tools"))
     OUT.mkdir(parents=True, exist_ok=True)
     summary = {"passed": False, "mc_version": args.mc_version, "packs": {}}
     packs = [

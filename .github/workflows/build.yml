@@ -93,16 +93,27 @@ jobs:
         if: matrix.filename == 'windows-amd64.exe'
         uses: ./.github/actions/setup-mcasm-clang
 
+      - name: Check out McfInterp for offline datapack tests
+        if: matrix.filename == 'windows-amd64.exe'
+        uses: actions/checkout@v4
+        with:
+          repository: clang-mc/McfInterp
+          ref: 43f8bed1321a481b79e5e08dd1da53b78f756c49
+          path: .ci-mcfinterp
+          persist-credentials: false
+
       - name: Run fast tests
         if: matrix.filename == 'windows-amd64.exe'
         env:
           PYTHONUTF8: '1'
+          MCFINTERP_DIR: ${{ github.workspace }}/.ci-mcfinterp
         run: python tests/run_fast_tests.py
 
       - name: Test Mcasm compute lowering with and without LTO
         if: matrix.filename == 'windows-amd64.exe'
         env:
           PYTHONUTF8: '1'
+          MCFINTERP_DIR: ${{ github.workspace }}/.ci-mcfinterp
         run: python tests/run_llvm_compute_tests.py
 
       - name: Upload artifact

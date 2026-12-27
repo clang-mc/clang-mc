@@ -1,5 +1,13 @@
 # Runtime Tests
 
+## Offline evaluation
+
+The Python datapack tests and benchmark scripts use [McfInterp](../tools/foo-benchmark/README.md). Use the revision from [.github/workflows/build.yml](../.github/workflows/build.yml) in a sibling `McfInterp` directory or set `MCFINTERP_DIR`. Run `python tests/run_fast_tests.py` for the offline gates. The [compute tests](../docs/mcasm-compute.md#target-selection-and-tests) additionally exercise the matching Clang and full LTO pipeline.
+
+[tools/mcasm_eval.py](../tools/mcasm_eval.py) runs the load tag and the generated tick-one initialization before measuring the scheduled program start or a separate exported entry. McfInterp owns all command execution and profiling. A single execution count is an integer. Averages in benchmark output are calculated across calls. Tests involving world state still need a server.
+
+## Server tests
+
 This directory contains end-to-end datapack runtime regression tests for `clang-mc`.
 
 The cases under [`tests/cases`](D:\clang-mc\tests\cases) are small C programs that compile through:

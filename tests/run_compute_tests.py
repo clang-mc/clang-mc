@@ -8,7 +8,6 @@
 """
 from __future__ import annotations
 
-import importlib.util
 import json
 import math
 import struct
@@ -20,7 +19,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / "build" / "bin" / ("clang-mc.exe" if sys.platform == "win32" else "clang-mc")
-INTERP_PATH = ROOT / "tools" / "foo-benchmark" / "mcfunc_interp.py"
+
+sys.path.insert(0, str(ROOT / "tools"))
+from mcasm_eval import Profiler, initialize, load_vm
 
 QNAN_U32 = 0x7FC00000
 POS_INF_U32 = 0x7F800000
@@ -52,19 +53,6 @@ def ulp_dist(a_u32: int, b_u32: int) -> int:
     def to_ordered(u: int) -> int:
         return (u - 0x80000000) if (u & 0x80000000) == 0 else (0x80000000 - (u & 0x7FFFFFFF))
     return abs(to_ordered(a_u32) - to_ordered(b_u32))
-
-
-def load_interp(zip_path: Path):
-    old_argv = sys.argv
-    sys.argv = ["mcfunc_interp.py", str(zip_path)]
-    try:
-        spec = importlib.util.spec_from_file_location("mcfunc_interp_compute", INTERP_PATH)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.run_init()
-        return mod
-    finally:
-        sys.argv = old_argv
 
 
 def compile_mcasm(src: str, tmp: Path, name: str, extra_args: list[str]) -> Path:
@@ -172,10 +160,10 @@ api t_slots:root:
     call __mcfpu_isqrt
     ret
 """
-    mod = load_interp(compile_mcasm(slots, tmp, "slots", ["-O2", "--mc-version", "26.3"]))
-    mod.sset("r0", 144)
+    mod = load_vm(compile_mcasm(slots, tmp, "slots", ["-O2", "--mc-version", "26.3"]))
+    mod.score.set("r0", 144)
     mod.run_top("t_slots:root", None)
-    assert mod.sget("rax") == 12
+    assert mod.score.get("rax") == 12
     # The single-use helper must fall through to the caller's addition after
     # inlining. A raw Minecraft return used to skip the addition.
     caller = """#include "_ll_std"
@@ -184,12 +172,12 @@ api t_caller:root:
     add rax, 7
     ret
 """
-    mod = load_interp(compile_mcasm(caller, tmp, "caller", ["-O2", "--mc-version", "26.3"]))
+    mod = load_vm(compile_mcasm(caller, tmp, "caller", ["-O2", "--mc-version", "26.3"]))
     for shift, expected in [(2, 3), (31, 6), (32, 7)]:
-        mod.sset("r0", -16)
-        mod.sset("r1", shift)
+        mod.score.set("r0", -16)
+        mod.score.set("r1", shift)
         mod.run_top("t_caller:root", None)
-        assert mod.sget("rax") == expected, mod.sget("rax")
+        assert mod.score.get("rax") == expected, mod.score.get("rax")
     print("PASS version_gating_and_wpo")
 
 
@@ -227,17 +215,16 @@ api t_shift:isqrt:
 """
     z263 = compile_mcasm(src, tmp, "shifts_263", ["-O2", "--mc-version", "26.3"])
 
-    m263 = load_interp(z263)
-    m1214 = load_interp(z1214)
+    m263 = load_vm(z263)
+    m1214 = load_vm(z1214)
 
     def call_op(mod, fn, r0, r1=0):
-        mod.sset("r0", r0)
-        mod.sset("r1", r1)
-        mod.counter = 0
-        mod.counting = True
+        mod.score.set("r0", r0)
+        mod.score.set("r1", r1)
+
+        mod.profiler = Profiler()
         mod.run_top(fn, None)
-        mod.counting = False
-        return mod.sget("rax"), mod.counter
+        return mod.score.get("rax"), mod.profiler.counter
 
     # Keep wrapping arithmetic on the scoreboard when a provider would fail.
     chain = """api t_chain:eval:
@@ -255,9 +242,9 @@ api t_chain:wrap:
     rem rax, 7
     ret
 """
-    packed = load_interp(compile_mcasm(chain, tmp, "chain", ["-O2", "--mc-version", "26.3"]))
-    assert len(packed.FUNCS["t_chain:eval"]) == 2
-    assert not any("run compute" in line for line in packed.FUNCS["t_chain:wrap"])
+    packed = load_vm(compile_mcasm(chain, tmp, "chain", ["-O2", "--mc-version", "26.3"]))
+    assert len(packed.funcs["t_chain:eval"]) == 2
+    assert not any("run compute" in line.raw for line in packed.funcs["t_chain:wrap"])
     for x in (-2147483648, -1234567, -1, 0, 1, 255, 2147483647):
         assert call_op(packed, "t_chain:eval", x)[0] == (x // 4 % 256) * -17 - 9
         assert call_op(packed, "t_chain:wrap", x)[0] == u32_to_i32(x // 2 * 4 + 1) % 7
@@ -400,17 +387,16 @@ api t_fpu:length3:
     ret
 """
     z263 = compile_mcasm(src, tmp, "mathf_263", ["-O2", "--mc-version", "26.3"])
-    m = load_interp(z263)
+    m = load_vm(z263)
 
     def call_f(fn, u0, u1=0, u2=0):
-        m.sset("r0", u32_to_i32(u0))
-        m.sset("r1", u32_to_i32(u1))
-        m.sset("r2", u32_to_i32(u2))
-        m.counter = 0
-        m.counting = True
+        m.score.set("r0", u32_to_i32(u0))
+        m.score.set("r1", u32_to_i32(u1))
+        m.score.set("r2", u32_to_i32(u2))
+
+        m.profiler = Profiler()
         m.run_top(fn, None)
-        m.counting = False
-        return i32_to_u32(m.sget("rax")), m.counter
+        return i32_to_u32(m.score.get("rax")), m.profiler.counter
 
     # 1) Bit-exact IEEE-754 unpack/pack round-trip
     rt_bits = [
@@ -506,9 +492,9 @@ api t_fpu:length3:
     got, _ = call_f("t_fpu:expf", f32_u32(-200.0))
     assert got == 0
     got, _ = call_f("t_fpu:fmodf", f32_u32(5.0), 0)
-    assert is_nan_u32(got), f"fmodf(5, 0) should be NaN"
+    assert is_nan_u32(got), f"fmodf(5, 0) should be NaN, got 0x{got:08X}"
     got, _ = call_f("t_fpu:powf", f32_u32(-2.0), f32_u32(0.5))
-    assert is_nan_u32(got), f"powf(-2, 0.5) should be NaN"
+    assert is_nan_u32(got), f"powf(-2, 0.5) should be NaN, got 0x{got:08X}"
 
     for a, b, result in [
         (-0.0, 3.0, -0.0), (-0.0, -3.0, -math.inf), (-0.0, 2.5, 0.0),
@@ -550,23 +536,21 @@ api t_fpu:length3:
     assert ulp_dist(got, f32_u32(7.0)) == 0
 
     # Fused 1-command dot4 & poly3 directly in native FPU slots
-    m.STORAGE.update({
+    m.store.root("std:vm").update({
         "fpu_a": 2.0, "fpu_a0": 1.5, "fpu_a1": -2.0, "fpu_a2": 3.0, "fpu_a3": 4.5,
         "fpu_b0": 2.0, "fpu_b1": 4.0, "fpu_b2": -1.0, "fpu_b3": 2.0,
     })
-    m.counter = 0; m.counting = True
+    m.profiler = Profiler()
     m.run_top("t_fpu:dot4", None)
-    m.counting = False
-    c_dot4 = m.counter
-    got_dot4 = m.STORAGE["fpu_r"]
+    c_dot4 = m.profiler.counter
+    got_dot4 = m.store.get("std:vm", "fpu_r")
     # 1.5*2 + (-2)*4 + 3*(-1) + 4.5*2 = 3 - 8 - 3 + 9 = 1.0
     assert abs(got_dot4 - 1.0) < 1e-6, f"dot4 got {got_dot4}"
 
-    m.counter = 0; m.counting = True
+    m.profiler = Profiler()
     m.run_top("t_fpu:poly3", None)
-    m.counting = False
-    c_poly3 = m.counter
-    got_poly3 = m.STORAGE["fpu_r"]
+    c_poly3 = m.profiler.counter
+    got_poly3 = m.store.get("std:vm", "fpu_r")
     # 1.5*8 - 2*4 + 3*2 + 4.5 = 12 - 8 + 6 + 4.5 = 14.5
     assert abs(got_poly3 - 14.5) < 1e-6, f"poly3 got {got_poly3}"
     assert c_dot4 <= 3 and c_poly3 <= 3, (c_dot4, c_poly3)
@@ -574,10 +558,10 @@ api t_fpu:length3:
     print("MC 26.3 /compute <math.h> *f() & <mcfpu.h> Benchmark (avg MC cmds/call, -O2):")
     for k, v in cmd_stats.items():
         print(f"  {k:<8s}: {v:5.1f} cmds (0 macros)")
-    print(f"  hypot   : {c_hyp:5.1f} cmds (unpack+compute+pack)")
-    print(f"  length3 : {c_len3:5.1f} cmds (unpack+compute+pack)")
-    print(f"  dot4    : {c_dot4:5.1f} cmd  (native FPU slot!)")
-    print(f"  poly3   : {c_poly3:5.1f} cmd  (native FPU slot!)")
+    print(f"  hypot   : {c_hyp:5d} cmds (unpack+compute+pack)")
+    print(f"  length3 : {c_len3:5d} cmds (unpack+compute+pack)")
+    print(f"  dot4    : {c_dot4:5d} cmd  (native FPU slot!)")
+    print(f"  poly3   : {c_poly3:5d} cmd  (native FPU slot!)")
     print("PASS fpu_and_mathf")
 
 
@@ -598,13 +582,13 @@ api t_fsf:div:
     ret
 """
     z = compile_mcasm(src, tmp, "fsf_263", ["-O2", "--enable-fast-sf", "--mc-version", "26.3"])
-    m = load_interp(z)
+    m = load_vm(z)
 
     def run2(fn, a, b=0):
-        m.sset("r0", a)
-        m.sset("r1", b)
+        m.score.set("r0", a)
+        m.score.set("r1", b)
         m.run_top(fn, None)
-        return i32_to_u32(m.sget("rax"))
+        return i32_to_u32(m.score.get("rax"))
 
     fa, fb = u32_f32(f32_u32(12.345)), u32_f32(f32_u32(3.25))
     ua, ub = u32_to_i32(f32_u32(fa)), u32_to_i32(f32_u32(fb))
@@ -673,17 +657,17 @@ api t_block:chain:
                                for line in text.splitlines()), text
             chain = zf.read("data/t_block/function/chain.mcfunction").decode()
             assert chain.count("execute store result score rax vm_regs run compute default integer ") == 2, chain
-        m = load_interp(z)
+        m = load_vm(z)
         for fn, x, y, want in [
             ("clip", -7, -2, 3), ("clip", -7, 2, 0), ("clip", 65535, 1, 255),
             ("reuse", -1, 0, 65280), ("reuse", 513, 0, 2),
             ("scale", -7, 0, -1), ("scale", 16777219, 0, 4194305),
             ("chain", 5, 0, 21), ("chain", -7, 0, -15),
         ]:
-            m.sset("r0", x)
-            m.sset("r1", y)
+            m.score.set("r0", x)
+            m.score.set("r1", y)
             m.run_top("t_block:" + fn, None)
-            assert m.sget("rax") == want, (name, fn, x, y, m.sget("rax"), want)
+            assert m.score.get("rax") == want, (name, fn, x, y, m.score.get("rax"), want)
 
     proc, _ = compile_mcasm_raw(src, tmp, "blocks_old", ["--mc-version", "1.21.4"])
     assert proc.returncode != 0 and "26.3" in proc.stderr + proc.stdout

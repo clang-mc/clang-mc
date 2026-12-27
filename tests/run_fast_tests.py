@@ -12,6 +12,7 @@ PYTHON = sys.executable
 
 COMMANDS: tuple[tuple[str, list[str]], ...] = (
     ("C++ unit tests", ["xmake", "run", "clang-mc-unit"]),
+    ("McfInterp bootstrap and counting", [PYTHON, "tests/test_mcasm_eval.py"]),
     ("command schema", [PYTHON, "tests/test_command_schema.py"]),
     ("generated bindings", [PYTHON, "tests/test_generated_bindings.py"]),
     ("number parser", [PYTHON, "tests/run_number_parse_tests.py"]),

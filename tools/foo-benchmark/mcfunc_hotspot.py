@@ -1,63 +1,81 @@
-"""
-foo 指令热点 / 乘法入参重复率分析器。
+#!/usr/bin/env python3
+"""Profile an exported clang-mc entry and repeated argument pairs with McfInterp."""
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import sys
 
-依赖同目录的 mcfunc_interp.py（把编译产物数据包当 Minecraft 命令解释执行，
-统计静态调用 _ll_shared:foo 时执行的 mcfunction 指令数）。
 
-用法：
-    python mcfunc_hotspot.py <数据包目录或 a.zip> [目标函数1 目标函数2 ...]
+DEFAULT_TARGETS = (
+    "a:c", "a:d", "a:e", "a:oj",
+    "a:main/__muldi3", "a:main/__muldf3", "a:main/malloc",
+)
 
-不传目标函数时，默认盯下面这几个（覆盖优化名与 -g 源名两种命名）。
-对每个目标函数，统计其被调用次数、不同入参对 (r0,r1) 的数量，以及
-“若对 (r0,r1)->rax 做结果 memo 缓存”的理论命中率 —— 用来判断“缓存该不该/为何没生效”。
-"""
-import sys, importlib.util, os
-from collections import Counter, defaultdict
 
-_here = os.path.dirname(os.path.abspath(__file__))
-_spec = importlib.util.spec_from_file_location("mcfunc_interp", os.path.join(_here, "mcfunc_interp.py"))
-I = importlib.util.module_from_spec(_spec)
-# 让被导入的解释器拿到数据包路径：把 argv[1] 透传过去
-if len(sys.argv) > 1:
-    I_argv = [sys.argv[0], sys.argv[1]]
-else:
-    I_argv = [sys.argv[0]]
-_saved = sys.argv
-sys.argv = I_argv
-_spec.loader.exec_module(I)
-sys.argv = _saved
+def profile(pack, entry, targets):
+    from mcasm_eval import Profiler, load_vm
 
-# 目标函数：默认同时覆盖优化名(a:c...)与 -g 源名
-TARGETS = sys.argv[2:] or [
-    "a:c", "a:d", "a:e", "a:oj",                                  # 优化+混淆命名
-    "a:main/__muldi3", "a:main/__muldf3", "a:main/malloc",        # -g 源符号命名
-]
+    vm = load_vm(pack)
+    if entry not in vm.funcs:
+        raise ValueError(f"Entry {entry} not found in {pack}")
+    pairs = {name: Counter() for name in targets}
 
-I.counting = False
-I.run_init()
-I.counting = True
-I.counter = 0
+    class Arguments(Profiler):
+        def on_enter(self, name):
+            super().on_enter(name)
+            if name in pairs:
+                pairs[name][vm.score.get("r0"), vm.score.get("r1")] += 1
 
-orig_run_top = I.run_top
-CALLS = defaultdict(list)          # fn -> [(r0, r1), ...]  进入时的入参
-TARGET_SET = set(TARGETS)
+    vm.host.commands.clear()
+    vm.profiler = Arguments()
+    result = vm.run_top(entry, None)
+    return {
+        "entry": entry, "return": result, "rax": vm.score.get("rax"),
+        "commands": vm.profiler.counter, "external": vm.host.commands,
+        "entries": dict(vm.profiler.fn_entries.most_common()),
+        "arguments": {
+            name: {"calls": sum(counts.values()), "distinct": len(counts),
+                   "top": counts.most_common(3)}
+            for name, counts in pairs.items()
+        },
+    }
 
-def hooked(name, macro):
-    if I.counting and name in TARGET_SET:
-        CALLS[name].append((I.sget("r0"), I.sget("r1")))
-    return orig_run_top(name, macro)
 
-I.run_top = hooked
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=Path, help="datapack zip or directory")
+    parser.add_argument("targets", nargs="*", help="functions to sample at entry")
+    parser.add_argument("--entry", default="_ll_shared:foo")
+    parser.add_argument("--interp", type=Path, help="McfInterp checkout")
+    parser.add_argument("--json", type=Path, help="save machine-readable results")
+    args = parser.parse_intermixed_args()
+    if args.interp:
+        os.environ["MCFINTERP_DIR"] = str(args.interp.resolve())
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    report = profile(args.pack, args.entry, args.targets or DEFAULT_TARGETS)
+    if args.json:
+        args.json.write_text(json.dumps(report, indent=2) + "\n", encoding="utf8")
+    print(f"{args.entry} return: {report['return']}  rax: {report['rax']}  "
+          f"instruction count: {report['commands']}")
+    print("Most frequently entered functions:")
+    for name, count in list(report["entries"].items())[:15]:
+        print(f"  {name}: {count}")
+    if report["external"]:
+        print(f"External commands ({len(report['external'])}), first 5:")
+        for line in report["external"][:5]:
+            print(f"  {line}")
+    for name, stats in report["arguments"].items():
+        calls, unique = stats["calls"], stats["distinct"]
+        if not calls:
+            print(f"{name}: 0 calls")
+            continue
+        hit = 100 * (calls - unique) / calls
+        print(f"{name}: {calls} calls, {unique} distinct arg-pairs, "
+              f"potential-memo-hit-rate={hit:.1f}%")
+        print("    top repeats:", stats["top"])
 
-ret = I.run_top("_ll_shared:foo", None)
-print("foo return:", ret, " instruction count:", I.counter)
-print()
-for fn in TARGETS:
-    lst = CALLS[fn]
-    if not lst:
-        print(f"{fn}: 0 calls")
-        continue
-    uniq = len(set(lst))
-    hit = 100 * (len(lst) - uniq) / len(lst)
-    print(f"{fn}: {len(lst)} calls, {uniq} distinct arg-pairs, potential-memo-hit-rate={hit:.1f}%")
-    print("    top repeats:", Counter(lst).most_common(3))
+
+if __name__ == "__main__":
+    main()

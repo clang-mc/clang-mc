@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
-from run_compute_tests import BIN, f32_u32, load_interp, u32_f32, u32_to_i32
+from run_compute_tests import BIN, f32_u32, load_vm, u32_f32, u32_to_i32
 
 
 def test_c_compute_blocks(tmp: Path) -> None:
@@ -72,7 +72,7 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
                     assert len(body.splitlines()) == 2, (name, fn, body)
                 else:
                     assert "run compute " not in body, (name, fn, body)
-        m = load_interp(archive)
+        m = load_vm(archive)
         cases = [
             ("clip", -7, -2, 3), ("average", -1, 0, 127),
             # A floating ABI value carries IEEE bits, while from_int and
@@ -102,25 +102,25 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
             cases.append(("root", word, 0, f32_u32(math.sqrt(u32_f32(word)))))
         cases.append(("root", f32_u32(-1), 0, 0x7FC00000))
         for fn, a, b, want in cases:
-            m.sset("r0", u32_to_i32(a))
-            m.sset("r1", u32_to_i32(b))
+            m.score.set("r0", u32_to_i32(a))
+            m.score.set("r1", u32_to_i32(b))
             if fn == "mag" and a == f32_u32(3):
-                with patch.object(m, "eval_float_provider", wraps=m.eval_float_provider) as calls:
+                with patch.object(m.providers, "evaluate", wraps=m.providers.evaluate) as calls:
                     m.run_top("_ll_shared:" + fn, None)
-                used_sqrt = any(call.args == ("std:fpu/sqrt",) for call in calls.call_args_list)
+                used_sqrt = any(call.args[:2] == ("std:fpu/sqrt", True) for call in calls.call_args_list)
                 assert used_sqrt == (version == "26.3"), (name, fn, used_sqrt)
             else:
                 m.run_top("_ll_shared:" + fn, None)
-            assert m.sget("rax") == u32_to_i32(want), (name, fn, m.sget("rax"), want)
+            assert m.score.get("rax") == u32_to_i32(want), (name, fn, m.score.get("rax"), want)
         # Separate exported callers must see the same errno as the selected library.
         for word, want in [(f32_u32(-1), 33), (0xFF800000, 33), (0x80000000, 7),
                            (0xFFC12345, 7), (0x7FC12345, 7), (f32_u32(4), 7)]:
-            m.sset("r0", 7)
+            m.score.set("r0", 7)
             m.run_top("_ll_shared:set_error", None)
-            m.sset("r0", u32_to_i32(word))
+            m.score.set("r0", u32_to_i32(word))
             m.run_top("_ll_shared:root", None)
             m.run_top("_ll_shared:get_error", None)
-            assert m.sget("rax") == want, (name, "errno", hex(word), m.sget("rax"), want)
+            assert m.score.get("rax") == want, (name, "errno", hex(word), m.score.get("rax"), want)
     print("PASS c_compute_blocks")
 
 

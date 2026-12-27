@@ -2,11 +2,11 @@
 """Compile the Mcasm memory matrix. Optionally compare datapacks with native C."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import time
-import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,29 +40,10 @@ def matrix(align):
     return "\n".join(lines)
 
 
-def interpret(directory, interp):
-    sys.path.insert(0, str(interp.resolve()))
-    from src.evaluator import Profiler, RecordingHost
-    from src.loader import load_all
-    from src.vm import Interpreter
+def interpret(directory):
+    from mcasm_eval import Profiler, load_vm
 
-    pack = directory / "pack"
-    with zipfile.ZipFile(directory / "test.zip") as archive:
-        archive.extractall(pack)
-    funcs = load_all(pack)
-    tag = json.loads((pack / "data/minecraft/tags/function/load.json").read_text())
-    load = funcs[tag["values"][0]]
-    # McfInterp does not implement schedule. Run the generated init, static
-    # loader and start in their scheduled order, with no synthetic VM seed.
-    steps = [cmd.argv[2] for cmd in load if cmd.head == "schedule"]
-    if len(steps) < 3 or steps[0] != "std:init_vm":
-        raise AssertionError(steps)
-    vm = Interpreter(funcs)
-    vm.host = RecordingHost()
-    for step in steps[:-1]:
-        vm.run_top(step, None)
-    vm.profiler = Profiler(10_000_000)
-    vm.run_top(steps[-1], None)
+    vm = load_vm(directory / "test.zip", start_profiler=Profiler(10_000_000))
     if vm.host.commands or vm.score.get("rsp") != 16384:
         raise AssertionError((vm.host.commands[:3], vm.score.get("rsp")))
     return vm.score.get("rax"), vm.profiler.counter
@@ -76,6 +57,9 @@ def main():
     args = parser.parse_args()
     if args.lto and not args.interp:
         parser.error("--lto requires --interp")
+    if args.interp:
+        os.environ["MCFINTERP_DIR"] = str(args.interp.resolve())
+        sys.path.insert(0, str(ROOT / "tools"))
     logs = ROOT / "run/memory-abi"
     logs.mkdir(parents=True, exist_ok=True)
     report = {"passed": False, "checks": []}
@@ -131,7 +115,7 @@ def main():
                         run(name, [CLANG, *FLAGS, *flags, source, "-Xclang-mc=-N",
                             "-Xclang-mc=abi", "-Xclang-mc=--mc-version", "-Xclang-mc=1.21.4",
                             "-o", "test.zip"], dest, 90)
-                        result, count = interpret(dest, args.interp)
+                        result, count = interpret(dest)
                         report["checks"][-1].update(rax=result, commands=count)
                         if result != oracle:
                             raise AssertionError(f"{name} returned {result}, expected {oracle}")
