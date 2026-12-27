@@ -21,13 +21,22 @@ divdf3
 divdi3
 divsf3
 extendsfdf2
+fixdfdi
 fixdfsi
+fixsfdi
 fixsfsi
+fixunsdfdi
+fixunsdfsi
+fixunssfdi
 fixunssfsi
-floatunsidf
-floatunsisf
+floatdidf
+floatdisf
 floatsidf
 floatsisf
+floatundidf
+floatundisf
+floatunsidf
+floatunsisf
 fp_mode
 lshrdi3
 muldf3
@@ -62,7 +71,7 @@ for helper in $HELPERS; do
     -O3 \
     -nostdinc \
     -fno-builtin \
-    -ffreestanding \
+    -ffreestanding -D__SOFTFP__ \
     -fdeclspec \
     -nostdlib \
     -I"$SRC_DIR" \

@@ -4,12 +4,10 @@ cabi 2
 // -- Begin function __floatunsisf
 __floatunsisf:                          // @__floatunsisf
 // %bb.0:
-	mov	r1, 0
-	jl	r0, r1, .LBB0_2
-	jmp	.LBB0_1
-.LBB0_1:
+	jl	r0, 0, .LBB0_2
+// %bb.1:
 	call	__floatsisf
-	jmp	.LBB0_3
+	ret
 .LBB0_2:
 	mov	rax, r0
 	div	rax, 256
@@ -23,6 +21,5 @@ add	rax, 127
 	div	rax, 256
 	add	rax, r1
 add	rax, 1325400064
-.LBB0_3:
 	ret
 // -- End function

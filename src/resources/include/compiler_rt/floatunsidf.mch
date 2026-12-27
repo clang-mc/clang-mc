@@ -4,11 +4,8 @@ cabi 2
 // -- Begin function __floatunsidf
 __floatunsidf:                          // @__floatunsidf
 // %bb.0:
-	mov	rax, 0
-	mov	t0, 0
 	jz	r0, .LBB0_2
-	jmp	.LBB0_1
-.LBB0_1:
+// %bb.1:
 	inline execute store success score r1 vm_regs if score r0 vm_regs matches 65536..
 	mov	r2, r1
 	mul	r2, 65535
@@ -79,6 +76,7 @@ add	r4, 1
 add	r3, 1
 	mul	r3, r4
 	mul	r3, r0
+	mov	rax, 0
 	sub	rax, r3
 	div	r2, 32
 	mul	rax, r2
@@ -106,6 +104,9 @@ add	r3, 1
 	mul	t0, 1048576
 	add	t0, r3
 add	t0, 1048576
+	ret
 .LBB0_2:
+	mov	rax, 0
+	mov	t0, 0
 	ret
 // -- End function

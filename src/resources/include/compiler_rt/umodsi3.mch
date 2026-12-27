@@ -7,8 +7,7 @@ __umodsi3:                              // @__umodsi3
 	mov	r2, 32
 	mov	r3, 32
 	jz	r1, .LBB0_2
-	jmp	.LBB0_1
-.LBB0_1:
+// %bb.1:
 	inline execute store success score r3 vm_regs if score r1 vm_regs matches 65536..
 	mov	r4, r3
 	mul	r4, 65535
@@ -46,8 +45,7 @@ add	t0, 1
 	sub	r3, r4
 .LBB0_2:
 	jz	r0, .LBB0_4
-	jmp	.LBB0_3
-.LBB0_3:
+// %bb.3:
 	inline execute store success score r2 vm_regs if score r0 vm_regs matches 65536..
 	mov	r4, r2
 	mul	r4, 65535
@@ -88,116 +86,108 @@ add	t0, 1
 	sub	r6, r2
 	mov	r4, r6
 add	r4, -2147483648
-	mov	r5, -2147483617
+	jle	r4, -2147483617, .LBB0_6
+// %bb.5:
 	mov	rax, r0
-	jg	r4, r5, .LBB0_10
-	jmp	.LBB0_5
-.LBB0_5:
-	mov	r4, 31
-	mov	rax, 0
-	je	r6, r4, .LBB0_10
-	jmp	.LBB0_6
+	ret
 .LBB0_6:
-	mov	r7, r6
-add	r7, 1
-	mov	t0, r0
-	div	t0, 1073741824
-	div	t0, 2
-	mov	r5, 0
-	mov	t1, 0
-	sub	t1, t0
-	mov	t0, r7
-	div	t0, 4
-	rem	t0, 2
-	mul	t0, 15
-add	t0, 1
-	mov	t2, r7
-	div	t2, 2
-	rem	t2, 2
-	mul	t2, 3
-add	t2, 1
-	mul	t2, t0
-	mov	t0, r7
-	div	t0, 8
-	rem	t0, 2
-	mul	t0, 255
-add	t0, 1
-	mul	t0, t2
-	mov	t2, r7
-	div	t2, 16
-	rem	t2, 2
-	mul	t2, 65535
-add	t2, 1
-	mul	t2, t0
-	mov	t0, -2147483648
-	div	t0, t2
+	mov	rax, 0
+	je	r6, 31, .LBB0_9
+// %bb.7:
+	mov	r5, r6
+add	r5, 1
+	mov	r7, r0
+	div	r7, 1073741824
+	div	r7, 2
+	mov	r4, 0
+	mov	t0, 0
+	sub	t0, r7
+	mov	r7, r5
+	div	r7, 4
 	rem	r7, 2
+	mul	r7, 15
 add	r7, 1
-	div	t0, r7
-	mul	t0, t1
-	mul	t0, 2
+	mov	t1, r5
+	div	t1, 2
+	rem	t1, 2
+	mul	t1, 3
+add	t1, 1
+	mul	t1, r7
+	mov	r7, r5
+	div	r7, 8
+	rem	r7, 2
+	mul	r7, 255
+add	r7, 1
+	mul	r7, t1
+	mov	t1, r5
+	div	t1, 16
+	rem	t1, 2
+	mul	t1, 65535
+add	t1, 1
+	mul	t1, r7
+	mov	r7, -2147483648
+	div	r7, t1
+	rem	r5, 2
+add	r5, 1
+	div	r7, r5
+	mul	r7, t0
+	mul	r7, 2
 	mov	rax, r0
-	div	rax, t2
-	div	rax, r7
-	sub	r4, r6
-	sub	rax, t0
-	mov	r6, r4
+	div	rax, t1
+	div	rax, r5
+	mov	r5, 31
+	sub	r5, r6
+	sub	rax, r7
+	mov	r6, r5
 	div	r6, 4
 	rem	r6, 2
 	mul	r6, 15
 add	r6, 1
-	mov	r7, r4
+	mov	r7, r5
 	div	r7, 2
 	rem	r7, 2
 	mul	r7, 3
 add	r7, 1
 	mul	r7, r6
-	mov	r6, r4
+	mov	r6, r5
 	div	r6, 8
 	rem	r6, 2
 	mul	r6, 255
 add	r6, 1
 	mul	r6, r7
-	mov	r7, r4
+	mov	r7, r5
 	div	r7, 16
 	rem	r7, 2
 	mul	r7, 65535
 add	r7, 1
 	mul	r7, r6
-	rem	r4, 2
-add	r4, 1
-	mul	r4, r7
-	mul	r4, r0
+	rem	r5, 2
+add	r5, 1
+	mul	r5, r7
+	mul	r5, r0
 	sub	r2, r3
 add	r2, -1
-	mov	r0, 1
-	mov	r3, 0
-.LBB0_7:                                // =>This Inner Loop Header: Depth=1
+.LBB0_8:                                // =>This Inner Loop Header: Depth=1
 	mul	rax, 2
-	mov	r6, r4
-	div	r6, 1073741824
-	div	r6, 2
-	sub	rax, r6
-	mov	r7, r1
-	sub	r7, rax
-add	r7, -1
-	mov	r6, r1
-	jl	r7, r5, .LBB0_9
-	jmp	.LBB0_8
-.LBB0_8:                                //   in Loop: Header=BB0_7 Depth=1
-	mov	r6, 0
-.LBB0_9:                                //   in Loop: Header=BB0_7 Depth=1
-	mul	r4, 2
-	add	r4, r3
-	div	r7, 1073741824
-	div	r7, 2
-	mov	r3, 0
-	sub	r3, r7
+	mov	r0, r5
+	div	r0, 1073741824
+	div	r0, 2
+	sub	rax, r0
+	mul	r5, 2
+	add	r5, r4
+	mov	r0, r1
+	sub	r0, rax
+add	r0, -1
+	mov	r3, r1
+	inline execute if score r0 vm_regs matches 0.. run scoreboard players set r3 vm_regs 0
+	div	r0, 1073741824
+	div	r0, 2
+	mov	r4, 0
+	sub	r4, r0
 add	r2, 1
-	inline execute store success score r7 vm_regs if score r2 vm_regs matches 0
-	sub	rax, r6
-	jne	r7, r0, .LBB0_7
-	jmp	.LBB0_10
-.LBB0_10:
+	inline execute store success score r0 vm_regs if score r2 vm_regs matches 0
+	sub	rax, r3
+	jne	r0, 1, .LBB0_8
+.LBB0_9:
 	ret
 // -- End function

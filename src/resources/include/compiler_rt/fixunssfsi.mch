@@ -4,30 +4,22 @@ cabi 2
 // -- Begin function __fixunssfsi
 __fixunssfsi:                           // @__fixunssfsi
 // %bb.0:
-	mov	rax, 0
-	jl	r0, rax, .LBB0_6
-	jmp	.LBB0_1
-.LBB0_1:
+	jl	r0, 0, .LBB0_7
+// %bb.1:
 	mov	r1, r0
 	div	r1, 8388608
 	rem	r1, 256
-	mov	r2, 127
-	jl	r1, r2, .LBB0_6
-	jmp	.LBB0_2
-.LBB0_2:
+	jle	r1, 126, .LBB0_7
+// %bb.2:
 	mov	r2, r1
 add	r2, 2147483489
-	mov	r3, 2147483616
 	mov	rax, -1
-	jl	r2, r3, .LBB0_6
-	jmp	.LBB0_3
-.LBB0_3:
+	jl	r2, 2147483616, .LBB0_6
+// %bb.3:
 	rem	r0, 8388608
-	mov	r2, 149
 add	r0, 8388608
-	jg	r1, r2, .LBB0_5
-	jmp	.LBB0_4
-.LBB0_4:
+	jg	r1, 149, .LBB0_5
+// %bb.4:
 	mov	r2, 150
 	sub	r2, r1
 	mov	r1, r2
@@ -68,7 +60,10 @@ add	r2, 1
 	mul	r2, r1
 	mul	r2, 2
 	sub	rax, r2
-	jmp	.LBB0_6
+	ret
+.LBB0_7:
+	mov	rax, 0
+	ret
 .LBB0_5:
 add	r1, -150
 	mov	r2, r1

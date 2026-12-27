@@ -565,6 +565,83 @@ api t_fpu:length3:
     print("PASS fpu_and_mathf")
 
 
+def test_inverse_float(tmp: Path) -> None:
+    # The same software kernels call either the software or the 26.3 sqrtf.
+    src = """#include "_ll_libc"
+api t_inverse:asinf:
+    call asinf
+    ret
+api t_inverse:acosf:
+    call acosf
+    ret
+api t_inverse:atan2f:
+    call atan2f
+    ret
+api t_inverse:errno:
+    call __errno_location
+    div rax, 4
+    mov rax, [rax]
+    ret
+api t_inverse:reset:
+    call __errno_location
+    div rax, 4
+    mov [rax], 7
+    ret
+"""
+    unary = [
+        0, 1, 0x007fffff, 0x00800000, 0x397fffff, 0x39800000,
+        0x3effffff, 0x3f000000, 0x3f000001, 0x3f7fffff, 0x3f800000,
+        0x3f800001, POS_INF_U32, QNAN_U32, 0x7f800123,
+    ] + [f32_u32(i / 16.0) for i in range(1, 16, 2)]
+    pairs = [
+        (1, 3), (2, 3), (0x007fffff, 0x00800000), (0x7f7fffff, 0x7f7ffffe),
+        (1, 0x7f7fffff), (0x7f7fffff, 1), (f32_u32(0.5), f32_u32(1.0)),
+        (f32_u32(0.8), f32_u32(0.7)), (f32_u32(0.0822715685), f32_u32(0.6577183)),
+        (QNAN_U32, 0), (POS_INF_U32, 0x7f800123),
+    ]
+    axes = [0, f32_u32(1.0), POS_INF_U32]
+    pairs += [(a, b) for a in axes for b in axes]
+
+    for version in ("1.21.4", "26.3"):
+        name = "inverse_" + version.replace(".", "_")
+        m = load_vm(compile_mcasm(src, tmp, name, ["-O2", "--mc-version", version]))
+
+        def check(op: str, a: int, b: int = 0) -> None:
+            x, y = u32_f32(a), u32_f32(b)
+            domain = op != "atan2f" and abs(x) > 1
+            m.run_top("t_inverse:reset", None)
+            m.score.set("r0", u32_to_i32(a))
+            m.score.set("r1", u32_to_i32(b))
+            m.run_top("t_inverse:" + op, None)
+            got = i32_to_u32(m.score.get("rax"))
+            m.run_top("t_inverse:errno", None)
+            case = (version, op, hex(a), hex(b), hex(got))
+            assert m.score.get("rax") == (33 if domain else 7), (case, "errno", m.score.get("rax"))
+            if domain or math.isnan(x) or math.isnan(y):
+                assert is_nan_u32(got) and got & 0x00400000, case
+                return
+            if op == "atan2f":
+                want = f32_u32(math.atan2(x, y))
+                bound = 2
+            else:
+                want = f32_u32(math.asin(x) if op == "asinf" else math.acos(x))
+                bound = 1
+            if x == 0 or math.isinf(x) or (op == "atan2f" and (y == 0 or math.isinf(y))) or (
+                op != "atan2f" and abs(x) == 1
+            ):
+                bound = 0
+            assert abs(got - want) <= bound, (case, hex(want))
+
+        for sign in (0, 0x80000000):
+            for word in unary:
+                check("asinf", word | sign)
+                check("acosf", word | sign)
+            for other in (0, 0x80000000):
+                for a, b in pairs:
+                    check("atan2f", a | sign, b | other)
+    print("PASS inverse_float")
+
+
 def test_fast_sf_with_mc263(tmp: Path) -> None:
     """Ensure --enable-fast-sf works cleanly alongside --mc-version 26.3 (via 26.3 pow2u_helper)."""
     src = """#include "_ll_std"
@@ -698,8 +775,9 @@ def main() -> int:
         test_version_gating_and_wpo(tmp)
         test_shifts_and_isqrt(tmp)
         test_fpu_and_mathf(tmp)
+        test_inverse_float(tmp)
         test_fast_sf_with_mc263(tmp)
-    print("\n5/5 compute test suites passed")
+    print("\n6/6 compute test suites passed")
     return 0
 
 

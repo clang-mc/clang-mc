@@ -5,13 +5,13 @@ cabi 2
 __divsf3:                               // @__divsf3
 // %bb.0:
 	mov	rax, r0
-	mov	r4, rax
+	mov	r4, r0
 	div	r4, 8388608
 	rem	r4, 256
 	mov	r5, r1
 	div	r5, 8388608
 	rem	r5, 256
-	mov	r7, rax
+	mov	r7, r0
 	div	r7, 1073741824
 	div	r7, 2
 	mov	t0, r1
@@ -26,219 +26,15 @@ __divsf3:                               // @__divsf3
 	mov	r2, r1
 	mov	r6, r4
 add	r6, 2147483393
-	mov	t1, 2147483394
 	rem	r2, 8388608
-	jl	r6, t1, .LBB0_2
-	jmp	.LBB0_1
-.LBB0_1:
+	jl	r6, 2147483394, .LBB0_2
+// %bb.1:
 	mov	t1, r5
 add	t1, -255
 add	t1, -2147483648
-	mov	t2, 2147483393
 	mov	r6, 0
-	jg	t1, t2, .LBB0_19
-	jmp	.LBB0_2
-.LBB0_2:
-	mov	t1, rax
-	sub	t1, r7
-	mov	r6, 2139095041
-	jl	t1, r6, .LBB0_4
-	jmp	.LBB0_3
-.LBB0_3:
-	mov	r0, rax
-	div	r0, 4194304
-	rem	r0, 2
-	mul	r0, 4194304
-	sub	rax, r0
-add	rax, 4194304
-	jmp	.LBB0_32
-.LBB0_4:
-	mov	r7, r1
-	sub	r7, t0
-	jl	r7, r6, .LBB0_6
-	jmp	.LBB0_5
-.LBB0_5:
-	mov	r0, r1
-	div	r0, 4194304
-	rem	r0, 2
-	mul	r0, 4194304
-	sub	r1, r0
-add	r1, 4194304
-	mov	rax, r1
-	jmp	.LBB0_32
-.LBB0_6:
-	mov	r1, 2139095040
-	jne	t1, r1, .LBB0_9
-	jmp	.LBB0_7
-.LBB0_7:
-	mov	rax, 2143289344
-	je	r7, r1, .LBB0_32
-	jmp	.LBB0_8
-.LBB0_8:
-add	r0, 2139095040
-	mov	rax, r0
-	jmp	.LBB0_32
-.LBB0_9:
-	jne	r7, r1, .LBB0_11
-	jmp	.LBB0_10
-.LBB0_10:
-	mov	rax, r0
-	jmp	.LBB0_32
-.LBB0_11:
-	jnz	t1, .LBB0_13
-	jmp	.LBB0_12
-.LBB0_12:
-	inline execute store success score r1 vm_regs if score r7 vm_regs matches 0
-	mov	rax, 2143289344
-	sub	rax, r0
-	mul	rax, r1
-	add	rax, r0
-	jmp	.LBB0_32
-.LBB0_13:
-	jnz	r7, .LBB0_15
-	jmp	.LBB0_14
-.LBB0_14:
-add	r0, 2139095040
-	mov	rax, r0
-	jmp	.LBB0_32
-.LBB0_15:
-	mov	r1, 8388607
-	mov	r6, 0
-	jg	t1, r1, .LBB0_17
-	jmp	.LBB0_16
-.LBB0_16:
-	inline execute store success score t0 vm_regs if score r3 vm_regs matches 65536..
-	mov	r6, t0
-	mul	r6, 65535
-add	r6, 1
-	mov	t1, r3
-	div	t1, r6
-	inline execute store success score r6 vm_regs if score t1 vm_regs matches 256..
-	mov	t2, r6
-	mul	t2, 255
-add	t2, 1
-	div	t1, t2
-	inline execute store success score t2 vm_regs if score t1 vm_regs matches 16..
-	mov	t3, t2
-	mul	t3, 15
-add	t3, 1
-	div	t1, t3
-	inline execute store success score t3 vm_regs if score t1 vm_regs matches 4..
-	mov	t4, t3
-	mul	t4, 3
-add	t4, 1
-	div	t1, t4
-	inline execute store success score t1 vm_regs if score t1 vm_regs matches 2..
-	mul	t3, 2
-	mul	t2, 4
-	mul	r6, 8
-	mul	t0, 16
-	add	t0, r6
-	add	t0, t2
-	add	t0, t3
-	add	t0, t1
-	inline execute store success score r6 vm_regs unless score r3 vm_regs matches 0..
-	mul	r6, 31
-	add	r6, t0
-	mov	t0, 23
-	sub	t0, r6
-	mov	t1, t0
-	div	t1, 4
-	rem	t1, 2
-	mul	t1, 15
-add	t1, 1
-	mov	t2, t0
-	div	t2, 2
-	rem	t2, 2
-	mul	t2, 3
-add	t2, 1
-	mul	t2, t1
-	mov	t1, t0
-	div	t1, 8
-	rem	t1, 2
-	mul	t1, 255
-add	t1, 1
-	mul	t1, t2
-	mov	t2, t0
-	div	t2, 16
-	rem	t2, 2
-	mul	t2, 65535
-add	t2, 1
-	mul	t2, t1
-	rem	t0, 2
-add	t0, 1
-	mul	t0, t2
-	mul	r3, t0
-add	r6, -22
-.LBB0_17:
-	jg	r7, r1, .LBB0_19
-	jmp	.LBB0_18
+	jle	t1, 2147483393, .LBB0_2
 .LBB0_18:
-	inline execute store success score r1 vm_regs if score r2 vm_regs matches 65536..
-	mov	r7, r1
-	mul	r7, 65535
-add	r7, 1
-	mov	t0, r2
-	div	t0, r7
-	inline execute store success score r7 vm_regs if score t0 vm_regs matches 256..
-	mov	t1, r7
-	mul	t1, 255
-add	t1, 1
-	div	t0, t1
-	inline execute store success score t1 vm_regs if score t0 vm_regs matches 16..
-	mov	t2, t1
-	mul	t2, 15
-add	t2, 1
-	div	t0, t2
-	inline execute store success score t2 vm_regs if score t0 vm_regs matches 4..
-	mov	t3, t2
-	mul	t3, 3
-add	t3, 1
-	div	t0, t3
-	inline execute store success score t0 vm_regs if score t0 vm_regs matches 2..
-	mul	t2, 2
-	mul	t1, 4
-	mul	r7, 8
-	mul	r1, 16
-	add	r1, r7
-	add	r1, t1
-	add	r1, t2
-	add	r1, t0
-	inline execute store success score r7 vm_regs unless score r2 vm_regs matches 0..
-	mul	r7, 31
-	add	r7, r1
-	mov	r1, 23
-	sub	r1, r7
-	mov	t0, r1
-	div	t0, 4
-	rem	t0, 2
-	mul	t0, 15
-add	t0, 1
-	mov	t1, r1
-	div	t1, 2
-	rem	t1, 2
-	mul	t1, 3
-add	t1, 1
-	mul	t1, t0
-	mov	t0, r1
-	div	t0, 8
-	rem	t0, 2
-	mul	t0, 255
-add	t0, 1
-	mul	t0, t1
-	mov	t1, r1
-	div	t1, 16
-	rem	t1, 2
-	mul	t1, 65535
-add	t1, 1
-	mul	t1, t0
-	rem	r1, 2
-add	r1, 1
-	mul	r1, t1
-	mul	r2, r1
-	sub	r6, r7
-add	r6, 22
-.LBB0_19:
 	mov	r1, r2
 	div	r1, 8388608
 	rem	r1, 2
@@ -452,29 +248,37 @@ add	t2, -12
 	mov	r5, r4
 	mov	r6, r7
 add	r6, -2147483648
-	mov	t1, -2130706433
 add	r5, 127
-	jg	r6, t1, .LBB0_23
-	jmp	.LBB0_20
-.LBB0_20:
+	jg	r6, -2130706433, .LBB0_22
+// %bb.19:
 	inline execute store success score r6 vm_regs unless score r7 vm_regs matches 8388608..
-add	r4, 126
 add	r6, 1
-	mov	t0, 8388608
 	mul	r6, r7
-	jl	r7, t0, .LBB0_22
-	jmp	.LBB0_21
-.LBB0_21:
-	mov	r4, r5
-.LBB0_22:
-	mul	r3, 16777216
-	mov	r5, r6
-	mul	r5, r2
-add	r4, -1
-	sub	r3, r5
+	jge	r7, 8388608, .LBB0_21
+// %bb.20:
+add	r4, 126
 	mov	r5, r4
+.LBB0_21:
+	mul	r3, 16777216
+	mov	r4, r6
+	mul	r4, r2
+	sub	r3, r4
+add	r5, -1
+	jge	r5, 255, .LBB0_8
 	jmp	.LBB0_24
-.LBB0_23:
+.LBB0_2:
+	mov	t1, rax
+	sub	t1, r7
+	jl	t1, 2139095041, .LBB0_4
+// %bb.3:
+	mov	r0, rax
+	div	r0, 4194304
+	rem	r0, 2
+	mul	r0, 4194304
+	sub	rax, r0
+add	rax, 4194304
+	ret
+.LBB0_22:
 	div	r7, 2
 	mov	r1, r7
 	div	r1, 1073741824
@@ -486,32 +290,50 @@ add	r4, -1
 	sub	r3, r1
 	mov	r6, r7
 	mov	r1, t0
-.LBB0_24:
-	mov	r4, 255
-	jl	r5, r4, .LBB0_26
-	jmp	.LBB0_25
-.LBB0_25:
+	jl	r5, 255, .LBB0_24
+.LBB0_8:
 add	r0, 2139095040
 	mov	rax, r0
-	jmp	.LBB0_32
-.LBB0_26:
-	mov	r4, 1
-	jl	r5, r4, .LBB0_28
-	jmp	.LBB0_27
-.LBB0_27:
+	ret
+.LBB0_24:
+	jl	r5, 1, .LBB0_26
+// %bb.25:
 	rem	r6, 8388608
 	mul	r5, 8388608
 	add	r5, r6
 	mul	r3, 2
-	jmp	.LBB0_31
-.LBB0_28:
-	mov	r3, -24
-	jg	r5, r3, .LBB0_30
 	jmp	.LBB0_29
-.LBB0_29:
+.LBB0_4:
+	mov	r7, r1
+	sub	r7, t0
+	jl	r7, 2139095041, .LBB0_6
+// %bb.5:
+	mov	r0, r1
+	div	r0, 4194304
+	rem	r0, 2
+	mul	r0, 4194304
+	sub	r1, r0
+add	r1, 4194304
+	mov	rax, r1
+	ret
+.LBB0_6:
+	jne	t1, 2139095040, .LBB0_9
+// %bb.7:
+	mov	rax, 2143289344
+	jne	r7, 2139095040, .LBB0_8
+// %bb.30:
+	ret
+.LBB0_26:
+	jg	r5, -24, .LBB0_28
+// %bb.27:
 	mov	rax, r0
-	jmp	.LBB0_32
-.LBB0_30:
+	ret
+.LBB0_9:
+	jne	r7, 2139095040, .LBB0_11
+// %bb.10:
+	mov	rax, r0
+	ret
+.LBB0_28:
 	mov	r3, 1
 	sub	r3, r5
 add	r5, 23
@@ -586,7 +408,7 @@ add	r5, 1
 	sub	r1, r3
 	mov	r3, r1
 	mov	r5, r4
-.LBB0_31:
+.LBB0_29:
 	mov	r1, r5
 	rem	r1, 2
 	add	r1, r3
@@ -604,6 +426,148 @@ add	r2, -2147483648
 	add	r1, r0
 	mul	rax, -2147483648
 	add	rax, r1
-.LBB0_32:
+	ret
+.LBB0_11:
+	jz	t1, .LBB0_12
+// %bb.13:
+	jz	r7, .LBB0_8
+// %bb.14:
+	mov	r6, 0
+	jg	t1, 8388607, .LBB0_16
+// %bb.15:
+	inline execute store success score r1 vm_regs if score r3 vm_regs matches 65536..
+	mov	r6, r1
+	mul	r6, 65535
+add	r6, 1
+	mov	t0, r3
+	div	t0, r6
+	inline execute store success score r6 vm_regs if score t0 vm_regs matches 256..
+	mov	t1, r6
+	mul	t1, 255
+add	t1, 1
+	div	t0, t1
+	inline execute store success score t1 vm_regs if score t0 vm_regs matches 16..
+	mov	t2, t1
+	mul	t2, 15
+add	t2, 1
+	div	t0, t2
+	inline execute store success score t2 vm_regs if score t0 vm_regs matches 4..
+	mov	t3, t2
+	mul	t3, 3
+add	t3, 1
+	div	t0, t3
+	inline execute store success score t0 vm_regs if score t0 vm_regs matches 2..
+	mul	t2, 2
+	mul	t1, 4
+	mul	r6, 8
+	mul	r1, 16
+	add	r1, r6
+	add	r1, t1
+	add	r1, t2
+	add	r1, t0
+	inline execute store success score r6 vm_regs unless score r3 vm_regs matches 0..
+	mul	r6, 31
+	add	r6, r1
+	mov	r1, 23
+	sub	r1, r6
+	mov	t0, r1
+	div	t0, 4
+	rem	t0, 2
+	mul	t0, 15
+add	t0, 1
+	mov	t1, r1
+	div	t1, 2
+	rem	t1, 2
+	mul	t1, 3
+add	t1, 1
+	mul	t1, t0
+	mov	t0, r1
+	div	t0, 8
+	rem	t0, 2
+	mul	t0, 255
+add	t0, 1
+	mul	t0, t1
+	mov	t1, r1
+	div	t1, 16
+	rem	t1, 2
+	mul	t1, 65535
+add	t1, 1
+	mul	t1, t0
+	rem	r1, 2
+add	r1, 1
+	mul	r1, t1
+	mul	r3, r1
+add	r6, -22
+.LBB0_16:
+	jg	r7, 8388607, .LBB0_18
+// %bb.17:
+	inline execute store success score r1 vm_regs if score r2 vm_regs matches 65536..
+	mov	r7, r1
+	mul	r7, 65535
+add	r7, 1
+	mov	t0, r2
+	div	t0, r7
+	inline execute store success score r7 vm_regs if score t0 vm_regs matches 256..
+	mov	t1, r7
+	mul	t1, 255
+add	t1, 1
+	div	t0, t1
+	inline execute store success score t1 vm_regs if score t0 vm_regs matches 16..
+	mov	t2, t1
+	mul	t2, 15
+add	t2, 1
+	div	t0, t2
+	inline execute store success score t2 vm_regs if score t0 vm_regs matches 4..
+	mov	t3, t2
+	mul	t3, 3
+add	t3, 1
+	div	t0, t3
+	inline execute store success score t0 vm_regs if score t0 vm_regs matches 2..
+	mul	t2, 2
+	mul	t1, 4
+	mul	r7, 8
+	mul	r1, 16
+	add	r1, r7
+	add	r1, t1
+	add	r1, t2
+	add	r1, t0
+	inline execute store success score r7 vm_regs unless score r2 vm_regs matches 0..
+	mul	r7, 31
+	add	r7, r1
+	mov	r1, 23
+	sub	r1, r7
+	mov	t0, r1
+	div	t0, 4
+	rem	t0, 2
+	mul	t0, 15
+add	t0, 1
+	mov	t1, r1
+	div	t1, 2
+	rem	t1, 2
+	mul	t1, 3
+add	t1, 1
+	mul	t1, t0
+	mov	t0, r1
+	div	t0, 8
+	rem	t0, 2
+	mul	t0, 255
+add	t0, 1
+	mul	t0, t1
+	mov	t1, r1
+	div	t1, 16
+	rem	t1, 2
+	mul	t1, 65535
+add	t1, 1
+	mul	t1, t0
+	rem	r1, 2
+add	r1, 1
+	mul	r1, t1
+	mul	r2, r1
+	sub	r6, r7
+add	r6, 22
+	jmp	.LBB0_18
+.LBB0_12:
+	inline execute if score r7 vm_regs matches 0 run scoreboard players set r0 vm_regs 2143289344
+	mov	rax, r0
 	ret
 // -- End function

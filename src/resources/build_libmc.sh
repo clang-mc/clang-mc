@@ -33,6 +33,8 @@ import re
 
 path = Path("include/_ll_libmc.mch")
 text = path.read_text(encoding="utf-8")
+# LLVM can leave indentation on otherwise empty inline-assembly lines.
+text = re.sub(r'(?m)^[ \t]+$', '', text)
 text = re.sub(
     r'(?m)^([ \t]*)mov[ \t]+(r[0-9]+),[ \t]+\$\(([^)]+)\)$',
     r'\1inline $scoreboard players set \2 vm_regs $(\3)',

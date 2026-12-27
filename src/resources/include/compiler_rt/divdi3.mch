@@ -5,7 +5,7 @@ cabi 2
 __divdi3:                               // @__divdi3
 // %bb.0:
 sub	rsp, 1
-	mov	[rsp], x0
+	mov	[rsp], x0                       // 4-byte Spill
 	mov	r4, r1
 	div	r4, 1073741824
 	div	r4, 2
@@ -67,7 +67,7 @@ add	x0, -2147483648
 	inline execute store success score r0 vm_regs if score r0 vm_regs < x0 vm_regs
 	sub	t0, r0
 	add	rax, r1
-	mov	x0, [rsp]
+	mov	x0, [rsp]                       // 4-byte Reload
 add	rsp, 1
 	ret
 // -- End function

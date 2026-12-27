@@ -248,48 +248,46 @@ add	t7, 1
 	mul	r2, t6
 	add	r2, r5
 	add	t1, t2
-	mov	r5, r2
-	div	r5, 65536
-	rem	r5, 65536
+	mov	rax, r2
+	div	rax, 65536
+	rem	rax, 65536
 	mul	r7, t0
-	mov	t2, r5
-	mul	t2, r6
+	mov	r5, rax
+	mul	r5, r6
 	rem	r2, 65536
 	mul	r6, r2
 	div	r6, 65536
 	rem	r6, 65536
-	add	r6, t2
+	add	r6, r5
 	add	r7, t1
-	mov	t1, r6
-	div	t1, 65536
-	rem	t1, 65536
+	mov	r5, r6
+	div	r5, 65536
+	rem	r5, 65536
 	rem	r6, 65536
 	mul	r2, t0
 	add	r2, r6
 	div	r2, 65536
 	rem	r2, 65536
-	add	r2, t1
-	mul	r5, t0
-	add	r5, r2
+	add	r2, r5
+	mul	rax, t0
+	add	rax, r2
 	add	r1, r7
-	mov	r2, r5
-	add	r5, r4
+	mov	r2, rax
+	add	rax, r4
 add	r2, -2147483648
-	mov	r4, r5
+	mov	r4, rax
 add	r4, -2147483648
-	inline execute store success score r2 vm_regs if score r4 vm_regs < r2 vm_regs
-	add	r2, r1
-	inline execute store success score r1 vm_regs unless score r5 vm_regs matches 0
-	add	r1, r2
-	mov	t0, 0
-	sub	t0, r1
-	mov	rax, 0
-	sub	rax, r5
-	jl	r0, r3, .LBB0_2
-	jmp	.LBB0_1
-.LBB0_1:
-	mov	rax, r5
-	mov	t0, r2
+	inline execute store success score t0 vm_regs if score r4 vm_regs < r2 vm_regs
+	add	t0, r1
+	jge	r0, 0, .LBB0_2
+// %bb.1:
+	inline execute store success score r0 vm_regs unless score rax vm_regs matches 0
+	add	t0, r0
+	mov	r0, 0
+	sub	r0, t0
+	sub	r3, rax
+	mov	rax, r3
+	mov	t0, r0
 .LBB0_2:
 	mov	r0, rax
 	div	r0, 1073741824

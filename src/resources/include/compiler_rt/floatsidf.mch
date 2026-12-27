@@ -4,131 +4,132 @@ cabi 2
 // -- Begin function __floatsidf
 __floatsidf:                            // @__floatsidf
 // %bb.0:
-	mov	r1, 0
-	mov	t0, 0
-	jz	r0, .LBB0_6
-	jmp	.LBB0_1
-.LBB0_1:
-	mov	r1, -1
-	mov	r3, r0
-	jg	r0, r1, .LBB0_3
-	jmp	.LBB0_2
-.LBB0_2:
-	mov	r3, 0
-	sub	r3, r0
-.LBB0_3:
-	mov	r1, 0
-	mov	r2, -2147483648
-	jl	r0, r1, .LBB0_5
-	jmp	.LBB0_4
-.LBB0_4:
-	mov	r2, 0
+	jz	r0, .LBB0_7
+// %bb.1:
+	mov	r2, r0
+	jle	r0, -1, .LBB0_2
+// %bb.3:
+	jl	r0, 0, .LBB0_4
 .LBB0_5:
-	inline execute store success score r0 vm_regs if score r3 vm_regs matches 65536..
-	mov	r4, r0
-	mul	r4, 65535
-add	r4, 1
+	mov	r1, 0
+	jmp	.LBB0_6
+.LBB0_7:
+	mov	rax, 0
+	mov	t0, 0
+	ret
+.LBB0_2:
+	mov	r2, 0
+	sub	r2, r0
+	jge	r0, 0, .LBB0_5
+.LBB0_4:
+	mov	r1, -2147483648
+.LBB0_6:
+	inline execute store success score r0 vm_regs if score r2 vm_regs matches 65536..
+	mov	r3, r0
+	mul	r3, 65535
+add	r3, 1
+	mov	r4, r2
+	div	r4, r3
+	inline execute store success score r3 vm_regs if score r4 vm_regs matches 256..
 	mov	r5, r3
-	div	r5, r4
-	inline execute store success score r4 vm_regs if score r5 vm_regs matches 256..
-	mov	r6, r4
-	mul	r6, 255
-add	r6, 1
-	div	r5, r6
-	inline execute store success score r6 vm_regs if score r5 vm_regs matches 16..
-	mov	r7, r6
-	mul	r7, 15
-add	r7, 1
-	div	r5, r7
-	inline execute store success score r7 vm_regs if score r5 vm_regs matches 4..
-	mov	t0, r7
-	mul	t0, 3
-add	t0, 1
-	div	r5, t0
-	inline execute store success score r5 vm_regs if score r5 vm_regs matches 2..
-	mul	r7, 2
-	mul	r6, 4
-	mul	r4, 8
-	mul	r0, 16
-	add	r0, r4
-	add	r0, r6
-	add	r0, r7
-	add	r0, r5
-	inline execute store success score r4 vm_regs unless score r3 vm_regs matches 0..
-	mul	r4, 31
-	add	r4, r0
-	mov	r0, 31
-	sub	r0, r4
-	mov	r4, r0
-	rem	r4, 32
-	add	r4, r4
-	sub	r4, r0
-add	r4, 21
-	mov	r5, r4
-	div	r5, 4
-	rem	r5, 2
-	mul	r5, 15
-add	r5, 1
-	mov	r6, r4
-	div	r6, 2
-	rem	r6, 2
-	mul	r6, 3
-add	r6, 1
-	mul	r6, r5
-	mov	r5, r4
-	div	r5, 8
-	rem	r5, 2
 	mul	r5, 255
 add	r5, 1
-	mul	r5, r6
-	mov	r6, r4
-	div	r6, 16
-	rem	r6, 2
-	mul	r6, 65535
+	div	r4, r5
+	inline execute store success score r5 vm_regs if score r4 vm_regs matches 16..
+	mov	r6, r5
+	mul	r6, 15
 add	r6, 1
-	mul	r6, r5
+	div	r4, r6
+	inline execute store success score r6 vm_regs if score r4 vm_regs matches 4..
+	mov	r7, r6
+	mul	r7, 3
+add	r7, 1
+	div	r4, r7
+	inline execute store success score r4 vm_regs if score r4 vm_regs matches 2..
+	mul	r6, 2
+	mul	r5, 4
+	mul	r3, 8
+	mul	r0, 16
+	add	r0, r3
+	add	r0, r5
+	add	r0, r6
+	add	r0, r4
+	inline execute store success score r4 vm_regs unless score r2 vm_regs matches 0..
+	mul	r4, 31
+	add	r4, r0
+	mov	r3, 31
+	sub	r3, r4
+	mov	r4, r3
+	rem	r4, 32
+	add	r4, r4
+	sub	r4, r3
+add	r4, 21
+	mov	r0, r4
+	div	r0, 4
+	rem	r0, 2
+	mul	r0, 15
+add	r0, 1
 	mov	r5, r4
+	div	r5, 2
 	rem	r5, 2
-	mov	r7, 2
-	sub	r7, r5
+	mul	r5, 3
 add	r5, 1
-	mul	r5, r6
-	mul	r5, r3
-	sub	r1, r5
+	mul	r5, r0
+	mov	r0, r4
+	div	r0, 8
+	rem	r0, 2
+	mul	r0, 255
+add	r0, 1
+	mul	r0, r5
+	mov	r5, r4
+	div	r5, 16
+	rem	r5, 2
+	mul	r5, 65535
+add	r5, 1
+	mul	r5, r0
+	mov	r0, r4
+	rem	r0, 2
+	mov	r6, 2
+	sub	r6, r0
+	mov	r7, r0
+add	r7, 1
+	mul	r7, r5
+	mul	r7, r2
+	mov	r0, 0
+	sub	r0, r7
 	div	r4, 32
-	mul	r1, r4
-	add	r1, r5
+	mul	r0, r4
+	add	r0, r7
 	mov	t0, 1073741824
-	div	r3, 2
-	div	t0, r6
-	mov	r6, r3
-	div	r6, 1073741824
-	mul	r6, -2147483648
-	sub	r3, r6
-	div	r3, t0
-	div	r3, r7
-	sub	r5, r3
-	mul	r5, r4
-	add	r5, r3
-	mov	r3, r5
-	div	r3, 1048576
-	rem	r3, 2
-	mul	r3, 1048576
-	add	r3, r3
-	sub	r5, r3
+	div	r2, 2
+	div	t0, r5
+	mov	r5, r2
+	div	r5, 1073741824
+	mul	r5, -2147483648
+	sub	r2, r5
+	div	r2, t0
+	div	r2, r6
+	sub	r7, r2
+	mul	r7, r4
+	add	r7, r2
+	mov	r2, r7
+	div	r2, 1048576
+	rem	r2, 2
+	mul	r2, 1048576
+	add	r2, r2
+	sub	r7, r2
 	mov	t0, 1054
-	sub	t0, r0
+	sub	t0, r3
 	mul	t0, 1048576
-	add	t0, r5
+	add	t0, r7
 add	t0, 1048576
 	mov	t4, t0
-	mov	t5, r2
+	mov	t5, r1
 	call	__mcasm_and_255
-	mov	r0, rax
-	add	t0, r2
-	sub	t0, r0
-.LBB0_6:
-	mov	rax, r1
+	mov	r2, rax
+	add	t0, r1
+	sub	t0, r2
+	mov	rax, r0
 	ret
 // -- End function
 

@@ -7,30 +7,24 @@ __fixdfsi:                              // @__fixdfsi
 	mov	r3, r1
 	div	r3, 1048576
 	rem	r3, 2048
-	mov	r2, 1023
+	jg	r3, 1022, .LBB0_1
+// %bb.6:
 	mov	rax, 0
-	jl	r3, r2, .LBB0_6
-	jmp	.LBB0_1
+	ret
 .LBB0_1:
 	mov	r2, r3
 add	r2, 2147482594
-	mov	r4, 2147483616
-	jg	r2, r4, .LBB0_4
-	jmp	.LBB0_2
-.LBB0_2:
-	mov	r0, -1
-	mov	rax, 2147483647
-	jg	r1, r0, .LBB0_6
-	jmp	.LBB0_3
-.LBB0_3:
+	jg	r2, 2147483616, .LBB0_3
+// %bb.2:
 	mov	rax, -2147483648
-	jmp	.LBB0_6
-.LBB0_4:
+	inline execute unless score r1 vm_regs matches ..-1 run scoreboard players set rax vm_regs 2147483647
+	ret
+.LBB0_3:
 	mov	r2, r1
-	rem	r2, 1048576
+	rem	r1, 1048576
 	mov	rax, 1075
 	sub	rax, r3
-add	r2, 1048576
+add	r1, 1048576
 	mov	r3, rax
 	div	r3, 4
 	rem	r3, 2
@@ -66,30 +60,29 @@ add	r5, 1
 	mul	r6, -2
 	div	r0, 1073741824
 	div	r0, 2
-	mov	r7, r2
+	mov	r7, r1
 	sub	r7, r0
 	mul	r7, r6
 	add	r7, r3
-	mov	r3, r2
+	mov	r3, r1
 	div	r3, r4
 	div	r3, r5
-	div	r2, 1073741824
-	div	r2, 2
+	div	r1, 1073741824
+	div	r1, 2
 	mov	r0, 0
 	mov	r4, 0
-	sub	r4, r2
+	sub	r4, r1
 	mul	r4, r6
 	add	r4, r3
 	sub	r4, r7
 	div	rax, 32
 	mul	rax, r4
-	mov	r2, -1
 	add	rax, r7
-	jg	r1, r2, .LBB0_6
-	jmp	.LBB0_5
-.LBB0_5:
+	jle	r2, -1, .LBB0_4
+// %bb.5:
+	ret
+.LBB0_4:
 	sub	r0, rax
 	mov	rax, r0
-.LBB0_6:
 	ret
 // -- End function

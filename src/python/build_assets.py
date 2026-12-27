@@ -30,6 +30,10 @@ def main():
     shutil.copytree(Path(Const.RESOURCES_DIR, "include"), Path(Const.BUILD_DIR, "include"))
     shutil.copytree(Path(Const.RESOURCES_DIR, "libmc"), Path(Const.BUILD_DIR, "libmc"))
     shutil.copytree(Path(Const.RESOURCES_DIR, "libc"), Path(Const.BUILD_DIR, "libc"))
+    # A clean local build needs the same LTO inputs as a packaged toolchain.
+    # Leave additional user-installed libraries in this directory intact.
+    shutil.copytree(Const.RESOURCES_DIR / "lib/mcasm", Const.BUILD_DIR / "lib/mcasm",
+                    dirs_exist_ok=True)
 
     build_math_providers(Const.BUILD_DIR / "assets")
 
