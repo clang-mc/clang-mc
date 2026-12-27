@@ -14,7 +14,6 @@
 #include "utils/string/StringBuilder.h"
 #include "ir/ops/Call.h"
 #include "ir/ops/Movd.h"
-#include "ir/controlFlow/JmpTable.h"
 #include "objects/MatrixStack.h"
 #include "ir/iops/Special.h"
 #include "ir/ops/Static.h"
@@ -439,9 +438,6 @@ static bool emitWithLoader(const OpPtr &op, BuildContext &context, StringBuilder
 
     auto labelMap = LabelMap();
     initLabels(labelMap);
-    auto jmpTable = JmpTable(values, labelMap);
-    jmpTable.make();
-    const auto &jmpMap = jmpTable.getJmpMap();
 
     auto builder = StringBuilder();
     std::string debugMessage;
@@ -466,10 +462,10 @@ static bool emitWithLoader(const OpPtr &op, BuildContext &context, StringBuilder
             labelOp = CAST_FAST(op, Label);
             label = labelOp->getLabelHash();
 
-            if (!unreachable) {
-                // 因为实际上采用“代码块”模式编译，而不是label，所以每个代码块末尾都需要显式跳转到下个代码块
-                auto jmp = std::make_unique<Jmp>(-1, labelOp->getLabel());
-                builder.appendLine(jmp->compile(jmpMap));
+            if (!unreachable && !lastLabelOp->getExtern()) {
+                // A label starts a new mcfunction. Emit the implicit edge here
+                // once, just like an explicit jump to the next block.
+                builder.appendLine(JmpLike::targetCommand(labelMap, label));
             }
 
             if (!lastLabelOp->getExtern()) {
@@ -526,7 +522,7 @@ static bool emitWithLoader(const OpPtr &op, BuildContext &context, StringBuilder
         } else if (const auto &movd = INSTANCEOF(op, Movd)) {
             compiled = movd->compile(labelMap);
         } else if (const auto &jmpLike = INSTANCEOF(op, JmpLike)) {
-            compiled = jmpLike->compile(jmpMap);
+            compiled = jmpLike->compile(labelMap);
         } else {
             compiled = op->compile();
         }

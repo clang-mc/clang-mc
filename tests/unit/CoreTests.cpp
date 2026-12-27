@@ -1,5 +1,6 @@
 #include "builder/postopt/parser/CommandTokenizer.h"
 #include "builder/postopt/parser/ExecuteParser.h"
+#include "builder/postopt/passes/generated/InlineFunctionsPass.h"
 #include "config/ArgParser.h"
 #include "ir/OpCommon.h"
 #include "objects/Int.h"
@@ -72,6 +73,39 @@ TEST_CASE("execute parser identifies selector chains before run") {
     CHECK(tokens[0].args == "@e[type=minecraft:pig]");
     CHECK(tokens[1].subcommand == "at");
     CHECK(tokens[1].args == "@s");
+}
+
+TEST_CASE("a shared loop latch can avoid a tail dispatch on the ordinary edge") {
+    const Path header = "data/t/function/head.mcfunction";
+    const Path latch = "data/t/function/latch.mcfunction";
+    const Path guard = "data/t/function/guard.mcfunction";
+    const std::string tail = "return run function t:latch\n";
+    const std::string back = "execute if score n vm_regs matches 1.. run return run function t:head\n";
+    std::vector<McFunctions> units(2);
+    auto &head = units[0][header];
+    auto &body = units[1][latch];
+    head = "execute if score x vm_regs matches 9 run return run function t:guard\n" + tail;
+    body = "scoreboard players remove n vm_regs 1\n" + back + "return 1\n";
+    units[0][guard] = "execute if score y vm_regs matches 0 run return run function t:latch\nreturn 0\n";
+    units[0]["data/t/function/entry.mcfunction"] = "return run function t:head\n";
+    BuildContext context;
+    context.getInternalFunctions().emplace("t:head");
+    context.getInternalFunctions().emplace("t:latch");
+    bool duplicate = false;
+    SECTION("preserve the original target of the conditional edge") { duplicate = true; }
+    SECTION("the caller must not inherit fallthrough") { body = back; }
+    SECTION("do not change macro evaluation") { body = "$say $(x)\n" + body; }
+    SECTION("limit growth") { body = "say a\nsay b\n" + body; }
+    SECTION("two unconditional edges have no unique choice") { units[0][guard] = tail; }
+    const auto originalHead = units[0].at(header);
+    const auto originalBody = units[1].at(latch);
+    const auto originalGuard = units[0].at(guard);
+    postopt::inlineFunctions(units, context);
+    CHECK(units[0].at(guard) == originalGuard);
+    CHECK(units[1].at(latch) == originalBody);
+    CHECK(units[0].at(header) == (duplicate
+        ? originalHead.substr(0, originalHead.size() - tail.size()) + originalBody
+        : originalHead));
 }
 
 TEST_CASE("IR number parser accepts supported radix forms") {

@@ -60,7 +60,6 @@ target("clang-mc-core")
         "src/cpp/ir/IRCommon.cpp",
         "src/cpp/ir/ops/Compute.cpp",
         "src/cpp/ir/OpCommon.cpp",
-        "src/cpp/ir/controlFlow/JmpTable.cpp",
         "src/cpp/ir/verify/Verifier.cpp",
         "src/cpp/ir/opt/Optimizer.cpp",
         "src/cpp/ir/opt/core/Pipeline.cpp",

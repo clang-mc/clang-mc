@@ -21,9 +21,8 @@ public:
         return fmt::format("jmp {}", label);
     }
 
-    [[nodiscard]] std::string compile(const JmpMap &jmpMap) const override {
-        assert(jmpMap.contains(labelHash));
-        return string::join(jmpMap.at(labelHash), '\n');
+    [[nodiscard]] std::string compile(const LabelMap &labels) const override {
+        return targetCommand(labels, labelHash);
     }
 };
 

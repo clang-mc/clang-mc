@@ -173,6 +173,31 @@ static bool standaloneInlinable(const std::string &calleeBody) {
     return true;
 }
 
+// A cold guard can give the latch a second predecessor. Copy a short
+// latch into the unconditional tail of the loop header, while retaining
+// its original definition for the other edge. Require an explicit final
+// return so the caller never inherits a fallthrough result.
+static bool shortLoopLatch(const std::string &body, const std::string &header) {
+    if (body.size() > 2048 || isMacroBody(body)) {
+        return false;
+    }
+    const auto backEdge = " run return run function " + header;
+    size_t commands = 0;
+    bool loops = false, returns = false;
+    for (const auto &raw : string::split(body, '\n')) {
+        const auto line = trimLine(raw);
+        if (line.empty() || line.front() == '#') {
+            continue;
+        }
+        if (++commands > 4) {
+            return false;
+        }
+        loops |= line.starts_with("execute ") && line.ends_with(backEdge);
+        returns = line.starts_with("return ");
+    }
+    return loops && returns;
+}
+
 void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildContext,
                      const Path &dataDir) {
     auto &internal = buildContext.getInternalFunctions();
@@ -274,7 +299,10 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
                         kind = SiteKind::Tail;
                     }
                     if (kind != SiteKind::None) {
-                        sites[ref] = CallSite{mapIdx, entry.first, kind};
+                        const auto [it, inserted] = sites.try_emplace(ref, CallSite{mapIdx, entry.first, kind});
+                        if (!inserted) {
+                            it->second.kind = SiteKind::None;
+                        }
                     }
                 }
             }
@@ -303,9 +331,6 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
                 continue;
             }
             candidates.emplace(name, site);
-        }
-        if (candidates.empty()) {
-            break;
         }
 
         // 延迟规则：跳过体内引用了其它候选的候选，避免内联顺序冲突（自底向上收敛）。
@@ -354,6 +379,32 @@ void inlineFunctions(std::vector<McFunctions> &mcFunctions, BuildContext &buildC
                 site.referrerMapIdx, site.referrer,
                 calleeLoc.mapIdx, calleeLoc.path, name, site.kind
             });
+        }
+
+        if (edits.empty()) {
+            // Only one round, after single-use inlining. Snapshot all copies
+            // before modifying any body so cycles cannot grow recursively.
+            auto copies = std::vector<std::pair<CallSite, std::string>>();
+            for (const auto &[name, site] : sites) {
+                if (site.kind != SiteKind::Tail || !internal.contains(name) || name == startFunc
+                    || duplicateNames.contains(name) || mentionCount[name] != 2) {
+                    continue;
+                }
+                const auto header = refFromMcPath(site.referrer);
+                if (header == name || !internal.contains(header) || duplicateNames.contains(header)) {
+                    continue;
+                }
+                const auto &loc = nameToLoc.at(name);
+                const auto &latch = mcFunctions[loc.mapIdx].at(loc.path);
+                if (shortLoopLatch(latch, header)) {
+                    copies.emplace_back(site, buildInlinedText(latch, SiteKind::Tail));
+                }
+            }
+            for (const auto &[site, text] : copies) {
+                auto &body = mcFunctions[site.referrerMapIdx].at(site.referrer);
+                body.replace(body.rfind("return run function "), std::string::npos, text + "\n");
+            }
+            break;
         }
 
         for (const auto &edit : edits) {

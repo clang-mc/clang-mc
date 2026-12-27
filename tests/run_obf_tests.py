@@ -121,16 +121,20 @@ def main() -> int:
         # (c) 不带 --enable-obf：opt-in、无副作用（两次无标志运行完全一致，且保留原始形态）。
         if base != base2:
             problems.append("opt-in 违背：两次不带 --enable-obf 的 IR 不一致（存在非确定副作用）")
-        if "call leaf" not in base or "mov r0, 1555" not in base:
-            problems.append("前置失败：基线 IR 未含预期的 `call leaf` / `mov r0, 1555`（fixture 形态已变？）")
+        # 1555 是比较立即数，可以直接进入条件写指令。检查实际的实参加载，
+        # 同时验证隐藏后还原的值，避免把运行库里无关的 add 计入结果。
+        original = re.search(r"^mov r0, 100\ncall helper$", base, re.M)
+        if "call leaf" not in base or not original:
+            problems.append("基线 IR 缺少 call leaf 或 helper(100) 的实参加载")
 
-        # (a) 常量隐藏：裸 `mov r0, 1555` 消失；算术(add)指令因还原序列而增多。
-        if "mov r0, 1555" in obf:
-            problems.append("常量隐藏未生效：--enable-obf 下仍存在裸 `mov r0, 1555`")
-        base_adds = len(re.findall(r"^\s*add ", base, re.M))
-        obf_adds = len(re.findall(r"^\s*add ", obf, re.M))
-        if obf_adds <= base_adds:
-            problems.append(f"常量隐藏未注入算术：add 数未增多（base={base_adds}, obf={obf_adds}）")
+        # (a) 被拆分的两个数按计分板的 32 位环绕加法还原 100。
+        hidden = re.search(r"^mov r0, (-?\d+)\nadd r0, (-?\d+)\ncall helper$", obf, re.M)
+        if not hidden:
+            problems.append("helper 的实参没有拆分为 mov 和 add")
+        else:
+            a, b = map(int, hidden.groups())
+            if a == 100 or b == 0 or (a + b) & 0xFFFFFFFF != 100:
+                problems.append(f"混淆后的实参未正确还原 100：{a} + {b}")
 
         # (b) 冷代码间接调用：helper->leaf 的直接 call 变成 movd+calld。
         if "call leaf" in obf:

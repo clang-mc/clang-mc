@@ -18,7 +18,6 @@
 using ValuePtr = std::shared_ptr<Value>;
 using OpPtr = std::unique_ptr<Op>;
 using LabelMap = HashMap<Hash, std::string>;
-using JmpMap = HashMap<Hash, std::span<std::string_view>>;
 
 static inline bool isLocalSymbol(const std::string_view &rawLabel) {
     if (string::contains(rawLabel, ' ')) {

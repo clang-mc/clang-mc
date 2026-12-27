@@ -15,7 +15,7 @@
 class Jl : public JmpLike, public CmpLike {
 private:
     static inline std::string cmp(const std::string_view &command, Register *left, Register *right) {
-        return fmt::format("execute if score {} vm_regs < {} vm_regs run return run {}",
+        return fmt::format("execute if score {} vm_regs < {} vm_regs run {}",
                            left->getName(), right->getName(), command);
     }
 
@@ -23,7 +23,7 @@ private:
         if (!right->getValue().checkSub(1)) {
             return "";
         }
-        return fmt::format("execute if score {} vm_regs matches ..{} run return run {}",
+        return fmt::format("execute if score {} vm_regs matches ..{} run {}",
                            left->getName(), right->getValue() - 1, command);
     }
 
@@ -38,7 +38,7 @@ private:
         if (!left->getValue().checkAdd(1)) {
             return "";
         }
-        return fmt::format("execute if score {} vm_regs matches {}.. run return run {}",
+        return fmt::format("execute if score {} vm_regs matches {}.. run {}",
                            right->getName(), left->getValue() + 1, command);
     }
 
@@ -55,12 +55,6 @@ private:
                            cmp(command, Registers::S1.get(), right));
     }
 
-    template<typename T, typename U>
-    inline std::string cmp(const JmpMap &jmpMap, T *left, U *right) const {
-        return CmpLike::cmp(this, jmpMap.at(labelHash), left, right);
-    }
-
-    friend class CmpLike;
 public:
     explicit Jl(const i32 lineNumber, ValuePtr &&left, ValuePtr &&right, std::string label) :
             Op("jl", lineNumber), CallLike(std::move(label)), CmpLike(std::move(left), std::move(right)) {
@@ -81,41 +75,41 @@ public:
         return JmpLike::compile();
     }
 
-    [[nodiscard]] std::string compile(const JmpMap &jmpMap) const override {
-        assert(jmpMap.contains(labelHash));
+    [[nodiscard]] std::string compile(const LabelMap &labels) const override {
+        const auto command = targetCommand(labels, labelHash);
 
         if (const auto &left = INSTANCEOF_SHARED(this->left, Register)) {
             if (const auto &right = INSTANCEOF_SHARED(this->right, Register)) {
-                return cmp(jmpMap, left.get(), right.get());
+                return cmp(command, left.get(), right.get());
             }
             if (const auto &right = INSTANCEOF_SHARED(this->right, Immediate)) {
-                return cmp(jmpMap, left.get(), right.get());
+                return cmp(command, left.get(), right.get());
             }
             assert(INSTANCEOF_SHARED(this->right, Ptr));
-            return cmp(jmpMap, left.get(), CAST_FAST(this->right, Ptr));
+            return cmp(command, left.get(), CAST_FAST(this->right, Ptr));
         }
         if (const auto &left = INSTANCEOF_SHARED(this->left, Immediate)) {
             if (const auto &right = INSTANCEOF_SHARED(this->right, Register)) {
-                return cmp(jmpMap, left.get(), right.get());
+                return cmp(command, left.get(), right.get());
             }
             if (const auto &right = INSTANCEOF_SHARED(this->right, Immediate)) {
                 // 两个立即数比较直接编译时计算掉。因为mcfunction原生不支持比较两个立即数。多一条存储到寄存器就因噎废食了。
                 // jl 语义：left < right 时跳转。
                 if (static_cast<i32>(left->getValue()) < static_cast<i32>(right->getValue())) {
-                    return string::join(jmpMap.at(labelHash), '\n');
+                    return command;
                 }
                 return "";
             }
             assert(INSTANCEOF_SHARED(this->right, Ptr));
-            return cmp(jmpMap, left.get(), CAST_FAST(this->right, Ptr));
+            return cmp(command, left.get(), CAST_FAST(this->right, Ptr));
         }
         assert(INSTANCEOF_SHARED(this->left, Ptr));
         const auto &left = CAST_FAST(this->left, Ptr);
         if (const auto &right = INSTANCEOF_SHARED(this->right, Register)) {
-            return cmp(jmpMap, left, right.get());
+            return cmp(command, left, right.get());
         }
         assert(INSTANCEOF_SHARED(this->right, Immediate));
-        return cmp(jmpMap, left, CAST_FAST(this->right, Immediate));
+        return cmp(command, left, CAST_FAST(this->right, Immediate));
     }
 };
 

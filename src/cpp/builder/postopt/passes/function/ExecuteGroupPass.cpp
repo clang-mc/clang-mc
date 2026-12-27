@@ -7,6 +7,7 @@
 #include "builder/postopt/parser/ExecuteParser.h"
 #include "ir/IR.h"
 #include "utils/string/StringUtils.h"
+#include <algorithm>
 #include <array>
 #include <fmt/format.h>
 #include <iterator>
@@ -169,7 +170,18 @@ static std::vector<ExecuteGroup> findExecuteGroups(const std::vector<std::string
             continue;
         }
         if (trimmed.starts_with("execute ")) {
-            executeLines.push_back({i, std::string(trimmed), tokenizeExecuteNormalized(trimmed)});
+            auto tokens = tokenizeExecuteNormalized(trimmed);
+            // Each score test must see earlier writes. Either operand may be
+            // the destination of a conditional move, and a called function
+            // may change scores too. Never hoist the test onto a group call.
+            const auto scoreTest = std::ranges::adjacent_find(tokens, [](const auto &a, const auto &b) {
+                return (a == "if" || a == "unless") && b == "score";
+            });
+            if (scoreTest != tokens.end()) {
+                flush();
+                continue;
+            }
+            executeLines.push_back({i, std::string(trimmed), std::move(tokens)});
         } else {
             flush();
         }

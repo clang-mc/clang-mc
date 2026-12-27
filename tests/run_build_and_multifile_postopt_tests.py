@@ -525,6 +525,70 @@ def test_execute_stores_keep_individual_results() -> None:
             raise AssertionError(f"execute stores were grouped or reordered:\n{body}")
 
 
+def test_execute_score_conditions_are_reevaluated() -> None:
+    # The first write can change either side of the next predicate. Hoisting
+    # it onto one helper call would use the original result for both writes.
+    pairs = [
+        ("if score r0 vm_regs < r1 vm_regs", "set r0 vm_regs 24"),
+        ("unless score r0 vm_regs = r1 vm_regs", "operation r1 vm_regs = r0 vm_regs"),
+        ("unless score r2 vm_regs matches 0..", "set r2 vm_regs 0"),
+    ]
+    lines = [f"execute {condition} run scoreboard players {command}"
+             for condition, write in pairs for command in (write, "set rax vm_regs 13")]
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "conditions.mcasm"
+        src.write_text("api repro:conditions:\n" + "".join(f"    inline {line}\n" for line in lines)
+                       + "    ret\n", encoding="utf-8")
+        build = temp / "build"
+        result = _run_asm([str(src), "-c", "-N", "repro", "-O2", "-B", str(build)], temp)
+        if result.returncode != 0:
+            raise AssertionError(f"compile failed:\n{result.stderr}\n{result.stdout}")
+        body = _funcs(build)["repro:conditions"]
+        if [line for line in body.splitlines() if line.startswith("execute ")] != lines:
+            raise AssertionError(f"score conditions were grouped or reordered:\n{body}")
+
+
+def test_fallthrough_has_one_edge() -> None:
+    # A conditional jump into a chain of fallthrough blocks tests the predicate
+    # only once. The first target even changes the predicate's input.
+    with tempfile.TemporaryDirectory() as tmp:
+        temp = Path(tmp)
+        src = temp / "edges.mcasm"
+        src.write_text("""api repro:edges:
+    je r0, 1, .first
+    rz r0
+    jmp .last
+.first:
+    add r0, 1
+.second:
+    add r0, 2
+.last:
+    mov rax, r0
+    ret
+""", encoding="utf-8")
+        for opt in ("-O0", "-O2"):
+            build = temp / opt[1:]
+            result = _run_asm([str(src), "-c", "-N", "repro", opt, "-B", str(build)], temp)
+            if result.returncode != 0:
+                raise AssertionError(f"compile failed:\n{result.stderr}\n{result.stdout}")
+            funcs = _funcs(build)
+            entry = funcs["repro:edges"]
+            if entry.count("if score r0 vm_regs matches 1 ") != 1:
+                raise AssertionError(f"repeated predicate at {opt}:\n{entry}")
+            if "if function " in entry or "return run return" in entry:
+                raise AssertionError(f"redundant jump at {opt}:\n{entry}")
+            if opt == "-O0":
+                commands = entry.strip().splitlines()
+                assert len(commands) == 3, entry
+                assert commands[1] == "execute if score r0 vm_regs matches 0 run return 1", entry
+                first = funcs[commands[0].split()[-1]]
+                second = funcs[first.strip().split()[-1]]
+                assert first.count("return run function ") == 1, first
+                assert second.count("return run function ") == 1, second
+                assert second.strip().split()[-1] == commands[-1].split()[-1], second
+
+
 def main() -> int:
     if not BIN.exists():
         print(f"clang-mc not found at {BIN}; build first.", file=sys.stderr)
@@ -542,6 +606,8 @@ def main() -> int:
         ("o2_rename_preserves_datadir_internal_override", test_o2_rename_preserves_datadir_internal_override),
         ("o2_rename_execute_score_named_run", test_o2_rename_execute_score_named_run),
         ("execute_stores_keep_individual_results", test_execute_stores_keep_individual_results),
+        ("execute_score_conditions_are_reevaluated", test_execute_score_conditions_are_reevaluated),
+        ("fallthrough_has_one_edge", test_fallthrough_has_one_edge),
     )
     failures = 0
     for name, check in checks:

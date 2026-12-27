@@ -9,8 +9,8 @@ Task 3 在后优化流水线（mcfunction 文本层，仅 -O2）加入两个整�
 
 隔离手法：内联/死码消除只在 -O2 运行，-O1 不运行（IR 级优化在 -O1/-O2 完全相同），
 故 -O1 与 -O2 的 mcfunction 差异恰好归因于后优化。用 `-g` 关闭名称混淆保留可读名，
-便于对具名函数做断言。fixture 选 function_pointer_direct.c，
-它经函数指针间接调用，且基本块以尾调用链接——正是内联的目标形态。
+便于对具名函数做断言。单次尾调用用具名 mcasm 直接表达。另用 function_pointer_direct.c
+检查经函数指针间接调用的可达性，避免依赖 LLVM 是否把条件返回优化为条件写入。
 
 关于死函数消除：clang→mcasm 流水线只发射可达函数（clang 前端剪枝、IR 优化不孤立整函数、
 验证器拒绝手写不可达标签），故标准产物中通常无死函数可供删除——该 pass 是安全网，
@@ -39,8 +39,18 @@ LIBC_INCLUDE = ROOT / "src" / "resources" / "libc" / "include"
 
 SOURCE = "function_pointer_direct.c"
 NAMESPACE = "a"
-# 该 fixture 中一个“单次尾调用目标”的内部基本块，-O2 应被内联进 main 并删除。
-INLINE_TARGET = "a:probe/main.lbb0_1"
+INLINE_TARGET = "a:edges/post_entry.once"
+SHARED_TARGET = "a:edges/post_entry.last"
+TAIL_CALL = """api post:entry:
+    jnz r0, .last
+    jmp .once
+.once:
+    add rax, 37
+    jmp .last
+.last:
+    add rax, 17
+    ret
+"""
 
 _FILE_RE = re.compile(r"data/([^/]+)/function/(.+)\.mcfunction$")
 _FN_RE = re.compile(r"function\s+([a-z0-9_\-.]+:[a-z0-9_\-./]+)")
@@ -102,22 +112,33 @@ def main() -> int:
         o1 = _funcs(o1_dir)
         o2 = _funcs(o2_dir)
 
-    # 1) 内联触发：单次尾调用目标在 -O1 存在、-O2 被内联并删除。
-    if INLINE_TARGET not in o1:
-        problems.append(f"前置失败：{INLINE_TARGET} 未在 -O1 出现（fixture 形态已变？）")
-    if INLINE_TARGET in o2:
-        problems.append(f"内联未生效：{INLINE_TARGET} 在 -O2 仍存在（应被内联进调用者并删除）")
+        edges = tmp_path / "edges.mcasm"
+        edges.write_text(TAIL_CALL, encoding="utf-8")
+        _compile(tmp_path / "tail1", "-O1", edges)
+        _compile(tmp_path / "tail2", "-O2", edges)
+        base = _funcs(tmp_path / "tail1")
+        folded = _funcs(tmp_path / "tail2")
 
-    # 2) 内联正确性：-O1 下 main 尾调用该目标；-O2 下 main 不再引用它（尾调用被其函数体替换）。
-    main_o1 = o1.get("a:probe/main", "")
-    main_o2 = o2.get("a:probe/main", "")
-    if f"function {INLINE_TARGET}" not in main_o1:
-        problems.append("前置失败：-O1 的 a:probe/main 未尾调用内联目标")
-    if INLINE_TARGET in main_o2:
-        problems.append("内联不彻底：-O2 的 a:probe/main 仍引用被内联目标")
-    # 目标原本尾调用 a:probe/main.lbb0_3，内联后该尾调用应出现在 main 中（函数体被贴入）。
-    if "a:probe/main.lbb0_3" not in main_o2:
-        problems.append("内联内容缺失：-O2 的 a:probe/main 未含被内联目标的尾链 a:probe/main.lbb0_3")
+    # 1) 仅由尾调用引用的块被删除，它的操作及对共享块的跳转都保留。
+    tail = f"return run function {INLINE_TARGET}"
+    end = f"return run function {SHARED_TARGET}"
+    op = "scoreboard players add rax vm_regs 37"
+    entry = folded.get("post:entry", "")
+    if tail not in base.get("post:entry", "") or op not in base.get(INLINE_TARGET, ""):
+        problems.append("-O1 未保留单次尾调用或被调用块")
+    if end not in base.get(INLINE_TARGET, "") or SHARED_TARGET not in folded:
+        problems.append("尾调用链缺少共享出口")
+    if INLINE_TARGET in folded or INLINE_TARGET in entry:
+        problems.append("-O2 未消除单次尾调用")
+    if entry.count(op) != 1 or not entry.strip().endswith(f"{op}\n{end}"):
+        problems.append(f"内联操作或后继跳转不正确：{entry}")
+
+    # 2) 函数指针目标即使没有直接调用，仍须保持可达。
+    for functions in (o1, o2):
+        if "a:probe/inc" not in functions or not any(
+            '"a:probe/inc"' in body for body in functions.values()
+        ):
+            problems.append("间接调用目标 inc 或其池化引用被删除")
 
     # 3) 内联 + 死函数消除的正确性：-O2 产物无悬空引用（未误删/未留悬挂调用）。
     dd, dp = _dangling(o2)
