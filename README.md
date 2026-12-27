@@ -32,6 +32,8 @@ int main(void) {
 
 Run `clang hello.c` to produce `a.zip`. The default pack adapts to the features you use. This example targets Minecraft Java Edition 1.21.4 through 26.3. For one release, use `clang -Xclang-mc=--mc-version -Xclang-mc=26.3 hello.c`. See [pack compatibility](docs/compatible-datapacks.md).
 
+On 26.3, try [Tiny Tools](examples/tiny_tools/README.md) (guide in Chinese). The C example runs a pretrained model inside a vanilla datapack, calls a calculator, and displays the result on eight redstone lamps after player confirmation.
+
 ## Introduction
 
 `clang-mc` is a **compiler toolchain** designed specifically for **Minecraft datapack development**. It aims to provide a more efficient and maintainable development environment while offering a standard library to reduce redundant implementations of common functionalities.
