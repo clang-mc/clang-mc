@@ -45,6 +45,7 @@ ir.unsupported_cabi: "不支持的 C ABI 声明 '{}'，请用 ABI v2 工具链�
 ir.static_too_large: "静态对象 '{}' 超出 C 静态区容量"
 ir.invalid_op: "无效的指令: '{}'"
 ir.compute.version: "compute 要求 --mc-version 26.3 或更高版本"
+ir.compute.vector: "需要 vset 槽, 源 或 vdot 目标, 行号寄存器, 首槽, 列数, [系数]，槽范围 0..255，矩阵须包含 1..4096 个完整行"
 ir.compute.header: "compute 后需要目标寄存器和左花括号"
 ir.compute.local: "需要形如 %0 的 compute 局部值，实际为 '{}'"
 ir.compute.undefined: "compute 局部值 '{}' 尚未定义，请先定义后引用"

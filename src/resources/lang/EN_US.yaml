@@ -41,6 +41,7 @@ ir.unsupported_cabi: "unsupported C ABI directive '{}', rebuild all C inputs and
 ir.static_too_large: "static object '{}' exceeds C static data capacity"
 ir.invalid_op: "invalid instruction: '{}'"
 ir.compute.version: "compute requires --mc-version 26.3 or newer"
+ir.compute.vector: "expected vset slot, src or vdot dst, row, first, width, [weights] with slots 0..255 and 1..4096 complete rows"
 ir.compute.header: "expected a destination register and opening brace after compute"
 ir.compute.local: "expected a compute local such as %0, got '{}'"
 ir.compute.undefined: "undefined compute local '{}', define it before use"

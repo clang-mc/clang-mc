@@ -11,7 +11,18 @@
 #include "ir/values/Register.h"
 
 class BuildContext {
+public:
+    struct DotTable {
+        std::string dest;
+        i32 first, width;
+        std::vector<i32> weights;
+        [[nodiscard]] bool singleRow() const { return weights.size() == static_cast<size_t>(width); }
+        [[nodiscard]] std::string reference(size_t id) const {
+            return "std:vdot/" + std::to_string(id) + (singleRow() ? "/0" : "");
+        }
+    };
 private:
+    std::vector<DotTable> dotTables;
     std::string startFunc;
     std::vector<i32> staticData;
     bool cAbi = false;
@@ -40,6 +51,7 @@ public:
     GETTER(ScoreConstants, scoreConstants);
     GETTER(HeapRegisters, heapRegisters);
     GETTER(FloatCodecSources, floatCodecSources);
+    GETTER(DotTables, dotTables);
     GETTER(CInitializers, cInitializers);
 
     // Physical slots. Raw assembly retains its original zero-based layout.

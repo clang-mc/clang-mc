@@ -38,6 +38,7 @@
 #include "ir/ops/Nop.h"
 #include "ir/ops/Inline.h"
 #include "ir/ops/Compute.h"
+#include "ir/ops/Vector.h"
 #include "ir/ops/Syscall.h"
 #include "ir/values/Register.h"
 #include "ir/values/Immediate.h"
@@ -95,6 +96,14 @@ FORCEINLINE Effects analyze(const Op *op) {
     if (dynamic_cast<const Jmp *>(op) != nullptr) { e.boundary = true; return e; }
     if (dynamic_cast<const Nop *>(op) != nullptr) { return e; }
     if (dynamic_cast<const Special *>(op) != nullptr) { return e; }  // Static 等：中立
+    if (const auto *vec = dynamic_cast<const VectorOp *>(op)) {
+        const auto *dest = vec->getDest();
+        if (isTrackable(dest)) e.def = dest;
+        else e.sideEffect = true;
+        e.uses.push_back(vec->getSource());
+        e.defReadsOld = dest == vec->getSource();
+        return e;
+    }
     if (const auto *block = dynamic_cast<const Compute *>(op)) {
         const auto *dest = block->getDest();
         if (isTrackable(dest)) e.def = dest;

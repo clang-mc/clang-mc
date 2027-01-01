@@ -124,6 +124,55 @@ EXPORT unsigned wrap(unsigned a, unsigned b) { return a * 3 + b; }
     print("PASS c_compute_blocks")
 
 
+def test_c_constant_dot(tmp: Path) -> None:
+    # Plain unsigned C. Products and partial sums may wrap even if the final
+    # value fits a signed score. No provider files or vector types in the input.
+    rows = [[(i * 17 + j * 11) % 101 - 50 for j in range(32)] for i in range(48)]
+    data = ",\n".join("{" + ",".join(map(str, row)) + "}" for row in rows)
+    src = tmp / "projection.c"
+    src.write_text("""
+static const unsigned weights[48][32] = {
+""" + data + """
+};
+static unsigned input[32], result[48];
+__declspec(dllexport) unsigned project(unsigned seed) {
+    for (unsigned j = 0; j < 32; ++j)
+        input[j] = seed + j;
+    for (unsigned i = 0; i < 48; ++i) {
+        unsigned sum = 0;
+        for (unsigned j = 0; j < 32; ++j)
+            sum += input[j] * weights[i][j];
+        result[i] = sum;
+    }
+    unsigned h = 0;
+    for (unsigned i = 0; i < 48; ++i)
+        h = h * 31 + result[i];
+    return h;
+}
+""", encoding="utf8")
+    clang = BIN.with_name("clang" + BIN.suffix)
+    for name, version, flags in [("projection", "26.3", []), ("linked", "26.3", ["-flto"]),
+                                 ("old", "1.21.4", [])]:
+        archive = tmp / f"{name}.zip"
+        subprocess.run([clang, "-target", "mcasm", "-O2", "-fdeclspec", *flags, src,
+                        "-Xclang-mc", "--mc-version=" + version, "-Xclang-mc", "-B",
+                        "-Xclang-mc", name, "-o", archive.name], cwd=tmp, check=True)
+        with zipfile.ZipFile(archive) as zf:
+            providers = [p for p in zf.namelist() if "/context_int_provider/vdot/" in p]
+            assert bool(providers) == (version == "26.3"), (name, len(providers))
+        vm = load_vm(archive)
+        for seed in (0, -19, 2147483647, -2147483648):
+            h = 0
+            for row in rows:
+                h = u32_to_i32(31 * h + sum((seed + j) * w for j, w in enumerate(row)))
+            vm.score.set("r0", seed)
+            vm.run_top("_ll_shared:project", None)
+            assert vm.score.get("rax") == h, (name, seed, vm.score.get("rax"), h)
+            assert vm.score.get("rsp") == 16384
+    print("PASS c_constant_dot")
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="llvm_compute_") as td:
         test_c_compute_blocks(Path(td))
+        test_c_constant_dot(Path(td))

@@ -10,6 +10,7 @@
 #include "ir/ops/Jmp.h"
 #include "ir/ops/Call.h"
 #include "ir/ops/Compute.h"
+#include "ir/ops/Vector.h"
 #include "ir/ops/Add.h"
 #include "ir/ops/Sub.h"
 #include "ir/ops/Mul.h"
@@ -310,6 +311,10 @@ PURE OpPtr createOp(const LineState &line, const std::string_view &string) {
             return createMovd(line, args);
         CASE_STR("calld"):
             return createCalld(line, args);
+        CASE_STR("vset"):
+            return VectorOp::parse(false, args);
+        CASE_STR("vdot"):
+            return VectorOp::parse(true, args);
         default:
             if (auto instruction = Compute::parseInstruction(op, args)) return instruction;
             throw ParseException(i18nFormat("ir.unknown_op", op));

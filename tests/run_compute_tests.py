@@ -950,10 +950,49 @@ def test_float_diagnostics(tmp: Path) -> None:
     print("PASS float_diagnostics")
 
 
+def test_vector_dot(tmp: Path) -> None:
+    src = """api test_dot:run:
+    vset 254, r0
+    vset 255, r1
+    vdot r2, r2, 254, 2, [1,2, -3,4, 0,0]
+    mov rax, r2
+    ret
+api test_dot:fixed:
+    vset 0, r0
+    vdot rax, r1, 0, 1, [-2]
+    ret
+"""
+    for opt in ("-O0", "-O2"):
+        path = compile_mcasm(src, tmp, "dot_" + opt[-1], [opt, "--mc-version", "26.3"])
+        with zipfile.ZipFile(path) as pack:
+            body = pack.read("data/test_dot/function/fixed.mcfunction").decode()
+            assert "compute default integer std:vdot/" in body and "with storage" not in body
+        vm = load_vm(path)
+        for row, want in enumerate((-6, -52, 0)):
+            for reg, value in enumerate((8, -7, row)):
+                vm.score.set(f"r{reg}", value)
+            vm.run_top("test_dot:run", None)
+            assert vm.score.get("rax") == want
+        vm.score.set("r0", 2147483647)
+        vm.score.set("r1", 0)
+        vm.run_top("test_dot:fixed", None)
+        assert vm.score.get("rax") == 2
+    bad = ["vset 256, r0", "vset -1, r0", "vdot r0, r1, 255, 2, [1,2]",
+           "vdot r0, r1, 0, 2, [1,2,3]", "vdot r0, r1, 0, 0, []", "vdot r0, r1, 0, 1, [1,]"]
+    for i, op in enumerate(bad):
+        proc, _ = compile_mcasm_raw(f"api t:bad:\n{op}\nret\n", tmp, f"bad_dot_{i}",
+                                    ["-E", "--mc-version", "26.3"])
+        assert 0 < proc.returncode < 256, op
+    proc, _ = compile_mcasm_raw(src, tmp, "dot_old", ["-O2", "--mc-version", "1.21.4"])
+    assert 0 < proc.returncode < 256
+    print("PASS vector_dot")
+
+
 def main() -> int:
     with tempfile.TemporaryDirectory(prefix="compute_test_") as td:
         tmp = Path(td)
         test_compute_blocks(tmp)
+        test_vector_dot(tmp)
         test_float_register_load(tmp)
         test_float_registers(tmp)
         test_float_diagnostics(tmp)
@@ -962,7 +1001,7 @@ def main() -> int:
         test_fpu_and_mathf(tmp)
         test_inverse_float(tmp)
         test_fast_sf_with_mc263(tmp)
-    print("\n9/9 compute test suites passed")
+    print("\n10/10 compute test suites passed")
     return 0
 
 

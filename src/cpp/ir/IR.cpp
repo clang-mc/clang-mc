@@ -19,6 +19,7 @@
 #include "ir/ops/Static.h"
 #include "ir/ops/Inline.h"
 #include "ir/ops/Compute.h"
+#include "ir/ops/Vector.h"
 #include "ir/iops/CmpLike.h"
 #include "parse/PreProcessor.h"
 #include "random"
@@ -159,7 +160,8 @@ void IR::parse(std::string &&code) {
                     op = std::make_unique<CInitializer>(std::move(name));
                 } else {
                     op = createOp(lineState, str);
-                    if (legacyTarget && INSTANCEOF(op, Compute)) throw ParseException(i18n("ir.compute.version"));
+                    if (legacyTarget && (INSTANCEOF(op, Compute) || INSTANCEOF(op, VectorOp)))
+                        throw ParseException(i18n("ir.compute.version"));
                 }
 
                 if (Label *ptr = INSTANCEOF(op, Label)) {

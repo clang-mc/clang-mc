@@ -98,7 +98,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: clang-mc/McfInterp
-          ref: 43f8bed1321a481b79e5e08dd1da53b78f756c49
+          ref: 6add675f54327ff025405d34933a062a9da5eaff
           path: .ci-mcfinterp
           persist-credentials: false
 

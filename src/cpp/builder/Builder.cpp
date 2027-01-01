@@ -279,6 +279,81 @@ void buildStaticData(StringBuilder &builder, const std::vector<i32> &data, size_
     }
 }
 
+void Builder::buildDotTables() {
+    const auto &tables = context.getDotTables();
+    if (tables.empty()) return;
+    HashSet<std::string> names, live;
+    for (size_t i = 0; i < tables.size(); ++i) names.emplace(tables[i].reference(i));
+    for (const auto &unit : mcFunctions) {
+        for (const auto &[path, body] : unit) {
+            if (body.find("std:vdot/") != std::string::npos)
+                postopt::collectFunctionMentions(body, names, live);
+        }
+    }
+    auto put = [&](const Path &path, const std::string &body) {
+        if (path.extension() == ".mcfunction") {
+            for (const auto &unit : mcFunctions)
+                if (unit.contains(path.generic_string()))
+                    throw ParseException("reserved dot function: " + path.generic_string());
+        }
+        const auto full = config.getBuildDir() / path;
+        ensureParentDir(full);
+        writeFile(full, body);
+        computePaths.insert(path);
+    };
+    const Path dir("data/std/context_int_provider/vdot");
+    std::set<size_t> slots;
+    for (size_t i = 0; i < tables.size(); ++i) {
+        const auto &table = tables[i];
+        if (!live.contains(table.reference(i))) continue;
+        const size_t width = table.width;
+        if (!table.singleRow()) {
+            const auto helper = fmt::format("data/std/function/vdot/{}.mcfunction", i);
+            put(helper, fmt::format("$execute store success score #vdok vm_regs store result score {} vm_regs "
+                                    "run compute default integer std:vdot/{}/$(row)\n"
+                                    "$execute unless score #vdok vm_regs matches 1 run function std:vdot/wrap/{}/$(row)\n",
+                                    table.dest, i, i));
+        }
+        // Providers reject overflowing products and sums. A vector reduction
+        // in LLVM wraps modulo 2^32, even for partial sums of a signed dot.
+        // Share one cold macro per table. Its row arguments are constants,
+        // so neither a failed compute nor dst == row can lose the inputs.
+        std::string wrap = fmt::format("scoreboard players set {} vm_regs 0\n", table.dest);
+        for (size_t j = 0; j < width; ++j) {
+            wrap += fmt::format("$scoreboard players set #vdtmp vm_regs $(w{})\n"
+                                "scoreboard players operation #vdtmp vm_regs *= #vd{} vm_regs\n"
+                                "scoreboard players operation {} vm_regs += #vdtmp vm_regs\n",
+                                j, table.first + j, table.dest);
+        }
+        put(fmt::format("data/std/function/vdot/wrap/{}.mcfunction", i), wrap);
+        for (size_t row = 0; row < table.weights.size() / width; ++row) {
+            auto terms = Json::array();
+            std::string args = fmt::format("function std:vdot/wrap/{} {{", i);
+            for (size_t j = 0; j < width; ++j) {
+                const i32 w = table.weights[row * width + j];
+                args += fmt::format("{}w{}:{}", j ? "," : "", j, w);
+                if (!w) continue;
+                const size_t slot = table.first + j;
+                slots.emplace(slot);
+                const auto x = fmt::format("std:vdot/x/{}", slot);
+                if (w == 1) terms.push_back(x);
+                else terms.push_back(Json{{"type", "minecraft:mul"}, {"inputs", {w, x}}});
+            }
+            put(fmt::format("data/std/function/vdot/wrap/{}/{}.mcfunction", i, row), args + "}\n");
+            // Even a sparse or all-zero row must define the result.
+            if (terms.empty()) terms.push_back(0);
+            if (terms.size() == 1) terms.push_back(0);
+            const Json sum = {{"type", "minecraft:add"}, {"inputs", std::move(terms)}};
+            put(dir / fmt::format("{}/{}.json", i, row), sum.dump());
+        }
+    }
+    for (const size_t slot : slots) {
+        const Json score = {{"type", "minecraft:score"}, {"score", "vm_regs"}, {"fallback", 0},
+                            {"target", {{"type", "minecraft:fixed"}, {"name", fmt::format("#vd{}", slot)}}}};
+        put(dir / fmt::format("x/{}.json", slot), score.dump());
+    }
+}
+
 void Builder::build() {
     for (const auto &mcFunction: mcFunctions) {
         for (const auto &entry: mcFunction) {
@@ -288,12 +363,13 @@ void Builder::build() {
         }
     }
 
+    buildDotTables();
     const auto floats = FloatCodec::resources(context, mcFunctions);
     for (const auto &[relative, body] : floats.providers) {
         const auto path = config.getBuildDir() / relative;
         ensureParentDir(path);
         writeFile(path, body);
-        floatProviderPaths.insert(relative);
+        computePaths.insert(relative);
     }
     for (auto &mcFunction: mcFunctions) {
         for (const auto &entry: mcFunction) {
@@ -496,8 +572,8 @@ void Builder::link() const {
     auto roots = readPackFiles(config.getBuildDir(), true);
     const auto active = runtimepack::activeResources(extra, config.getMcVersion());
     for (const auto &[path, source] : active) {
-        if (floatProviderPaths.contains(path))
-            throw ParseException(fmt::format("reserved float provider: {}", path.generic_string()));
+        if (computePaths.contains(path))
+            throw ParseException(fmt::format("reserved compute resource: {}", path.generic_string()));
         roots.insert_or_assign(path, extra.at(source));
     }
     const auto usage = scanRuntimeUsage(config, roots);
