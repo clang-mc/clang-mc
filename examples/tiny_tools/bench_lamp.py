@@ -144,9 +144,45 @@ def live(args, log, report):
         }
 
 
+def compare_compiler(args, log, report):
+    """Three inference paths in the same JVM. No block changes during timing."""
+    calls = report["calls"] = []
+    modes = ["scalar", "auto", "manual"]
+    with server(args, log, report) as c:
+        for i, row in enumerate(cases(args.models, [ON, OFF, MOTOR] * (args.rounds + 1))):
+            # Rotate the starting mode for each prompt and reverse alternate rounds.
+            k = (i + i // 3) % 3
+            order = modes[k:] + modes[:k]
+            if (i // 3) % 2:
+                order.reverse()
+            row.update(order=order, us={})
+            for mode in order:
+                c.set("us", -1, "tinybench")
+                code = c.invoke(mode + "_lamp_plan", *row["regs"])
+                us = c.get("us", "tinybench")
+                value = c.invoke(mode + "_lamp_value")
+                assert us > 0 and code == row["reference"]
+                assert abs(value / 1024 - row["value"]) < 0.01
+                assert row.setdefault("value_q10", value) == value
+                row["us"][mode] = us
+            calls.append(row)
+    samples = [row["us"] for row in calls[3:]]
+    report["summary"] = {
+        "pairs": len(samples),
+        "median_us": {m: statistics.median(t[m] for t in samples) for m in modes},
+        "paired_speedup": {
+            m: statistics.median(t["scalar"] / t[m] for t in samples) for m in ("auto", "manual")
+        },
+        "auto_wins_over_manual": sum(t["auto"] < t["manual"] for t in samples),
+    }
+
+
 if __name__ == "__main__":
     p = options()
     p.add_argument("--models", required=True)
     p.add_argument("--paired", action="store_true")
+    p.add_argument("--compare-compiler", action="store_true")
     a = p.parse_args()
-    main(a, live if a.jar else offline)
+    if a.compare_compiler and (not a.jar or a.paired):
+        p.error("--compare-compiler requires --jar and a three-way pack instead of --paired")
+    main(a, compare_compiler if a.compare_compiler else live if a.jar else offline)

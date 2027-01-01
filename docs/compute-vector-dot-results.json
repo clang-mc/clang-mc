@@ -1,0 +1,687 @@
+{
+  "build": {
+    "ok": true,
+    "file": "lamp.zip",
+    "bytes": 3689815,
+    "bench": true,
+    "providers": true,
+    "compare_compiler": true,
+    "kv_tiles": false,
+    "exports": [
+      "auto_lamp_apply",
+      "auto_lamp_plan",
+      "auto_lamp_value",
+      "manual_lamp_apply",
+      "manual_lamp_plan",
+      "manual_lamp_value",
+      "scalar_lamp_apply",
+      "scalar_lamp_plan",
+      "scalar_lamp_value"
+    ]
+  },
+  "server": {
+    "ok": true,
+    "calls": [
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "scalar",
+          "auto",
+          "manual"
+        ],
+        "us": {
+          "scalar": 5026000,
+          "auto": 500000,
+          "manual": 511000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "auto",
+          "manual",
+          "scalar"
+        ],
+        "us": {
+          "auto": 335000,
+          "manual": 361000,
+          "scalar": 4339000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "manual",
+          "scalar",
+          "auto"
+        ],
+        "us": {
+          "manual": 325000,
+          "scalar": 4433000,
+          "auto": 289000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "scalar",
+          "manual",
+          "auto"
+        ],
+        "us": {
+          "scalar": 6493000,
+          "manual": 679000,
+          "auto": 507000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "auto",
+          "scalar",
+          "manual"
+        ],
+        "us": {
+          "auto": 446000,
+          "scalar": 7351000,
+          "manual": 566000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "manual",
+          "auto",
+          "scalar"
+        ],
+        "us": {
+          "manual": 722000,
+          "auto": 522000,
+          "scalar": 7370000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "manual",
+          "scalar",
+          "auto"
+        ],
+        "us": {
+          "manual": 566000,
+          "scalar": 7451000,
+          "auto": 455000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "scalar",
+          "auto",
+          "manual"
+        ],
+        "us": {
+          "scalar": 7257000,
+          "auto": 480000,
+          "manual": 562000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "auto",
+          "manual",
+          "scalar"
+        ],
+        "us": {
+          "auto": 550000,
+          "manual": 648000,
+          "scalar": 7145000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "manual",
+          "auto",
+          "scalar"
+        ],
+        "us": {
+          "manual": 628000,
+          "auto": 475000,
+          "scalar": 7143000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "scalar",
+          "manual",
+          "auto"
+        ],
+        "us": {
+          "scalar": 7228000,
+          "manual": 619000,
+          "auto": 546000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "auto",
+          "scalar",
+          "manual"
+        ],
+        "us": {
+          "auto": 466000,
+          "scalar": 7339000,
+          "manual": 544000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "auto",
+          "manual",
+          "scalar"
+        ],
+        "us": {
+          "auto": 461000,
+          "manual": 596000,
+          "scalar": 7415000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "manual",
+          "scalar",
+          "auto"
+        ],
+        "us": {
+          "manual": 561000,
+          "scalar": 7222000,
+          "auto": 504000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "scalar",
+          "auto",
+          "manual"
+        ],
+        "us": {
+          "scalar": 7318000,
+          "auto": 408000,
+          "manual": 585000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "auto",
+          "scalar",
+          "manual"
+        ],
+        "us": {
+          "auto": 388000,
+          "scalar": 4513000,
+          "manual": 394000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "manual",
+          "auto",
+          "scalar"
+        ],
+        "us": {
+          "manual": 334000,
+          "auto": 295000,
+          "scalar": 4559000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "scalar",
+          "manual",
+          "auto"
+        ],
+        "us": {
+          "scalar": 4516000,
+          "manual": 377000,
+          "auto": 351000
+        },
+        "value_q10": 632
+      },
+      {
+        "text": "turn on the led",
+        "ids": [
+          19,
+          16,
+          6,
+          15
+        ],
+        "regs": [
+          31557651,
+          0,
+          0,
+          -1
+        ],
+        "reference": 11,
+        "value": 0.5257830619812012,
+        "order": [
+          "scalar",
+          "auto",
+          "manual"
+        ],
+        "us": {
+          "scalar": 4530000,
+          "auto": 284000,
+          "manual": 397000
+        },
+        "value_q10": 538
+      },
+      {
+        "text": "turn off the led",
+        "ids": [
+          19,
+          20,
+          6,
+          15
+        ],
+        "regs": [
+          31558163,
+          0,
+          0,
+          -1
+        ],
+        "reference": 21,
+        "value": 0.5003587007522583,
+        "order": [
+          "auto",
+          "manual",
+          "scalar"
+        ],
+        "us": {
+          "auto": 312000,
+          "manual": 337000,
+          "scalar": 4512000
+        },
+        "value_q10": 512
+      },
+      {
+        "text": "turn on the motor",
+        "ids": [
+          19,
+          16,
+          6,
+          10
+        ],
+        "regs": [
+          21071891,
+          0,
+          0,
+          -1
+        ],
+        "reference": 12,
+        "value": 0.616024911403656,
+        "order": [
+          "manual",
+          "scalar",
+          "auto"
+        ],
+        "us": {
+          "manual": 335000,
+          "scalar": 4466000,
+          "auto": 343000
+        },
+        "value_q10": 632
+      }
+    ],
+    "pack_sha256": "dbcbd8d206370e7c0969708f2c4d4b78ba24e05c5095dbab0f44fb4c1f0e8aa8",
+    "heap_mib": 1728,
+    "server_exit": 0,
+    "lag_warnings": 8,
+    "version": "26.3",
+    "errors": [],
+    "summary": {
+      "pairs": 18,
+      "median_us": {
+        "scalar": 7183500.0,
+        "auto": 458000.0,
+        "manual": 564000.0
+      },
+      "paired_speedup": {
+        "auto": 14.749716599190283,
+        "manual": 12.475338438593472
+      },
+      "auto_wins_over_manual": 17,
+      "manual_over_auto": 1.1745075757575758
+    }
+  },
+  "mcfinterp": {
+    "text": "turn on the led",
+    "command_counts": {
+      "auto": 203657,
+      "manual": 285990,
+      "scalar": 4052459
+    }
+  },
+  "ordinary": {
+    "ok": true,
+    "summary": [
+      {
+        "text": "turn on the led",
+        "code": 11,
+        "expected": 11,
+        "commands": 203657,
+        "value": 538,
+        "reference_value": 0.5257830619812012
+      },
+      {
+        "text": "turn off the led",
+        "code": 21,
+        "expected": 21,
+        "commands": 203644,
+        "value": 512,
+        "reference_value": 0.5003587007522583
+      },
+      {
+        "text": "turn on the motor",
+        "code": 12,
+        "expected": 12,
+        "commands": 203657,
+        "value": 632,
+        "reference_value": 0.616024911403656
+      }
+    ]
+  },
+  "overflow_server": {
+    "ok": true,
+    "pack_sha256": "b75d87a0a8c4b89143ad80d6fcb9d24c818ffb282c0f225014ff417bd9fcfd80",
+    "heap_mib": 1328,
+    "server_exit": 0,
+    "lag_warnings": 0,
+    "version": "26.3",
+    "errors": []
+  },
+  "warmups_per_variant": 3,
+  "base_commits": {
+    "llvm-project": "7f6eb5fb979",
+    "clang-mc": "7f721719f",
+    "McfInterp": "43f8bed"
+  }
+}

@@ -57,13 +57,15 @@ def notices(path, kind, models):
             z.write(file(models, item), "notices/" + item)
 
 
-def build(kind, out, log, bench=False, models=None, providers=False, paired=False, tiles=False):
+def build(kind, out, log, bench=False, models=None, providers=False, paired=False, tiles=False, compare_compiler=False):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     if not __debug__:
         raise RuntimeError("Run with assertions enabled (omit python -O / PYTHONOPTIMIZE).")
     if kind != "matrix" and not models:
         raise ValueError("Supply --models to cache the pinned checkpoints.")
+    if compare_compiler and (kind != "lamp" or not bench or providers or paired):
+        raise ValueError("--compare-compiler requires lamp --bench without --providers or --paired")
     if paired and not (bench and providers and (kind == "lamp" or tiles)):
         raise ValueError("--paired needs --bench --providers and either lamp or loom --kv-tiles")
     if tiles and kind != "loom":
@@ -115,6 +117,25 @@ def build(kind, out, log, bench=False, models=None, providers=False, paired=Fals
         ]:
             compile_c("matrix.c", tag + ".mcasm", "-DKERNEL=" + tag + "_mm", "-Ddot=dot_" + tag, *args)
         compile_c("matrix_driver.c", "driver.mcasm")
+    elif compare_compiler:
+        from weights import Providers, generate_gru
+
+        # All three TUs share the C ABI and libc. Omitting the unused libmc
+        # bundle leaves room for three copies of the model in the static area.
+        bank = Providers()
+        flags.extend(["-fmcasm-anonymize-static-data", "-Xclang", "-fmcasm-no-ll-libmc"])
+        for mode in ("scalar", "auto", "manual"):
+            generate_gru(models, out / "gru_data.h", bank if mode == "manual" else None)
+            extra = [f"-D{symbol}={mode}_{symbol}"
+                     for symbol in ("lamp_plan", "lamp_value", "lamp_apply", "scan", "project")]
+            if mode != "auto":
+                extra.extend(["-mllvm", "-mcasm-const-matrix=false"])
+            if mode == "manual":
+                extra.append("-DPROVIDERS")
+            compile_c("lamp.c", mode + ".mcasm", *extra)
+            asm = (out / (mode + ".mcasm")).read_text(encoding="utf8")
+            if any(line.lstrip().startswith("vdot ") for line in asm.splitlines()) != (mode == "auto"):
+                raise RuntimeError(f"Unexpected dot selection for {mode}. Check the matching LLVM build.")
     elif kind == "lamp":
         from weights import generate_gru, lamp_words
 
@@ -178,7 +199,8 @@ def build(kind, out, log, bench=False, models=None, providers=False, paired=Fals
         "file": result.name,
         "bytes": result.stat().st_size,
         "bench": bench,
-        "providers": providers,
+        "providers": bank is not None,
+        "compare_compiler": compare_compiler,
         "kv_tiles": tiles,
         "exports": exports,
     }
@@ -191,6 +213,7 @@ def main():
     parser.add_argument("--bench", action="store_true")
     parser.add_argument("--models", type=Path)
     parser.add_argument("--paired", action="store_true")
+    parser.add_argument("--compare-compiler", action="store_true")
     parser.add_argument("--providers", action="store_true")
     parser.add_argument(
         "--kv-tiles", action="store_true", help="Use tiled compute providers for Loom attention"
@@ -210,6 +233,7 @@ def main():
                     args.providers,
                     args.paired,
                     args.kv_tiles,
+                    args.compare_compiler,
                 )
             )
             report["ok"] = True

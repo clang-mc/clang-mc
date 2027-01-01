@@ -15,7 +15,11 @@ static int sigmoid(int x) {
     return sig_lut[1024 + ((x + 4) >> 3)];
 }
 
-static __attribute__((noinline)) int dot(const int *restrict w, const int *restrict x, int n) {
+/* Keep the historical paired test's scalar baseline out of line. */
+#ifdef PAIRED
+__attribute__((noinline))
+#endif
+static int dot(const int *restrict w, const int *restrict x, int n) {
     int v = 0;
     for (int j = 0; j < n; j++)
         v += w[j] * x[j];

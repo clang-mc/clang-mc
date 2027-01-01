@@ -220,3 +220,14 @@ python "$E/bench_fc.py" "$D/fc-bench/fc.zip" --models "$D/models" --out "$D/fc-b
 - [FCtiny 的固定修订](https://huggingface.co/Safeeq/FCtiny/tree/93c6960a55cb1daa361ffb3b228341e0f6c2843b) 和[对应参考代码](https://github.com/Safeeq008/tiny-fc-lm/tree/2b62766e6b47f59ae1d7cd577bc04ea73b1c479f)。包中附带参考项目的 MIT 许可。
 - [tinyGRU-esp32 的固定修订](https://github.com/Aziz-Marnissi/tinyGRU-esp32/tree/2e99c1d10fe77dc79611927b7743411ea5e1b476)。上游 README 标示 MIT，包中标出作者、权重来源和转换说明。
 - clang-mc 的许可及第三方说明随数据包置于 `notices/`。服务端、世界存档、RCON 密钥及本地配置不随示例分发。
+
+### 用普通 C 检验 LLVM 的自动点积
+
+`lamp.c` 默认允许 LLVM 内联普通 C 的 `dot`。同时设置 `--providers --paired` 时保留原先禁止内联的标量对照。要复测 LLVM 的增益，请用配套版本的工具链在上面的 PowerShell 环境中运行以下命令。
+
+```powershell
+python "$E/build.py" lamp --bench --compare-compiler --models "$D/models" --out "$D/gru-compiler"
+python "$E/bench_lamp.py" "$D/gru-compiler/lamp.zip" --models "$D/models" --out "$D/gru-compiler" --compare-compiler --label live --rounds 6 @S
+```
+
+三种实现共用一个 26.3 进程和一份数据包。`scalar` 与 `auto` 编译相同的 C 源码，前者关闭常量矩阵优化。`manual` 使用已有的手工权重转换和 `dense.h`。每版先跑三次预热，再轮换顺序执行开灯、关灯和电机请求，每轮三组。这里仅测推理，不执行方块操作。脚本要求三版动作与参考模型一致且定点输出逐次相同。逐次耗时与逐对加速比写进 `live.json`。详见[优化条件、成本和实测数据](../../docs/compute-vector-dot.md)。

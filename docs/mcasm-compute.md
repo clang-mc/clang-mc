@@ -154,3 +154,23 @@ __declspec(dllexport) unsigned bench(unsigned n) {
 ```
 
 The division test uses `((x >> 16) & 255) + 1` as divisor. Three-input tests use `x + 257u` for the third input. The server used a 500 TPS target and a command sequence limit of 10 million. Short batches are sensitive to scheduling and RCON latency. In another run the optimized scale batch took 4.15 ms and the sum of squares took 66.20 ms. Whole-program gains depend on how much time the program spends in these kernels.
+
+## Integer dot products with constant coefficients
+
+The `vset` and `vdot` instructions require Minecraft 26.3. Both are separate mcasm instructions, outside a typed `compute` block.
+
+```mcasm
+api demo:project:
+    vset 0, r0
+    vset 1, r1
+    vdot rax, r2, 0, 2, [1,2, -3,4]
+    ret
+```
+
+`vset slot, src` copies one score into a private bank of 256 words. `vdot dst, row, first, width, [coefficients]` multiplies the consecutive words starting at `first` by the selected row and writes their sum modulo 2³². A row has `width` signed i32 coefficients. The example returns `r0 + 2*r1` for row 0 and `-3*r0 + 4*r1` for row 1.
+
+* The bank is caller-clobbered. Initialize every input before use and reload it after calls. The bank is shared across invocations. The assembler reserves the score names `#vd0` through `#vd255`, `#vdok`, `#vdtmp` on `vm_regs`, the storage `std:vdot` and the generated function and provider paths under `std:vdot/`.
+* The width must be positive and the last slot must be at most 255. Supply 1 to 4096 complete rows. The caller must supply a valid zero-based row index. The index register may alias the destination. A one-row table uses a direct provider reference.
+* Dynamic dispatch selects a provider by row. A failing integer provider, including overflow of an individual product, causes that row to be recomputed with wrapping scoreboard operations. A successful zero never triggers this path. This differs from a single typed compute block, which always emits one command.
+
+For the C compiler's selection rules and a reproducible measurement, see [LLVM constant integer reductions](compute-vector-dot.md).
